@@ -40,6 +40,8 @@
 > 5.9 GB 工作目录的逐字节备份。各目录中哪些内容已经上传、哪些内容只保留在
 > 本机，请查看 [`SYNC_SCOPE.md`](SYNC_SCOPE.md)。
 
+新加入的合作者请先阅读 [`COLLABORATOR_GUIDE.md`](COLLABORATOR_GUIDE.md)：其中包含项目背景、环境复现、数据集与模型权重获取、实验边界、协作流程和后续研究路线。
+
 ## 环境
 
 ```bash
