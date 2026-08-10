@@ -1,12 +1,18 @@
 version: 1
 
+runtime:
+  python: "3.11"
+  torch: "2.8.0"
+  cuda_build: "12.8"
+  minimum_gpu_compute_capability: "7.0"
+
 primary_tfm:
   name: TabICLRegressor
   package: tabicl
   version: 2.1.1
   checkpoint: tabicl-regressor-v2-20260212.ckpt
   local_device_preference:
-    - mps
+    - cuda
     - cpu
 
 secondary_tfm:
@@ -16,7 +22,7 @@ secondary_tfm:
   checkpoint: TabPFN-3-reg
   status: pending_user_license_acceptance
   local_device_preference:
-    - mps
+    - cuda
     - cpu
 
 retrained_baselines:

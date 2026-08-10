@@ -29,6 +29,7 @@ dev = [
   "ruff>=0.8,<1",
 ]
 tfm = [
+  "torch==2.8.0",
   "tabicl==2.1.1",
   "tabpfn==8.2.0",
 ]
@@ -43,3 +44,7 @@ testpaths = ["tests"]
 line-length = 100
 target-version = "py311"
 
+[[tool.uv.index]]
+name = "aliyun"
+url = "https://mirrors.aliyun.com/pypi/simple"
+default = true

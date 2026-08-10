@@ -4,20 +4,19 @@
 from __future__ import annotations
 
 import json
-from pathlib import Path
 
 import numpy as np
 import pandas as pd
 from sklearn.model_selection import GroupKFold
 
 from tfm_pe.data.split_policy import SplitPolicy
+from tfm_pe.paths import DATA_ROOT, WANGHEYI_WORKSPACE
 
-ROOT = Path(__file__).resolve().parents[1]
-DATA_DIR = ROOT / "data/processed/deepprime_s2_pe2max"
+DATA_DIR = DATA_ROOT / "deepprime/processed/pe2max"
 
 
 def main() -> int:
-    policy = SplitPolicy.from_yaml(ROOT / "configs/splits.yaml")
+    policy = SplitPolicy.from_yaml(WANGHEYI_WORKSPACE / "configs/splits.yaml")
     train = pd.read_parquet(DATA_DIR / "train_HEK293T_A549.parquet")
     policy.assert_fit_frame(train, purpose="internal grouped CV manifest")
     policy.assert_group_column(train)
@@ -71,4 +70,3 @@ def main() -> int:
 
 if __name__ == "__main__":
     raise SystemExit(main())
-

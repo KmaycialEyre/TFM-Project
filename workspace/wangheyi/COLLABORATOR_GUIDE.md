@@ -49,14 +49,12 @@ GitHub 保存可复现源码、配置、资产清单、测试和文档。公开�
 
 重要目录：
 
-- `configs/`：切分、特征、模型和评估规则；
-- `data/manifests/`：数据来源、版本、状态、大小、许可证提示和 SHA-256；
-- `data/raw/`：下载的公开原件，只读保存，不手工改写；
-- `data/processed/`：由脚本生成的标准化数据和冻结切分；
+- `../../data/`：按数据集组织的团队共享数据；
+- `configs/`：切分、特征、模型和资产清单；
+- `../../src/tfm_pe/`：团队共享 Python 模块；
+- `scripts/`：本主流程的获取、审计、准备和最小运行入口；
 - `external/`：第三方官方代码及其自带权重，只作为外部参考；
 - `models/checkpoints/`：TabICL、TabPFN 等运行时权重；
-- `src/tfm_pe/`：本项目代码；
-- `scripts/`：获取、审计、准备和 smoke test 入口；
 - `reports/`：可复核的实验记录。
 
 ## 4. 快速开始
@@ -71,45 +69,47 @@ cd TFM-Project
 ```
 
 项目要求 Python `>=3.11,<3.13`，推荐 Python 3.11 和 [`uv`](https://docs.astral.sh/uv/getting-started/installation/)。
+以下命令均从仓库根目录执行。服务器下载依赖时应清除代理变量，并使用
+`pyproject.toml` 中配置的阿里云 Python 包镜像。
 
 ### 4.2 安装环境
 
 只做数据、传统基线和测试：
 
 ```bash
-UV_CACHE_DIR=.uv-cache uv sync --extra dev
+UV_CACHE_DIR=.uv-cache ~/.local/bin/uv sync --extra dev
 ```
 
 还要运行 TabICL 或 TabPFN：
 
 ```bash
-UV_CACHE_DIR=.uv-cache uv sync --extra dev --extra tfm
+UV_CACHE_DIR=.uv-cache ~/.local/bin/uv sync --extra dev --extra tfm
 ```
 
 验证基础环境：
 
 ```bash
-UV_CACHE_DIR=.uv-cache uv run pytest -q
-UV_CACHE_DIR=.uv-cache uv run ruff check .
+UV_CACHE_DIR=.uv-cache ~/.local/bin/uv run pytest -q
+UV_CACHE_DIR=.uv-cache ~/.local/bin/uv run ruff check .
 ```
 
 ## 5. 数据集：用途与获取方式
 
-所有正式来源和本机校验值记录在 [`data/manifests/assets.yaml`](data/manifests/assets.yaml)。下载后应运行资产审计，不要只根据文件名判断数据是否正确。
+所有正式来源和本机校验值记录在 [`workspace/wangheyi/configs/assets.yaml`](configs/assets.yaml)。下载后应运行资产审计，不要只根据文件名判断数据是否正确。
 
 ### 5.1 主实验必需数据
 
 | 资源 | 作用 | 获取方式 | 本地位置 |
 | --- | --- | --- | --- |
-| DeepPrime Supplementary Table S2 | 严格四细胞 `PE2max` 主实验，包含 HEK293T、A549、HeLa、DLD1 | [Cell 论文补充表直链](https://ars.els-cdn.com/content/image/1-s2.0-S0092867423003318-mmc2.xlsx)，建议用项目脚本下载 | `data/raw/DeepPrime/1-s2.0-S0092867423003318-mmc2.xlsx` |
+| DeepPrime Supplementary Table S2 | 严格四细胞 `PE2max` 主实验，包含 HEK293T、A549、HeLa、DLD1 | [Cell 论文补充表直链](https://ars.els-cdn.com/content/image/1-s2.0-S0092867423003318-mmc2.xlsx)，建议用项目脚本下载 | `data/deepprime/raw/1-s2.0-S0092867423003318-mmc2.xlsx` |
 
 下载、核验并生成严格切分：
 
 ```bash
-UV_CACHE_DIR=.uv-cache uv run python scripts/fetch_assets.py deepprime_supplementary_table_s2
-UV_CACHE_DIR=.uv-cache uv run python scripts/audit_assets.py
-UV_CACHE_DIR=.uv-cache uv run python scripts/prepare_deepprime_s2.py
-UV_CACHE_DIR=.uv-cache uv run python scripts/make_group_folds.py
+UV_CACHE_DIR=.uv-cache ~/.local/bin/uv run python workspace/wangheyi/scripts/fetch_assets.py deepprime_supplementary_table_s2
+UV_CACHE_DIR=.uv-cache ~/.local/bin/uv run python workspace/wangheyi/scripts/audit_assets.py
+UV_CACHE_DIR=.uv-cache ~/.local/bin/uv run python workspace/wangheyi/scripts/prepare_deepprime_s2.py
+UV_CACHE_DIR=.uv-cache ~/.local/bin/uv run python workspace/wangheyi/scripts/make_group_folds.py
 ```
 
 期望的 Table S2 文件：
@@ -117,7 +117,7 @@ UV_CACHE_DIR=.uv-cache uv run python scripts/make_group_folds.py
 - 大小：`84,548,442` bytes；
 - SHA-256：`22d996020e5ddbb05da5eb1b6b2e26ab5bef7d70e4b61f32e736d8c44ed32673`。
 
-准备脚本会在 `data/processed/deepprime_s2_pe2max/` 生成本地文件。这些派生数据不会上传到 GitHub，可以随时从原始表格和配置重建。
+准备脚本会在 `data/deepprime/processed/pe2max/` 生成本地文件。这些派生数据不会上传到 GitHub，可以随时从原始表格和配置重建。
 
 ### 5.2 推荐的扩展和外部验证数据
 
@@ -132,20 +132,20 @@ UV_CACHE_DIR=.uv-cache uv run python scripts/make_group_folds.py
 获取当前清单中的扩展资源：
 
 ```bash
-UV_CACHE_DIR=.uv-cache uv run python scripts/fetch_assets.py \
+UV_CACHE_DIR=.uv-cache ~/.local/bin/uv run python workspace/wangheyi/scripts/fetch_assets.py \
   pridict2_repository \
   pridict2_supplementary_tables \
   deepprime_repository \
   pridict_repository
-UV_CACHE_DIR=.uv-cache uv run python scripts/audit_assets.py
+UV_CACHE_DIR=.uv-cache ~/.local/bin/uv run python workspace/wangheyi/scripts/audit_assets.py
 ```
 
 准备 PRIDICT2 Supplementary Table 2 的 HEK293T 数据：
 
 ```bash
-UV_CACHE_DIR=.uv-cache uv run python scripts/prepare_pridict2_hek293t.py \
-  data/raw/PRIDICT2/41587_2024_2268_MOESM3_ESM.xlsx \
-  data/processed/pridict2
+UV_CACHE_DIR=.uv-cache ~/.local/bin/uv run python workspace/wangheyi/scripts/prepare_pridict2_hek293t.py \
+  data/pridict2/raw/41587_2024_2268_MOESM3_ESM.xlsx \
+  data/pridict2/processed
 ```
 
 补充表来自论文出版方。即使公开可下载，也要先检查论文和补充材料的再分发条款；默认只提交来源、校验值和获取脚本，不把原始大文件重新上传到本仓库。
@@ -156,22 +156,22 @@ UV_CACHE_DIR=.uv-cache uv run python scripts/prepare_pridict2_hek293t.py \
 
 | 模型 | 项目角色 | 权重获取 | 当前状态 |
 | --- | --- | --- | --- |
-| TabICL 2.1.1 | 主 TFM 回归器 | 首次由官方 Hugging Face 仓库下载，固定保存到 `models/checkpoints/` | 已核验并通过 CPU smoke test |
+| TabICL 2.1.1 | 主 TFM 回归器 | 首次由官方 Hugging Face 仓库下载，固定保存到 `workspace/wangheyi/models/checkpoints/` | 已核验并通过 CPU smoke test |
 | TabPFN 8.2.0 / TabPFN-3-reg | 备选 TFM 回归器 | 首次运行前接受 Prior Labs 模型条款，并用 `TABPFN_TOKEN` 下载 | 当前因许可接受和令牌未完成而阻塞 |
 | ElasticNet、Random Forest、XGBoost、小型 MLP | 同切分重训基线 | 无外部权重 | 可运行 |
 
 TabICL 官方实现见 [soda-inria/tabicl](https://github.com/soda-inria/tabicl)。推荐固定文件名下载：
 
 ```bash
-UV_CACHE_DIR=.uv-cache uv run python -c \
-  'from huggingface_hub import hf_hub_download; hf_hub_download(repo_id="jingang/TabICL", filename="tabicl-regressor-v2-20260212.ckpt", local_dir="models/checkpoints")'
-UV_CACHE_DIR=.uv-cache uv run python scripts/audit_assets.py
-UV_CACHE_DIR=.uv-cache uv run python scripts/smoke_tabicl.py --device cpu --n-estimators 1
+UV_CACHE_DIR=.uv-cache ~/.local/bin/uv run python -c \
+  'from huggingface_hub import hf_hub_download; hf_hub_download(repo_id="jingang/TabICL", filename="tabicl-regressor-v2-20260212.ckpt", local_dir="workspace/wangheyi/models/checkpoints")'
+UV_CACHE_DIR=.uv-cache ~/.local/bin/uv run python workspace/wangheyi/scripts/audit_assets.py
+UV_CACHE_DIR=.uv-cache ~/.local/bin/uv run python workspace/wangheyi/scripts/smoke_tabicl.py --device cpu --n-estimators 1
 ```
 
 期望的 TabICL 权重：
 
-- 文件：`models/checkpoints/tabicl-regressor-v2-20260212.ckpt`；
+- 文件：`workspace/wangheyi/models/checkpoints/tabicl-regressor-v2-20260212.ckpt`；
 - 大小：`114,324,594` bytes；
 - SHA-256：`0db9cb538f114e79026bf08f45f41ad8dd7ad2de2aaca9a5ca8cd3bd9748ae7a`。
 
@@ -186,8 +186,8 @@ export TABPFN_TOKEN="你的令牌"
 验证传统基线和当前分组交叉验证入口：
 
 ```bash
-UV_CACHE_DIR=.uv-cache uv run python scripts/smoke_baselines.py
-UV_CACHE_DIR=.uv-cache uv run python scripts/benchmark_group_cv.py
+UV_CACHE_DIR=.uv-cache ~/.local/bin/uv run python workspace/wangheyi/scripts/smoke_baselines.py
+UV_CACHE_DIR=.uv-cache ~/.local/bin/uv run python workspace/wangheyi/scripts/benchmark_group_cv.py
 ```
 
 ### 6.2 领域模型：冻结外部参考
@@ -200,7 +200,7 @@ UV_CACHE_DIR=.uv-cache uv run python scripts/benchmark_group_cv.py
 | PrimeNet full-epigenetics | 官方仓库中的 `PrimeNet.pth` | 当前上游文件只有 4 MiB 且加载失败，**不能当作可用权重** |
 | PRIDICT | 下载官方仓库 | 历史冻结参考 |
 
-PrimeNet 的精确状态和校验值见 [`data/manifests/recent_models.yaml`](data/manifests/recent_models.yaml)。外部模型的官方预训练结果不能与“只用 HEK293T+A549 重训”的模型放在同一证据类别中；报告时必须明确其训练数据可能见过哪些细胞和条件。
+PrimeNet 的精确状态和校验值见 [`workspace/wangheyi/configs/recent_models.yaml`](configs/recent_models.yaml)。外部模型的官方预训练结果不能与“只用 HEK293T+A549 重训”的模型放在同一证据类别中；报告时必须明确其训练数据可能见过哪些细胞和条件。
 
 ## 7. 加入项目前必须理解的实验边界
 
@@ -235,8 +235,8 @@ PrimeNet 的精确状态和校验值见 [`data/manifests/recent_models.yaml`](da
 ### 提交改动前
 
 ```bash
-UV_CACHE_DIR=.uv-cache uv run pytest -q
-UV_CACHE_DIR=.uv-cache uv run ruff check .
+UV_CACHE_DIR=.uv-cache ~/.local/bin/uv run pytest -q
+UV_CACHE_DIR=.uv-cache ~/.local/bin/uv run ruff check .
 git status --short
 ```
 

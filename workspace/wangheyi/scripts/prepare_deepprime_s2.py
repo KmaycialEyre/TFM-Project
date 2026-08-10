@@ -6,8 +6,8 @@ from __future__ import annotations
 from pathlib import Path
 
 from tfm_pe.data import deepprime_s2_prepare as prepare
+from tfm_pe.paths import DATA_ROOT, WANGHEYI_WORKSPACE
 
-ROOT = Path(__file__).resolve().parents[1]
 ORIGINAL_READ_SUMMARY = prepare.read_summary
 ORIGINAL_LOAD_CELL_SHEET = prepare.load_cell_sheet
 
@@ -33,10 +33,9 @@ def load_cell_sheet_preserving_metadata(path: Path, row):
 
 
 def main() -> int:
-    prepare.ROOT = ROOT
-    prepare.DEFAULT_INPUT = ROOT / "data/raw/DeepPrime/1-s2.0-S0092867423003318-mmc2.xlsx"
-    prepare.DEFAULT_OUTPUT = ROOT / "data/processed/deepprime_s2_pe2max"
-    prepare.POLICY_PATH = ROOT / "configs/splits.yaml"
+    prepare.DEFAULT_INPUT = DATA_ROOT / "deepprime/raw/1-s2.0-S0092867423003318-mmc2.xlsx"
+    prepare.DEFAULT_OUTPUT = DATA_ROOT / "deepprime/processed/pe2max"
+    prepare.POLICY_PATH = WANGHEYI_WORKSPACE / "configs/splits.yaml"
     prepare.read_summary = read_strict_summary
     prepare.load_cell_sheet = load_cell_sheet_preserving_metadata
     return prepare.main()
@@ -44,4 +43,3 @@ def main() -> int:
 
 if __name__ == "__main__":
     raise SystemExit(main())
-

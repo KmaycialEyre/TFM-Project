@@ -160,11 +160,11 @@ TabICL 跑过了四个基线中的三个，距离当前最好的随机森林约 
 - 数据切分规则：`configs/splits.yaml`
 - 特征规划：`configs/features.yaml`
 - 模型规划：`configs/models.yaml`
-- 资源与校验：`data/manifests/assets.yaml`、`data/manifests/recent_models.yaml`
-- DeepPrime 四细胞数据：`data/processed/deepprime_s2_pe2max/`
-- PRIDICT2 HEK293T 数据：`data/processed/pridict2/`
-- 分组交叉验证结果：`reports/benchmarks/group_cv_training_cells.json`
-- HeLa 初测：`reports/smoke/baselines_HeLa.json`、`reports/smoke/tabicl_1est_HeLa.json`
+- 资源与校验：`workspace/wangheyi/configs/assets.yaml`、`workspace/wangheyi/configs/recent_models.yaml`
+- DeepPrime 四细胞数据：`data/deepprime/processed/pe2max/`
+- PRIDICT2 HEK293T 数据：`data/pridict2/processed/`
+- 分组交叉验证结果：`workspace/wangheyi/reports/benchmarks/group_cv_training_cells.json`
+- HeLa 初测：`workspace/wangheyi/reports/smoke/baselines_HeLa.json`、`workspace/wangheyi/reports/smoke/tabicl_1est_HeLa.json`
 
 ## 9. 官方来源
 

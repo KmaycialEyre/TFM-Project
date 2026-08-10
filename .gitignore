@@ -14,19 +14,19 @@ __pycache__/
 .ruff_cache/
 
 # Downloaded public assets and generated artifacts.
-data/raw/**
-data/interim/**
-data/processed/**
-external/**
-models/checkpoints/**
-logs/**
-reports/smoke/**
+data/*/raw/**
+data/*/interim/**
+data/*/processed/**
+workspace/*/external/**
+workspace/*/models/checkpoints/**
+workspace/*/logs/**
+workspace/*/reports/smoke/**
 
 # Keep directory documentation and manifests under version control.
-!data/raw/.gitkeep
-!data/interim/.gitkeep
-!data/processed/.gitkeep
-!external/.gitkeep
-!models/checkpoints/.gitkeep
-!logs/.gitkeep
-!reports/smoke/.gitkeep
+!data/*/raw/.gitkeep
+!data/*/interim/.gitkeep
+!data/*/processed/.gitkeep
+!workspace/*/external/.gitkeep
+!workspace/*/models/checkpoints/.gitkeep
+!workspace/*/logs/.gitkeep
+!workspace/*/reports/smoke/.gitkeep

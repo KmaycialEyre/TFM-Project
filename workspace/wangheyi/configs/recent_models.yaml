@@ -7,20 +7,20 @@ models:
     article: https://academic.oup.com/bib/article/26/3/bbaf293/8169298
     repository: https://github.com/bm2-lab/PrimeNet
     license: Apache-2.0
-    archive_path: data/raw/upstream_archives/PrimeNet-main.zip
+    archive_path: data/primenet/raw/PrimeNet-main.zip
     archive_bytes: 156928284
     archive_sha256: e13b9f6b500c7732c65686f5b64e0393b58a879c5e4fe32bed2b20153dc1cec6
-    extracted_to: external/PrimeNet
+    extracted_to: workspace/wangheyi/external/PrimeNet
     variants:
       no_epigenetics:
-        checkpoint: external/PrimeNet/PrimeNet_noEpigenetics.pth
+        checkpoint: workspace/wangheyi/external/PrimeNet/PrimeNet_noEpigenetics.pth
         bytes: 18811038
         sha256: 242bddcc34186fb4f909516026bce4caae3cdf73031ac768c539f06942508354
         parameters: 4698107
         state_dict_load: PASS
         synthetic_forward: PASS
       full_epigenetics:
-        checkpoint: external/PrimeNet/PrimeNet.pth
+        checkpoint: workspace/wangheyi/external/PrimeNet/PrimeNet.pth
         bytes: 4194304
         sha256: 0330a350faf201cfdedecf0b247a07c18cef2b4ee21aa57ffcbe01cf332cc67e
         state_dict_load: FAIL_UPSTREAM_CHECKPOINT_TRUNCATED
@@ -36,7 +36,7 @@ models:
   primenet_dataset_note:
     role: optional_source_not_main_strict_split
     status: available_inside_external_repository
-    archive: external/PrimeNet/data/merged_data_all.tar.xz
+    archive: workspace/wangheyi/external/PrimeNet/data/merged_data_all.tar.xz
     caution:
       - inspect_cell_and_condition_provenance_before_use
       - never_add_HeLa_or_DLD1_to_training

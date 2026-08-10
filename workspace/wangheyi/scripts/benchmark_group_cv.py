@@ -5,19 +5,18 @@ from __future__ import annotations
 
 import json
 import time
-from pathlib import Path
 
 import numpy as np
 import pandas as pd
 from scipy.stats import spearmanr
-from smoke_baselines import FEATURES, models
 from tabicl import TabICLRegressor
 
 from tfm_pe.data.split_policy import SplitPolicy
+from tfm_pe.modeling.baselines import BASELINE_FEATURES, build_baseline_models
+from tfm_pe.paths import DATA_ROOT, WANGHEYI_WORKSPACE
 
-ROOT = Path(__file__).resolve().parents[1]
-DATA_DIR = ROOT / "data/processed/deepprime_s2_pe2max"
-OUTPUT = ROOT / "reports/benchmarks/group_cv_training_cells.json"
+DATA_DIR = DATA_ROOT / "deepprime/processed/pe2max"
+OUTPUT = WANGHEYI_WORKSPACE / "reports/benchmarks/group_cv_training_cells.json"
 
 
 def summarize(values: list[float]) -> dict[str, float]:
@@ -31,7 +30,7 @@ def summarize(values: list[float]) -> dict[str, float]:
 
 
 def main() -> int:
-    policy = SplitPolicy.from_yaml(ROOT / "configs/splits.yaml")
+    policy = SplitPolicy.from_yaml(WANGHEYI_WORKSPACE / "configs/splits.yaml")
     table = pd.read_parquet(DATA_DIR / "train_HEK293T_A549.parquet")
     folds = pd.read_csv(DATA_DIR / "train_group_cv_folds.csv")
     policy.assert_fit_frame(table, purpose="training-cell group CV benchmark")
@@ -46,7 +45,7 @@ def main() -> int:
     if set(table["cell_line"]) != set(policy.train_cells):
         raise ValueError("Held-out cell entered training-cell group CV")
 
-    estimators = models()
+    estimators = build_baseline_models()
     estimators["TabICL"] = None
     per_model: dict[str, dict] = {}
 
@@ -65,7 +64,7 @@ def main() -> int:
                 estimator = TabICLRegressor(
                     n_estimators=1,
                     batch_size=1,
-                    model_path=ROOT
+                    model_path=WANGHEYI_WORKSPACE
                     / "models/checkpoints/tabicl-regressor-v2-20260212.ckpt",
                     allow_auto_download=False,
                     device="cpu",
@@ -86,10 +85,12 @@ def main() -> int:
 
             started = time.perf_counter()
             estimator.fit(
-                table.loc[train_mask, FEATURES],
+                table.loc[train_mask, BASELINE_FEATURES],
                 table.loc[train_mask, "editing_efficiency"],
             )
-            prediction = np.asarray(estimator.predict(table.loc[validation_mask, FEATURES]))
+            prediction = np.asarray(
+                estimator.predict(table.loc[validation_mask, BASELINE_FEATURES])
+            )
             elapsed = time.perf_counter() - started
             if not np.isfinite(prediction).all():
                 raise ValueError(f"{name} produced non-finite predictions in fold {fold}")
@@ -118,7 +119,7 @@ def main() -> int:
         "split_method": "5-fold GroupKFold by target_locus_id",
         "rows": len(table),
         "unique_target_loci": int(table[policy.group_column].nunique()),
-        "feature_count": len(FEATURES),
+        "feature_count": len(BASELINE_FEATURES),
         "models": per_model,
     }
     OUTPUT.parent.mkdir(parents=True, exist_ok=True)

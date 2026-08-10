@@ -1,20 +1,15 @@
-#!/usr/bin/env python3
-"""Download manifest assets with resume, checksum logging, and safe ZIP extraction."""
+"""Reusable asset download, extraction, checksum, and audit helpers."""
 
 from __future__ import annotations
 
-import argparse
 import hashlib
 import shutil
-import sys
 import zipfile
 from pathlib import Path
 
 import requests
 import yaml
 
-ROOT = Path(__file__).resolve().parents[1]
-DEFAULT_MANIFEST = ROOT / "data" / "manifests" / "assets.yaml"
 CHUNK_SIZE = 1024 * 1024
 
 
@@ -27,6 +22,8 @@ def sha256(path: Path) -> str:
 
 
 def download(url: str, destination: Path) -> None:
+    """Download to a partial file and resume when the server supports ranges."""
+
     destination.parent.mkdir(parents=True, exist_ok=True)
     partial = destination.with_suffix(destination.suffix + ".part")
     existing = partial.stat().st_size if partial.exists() else 0
@@ -44,6 +41,8 @@ def download(url: str, destination: Path) -> None:
 
 
 def safe_extract_zip(archive: Path, destination: Path) -> None:
+    """Extract a ZIP while rejecting entries that escape the destination."""
+
     destination.parent.mkdir(parents=True, exist_ok=True)
     staging = destination.with_name(destination.name + ".extracting")
     if staging.exists():
@@ -72,47 +71,27 @@ def iter_assets(manifest: dict) -> dict[str, dict]:
     return combined
 
 
-def main() -> int:
-    parser = argparse.ArgumentParser()
-    parser.add_argument("asset_ids", nargs="*", help="IDs to fetch; default: all URL assets")
-    parser.add_argument("--manifest", type=Path, default=DEFAULT_MANIFEST)
-    parser.add_argument("--no-extract", action="store_true")
-    args = parser.parse_args()
-
-    with args.manifest.open("r", encoding="utf-8") as handle:
-        manifest = yaml.safe_load(handle)
-    assets = iter_assets(manifest)
-    selected = args.asset_ids or [key for key, item in assets.items() if item.get("url")]
-    unknown = sorted(set(selected) - set(assets))
-    if unknown:
-        raise KeyError(f"Unknown asset IDs: {unknown}")
-
-    for asset_id in selected:
-        item = assets[asset_id]
-        url = item.get("url")
-        if not url:
-            print(f"SKIP {asset_id}: no direct URL", file=sys.stderr)
-            continue
-        destination = ROOT / item["local_path"]
-        if destination.exists():
-            print(f"FOUND {asset_id}: {destination}")
-        else:
-            print(f"FETCH {asset_id}: {url}")
-            download(url, destination)
-        print(
-            f"OK {asset_id}\tbytes={destination.stat().st_size}\t"
-            f"sha256={sha256(destination)}\tpath={destination.relative_to(ROOT)}"
-        )
-        if item.get("extract_to") and not args.no_extract:
-            extract_to = ROOT / item["extract_to"]
-            if extract_to.exists():
-                print(f"FOUND extracted {asset_id}: {extract_to}")
-            else:
-                safe_extract_zip(destination, extract_to)
-                print(f"EXTRACTED {asset_id}: {extract_to.relative_to(ROOT)}")
-    return 0
+def load_manifest(path: Path) -> dict:
+    with path.open("r", encoding="utf-8") as handle:
+        return yaml.safe_load(handle)
 
 
-if __name__ == "__main__":
-    raise SystemExit(main())
-
+def audit_manifest(manifest_path: Path, repository_root: Path) -> list[dict]:
+    records: list[dict] = []
+    for asset_id, item in iter_assets(load_manifest(manifest_path)).items():
+        path_value = item.get("local_path")
+        path = repository_root / path_value if path_value else None
+        record = {
+            "asset_id": asset_id,
+            "declared_status": item.get("status"),
+            "path": path_value,
+            "present": bool(path and path.exists()),
+        }
+        if path and path.is_file():
+            record.update({"bytes": path.stat().st_size, "sha256": sha256(path)})
+        extract_value = item.get("extract_to")
+        if extract_value:
+            record["extract_to"] = extract_value
+            record["extracted"] = (repository_root / extract_value).is_dir()
+        records.append(record)
+    return records
