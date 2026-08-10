@@ -1,0 +1,50 @@
+version: 1
+
+primary_tfm:
+  name: TabICLRegressor
+  package: tabicl
+  version: 2.1.1
+  checkpoint: tabicl-regressor-v2-20260212.ckpt
+  local_device_preference:
+    - mps
+    - cpu
+
+secondary_tfm:
+  name: TabPFNRegressor
+  package: tabpfn
+  version: 8.2.0
+  checkpoint: TabPFN-3-reg
+  status: pending_user_license_acceptance
+  local_device_preference:
+    - mps
+    - cpu
+
+retrained_baselines:
+  - ElasticNet
+  - RandomForestRegressor
+  - XGBRegressor
+  - MLPRegressor
+
+specialized_reference_models:
+  - name: PRIDICT2
+    treatment: frozen_external_reference
+  - name: DeepPrime
+    treatment: frozen_external_reference
+  - name: PrimeNet_noEpigenetics
+    treatment: frozen_external_reference
+    checkpoint_status: load_and_forward_pass
+  - name: PRIDICT
+    treatment: historical_external_reference
+
+literature_watchlist:
+  - name: OptiPrime
+    year: 2026
+    status: preprint_no_public_reproducible_repository_identified
+
+selection_rule:
+  metric: Spearman
+  repeats: 3
+  meaningful_difference: 0.02
+  tie_breaker:
+    - lower_peak_memory
+    - shorter_fit_plus_predict_time

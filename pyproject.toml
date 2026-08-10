@@ -1,0 +1,45 @@
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[project]
+name = "tfm-prime-editing"
+version = "0.1.0"
+description = "Leakage-safe tabular foundation model benchmark for pegRNA efficiency prediction"
+readme = "README.md"
+requires-python = ">=3.11,<3.13"
+dependencies = [
+  "biopython>=1.84,<2",
+  "joblib>=1.4,<2",
+  "numpy>=1.26,<3",
+  "openpyxl>=3.1,<4",
+  "pandas>=2.2,<3",
+  "pyarrow>=16,<24",
+  "pyyaml>=6,<7",
+  "requests>=2.32,<3",
+  "scikit-learn>=1.5,<2",
+  "scipy>=1.12,<2",
+  "tqdm>=4.66,<5",
+  "xgboost>=2.1,<4",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.3,<10",
+  "ruff>=0.8,<1",
+]
+tfm = [
+  "tabicl==2.1.1",
+  "tabpfn==8.2.0",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/tfm_pe"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+

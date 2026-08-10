@@ -1,0 +1,76 @@
+version: 1
+
+feature_sets:
+  F0_minimal:
+    purpose: fast feasibility and baseline smoke tests
+    groups:
+      - design_geometry
+      - sequence_composition
+      - edit_type
+
+  F1_main:
+    purpose: main TabICL and conventional baseline feature set
+    target_width: 70-100
+    groups:
+      - design_geometry
+      - sequence_composition
+      - sequence_motifs
+      - thermodynamics
+      - secondary_structure
+      - local_base_context
+      - editor_and_assay_metadata
+
+  F2_expanded:
+    purpose: TabPFN and ablation feature set
+    groups:
+      - F1_main
+      - position_wise_base_identity
+      - selected_interactions
+
+groups:
+  design_geometry:
+    - PBS_length
+    - RTT_length
+    - extension_length
+    - edit_position
+    - edit_length
+    - right_homology_arm_length
+    - nick_to_edit_distance
+  sequence_composition:
+    - GC_count_and_fraction_by_region
+    - nucleotide_count_and_fraction_by_region
+  sequence_motifs:
+    - maximum_homopolymer_runs
+    - poly_T_termination_risk
+    - PAM_identity
+    - dinucleotide_or_kmer_summary
+  thermodynamics:
+    - melting_temperature_by_region
+    - melting_temperature_differences
+  secondary_structure:
+    - MFE_extension
+    - MFE_spacer
+  local_base_context:
+    - bases_around_edit
+    - bases_around_nick
+  editor_and_assay_metadata:
+    - editor_system
+    - MMR_status
+    - assay_type
+    - endogenous_or_integrated_target
+  position_wise_base_identity:
+    - one_hot_PBS_RTT_local_positions
+  selected_interactions:
+    - PBS_length_x_GC
+    - RTT_length_x_edit_position
+
+lineage_only_not_features:
+  - source_dataset_id
+  - source_row_id
+  - publication_id
+
+zero_shot_forbidden_features:
+  - literal_cell_line_name
+  - target_value_derived_statistics
+  - whole_dataset_normalization_statistics
+

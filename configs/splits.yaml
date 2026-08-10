@@ -1,0 +1,53 @@
+version: 1
+policy_name: strict_cross_cell_pe2max
+
+# Every trainable model and every learned preprocessing step must obey this file.
+strict_track:
+  editor: PE2max
+  train_cells:
+    - HEK293T
+    - A549
+  cross_cell_validation_cell: HeLa
+  sealed_test_cell: DLD1
+  group_column: target_locus_id
+  internal_cv:
+    method: GroupKFold
+    n_splits: 5
+    allowed_cells:
+      - HEK293T
+      - A549
+  route_selection:
+    allowed_dataset: cross_cell_validation
+    allowed_cell: HeLa
+  final_test:
+    sealed_until_route_frozen: true
+    allowed_cell: DLD1
+
+# Optional adaptation experiment. HeLa may be used for few-shot fitting only in
+# this separate track. DLD1 is still never used for fitting or route selection.
+few_shot_track:
+  base_train_cells:
+    - HEK293T
+    - A549
+  adaptation_cell: HeLa
+  final_test_cell: DLD1
+  shot_counts:
+    - 16
+    - 32
+    - 64
+    - 128
+  sample_unit: target_locus_id
+
+global_exclusions:
+  never_fit_preprocessing_on:
+    - HeLa
+    - DLD1
+  never_use_for_internal_cv:
+    - HeLa
+    - DLD1
+  never_include_in_retrained_baselines:
+    - HeLa
+    - DLD1
+  dataset_source_id_is_predictive_feature: false
+  literal_cell_name_in_zero_shot_features: false
+
