@@ -36,6 +36,10 @@
 - `src/tfm_pe/`：本项目的数据防泄漏和训练代码
 - `reports/smoke/`：安装与最小运行测试
 
+> GitHub 仓库保存的是可复现的项目源码、配置、清单和必要文档，并不是本机
+> 5.9 GB 工作目录的逐字节备份。各目录中哪些内容已经上传、哪些内容只保留在
+> 本机，请查看 [`SYNC_SCOPE.md`](SYNC_SCOPE.md)。
+
 ## 环境
 
 ```bash
@@ -51,4 +55,3 @@ UV_CACHE_DIR=.uv-cache uv sync --extra dev --extra tfm
 2. 统计 HEK293T、A549、HeLa、DLD1 在 `PE2max` 条件下的样本量与靶点数。
 3. 统一字段，执行泄漏审计，再生成固定 split manifest。
 4. 验证传统基线、TabICL、TabPFN 和专业参考模型能否运行。
-
