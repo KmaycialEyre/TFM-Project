@@ -11,6 +11,7 @@ from models.base import (
     TorchFitConfig,
     fit_torch_regressor,
     predict_torch_regressor,
+    selected_batch_size,
 )
 from models.data import ExperimentData
 from pipeline.config import ExperimentConfig
@@ -51,6 +52,18 @@ def search_source(config: ExperimentConfig, data: ExperimentData, *, force: bool
             candidates: list[dict[str, Any]] = []
             model_spec = config.model("mlp")
             search_spec = config.search["mlp"]
+            train_batch_size = selected_batch_size(
+                config.run_root,
+                "mlp",
+                "pretrain",
+                int(model_spec["pretrain_batch_size"]),
+            )
+            predict_batch_size = selected_batch_size(
+                config.run_root,
+                "mlp",
+                "predict",
+                int(model_spec["predict_batch_size"]),
+            )
             for index, parameters in enumerate(search_spec["candidates"]):
                 candidate_dir = output / f"candidate_{index:02d}"
                 result_path = candidate_dir / "result.json"
@@ -86,7 +99,7 @@ def search_source(config: ExperimentConfig, data: ExperimentData, *, force: bool
                             validation_y=data.labels(validation),
                             fit=TorchFitConfig(
                                 epochs=int(search_spec["search_epochs"]),
-                                batch_size=int(model_spec["pretrain_batch_size"]),
+                                batch_size=train_batch_size,
                                 learning_rate=float(parameters["learning_rate"]),
                                 weight_decay=float(parameters["weight_decay"]),
                                 patience=int(search_spec["patience"]),
@@ -103,7 +116,7 @@ def search_source(config: ExperimentConfig, data: ExperimentData, *, force: bool
                         prediction = predict_torch_regressor(
                             model,
                             validation_x,
-                            batch_size=int(model_spec["predict_batch_size"]),
+                            batch_size=predict_batch_size,
                             device=str(model_spec["device"]),
                         )
                         record = {
@@ -113,6 +126,7 @@ def search_source(config: ExperimentConfig, data: ExperimentData, *, force: bool
                             "validation_spearman": result.best_spearman,
                             "elapsed_seconds": result.elapsed_seconds,
                             "peak_memory_bytes": result.peak_memory_bytes,
+                            "batch_size": train_batch_size,
                         }
                         atomic_parquet(
                             pd.DataFrame(
@@ -181,6 +195,19 @@ def search_adaptation(
             splitter = GroupKFold(n_splits=folds)
             split_indices = list(splitter.split(adaptation, groups=groups))
             records: list[dict[str, Any]] = []
+            model_spec = config.model("mlp")
+            fine_tune_batch_size = selected_batch_size(
+                config.run_root,
+                "mlp",
+                "fine_tune",
+                int(model_spec["fine_tune_batch_size"]),
+            )
+            predict_batch_size = selected_batch_size(
+                config.run_root,
+                "mlp",
+                "predict",
+                int(model_spec["predict_batch_size"]),
+            )
             for candidate_index, parameters in enumerate(candidates_spec):
                 candidate_root = output / f"candidate_{candidate_index:02d}"
                 result_path = candidate_root / "result.json"
@@ -220,13 +247,13 @@ def search_adaptation(
                                 fit=TorchFitConfig(
                                     epochs=int(parameters["epochs"]),
                                     batch_size=int(
-                                        config.model("mlp")["fine_tune_batch_size"]
+                                        fine_tune_batch_size
                                     ),
                                     learning_rate=float(parameters["learning_rate"]),
                                     weight_decay=float(parameters["weight_decay"]),
                                     patience=int(parameters["epochs"]),
                                     seed=seed * 1000 + candidate_index * 10 + fold,
-                                    device=str(config.model("mlp")["device"]),
+                                    device=str(model_spec["device"]),
                                 ),
                                 checkpoint_dir=candidate_root / f"fold_{fold}",
                                 checkpoint_metadata={
@@ -247,8 +274,8 @@ def search_adaptation(
                             prediction[valid_index] = predict_torch_regressor(
                                 model,
                                 tensors(adaptation.iloc[valid_index], transformer),
-                                batch_size=int(config.model("mlp")["predict_batch_size"]),
-                                device=str(config.model("mlp")["device"]),
+                                batch_size=predict_batch_size,
+                                device=str(model_spec["device"]),
                             )
                         metrics = regression_metrics(data.labels(adaptation), prediction)
                         record = {

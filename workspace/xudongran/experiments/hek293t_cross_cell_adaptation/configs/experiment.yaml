@@ -42,7 +42,7 @@ tfm:
   memory_saving_mode: auto
   inference_precision: auto
   query_batch_size: 256
-  query_batch_candidates: [128, 256, 512]
+  query_batch_candidates: [128, 256, 512, 1024]
   random_context_seeds: [1701]
   policy:
     device: cuda:4

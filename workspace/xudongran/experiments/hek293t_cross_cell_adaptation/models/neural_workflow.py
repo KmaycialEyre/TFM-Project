@@ -118,7 +118,12 @@ def source_search(
                         prediction = predict_torch_regressor(
                             model,
                             validation_tensors,
-                            batch_size=int(model_spec["predict_batch_size"]),
+                            batch_size=selected_batch_size(
+                                config.run_root,
+                                name,
+                                "predict",
+                                int(model_spec["predict_batch_size"]),
+                            ),
                             device=str(model_spec["device"]),
                         )
                         record = {
@@ -289,6 +294,18 @@ def adaptation_search(
             folds = list(splitter.split(adaptation, groups=groups))
             records: list[dict[str, Any]] = []
             model_spec = config.model(name)
+            fine_tune_batch_size = selected_batch_size(
+                config.run_root,
+                name,
+                "fine_tune",
+                int(model_spec["fine_tune_batch_size"]),
+            )
+            predict_batch_size = selected_batch_size(
+                config.run_root,
+                name,
+                "predict",
+                int(model_spec["predict_batch_size"]),
+            )
             for candidate_index, parameters in enumerate(candidates):
                 candidate_root = output / f"candidate_{candidate_index:02d}"
                 result_path = candidate_root / "result.json"
@@ -328,7 +345,7 @@ def adaptation_search(
                                 validation_y=data.labels(adaptation.iloc[valid_index]),
                                 fit=TorchFitConfig(
                                     epochs=int(parameters["epochs"]),
-                                    batch_size=int(model_spec["fine_tune_batch_size"]),
+                                    batch_size=fine_tune_batch_size,
                                     learning_rate=float(parameters["learning_rate"]),
                                     weight_decay=float(parameters["weight_decay"]),
                                     patience=int(parameters["epochs"]),
@@ -354,7 +371,7 @@ def adaptation_search(
                             prediction[valid_index] = predict_torch_regressor(
                                 model,
                                 adapter.tensors(adaptation.iloc[valid_index], transformer),
-                                batch_size=int(model_spec["predict_batch_size"]),
+                                batch_size=predict_batch_size,
                                 device=str(model_spec["device"]),
                             )
                         metrics = regression_metrics(data.labels(adaptation), prediction)
