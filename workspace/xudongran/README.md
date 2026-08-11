@@ -1,3 +1,58 @@
 # xudongran 工作区
 
-用于徐东冉负责的实验、分析和记录。新增内容请在本文件中维护入口说明。
+这里是徐东冉负责的数据准备、模型接口与实验工作区。代码和运行记录放在本目录；共享数据只写入项目根目录的 `data/`。
+
+## 当前入口
+
+- `tfm_interfaces/`：TabPFN3、TabFM、LimiX-16M 的统一分类/回归接口。
+- `configs/tfm_backends.json`：三种模型的源码、权重、设备和镜像索引。
+- `scripts/download_datasets.py`：关闭代理后下载项目数据；GitHub 文件通过镜像获取。
+- `dataset_manifest.json`：下载地址、目标路径、已知文件大小和校验值。
+- `tests/`：不加载大模型的接口单元测试。
+
+## 下载数据
+
+在项目根目录执行：
+
+```bash
+env -u http_proxy -u https_proxy -u all_proxy \
+    -u HTTP_PROXY -u HTTPS_PROXY -u ALL_PROXY \
+    .venv/bin/python workspace/xudongran/scripts/download_datasets.py
+```
+
+脚本并行下载，支持断点续传。GitHub 归档使用 `ghfast.top` 镜像；论文出版方提供的补充表没有等价公开镜像，脚本会关闭代理后直接从出版方下载。下载状态写入被 Git 忽略的 `workspace/xudongran/logs/data_download_status.json`。
+
+## 统一模型接口
+
+```python
+from tfm_interfaces import create_tfm
+
+model = create_tfm("tabpfn3", task="regression")
+model.fit(X_train, y_train)
+y_pred = model.predict(X_test)
+```
+
+支持的名称是 `tabpfn3`、`tabfm` 和 `limix16m`。三个实现都提供 `fit(X, y)` 与 `predict(X)`；分类任务还提供 `predict_proba(X)`。
+
+默认配置复用服务器资源：
+
+- TabPFN3：`/home/z/Projects/TabPFN/weights/`
+- LimiX：`/home/z/Projects/LimiX/` 与其中的 `checkpoints/LimiX-16M.ckpt`
+- TabFM：`/home/z/Projects/TabFM/`，其中包含官方源码、分类与回归权重和局部依赖
+
+LimiX 默认使用“不检索样本”的配置，更适合服务器上的 V100。回归接口会在内部标准化训练标签，并把预测值还原到原始尺度。
+LimiX 缺少的少量 Python 依赖安装在 `workspace/xudongran/external/python_packages/`，没有修改项目根环境。
+TabFM 在 V100 上默认使用 32 位浮点数，并关闭自动半精度。实测半精度会产生无效预测值；32 位精度已经通过真实权重推理，32 GB 的 V100 显存也足够。
+
+接口代码没有写死模型目录。共享给其他人时，可以直接修改 `configs/tfm_backends.json`，也可以通过环境变量切换另一份配置：
+
+```bash
+export TFM_BACKENDS_CONFIG=/path/to/tfm_backends.json
+```
+
+运行单元测试：
+
+```bash
+PYTHONPATH=workspace/xudongran \
+    .venv/bin/python -m pytest -q workspace/xudongran/tests
+```
