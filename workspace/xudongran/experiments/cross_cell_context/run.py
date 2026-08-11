@@ -19,6 +19,7 @@ from experiments.cross_cell_context.data import (
 )
 from experiments.cross_cell_context.models import (
     conventional_models,
+    release_accelerator_memory,
     score_regression,
     tabpfn_factory,
     tabpfn_predict,
@@ -27,9 +28,10 @@ from modules.context_retrieval import (
     BalancedFloorQueryCoverConfig,
     select_balanced_floor_query_cover,
 )
+from modules.transfer_learning.prediction import vanilla_transfer_predict
 from pipelines.tl_andi import (
+    prepare_tl_andi_query_cost,
     prepare_tl_andi_retrieval,
-    retarget_tl_andi_retrieval,
     retrieve_tl_andi_context,
 )
 from sklearn.model_selection import GroupShuffleSplit
@@ -91,48 +93,67 @@ def _prepare(config: dict[str, Any]) -> None:
 
 def _direct(config: dict[str, Any]) -> None:
     tables = load_prepared_tables(config["artifact_dir"])
-    X_train, y_train = arrays(tables.base_train)
-    X_query, y_query = arrays(tables.query_hela)
+    X_base, y_base = arrays(tables.base_train)
+    calibration, query = _split_hela(tables.query_hela, config)
+    X_query, y_query = arrays(query)
     budget = int(config["context_budget"])
-    if budget != len(X_train):
+    if budget != len(X_base):
         raise RuntimeError("direct reproduction requires the full 8,023-row base context")
-    selected = np.arange(len(X_train), dtype=np.int64)
     factory = tabpfn_factory(
         config["tabpfn_backend"],
         device=config["devices"]["direct_and_policy"],
     )
     started = time.perf_counter()
-    prediction = tabpfn_predict(factory, X_train[selected], y_train[selected], X_query)
-    tabpfn_seconds = time.perf_counter() - started
+    zero_shot_prediction = tabpfn_predict(factory, X_base, y_base, X_query)
+    zero_shot_seconds = time.perf_counter() - started
+    mixed_X, mixed_y = _mixed_context(
+        tables.base_train,
+        calibration,
+        budget=budget,
+        random_state=int(config["random_state"]),
+    )
+    started = time.perf_counter()
+    calibrated_prediction = tabpfn_predict(factory, mixed_X, mixed_y, X_query)
+    calibrated_seconds = time.perf_counter() - started
     results: dict[str, Any] = {
-        "tabpfn3_original_context": {
-            **score_regression(y_query, prediction),
-            "context_rows": len(selected),
-            "fit_predict_seconds": tabpfn_seconds,
-        }
+        "tabpfn3_original_zero_shot": {
+            **score_regression(y_query, zero_shot_prediction),
+            "context_rows": len(X_base),
+            "hela_calibration_rows": 0,
+            "fit_predict_seconds": zero_shot_seconds,
+        },
+        "tabpfn3_calibrated_mixed_context": {
+            **score_regression(y_query, calibrated_prediction),
+            "context_rows": len(mixed_X),
+            "hela_calibration_rows": len(calibration),
+            "fit_predict_seconds": calibrated_seconds,
+        },
     }
     for name, model in conventional_models().items():
         started = time.perf_counter()
-        model.fit(X_train, y_train)
+        model.fit(X_base, y_base)
         tree_prediction = np.asarray(model.predict(X_query), dtype=float)
         results[name] = {
             **score_regression(y_query, tree_prediction),
-            "context_rows": len(X_train),
+            "context_rows": len(X_base),
+            "hela_calibration_rows": 0,
             "fit_predict_seconds": time.perf_counter() - started,
         }
     np.savez_compressed(
         Path(config["artifact_dir"]) / "direct_predictions.npz",
-        tabpfn3=prediction,
-        selected_indices=selected,
+        tabpfn3_zero_shot=zero_shot_prediction,
+        tabpfn3_calibrated=calibrated_prediction,
     )
     _write_json(
         Path(config["artifact_dir"]) / "direct.json",
         {
             "status": "PASS",
-            "method": "direct_TabPFN3_with_original_full_context",
+            "method": "direct_TabPFN3_zero_shot_and_calibrated",
             "context_budget": budget,
             "query_rows": len(X_query),
-            "training_rows": len(X_train),
+            "hela_calibration_rows": len(calibration),
+            "hela_split_grouped_by": "target_locus_id",
+            "base_training_rows": len(X_base),
             "sealed_test_opened": False,
             "results": results,
         },
@@ -141,13 +162,15 @@ def _direct(config: dict[str, Any]) -> None:
 
 def _policy(config: dict[str, Any]) -> None:
     tables = load_prepared_tables(config["artifact_dir"])
-    X_train, y_train = arrays(tables.base_train)
     X_source, y_source = arrays(tables.expanded_source)
-    X_query, y_query = arrays(tables.query_hela)
-    tune_train, tune_validation = _group_validation_split(
-        tables.base_train,
-        random_state=int(config["random_state"]),
+    calibration, query = _split_hela(tables.query_hela, config)
+    calibration_train, calibration_validation = _split_calibration(
+        calibration,
+        config,
     )
+    X_calibration_train, y_calibration_train = arrays(calibration_train)
+    X_calibration_validation, y_calibration_validation = arrays(calibration_validation)
+    X_query, y_query = arrays(query)
     policy = config["policy_context"]
     budget = int(config["context_budget"])
     factory = tabpfn_factory(
@@ -155,11 +178,12 @@ def _policy(config: dict[str, Any]) -> None:
         device=config["devices"]["direct_and_policy"],
     )
     candidates: list[dict[str, Any]] = []
+    retrieval_budget = budget - len(calibration_train)
     for floor in map(float, policy["floor_fractions"]):
         ratios = (1.0,) if floor == 1.0 else tuple(map(float, policy["representative_ratios"]))
         for ratio in ratios:
             candidate_config = BalancedFloorQueryCoverConfig(
-                budget=budget,
+                budget=retrieval_budget,
                 floor_fraction=floor,
                 representative_ratio=ratio,
                 label_bins=int(policy["label_bins"]),
@@ -170,15 +194,16 @@ def _policy(config: dict[str, Any]) -> None:
             selection = select_balanced_floor_query_cover(
                 X_source,
                 y_source,
-                X_train[tune_validation],
+                X_query,
                 candidate_config,
-                query_row_ids=tune_validation,
             )
+            context_X = np.vstack([X_calibration_train, X_source[selection.indices]])
+            context_y = np.concatenate([y_calibration_train, y_source[selection.indices]])
             prediction = tabpfn_predict(
                 factory,
-                X_source[selection.indices],
-                y_source[selection.indices],
-                X_train[tune_validation],
+                context_X,
+                context_y,
+                X_calibration_validation,
             )
             candidates.append(
                 {
@@ -186,7 +211,7 @@ def _policy(config: dict[str, Any]) -> None:
                     "floor_fraction": floor,
                     "representative_ratio": ratio,
                     "maximum_neighbor_rank": selection.maximum_neighbor_rank,
-                    **score_regression(y_train[tune_validation], prediction),
+                    **score_regression(y_calibration_validation, prediction),
                     "seconds": time.perf_counter() - started,
                 }
             )
@@ -200,7 +225,7 @@ def _policy(config: dict[str, Any]) -> None:
         ),
     )
     final_config = BalancedFloorQueryCoverConfig(
-        budget=budget,
+        budget=budget - len(calibration),
         floor_fraction=float(best["floor_fraction"]),
         representative_ratio=float(best["representative_ratio"]),
         label_bins=int(policy["label_bins"]),
@@ -214,10 +239,13 @@ def _policy(config: dict[str, Any]) -> None:
         X_query,
         final_config,
     )
+    X_calibration, y_calibration = arrays(calibration)
+    context_X = np.vstack([X_calibration, X_source[selection.indices]])
+    context_y = np.concatenate([y_calibration, y_source[selection.indices]])
     prediction = tabpfn_predict(
         factory,
-        X_source[selection.indices],
-        y_source[selection.indices],
+        context_X,
+        context_y,
         X_query,
     )
     final_seconds = time.perf_counter() - started
@@ -242,16 +270,19 @@ def _policy(config: dict[str, Any]) -> None:
                 map(int, tables.expanded_source["source_sheet"].unique())
             ),
             "query_rows": len(X_query),
+            "hela_calibration_rows": len(calibration),
             "validation": {
-                "split": "one fixed GroupShuffleSplit by target_locus_id",
-                "train_rows": len(tune_train),
-                "validation_rows": len(tune_validation),
+                "split": "grouped split within the labeled HeLa calibration set",
+                "calibration_train_rows": len(calibration_train),
+                "calibration_validation_rows": len(calibration_validation),
                 "candidates": candidates,
                 "selected": best,
             },
             "final": {
                 **score_regression(y_query, prediction),
-                "context_rows": len(selection.indices),
+                "context_rows": len(context_X),
+                "hela_calibration_rows": len(calibration),
+                "retrieved_source_rows": len(selection.indices),
                 "floor_rows": len(selection.floor_indices),
                 "query_conditioned_rows": len(selection.query_indices),
                 "maximum_neighbor_rank": selection.maximum_neighbor_rank,
@@ -265,137 +296,248 @@ def _policy(config: dict[str, Any]) -> None:
 
 def _tl_andi(config: dict[str, Any]) -> None:
     tables = load_prepared_tables(config["artifact_dir"])
-    X_target, y_target = arrays(tables.base_train)
-    X_query, y_query = arrays(tables.query_hela)
+    calibration, query = _split_hela(tables.query_hela, config)
+    calibration_train, calibration_validation = _split_calibration(calibration, config)
+    X_calibration_train, y_calibration_train = arrays(calibration_train)
+    X_calibration_validation, y_calibration_validation = arrays(calibration_validation)
+    X_calibration, y_calibration = arrays(calibration)
+    X_query, y_query = arrays(query)
     X_source, y_source = arrays(tables.expanded_source)
-    tune_train, tune_validation = _group_validation_split(
-        tables.base_train,
-        random_state=int(config["random_state"]),
-    )
     budget = int(config["context_budget"])
+    anchor_budget = budget - len(calibration)
     tl_config = config["tl_andi"]
     factory = tabpfn_factory(
         config["tabpfn_backend"],
         device=config["devices"]["tl_andi"],
     )
-    pilot_local = _stratified_indices(
-        tables.base_train.iloc[tune_train].reset_index(drop=True),
-        min(budget, len(tune_train)),
-        random_state=int(config["random_state"]),
-    )
-    pilot_indices = tune_train[pilot_local]
     started = time.perf_counter()
     prepared = prepare_tl_andi_retrieval(
         X_source,
         y_source,
-        X_target[pilot_indices],
-        y_target[pilot_indices],
+        X_calibration_train,
+        y_calibration_train,
         model_factory=factory,
         bandwidth_quantiles=tuple(map(float, tl_config["bandwidth_quantiles"])),
         bandwidth_sample_size=int(tl_config["bandwidth_sample_size"]),
         kernel_batch_size=int(tl_config["kernel_batch_size"]),
         random_state=int(config["random_state"]),
     )
-    preparation_seconds = time.perf_counter() - started
-    candidates: list[dict[str, Any]] = []
-    validation_scaled = prepared.query_scaler.transform(X_target[tune_validation]).astype(
-        np.float32, copy=False
+    spatial_cost = prepare_tl_andi_query_cost(
+        prepared,
+        X_query,
+        query_representatives=tl_config["query_representatives"],
     )
+    preparation_seconds = time.perf_counter() - started
+    target_only_prediction = tabpfn_predict(
+        factory,
+        X_calibration_train,
+        y_calibration_train,
+        X_calibration_validation,
+    )
+    direct_context_X, direct_context_y = _mixed_context(
+        tables.base_train,
+        calibration_train,
+        budget=budget,
+        random_state=int(config["random_state"]),
+    )
+    direct_prediction = tabpfn_predict(
+        factory,
+        direct_context_X,
+        direct_context_y,
+        X_calibration_validation,
+    )
+    candidates: list[dict[str, Any]] = [
+        {
+            "method": "target_only_hela",
+            **score_regression(y_calibration_validation, target_only_prediction),
+            "source_anchor_rows": 0,
+            "validation_context_rows": len(X_calibration_train),
+        },
+        {
+            "method": "calibrated_mixed_context",
+            **score_regression(y_calibration_validation, direct_prediction),
+            "source_anchor_rows": 0,
+            "validation_context_rows": len(direct_context_X),
+        },
+    ]
+    retrievals: dict[tuple[float, float], Any] = {}
     for bandwidth in prepared.bandwidths:
         for penalty in map(float, tl_config["penalties"]):
             started = time.perf_counter()
             retrieval = retrieve_tl_andi_context(
                 prepared,
-                X_target[tune_validation],
+                X_query,
                 bandwidth=float(bandwidth),
                 penalty=penalty,
-                budget=budget,
-                query_representatives=int(tl_config["query_representatives"]),
+                budget=anchor_budget,
+                query_representatives=tl_config["query_representatives"],
+                spatial_cost=spatial_cost,
             )
-            prediction = tabpfn_predict(
+            prediction = vanilla_transfer_predict(
                 factory,
-                prepared.source_scaled[retrieval.indices],
+                "regression",
+                X_source[retrieval.indices],
                 retrieval.labels,
-                validation_scaled,
+                X_calibration_train,
+                y_calibration_train,
+                X_calibration_validation,
             )
-            candidates.append(
-                {
-                    "bandwidth": retrieval.bandwidth,
-                    "penalty": penalty,
-                    **score_regression(y_target[tune_validation], prediction),
-                    "seconds": time.perf_counter() - started,
-                }
-            )
+            release_accelerator_memory()
+            record = {
+                "method": "tl_andi",
+                "bandwidth": retrieval.bandwidth,
+                "penalty": penalty,
+                **score_regression(y_calibration_validation, prediction),
+                "source_anchor_rows": len(retrieval.indices),
+                "validation_context_rows": len(retrieval.indices) + len(calibration_train),
+                "seconds": time.perf_counter() - started,
+            }
+            candidates.append(record)
+            retrievals[(retrieval.bandwidth, penalty)] = retrieval
             print(candidates[-1], flush=True)
-    best = max(
-        candidates,
-        key=lambda row: (
-            _finite_or_negative_infinity(row["spearman"]),
-            -float(row["mae"]),
-            -float(row["bandwidth"]),
-            -float(row["penalty"]),
-        ),
+
+    def selection_key(row: dict[str, Any]) -> tuple[float, float, str]:
+        return (
+            float(row["mse"]),
+            -_finite_or_negative_infinity(row["spearman"]),
+            str(row["method"]),
+        )
+
+    # The paper registers target-only fitting as its safe candidate.  The mixed
+    # context baseline is useful for this experiment, but it is not part of the
+    # TL-ANDI procedure and therefore must not replace the reported paper result.
+    paper_candidates = [row for row in candidates if row["method"] != "calibrated_mixed_context"]
+    paper_best = min(paper_candidates, key=selection_key)
+    experiment_safe_best = min(candidates, key=selection_key)
+    best_transfer = min(
+        (row for row in candidates if row["method"] == "tl_andi"),
+        key=selection_key,
     )
 
-    final_pilot = _stratified_indices(
-        tables.base_train,
-        budget,
-        random_state=int(config["random_state"]),
+    def run_final(
+        selected: dict[str, Any],
+    ) -> tuple[np.ndarray, np.ndarray, np.ndarray, int, int, float]:
+        started = time.perf_counter()
+        if selected["method"] == "tl_andi":
+            retrieval = retrievals[(float(selected["bandwidth"]), float(selected["penalty"]))]
+            final_prediction = vanilla_transfer_predict(
+                factory,
+                "regression",
+                X_source[retrieval.indices],
+                retrieval.labels,
+                X_calibration,
+                y_calibration,
+                X_query,
+            )
+            final_indices = retrieval.indices
+            final_labels = retrieval.labels
+            context_rows = len(retrieval.indices) + len(calibration)
+            residual_rows = len(calibration)
+        elif selected["method"] == "target_only_hela":
+            final_prediction = tabpfn_predict(
+                factory,
+                X_calibration,
+                y_calibration,
+                X_query,
+            )
+            final_indices = np.empty(0, dtype=np.int64)
+            final_labels = np.empty(0, dtype=float)
+            context_rows = len(calibration)
+            residual_rows = 0
+        else:
+            final_context_X, final_context_y = _mixed_context(
+                tables.base_train,
+                calibration,
+                budget=budget,
+                random_state=int(config["random_state"]),
+            )
+            final_prediction = tabpfn_predict(
+                factory,
+                final_context_X,
+                final_context_y,
+                X_query,
+            )
+            final_indices = np.empty(0, dtype=np.int64)
+            final_labels = np.empty(0, dtype=float)
+            context_rows = len(final_context_X)
+            residual_rows = 0
+        release_accelerator_memory()
+        return (
+            final_prediction,
+            final_indices,
+            final_labels,
+            context_rows,
+            residual_rows,
+            time.perf_counter() - started,
+        )
+
+    def final_record(
+        selected: dict[str, Any],
+        output: tuple[np.ndarray, np.ndarray, np.ndarray, int, int, float],
+    ) -> dict[str, Any]:
+        final_prediction, final_indices, _, context_rows, residual_rows, elapsed = output
+        record: dict[str, Any] = {
+            **score_regression(y_query, final_prediction),
+            "selected_method": selected["method"],
+            "context_rows": context_rows,
+            "context_budget": budget,
+            "source_anchor_rows": len(final_indices),
+            "hela_residual_rows": residual_rows,
+            "hela_calibration_rows": len(calibration),
+            "fit_predict_seconds": elapsed,
+        }
+        if selected["method"] == "tl_andi":
+            record["bandwidth"] = float(selected["bandwidth"])
+            record["penalty"] = float(selected["penalty"])
+        return record
+
+    paper_output = run_final(paper_best)
+    safe_output = (
+        paper_output if experiment_safe_best is paper_best else run_final(experiment_safe_best)
     )
-    started = time.perf_counter()
-    prepared = retarget_tl_andi_retrieval(
-        prepared,
-        X_target[final_pilot],
-        y_target[final_pilot],
-        model_factory=factory,
-    )
-    retrieval = retrieve_tl_andi_context(
-        prepared,
-        X_query,
-        bandwidth=float(best["bandwidth"]),
-        penalty=float(best["penalty"]),
-        budget=budget,
-        query_representatives=int(tl_config["query_representatives"]),
-    )
-    query_scaled = prepared.query_scaler.transform(X_query).astype(np.float32, copy=False)
-    prediction = tabpfn_predict(
-        factory,
-        prepared.source_scaled[retrieval.indices],
-        retrieval.labels,
-        query_scaled,
-    )
-    final_seconds = time.perf_counter() - started
+    paper_prediction, paper_indices, paper_labels, _, _, _ = paper_output
+    safe_prediction, safe_indices, safe_labels, _, _, _ = safe_output
     np.savez_compressed(
         Path(config["artifact_dir"]) / "tl_andi_predictions.npz",
-        prediction=prediction,
-        selected_indices=retrieval.indices,
-        distilled_labels=retrieval.labels,
+        paper_prediction=paper_prediction,
+        paper_selected_indices=paper_indices,
+        paper_distilled_labels=paper_labels,
+        experiment_safe_prediction=safe_prediction,
+        experiment_safe_selected_indices=safe_indices,
+        experiment_safe_distilled_labels=safe_labels,
     )
     _write_json(
         Path(config["artifact_dir"]) / "tl_andi.json",
         {
             "status": "PASS",
-            "method": "tl_andi_retrieval_TabPFN3",
+            "method": "full_tl_andi_with_hela_calibration_TabPFN3",
             "context_budget": budget,
             "expanded_source_rows": len(X_source),
             "expanded_source_sheets": sorted(
                 map(int, tables.expanded_source["source_sheet"].unique())
             ),
             "query_rows": len(X_query),
+            "hela_calibration_rows": len(calibration),
+            "target_and_query_domain": "HeLa",
             "validation": {
-                "split": "same fixed GroupShuffleSplit by target_locus_id",
-                "train_rows": len(tune_train),
-                "validation_rows": len(tune_validation),
+                "split": "grouped split within the labeled HeLa calibration set",
+                "calibration_train_rows": len(calibration_train),
+                "calibration_validation_rows": len(calibration_validation),
                 "source_preparation_seconds": preparation_seconds,
+                "selection_metric": "mse",
+                "anchors_selected_for": "final held-out HeLa query features",
                 "candidates": candidates,
-                "selected": best,
+                "paper_selected": paper_best,
+                "experiment_safe_selected": experiment_safe_best,
+                "best_transfer_candidate": best_transfer,
             },
-            "final": {
-                **score_regression(y_query, prediction),
-                "context_rows": len(retrieval.indices),
-                "fit_select_predict_seconds": final_seconds,
-            },
-            "query_representatives_for_selection": int(tl_config["query_representatives"]),
+            "final": final_record(paper_best, paper_output),
+            "experiment_safe_final": final_record(
+                experiment_safe_best,
+                safe_output,
+            ),
+            "query_representatives_for_selection": tl_config["query_representatives"],
+            "zero_gain_anchor_filling": False,
             "query_labels_used_for_context_selection": False,
             "original_base_train_sheets_excluded_from_source_pool": True,
             "sealed_test_opened": False,
@@ -410,34 +552,50 @@ def _summarize(config: dict[str, Any]) -> None:
     tl_andi = _read_json(artifact_dir / "tl_andi.json")
     rows = [
         {
-            "method": "TabPFN3 + original HEK293T/A549 context",
-            **direct["results"]["tabpfn3_original_context"],
+            "method": "TabPFN3 + calibrated mixed context",
+            **direct["results"]["tabpfn3_calibrated_mixed_context"],
         },
         {
             "method": "TabPFN3 + PolicyContext regression adaptation",
             **policy["final"],
         },
-        {"method": "TabPFN3 + TL-ANDI retrieval", **tl_andi["final"]},
+        {
+            "method": f"TabPFN3 + full TL-ANDI ({tl_andi['final']['selected_method']})",
+            **tl_andi["final"],
+        },
+        {
+            "method": "TabPFN3 + original context (zero-shot reference)",
+            **direct["results"]["tabpfn3_original_zero_shot"],
+        },
     ]
     for name, values in direct["results"].items():
-        if name == "tabpfn3_original_context":
+        if name in {
+            "tabpfn3_calibrated_mixed_context",
+            "tabpfn3_original_zero_shot",
+        }:
             continue
-        rows.append({"method": f"{name} (full 8,023 reference)", **values})
-    direct_spearman = float(direct["results"]["tabpfn3_original_context"]["spearman"])
+        rows.append({"method": f"{name} (zero-shot reference)", **values})
+    direct_spearman = float(direct["results"]["tabpfn3_calibrated_mixed_context"]["spearman"])
     for row in rows:
-        row["spearman_delta_vs_direct_tabpfn3"] = float(row["spearman"]) - direct_spearman
+        row["spearman_delta_vs_calibrated_tabpfn3"] = float(row["spearman"]) - direct_spearman
     report = {
         "status": "PASS",
-        "experiment": "HEK293T+A549 context to full HeLa query",
+        "experiment": "labeled HeLa calibration to grouped held-out HeLa query",
         "primary_metric": "spearman",
         "context_budget_for_tabpfn3_methods": int(config["context_budget"]),
         "retrieval_candidate_rows": int(policy["expanded_candidate_rows"]),
+        "hela_calibration_rows": int(direct["hela_calibration_rows"]),
         "query_rows_for_all_tabpfn3_methods": int(direct["query_rows"]),
         "tabpfn3_n_estimators": int(config["tabpfn_backend"]["kwargs"]["n_estimators"]),
         "gpu_policy": config["devices"],
         "methods": rows,
         "policy_validation_selection": policy["validation"]["selected"],
-        "tl_andi_validation_selection": tl_andi["validation"]["selected"],
+        "tl_andi_paper_validation_selection": tl_andi["validation"]["paper_selected"],
+        "tl_andi_experiment_safe_selection": tl_andi["validation"]["experiment_safe_selected"],
+        "tl_andi_best_transfer_candidate_validation": tl_andi["validation"][
+            "best_transfer_candidate"
+        ],
+        "tl_andi_experiment_safe_final": tl_andi["experiment_safe_final"],
         "sealed_test_opened": False,
     }
     report_dir = Path(config["report_dir"])
@@ -447,23 +605,23 @@ def _summarize(config: dict[str, Any]) -> None:
         "# Cross-cell context retrieval result",
         "",
         (
-            "All three TabPFN3 rows use the same 8,023-row context budget and the same "
-            "full 4,050-row HeLa query. Direct TabPFN3 uses the original HEK293T+A549 "
-            "context; the two query-aware methods retrieve 8,023 rows from a larger "
-            "20,000-row candidate pool. Parameters were selected on a fixed internal "
-            "split grouped by target locus. HeLa labels were used only for the final "
-            "reported metrics. DLD1 was not opened."
+            "HeLa is split by target locus into a labeled 20% calibration partition and "
+            "a held-out 80% query partition. Every method predicts the same held-out "
+            "query with an 8,023-row maximum context budget. PolicyContext and TL-ANDI "
+            "search a larger 20,000-row source pool; TL-ANDI counts source anchors plus "
+            "HeLa residual-calibration rows against the budget. Held-out query labels "
+            "are used only for final metrics. DLD1 was not opened."
         ),
         "",
-        "| Method | Context | Spearman | Δ vs direct | MAE |",
-        "| --- | ---: | ---: | ---: | ---: |",
+        "| Method | Effective context | Spearman | Δ vs calibrated | MAE | MSE |",
+        "| --- | ---: | ---: | ---: | ---: | ---: |",
     ]
     for row in rows:
         lines.append(
             f"| {row['method']} | {int(row['context_rows']):,} | "
             f"{float(row['spearman']):.6f} | "
-            f"{float(row['spearman_delta_vs_direct_tabpfn3']):+.6f} | "
-            f"{float(row['mae']):.6f} |"
+            f"{float(row['spearman_delta_vs_calibrated_tabpfn3']):+.6f} | "
+            f"{float(row['mae']):.6f} | {float(row['mse']):.6f} |"
         )
     lines.extend(
         [
@@ -476,15 +634,27 @@ def _summarize(config: dict[str, Any]) -> None:
             ),
             "",
             (
-                "The conventional models reproduce Wangheyi's fixed full-training "
-                "references using the same 8,023 original rows."
+                "Full TL-ANDI selects hyperparameters by calibration-validation MSE, "
+                "uses anchors chosen for the actual held-out HeLa query features, stops "
+                "when anchor gain reaches zero, and compares against the paper's "
+                "target-only safety candidate. The separately recorded experiment-level "
+                "guard also allows the calibrated mixed-context baseline, but cannot "
+                "replace the reported TL-ANDI result."
+            ),
+            "",
+            (
+                "The experiment-level guard selected "
+                f"`{tl_andi['experiment_safe_final']['selected_method']}` and reached "
+                f"{float(tl_andi['experiment_safe_final']['spearman']):.6f} held-out "
+                "Spearman. This is reported as a guard outcome rather than relabeled as "
+                "TL-ANDI."
             ),
             "",
             (
                 "Spearman rank correlation is the primary metric inherited from the "
-                "original experiment. MAE is retained because the mixed editor/cell "
-                "candidate pool can improve ranking while shifting the absolute outcome "
-                "scale."
+                "original experiment. MAE and MSE are retained to expose absolute-scale "
+                "errors. Zero-shot rows use the original HEK293T+A549 context and do not "
+                "consume labeled HeLa calibration rows."
             ),
         ]
     )
@@ -492,14 +662,70 @@ def _summarize(config: dict[str, Any]) -> None:
     print(json.dumps(report, ensure_ascii=False, indent=2), flush=True)
 
 
-def _group_validation_split(
+def _split_hela(
+    frame: pd.DataFrame,
+    config: dict[str, Any],
+) -> tuple[pd.DataFrame, pd.DataFrame]:
+    calibration, query = _group_split(
+        frame,
+        train_fraction=float(config["hela_calibration_fraction"]),
+        random_state=int(config["random_state"]),
+    )
+    if set(calibration["target_locus_id"]) & set(query["target_locus_id"]):
+        raise RuntimeError("HeLa calibration and query target loci overlap")
+    return calibration, query
+
+
+def _split_calibration(
+    calibration: pd.DataFrame,
+    config: dict[str, Any],
+) -> tuple[pd.DataFrame, pd.DataFrame]:
+    return _group_split(
+        calibration,
+        train_fraction=1.0 - float(config["calibration_validation_fraction"]),
+        random_state=int(config["random_state"]) + 1,
+    )
+
+
+def _group_split(
     frame: pd.DataFrame,
     *,
+    train_fraction: float,
+    random_state: int,
+) -> tuple[pd.DataFrame, pd.DataFrame]:
+    splitter = GroupShuffleSplit(
+        n_splits=1,
+        train_size=train_fraction,
+        random_state=random_state,
+    )
+    train, held_out = next(splitter.split(frame, groups=frame["target_locus_id"].to_numpy()))
+    return (
+        frame.iloc[np.sort(train)].reset_index(drop=True),
+        frame.iloc[np.sort(held_out)].reset_index(drop=True),
+    )
+
+
+def _mixed_context(
+    base: pd.DataFrame,
+    calibration: pd.DataFrame,
+    *,
+    budget: int,
     random_state: int,
 ) -> tuple[np.ndarray, np.ndarray]:
-    splitter = GroupShuffleSplit(n_splits=1, test_size=0.2, random_state=random_state)
-    train, validation = next(splitter.split(frame, groups=frame["target_locus_id"].to_numpy()))
-    return np.sort(train), np.sort(validation)
+    base_budget = budget - len(calibration)
+    if base_budget < 1:
+        raise ValueError("HeLa calibration rows exhaust the context budget")
+    selected = _stratified_indices(
+        base,
+        base_budget,
+        random_state=random_state,
+    )
+    X_base, y_base = arrays(base.iloc[selected])
+    X_calibration, y_calibration = arrays(calibration)
+    return (
+        np.vstack([X_calibration, X_base]),
+        np.concatenate([y_calibration, y_base]),
+    )
 
 
 def _stratified_indices(

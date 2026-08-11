@@ -28,6 +28,7 @@ def score_regression(y_true: np.ndarray, prediction: np.ndarray) -> dict[str, fl
     correlation = float(spearmanr(y_true, prediction).statistic)
     return {
         "spearman": correlation,
+        "mse": float(np.mean(np.square(y_true - prediction))),
         "mae": float(mean_absolute_error(y_true, prediction)),
     }
 
@@ -52,6 +53,13 @@ def tabpfn_predict(
     model.fit(X_context, y_context)
     prediction = np.asarray(model.predict(X_query), dtype=float).reshape(-1)
     del model
+    release_accelerator_memory()
+    return prediction
+
+
+def release_accelerator_memory() -> None:
+    """Release dead estimators and cached CUDA blocks between search candidates."""
+
     gc.collect()
     try:
         import torch
@@ -59,7 +67,6 @@ def tabpfn_predict(
         torch.cuda.empty_cache()
     except (ImportError, RuntimeError):
         pass
-    return prediction
 
 
 def conventional_models() -> dict[str, Any]:

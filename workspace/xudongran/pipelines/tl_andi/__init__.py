@@ -6,6 +6,7 @@ from .result import CandidateScore, TLANDIResult
 from .retriever import (
     PreparedTLANDIRetrieval,
     RetrievalCandidate,
+    prepare_tl_andi_query_cost,
     prepare_tl_andi_retrieval,
     retarget_tl_andi_retrieval,
     retrieve_tl_andi_context,
@@ -18,6 +19,7 @@ __all__ = [
     "TLANDIConfig",
     "TLANDIPipeline",
     "TLANDIResult",
+    "prepare_tl_andi_query_cost",
     "prepare_tl_andi_retrieval",
     "retarget_tl_andi_retrieval",
     "retrieve_tl_andi_context",

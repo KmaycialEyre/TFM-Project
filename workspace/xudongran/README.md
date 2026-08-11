@@ -66,9 +66,10 @@ PYTHONPATH=workspace/xudongran \
 
 ## 跨细胞上下文实验
 
-`experiments/cross_cell_context/` 独立复现 HEK293T+A549 到 HeLa 的实验，并在
-相同 8,023 行上下文预算下比较原始上下文、PolicyContext 中更强方法的回归适配版和
-TL-ANDI 检索；两个检索方法从 20,000 行候选池中选择上下文。运行时只使用配置指定的 `cuda:4` 与 `cuda:5`，不会导入其他工作区或
+`experiments/cross_cell_context/` 把 HeLa 按靶位点分成 20% 有标签校准集和 80%
+留出查询集，并在最大 8,023 行上下文预算下比较直接 TabPFN3、PolicyContext 中更强
+方法的回归适配版和完整 TL-ANDI；两个检索方法从 20,000 行候选池中选择上下文。
+运行时只使用配置指定的 `cuda:4` 与 `cuda:5`，不会导入其他工作区或
 `/home/z/Projects/PolicyContext` 中的代码。完整结果见
 `reports/cross_cell_context/RESULT.md`；大表、预测数组和参数搜索明细位于被 Git 忽略的
 `logs/experiments/cross_cell_context/`。

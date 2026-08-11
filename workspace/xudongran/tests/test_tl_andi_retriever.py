@@ -29,7 +29,20 @@ def test_tl_andi_retriever_returns_distilled_exact_context():
         budget=12,
         query_representatives=8,
     )
-    assert len(result.indices) == 12
-    assert len(np.unique(result.indices)) == 12
-    assert result.labels.shape == (12,)
+    assert 1 <= len(result.indices) <= 12
+    assert len(np.unique(result.indices)) == len(result.indices)
+    assert result.labels.shape == (len(result.indices),)
     assert np.isfinite(result.labels).all()
+
+
+def test_anchor_selection_stops_instead_of_filling_zero_gain_rows():
+    from modules.transfer_learning.anchoring import greedy_anchor_indices
+
+    cost = np.asarray(
+        [
+            [0.0, 2.0, 3.0, 4.0, 5.0],
+            [2.0, 0.0, 3.0, 4.0, 5.0],
+        ]
+    )
+    selected = greedy_anchor_indices(cost, budget=5)
+    assert set(selected) == {0, 1}

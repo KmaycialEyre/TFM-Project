@@ -37,7 +37,10 @@ def greedy_anchor_indices(cost: np.ndarray, budget: int) -> np.ndarray:
 
     The objective and initial dummy cost follow the paper. Lazy gain updates are
     mathematically equivalent to the ordinary greedy loop but avoid rescanning
-    every source point after every selection in typical inputs.
+    every source point after every selection in typical inputs. ``budget`` is a
+    maximum: selection stops once no remaining row improves the objective. This
+    prevents arbitrary source-order filling when the budget exceeds the number
+    of useful anchors.
     """
 
     matrix = np.asarray(cost)
@@ -67,6 +70,8 @@ def greedy_anchor_indices(cost: np.ndarray, budget: int) -> np.ndarray:
             exact_gain = float(np.maximum(current - matrix[:, index], 0.0).sum())
             next_bound = -heap[0][0] if heap else -np.inf
             if exact_gain + 1e-12 >= next_bound:
+                if exact_gain <= 0.0:
+                    return np.asarray(selected, dtype=int)
                 selected.append(index)
                 selected_mask[index] = True
                 current = np.minimum(current, matrix[:, index])

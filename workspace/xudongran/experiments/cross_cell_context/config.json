@@ -3,6 +3,8 @@
   "random_state": 42,
   "context_budget": 8023,
   "expanded_source_cap": 20000,
+  "hela_calibration_fraction": 0.2,
+  "calibration_validation_fraction": 0.2,
   "data_workbook": "../../../../data/deepprime/raw/1-s2.0-S0092867423003318-mmc2.xlsx",
   "artifact_dir": "../../logs/experiments/cross_cell_context",
   "report_dir": "../../reports/cross_cell_context",
@@ -25,10 +27,10 @@
     "representative_ratios": [0.025, 0.1, 0.5]
   },
   "tl_andi": {
-    "bandwidth_quantiles": [0.05, 0.2],
-    "penalties": [0.0, 0.1, 0.5],
+    "bandwidth_quantiles": [0.01, 0.05, 0.1, 0.2, 0.4],
+    "penalties": [0.0, 0.01, 0.05, 0.1, 0.2, 0.5, 1.0, 2.0],
     "bandwidth_sample_size": 2000,
     "kernel_batch_size": 256,
-    "query_representatives": 512
+    "query_representatives": null
   }
 }

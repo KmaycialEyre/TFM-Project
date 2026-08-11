@@ -65,4 +65,6 @@ def test_cross_cell_experiment_freezes_budget_pool_and_allowed_gpus():
     config = json.loads(config_path.read_text(encoding="utf-8"))
     assert config["context_budget"] == 8_023
     assert config["expanded_source_cap"] > config["context_budget"]
+    assert 0.0 < config["hela_calibration_fraction"] < 1.0
+    assert config["tl_andi"]["query_representatives"] is None
     assert set(config["devices"].values()) == {"cuda:4", "cuda:5"}

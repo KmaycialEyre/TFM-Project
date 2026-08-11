@@ -7,9 +7,10 @@ from dataclasses import dataclass
 import numpy as np
 from modules.context_retrieval import farthest_first_indices
 from modules.tfm_backends import ModelFactory
-from modules.transfer_learning.anchoring import build_anchor_cost, greedy_anchor_indices
+from modules.transfer_learning.anchoring import greedy_anchor_indices
 from modules.transfer_learning.kernels import estimate_bandwidths, local_kernel_labels
 from modules.transfer_learning.prediction import continuous_prediction
+from scipy.spatial.distance import cdist
 from sklearn.preprocessing import StandardScaler
 
 
@@ -128,8 +129,43 @@ def retrieve_tl_andi_context(
     penalty: float,
     budget: int,
     query_representatives: int | None = 256,
+    spatial_cost: np.ndarray | None = None,
 ) -> RetrievalCandidate:
-    """Select an exact distilled context for the supplied query feature batch."""
+    """Select a useful distilled context up to the supplied budget."""
+
+    if spatial_cost is None:
+        spatial_cost = prepare_tl_andi_query_cost(
+            prepared,
+            X_query,
+            query_representatives=query_representatives,
+        )
+    selected_bandwidth = min(
+        prepared.distilled_labels,
+        key=lambda value: abs(float(value) - float(bandwidth)),
+    )
+    cost = np.asarray(spatial_cost, dtype=np.float32).copy()
+    if cost.ndim != 2 or cost.shape[1] != len(prepared.source_scaled):
+        raise ValueError("spatial_cost is incompatible with the prepared source")
+    cost += (
+        float(penalty)
+        * np.square(prepared.discrepancy[selected_bandwidth], dtype=np.float32)[None, :]
+    )
+    indices = greedy_anchor_indices(cost, budget)
+    return RetrievalCandidate(
+        bandwidth=float(selected_bandwidth),
+        penalty=float(penalty),
+        indices=indices,
+        labels=prepared.distilled_labels[selected_bandwidth][indices],
+    )
+
+
+def prepare_tl_andi_query_cost(
+    prepared: PreparedTLANDIRetrieval,
+    X_query: np.ndarray,
+    *,
+    query_representatives: int | None = None,
+) -> np.ndarray:
+    """Cache the parameter-independent query/source squared distances."""
 
     query = np.asarray(X_query, dtype=float)
     query_scaled = prepared.query_scaler.transform(query).astype(np.float32, copy=False)
@@ -138,23 +174,8 @@ def retrieve_tl_andi_context(
             query_scaled,
             query_representatives,
         )
-        selection_query = query_scaled[representative_indices]
-    else:
-        selection_query = query_scaled
-    selected_bandwidth = min(
-        prepared.distilled_labels,
-        key=lambda value: abs(float(value) - float(bandwidth)),
-    )
-    cost = build_anchor_cost(
-        selection_query,
-        prepared.source_scaled,
-        prepared.discrepancy[selected_bandwidth],
-        penalty,
-    )
-    indices = greedy_anchor_indices(cost, budget)
-    return RetrievalCandidate(
-        bandwidth=float(selected_bandwidth),
-        penalty=float(penalty),
-        indices=indices,
-        labels=prepared.distilled_labels[selected_bandwidth][indices],
+        query_scaled = query_scaled[representative_indices]
+    return cdist(query_scaled, prepared.source_scaled, metric="sqeuclidean").astype(
+        np.float32,
+        copy=False,
     )
