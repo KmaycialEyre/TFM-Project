@@ -150,6 +150,28 @@ UV_CACHE_DIR=.uv-cache ~/.local/bin/uv run python workspace/wangheyi/scripts/pre
 
 补充表来自论文出版方。即使公开可下载，也要先检查论文和补充材料的再分发条款；默认只提交来源、校验值和获取脚本，不把原始大文件重新上传到本仓库。
 
+### 5.3 已验证的统一 v1.1 数据包
+
+仓库分支包含 v1.1 的全部构建、工作簿解析、特征、CLI、内置 verifier、独立
+审计和测试脚本。生成的数据文件不进入 Git 历史，而是作为私有 Release
+`unified-data-v1.1` 的单个压缩附件供仓库合作者下载。
+
+```bash
+gh release download unified-data-v1.1 \
+  --repo KmaycialEyre/TFM-Project \
+  --pattern 'prime_editing_unified-v1.1.tar.gz' \
+  --pattern 'SHA256SUMS.txt'
+shasum -a 256 -c SHA256SUMS.txt
+mkdir -p data
+tar -xzf prime_editing_unified-v1.1.tar.gz -C data
+python -m tfm_pe.data.unified verify \
+  --package data/prime_editing_unified/v1.1
+```
+
+该 Release 只分发正式 v1.1，不包含两份原始 XLSX、其他 processed 数据、模型
+权重、第三方仓库或 `v1.1-pre-repair-*` 回退副本。合作者也可以自行获取合同中
+固定哈希的原始工作簿并运行相同脚本重建数据包。
+
 ## 6. 模型与权重：用途与获取方式
 
 ### 6.1 本项目主模型和基线

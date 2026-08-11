@@ -8,6 +8,8 @@
 .env.*
 !.env.example
 *.zip
+*.tar.gz
+*.tgz
 __pycache__/
 *.py[cod]
 .pytest_cache/
@@ -17,6 +19,12 @@ __pycache__/
 data/*/raw/**
 data/*/interim/**
 data/*/processed/**
+data/prime_editing_unified/**
+/data/raw/**
+/data/processed/**
+/external/**
+/models/checkpoints/**
+/reports/smoke/**
 workspace/*/external/**
 workspace/*/models/checkpoints/**
 workspace/*/logs/**
@@ -30,3 +38,10 @@ workspace/*/reports/smoke/**
 !workspace/*/models/checkpoints/.gitkeep
 !workspace/*/logs/.gitkeep
 !workspace/*/reports/smoke/.gitkeep
+
+# Local before/after audit scratch artifacts; publish only the final repaired report.
+workspace/wangheyi/reports/unified_v1_1_audit_2026-08-11/artifact_before_repair.json
+workspace/wangheyi/reports/unified_v1_1_audit_2026-08-11/audit_results.json
+workspace/wangheyi/reports/unified_v1_1_audit_2026-08-11/audit_results_candidate.json
+workspace/wangheyi/reports/unified_v1_1_audit_2026-08-11/report_before_repair.html
+workspace/wangheyi/reports/unified_v1_1_audit_2026-08-11/report_source_before_repair.sql

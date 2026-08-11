@@ -1,15 +1,29 @@
-version: 1
+version: 2
+
+main_experiment:
+  feature_set: F1_main
+  minimum_width: 70
+  maximum_width: 100
+  applies_to:
+    - TabICLRegressor
+    - TabPFNRegressor
+    - ElasticNet
+    - RandomForestRegressor
+    - XGBRegressor
+    - MLPRegressor
+  abort_if_width_outside_range: true
 
 feature_sets:
   F0_minimal:
-    purpose: fast feasibility and baseline smoke tests
+    purpose: historical feasibility and future smoke tests only
+    use_in_formal_comparison: false
     groups:
       - design_geometry
       - sequence_composition
       - edit_type
 
   F1_main:
-    purpose: main TabICL and conventional baseline feature set
+    purpose: sole formal feature set for both TFMs and all retrained baselines
     target_width: 70-100
     groups:
       - design_geometry
@@ -21,7 +35,8 @@ feature_sets:
       - editor_and_assay_metadata
 
   F2_expanded:
-    purpose: TabPFN and ablation feature set
+    purpose: deferred optional expansion; excluded from the current competition route
+    use_in_formal_comparison: false
     groups:
       - F1_main
       - position_wise_base_identity

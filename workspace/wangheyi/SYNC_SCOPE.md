@@ -33,3 +33,15 @@ UV_CACHE_DIR=.uv-cache ~/.local/bin/uv run python \
 
 机器可读资产清单位于 `workspace/wangheyi/configs/assets.yaml`。大型数据和模型如需
 共享，应先确认许可证，再使用专门的文件存储服务。
+
+## v1.1 统一数据包
+
+Git 分支会同步 `src/tfm_pe/data/unified/` 下的全部构建与验证代码、项目合同、
+字典、特征注册表、测试和最终小型审核报告。生成的
+`data/prime_editing_unified/v1.1` 不写入 Git 历史。
+
+为让合作者直接取得同一份已验证输出，正式 v1.1 单独发布为私有仓库 Release
+`unified-data-v1.1` 的 `prime_editing_unified-v1.1.tar.gz` 附件，并附带
+`SHA256SUMS.txt`。Release 只包含正式 v1.1，不包含源 XLSX、其他 raw/processed
+目录、第三方代码、模型权重或本地修复前备份。下载和校验命令见
+`projects/prime-editing-tfm/README.md`。

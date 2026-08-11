@@ -1,4 +1,4 @@
-version: 1
+version: 2
 
 runtime:
   python: "3.11"
@@ -49,8 +49,24 @@ literature_watchlist:
 
 selection_rule:
   metric: Spearman
-  repeats: 3
+  repeats: 5
   meaningful_difference: 0.02
   tie_breaker:
     - lower_peak_memory
     - shorter_fit_plus_predict_time
+
+formal_experiment:
+  feature_set: F1_main
+  cross_cell_protocol: configs/cross_cell_evaluation.yaml
+  tfms_required_in_every_run:
+    - TabICLRegressor
+    - TabPFNRegressor
+  tfm_context_adaptation:
+    checkpoint_weights_frozen: true
+    optimizer_steps: 0
+    gradient_updates: false
+    target_cell_hyperparameter_tuning: false
+  baseline_context_comparison:
+    zero_shot_fit_data: source_train_only
+    few_shot_fit_data: source_train_plus_same_target_context
+    hyperparameters_frozen_before_target_context: true
