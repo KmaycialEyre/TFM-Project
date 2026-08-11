@@ -77,7 +77,9 @@ def _profile_models(config: ExperimentConfig) -> None:
     _retry_stage(config, "tabpfn3/profile", lambda: profile_tfm(config))
 
 
-def _start_lane(config: ExperimentConfig, name: str, commands: list[list[str]]) -> subprocess.Popen[str]:
+def _start_lane(
+    config: ExperimentConfig, name: str, commands: list[list[str]]
+) -> subprocess.Popen[str]:
     script = config.run_root / "runtime" / f"lane_{name}.sh"
     log = config.run_root / "logs" / f"lane_{name}.log"
     script.parent.mkdir(parents=True, exist_ok=True)
@@ -110,7 +112,13 @@ def _start_lane(config: ExperimentConfig, name: str, commands: list[list[str]]) 
     )
     atomic_json(
         config.run_root / "runtime" / f"lane_{name}.json",
-        {"name": name, "pid": process.pid, "commands": commands, "log": str(log), "started_at_unix": time.time()},
+        {
+            "name": name,
+            "pid": process.pid,
+            "commands": commands,
+            "log": str(log),
+            "started_at_unix": time.time(),
+        },
     )
     return process
 
@@ -180,11 +188,11 @@ def full(config: ExperimentConfig) -> None:
     atomic_json(experiment_state_path, experiment_state)
     cpu_commands = [_model_command(config, "xgboost", "full")]
     gpu4_commands = [_model_command(config, "mlp", "full")]
-    gpu5_commands = [
-        _model_command(config, name, "full")
-        for name in ("oped", "deepprime", "pridict2_74bp")
-        if config.model(name).get("enabled", False)
-    ]
+    gpu5_commands = (
+        [_model_command(config, "oped", "full")]
+        if config.model("oped").get("enabled", False)
+        else []
+    )
     lanes = {
         "cpu": _start_lane(config, "cpu", cpu_commands),
         "gpu4": _start_lane(config, "gpu4", gpu4_commands),
@@ -197,7 +205,16 @@ def full(config: ExperimentConfig) -> None:
     _retry_stage(config, "search_policy", lambda: search_policy(config))
     _retry_stage(config, "build_contexts", lambda: build_contexts(config))
     _retry_stage(config, "run_tfm", lambda: run_tfm(config))
-    for name in ("cpu", "gpu5"):
+    gpu4_neural_commands = [
+        _model_command(config, name, "full")
+        for name in ("deepprime", "pridict2_74bp")
+        if config.model(name).get("enabled", False)
+    ]
+    if gpu4_neural_commands:
+        lanes["gpu4_neural"] = _start_lane(config, "gpu4_neural", gpu4_neural_commands)
+    for name in ("cpu", "gpu5", "gpu4_neural"):
+        if name not in lanes:
+            continue
         code = lanes[name].wait()
         if code:
             raise RuntimeError(f"{name} lane failed with exit code {code}")
@@ -244,7 +261,12 @@ def main() -> None:
     elif args.stage == "tfm":
         run_tfm(config, force=args.force)
     elif args.stage == "summarize":
-        summarize(config, allow_partial=args.allow_partial, send_final_bark=not args.allow_partial, force=args.force)
+        summarize(
+            config,
+            allow_partial=args.allow_partial,
+            send_final_bark=not args.allow_partial,
+            force=args.force,
+        )
     elif args.stage == "full":
         try:
             full(config)

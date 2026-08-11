@@ -352,8 +352,8 @@ run_traditional + run_tfm_random + run_tfm_policy
 
 ### 8.3 资源安排
 
-- 预训练阶段：GPU 4 和 GPU 5 各运行一个神经网络任务。
-- 正式评测阶段：一张卡运行非 TFM 模型，另一张卡运行 TabPFN；根据队列动态交换。
+- 启动阶段：GPU 4 运行 MLP，GPU 5 独立运行计算最慢的 OPED。
+- MLP 完成后，GPU 4 运行 PolicyContext 和 TabPFN；TFM 完成后，同一张卡继续依次运行 DeepPrime-F1 和 PRIDICT2-74bp-F1，与 GPU 5 上的 OPED 并行。
 - 同一张 GPU 同时只运行一个高显存任务。
 - XGBoost 优先使用 CPU，每个进程限制 16–24 个线程。
 - 检索缓存先构建一次，所有参数和随机种子复用标准化后的 HEK293T 特征。
@@ -447,7 +447,7 @@ run_traditional + run_tfm_random + run_tfm_policy
 - 16 项测试全部通过，并通过 Ruff 静态检查与 Python 编译检查。
 - 五个非 TFM 模型和 TabPFN v3 均已在真实数据、真实权重上完成训练、保存、重新加载、断点续训、少样本微调和无标签测试推理的冒烟测试。
 - 正式任务由重试监督进程管理，当前监督进程 PID 为 `2800060`，工作进程 PID 为 `2859655`；退出 SSH 不会终止任务。
-- GPU 4 负责 MLP，随后运行 PolicyContext 与 TabPFN；GPU 5 依次运行 OPED、DeepPrime-F1 和 PRIDICT2-74bp-F1；XGBoost 使用 20 个 CPU 线程。未使用 GPU 0、1、2、3、6、7。
+- GPU 4 负责 MLP、PolicyContext 与 TabPFN，随后运行 DeepPrime-F1 和 PRIDICT2-74bp-F1；GPU 5 独立运行 OPED；XGBoost 使用 20 个 CPU 线程。未使用 GPU 0、1、2、3、6、7。
 - 批量探测已完成：MLP/OPED/DeepPrime/PRIDICT 的 HEK293T 批量分别为 16384/2048/4096/4096，TabPFN 查询批量为 1024；均来自 V100 实测，不是硬编码估计。
 - 正式运行已完成 XGBoost 的 45/45 个目标任务；MLP 和 OPED 正在稳定执行。旧提交留下的一份 MLP 临时 checkpoint 已移入运行目录内的隔离区，自动重试随后从干净状态完成预训练并继续目标任务。
 - 运行目录约占 0.6 GiB，启动时可用磁盘约 66 GiB；搜索候选和正式训练只保留必要 checkpoint，并设置 20 GiB 空间保护线。

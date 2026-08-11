@@ -10,7 +10,7 @@
 - 测试集最多 3,000 行；HepG2 因数据量和位点互斥限制使用剩余全部合格样本。
 - TabPFN v3 总上下文恒为 8,023 行。shot 本身占预算，因此 HEK293T 检索量为 `8023 - shot数`。
 - TFM 只比较随机上下文和 PolicyContext。PolicyContext 的测试查询仅含特征；shot 可以使用特征和标签。
-- GPU 只允许物理编号 4、5。GPU 4 运行 MLP、检索和 TabPFN；GPU 5 依次运行 OPED、DeepPrime-F1、PRIDICT2-74bp-F1。
+- GPU 只允许物理编号 4、5。GPU 4 先运行 MLP、检索和 TabPFN，释放后依次运行 DeepPrime-F1、PRIDICT2-74bp-F1；GPU 5 独立运行计算最慢的 OPED。这样在 OPED 多轮早停期间不会让 GPU 4 闲置。
 
 DeepPrime-F1 与 PRIDICT2-74bp-F1 是统一输入适配版。F1 注册表含 73 个原始字段，其中 PAM 和相邻碱基等 6 个字段是 DNA 字符串；它们按固定位置与 A/C/G/T 编成 40 个二值通道，替换原来的 6 列后总输入为 107 个数值通道。该编码规则固定，缩放和缺失值参数只在 HEK293T 上拟合。前者保留卷积、双向 GRU 和序列/数值融合骨架；后者保留双序列编码、注意力和融合骨架，并输出单个效率值。OPED 保留公开的三阶序列编码结构。模型名和 checkpoint 元数据会明确记录这些改造。
 

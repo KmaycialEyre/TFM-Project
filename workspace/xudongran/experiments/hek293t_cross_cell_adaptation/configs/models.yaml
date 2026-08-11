@@ -44,7 +44,7 @@ models:
       other_size: 0
   pridict2_74bp:
     enabled: true
-    device: cuda:5
+    device: cuda:4
     pretrain_batch_size: 256
     pretrain_batch_candidates: [128, 256, 512, 1024, 2048, 4096]
     fine_tune_batch_size: 16
@@ -61,7 +61,7 @@ models:
       dropout: 0.15
   deepprime:
     enabled: true
-    device: cuda:5
+    device: cuda:4
     adapted_input: F1_sequence_v1_73_raw_to_107_encoded_features_plus_two_74bp_channels
     hidden_size: 128
     dropout: 0.10
