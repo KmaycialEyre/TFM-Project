@@ -15,6 +15,10 @@
 所有会学习参数的步骤只能使用训练数据。DLD1 在路线冻结前不得计算、查看或汇报
 模型指标。机器可读规则见 [`configs/splits.yaml`](configs/splits.yaml)。
 
+面向统一 v1.1 数据的多细胞鲁棒性切分、公共测试面板及 HEK293T/HeLa/HepG2/小鼠
+原代肝细胞湿实验分工见 [`SPLIT_PROTOCOL_V1_1.md`](SPLIT_PROTOCOL_V1_1.md)。该文档
+目前是讨论稿，在团队冻结方案并生成机器配置前不替代现行严格 `PE2max` 规则。
+
 ## 目录职责
 
 - `configs/`：数据来源、切分、特征和模型配置；
