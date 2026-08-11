@@ -1,12 +1,14 @@
 # xudongran 工作区
 
-这里是徐东冉负责的数据准备、模型接口、可复用流水线与实验工作区。代码和运行记录放在本目录；共享数据只写入项目根目录的 `data/`。
+这里是徐东冉负责的数据准备、模型接口、可复用流水线与实验工作区。共享原始数据只读；本工作区生成的数据和运行记录留在本目录并由 Git 忽略。
 
 ## 当前入口
 
 - `tfm_interfaces/`：TabPFN3、TabFM、LimiX-16M 的统一分类/回归接口。
+- `pegrna_baselines/`：DeepPrime、OPED、PRIDICT2 适配版和树模型的从头训练、推理、能力检查与公平数据划分；不使用官方权重。
 - `modules/`：模型工厂、迁移学习计算等跨流水线共享模块。
 - `pipelines/`：可被多个实验调用的完整流水线；当前包含 TL-ANDI。
+- `pipelines/unified_data/`：DeepPrime + PRIDICT2 v1.1 的工作区内自包含副本，并生成可直接建模的统一宽表。
 - `experiments/`：按研究问题拆分的数据生成、运行配置和评估入口。
 - `configs/tfm_backends.json`：三种模型的源码、权重、设备和镜像索引。
 - `scripts/download_datasets.py`：关闭代理后下载项目数据；GitHub 文件通过镜像获取。
@@ -59,6 +61,23 @@ export TFM_BACKENDS_CONFIG=/path/to/tfm_backends.json
 PYTHONPATH=workspace/xudongran \
     .venv/bin/python -m pytest -q workspace/xudongran/tests
 ```
+
+## pegRNA 模型基线
+
+`pegrna_baselines/` 提供统一的 `fit`、`predict`、`save` 和 `load` 实现，并固定使用
+8,023 行训练上下文。官方仓库只作为结构和特征定义的参考，评测检查点全部从随机参数开始训练。
+现有补充表可以直接训练 DeepPrime、OPED、74 bp PRIDICT2 适配版，以及共享数值特征的
+XGBoost 控制组；EasyPrime、原生 PRIDICT2 和 ePRIDICT 会在缺少其专用输入时明确停止。
+详细命令见 `pegrna_baselines/README.md`。
+
+## 统一训练大表
+
+`scripts/build_unified_data.py` 读取项目共享的两份原始工作簿，但只向
+`workspace/xudongran/data/` 写入结果。它先构建并验证来源保真的 v1.1 数据包，再把干净标签、
+规范序列、74 nt 靶序列和 F1 特征连接成一张完整来源宽表。该表尚未应用实验切分且包含
+密封测试细胞 DLD1，训练前必须按实验配置过滤。输入输出均由
+`pipelines/unified_data/configs/runtime.yaml` 配置，不包含服务器绝对路径。具体字段和命令见
+`pipelines/unified_data/README.md`。
 
 ## TL-ANDI 流水线
 

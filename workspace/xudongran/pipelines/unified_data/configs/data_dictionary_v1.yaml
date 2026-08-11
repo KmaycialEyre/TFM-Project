@@ -1,0 +1,106 @@
+version: 1
+dictionary_version: v1
+package: prime_editing_unified/v1.1
+
+identifiers:
+  source_record_id: SHA256 of workbook SHA-256, worksheet name, and Excel row number
+  design_id: SHA256 of canonical spacer, PBS, RTT, PAM, and edit event; source-independent
+  target_locus_id: SHA256 of the canonical target-oriented 74-nt window
+  condition_id: SHA256 of the nine registered experimental-context fields
+  observation_id: SHA256 of source_record_id and the original outcome column
+
+canonical_sequences:
+  spacer: targeting sequence in 5-prime to 3-prime direction
+  pbs: PBS in pegRNA transcript 5-prime to 3-prime direction
+  rtt: RTT in pegRNA transcript 5-prime to 3-prime direction
+  extension: exact concatenation RTT+PBS
+  rtt_original: unedited RTT counterpart in the same direction as canonical RTT
+  pam_before: full target-oriented PAM before editing
+  pam_after: full target-oriented PAM after editing
+  base_after_edit: target-oriented base immediately after the complete edited span
+  pridict2_source_baseafter: source audit field adjacent to the first edited base for multi-base replacements; not definition-compatible with base_after_edit in that case
+
+tables:
+  raw_mirror/*.parquet:
+    grain: one row per non-empty Excel source row
+    special_columns:
+      __source_record_id: stable source-row identifier
+      __source_excel_row: one-based Excel row number
+    policy: original headers and cached cell values are retained as strings
+  tables/lineage.parquet:
+    grain: one row per raw-mirror row
+    role: source and publication lineage only; never trainable features
+  tables/designs.parquet:
+    grain: one row per valid canonical design_id
+    role: canonical sequence and edit-event entity
+  tables/target_loci.parquet:
+    grain: one canonical target_locus_id
+    fields:
+      oriented_74nt_window: target-oriented 74-nt sequence used to construct target_locus_id
+    role: exact and report-only near-target overlap auditing
+  tasks/pegRNA_on_target.parquet:
+    grain: one row per source outcome column
+    label:
+      outcome_source_value: original absolute efficiency in source units
+      outcome_source_unit: percent
+      editing_efficiency_fraction: compatible absolute efficiency converted to 0-1
+  tasks/pegRNA_on_target_training.parquet:
+    grain: one valid on-target observation_id after the mandatory clean-training filter
+    filter: normalization_status is ok and editing_efficiency_fraction, design_id, and target_locus_id are non-null
+    policy: default on-target training label view; join F1 context on observation_id and group splits by target_locus_id
+  tasks/mismatch_off_target.parquet:
+    grain: one DeepPrime mismatch/off-target source row
+    label_policy: relative efficiencies remain separate and are not converted to absolute efficiency
+    canonical_linkage:
+      design_id: explicitly null because source mismatch sheets contain no design sequences
+      target_locus_id: explicitly null because source mismatch sheets contain no 74-nt target window
+      source_target_group_id: stable hash of source study, INDEX GroupN prefix, and Target #; valid only for grouped splitting within this task
+      linkage_status: source_group_only
+      linkage_failure_code: canonical_sequence_fields_absent_from_source_sheet
+    feature_policy: cannot join canonical F0/F1; use only task-specific source fields and never treat source_target_group_id as target_locus_id
+  tasks/chromatin_context.parquet:
+    grain: one PRIDICT2 Supplementary Table 12 row
+    label: PE_editing_efficiency plus editing_efficiency_fraction when valid
+    policy: chromatin variables remain separate from sequence-only features
+  tasks/supporting_metadata_catalog.parquet:
+    grain: one source worksheet
+    role: row, column, formula-cache, error, null, and duplicate-row inventory
+  features/f0_core_v1.parquet:
+    grain: one row per valid design_id
+    registered_feature_count: 17
+  features/f1_sequence_v1.parquet:
+    grain: one row per valid design_id
+    registered_feature_count: 73
+  features/f1_context_v1.parquet:
+    grain: one row per on-target observation_id
+    registered_feature_count: 82
+    zero_shot_rule: cell_line is present but disabled for zero-shot matrices
+  quarantine/rows.parquet:
+    grain: one row per detected source-row failure event
+    policy: quarantine does not delete the corresponding raw or lineage row
+  reports/deterministic_recoveries.parquet:
+    grain: one source row recovered from explicitly registered redundant source fields
+    policy: every recovery names the evidence fields and still passes the standard canonicalization checks
+  reports/cross_source_near_target_pairs.parquet:
+    grain: one DeepPrime-PRIDICT2 target-locus pair at Hamming distance exactly 1
+    policy: report only; never merged or deduplicated automatically
+  reports/source_anomalies.json:
+    grain: one registered immutable-source anomaly
+    role: count-lock PRIDICT2 formula-error cells and DeepPrime exact duplicate source rows, including explicit downstream handling
+    policy: build fails if a registered count drifts or an unregistered error/duplicate anomaly appears
+
+quality_columns:
+  normalization_status:
+    values: [ok, complete_with_source_unknown_fields, quarantined]
+  failure_stage: pipeline stage that rejected or partially rejected the row
+  failure_code: stable machine-readable failure category
+  feature_status:
+    values: [complete, complete_with_null_features, quarantined]
+  feature_failure_codes: pipe-delimited feature-level missingness reasons
+
+feature_exclusions:
+  - identifiers
+  - source and publication lineage
+  - labels and outcome columns
+  - source prediction scores
+  - upstream split, fold, and model fields
