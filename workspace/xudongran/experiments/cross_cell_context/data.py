@@ -39,9 +39,11 @@ FEATURES = (
 LABEL = "editing_efficiency"
 BASE_SHEETS = (3, 14)
 QUERY_SHEET = 18
-# DLD1 (sheet 10), the original train sheets, large ClinVar tables, and
-# off-target libraries are deliberately absent.
-EXPANDED_SOURCE_SHEETS = (4, 5, 6, 7, 8, 9, 13, 15, 16, 17, 19)
+# DLD1 (sheet 10), large ClinVar tables, and off-target libraries are absent.
+# Every method that selects a context sees this same superset, including the
+# two original PE2max sheets used by the historical reproduction.
+ADDITIONAL_SOURCE_SHEETS = (4, 5, 6, 7, 8, 9, 13, 15, 16, 17, 19)
+CANDIDATE_SOURCE_SHEETS = tuple(sorted((*BASE_SHEETS, *ADDITIONAL_SOURCE_SHEETS)))
 
 RENAME = {
     "Wide target sequence\n(Target 74bps = 4bp neighboring sequence + 20 bp protospacer + 3 bp NGG + 47 bp neighboring sequence)": "wide_target_sequence",
@@ -70,14 +72,14 @@ RENAME = {
 class CrossCellTables:
     base_train: pd.DataFrame
     query_hela: pd.DataFrame
-    expanded_source: pd.DataFrame
+    candidate_source: pd.DataFrame
 
 
 def prepare_tables(
     workbook: str | Path,
     output_dir: str | Path,
     *,
-    expanded_source_cap: int,
+    candidate_source_cap: int,
     random_state: int,
 ) -> CrossCellTables:
     """Read only allowed sheets, validate them, and write ignored local caches."""
@@ -90,7 +92,7 @@ def prepare_tables(
     summary["Index"] = summary["Index"].astype(int)
     summary["Total dataset size"] = summary["Total dataset size"].astype(int)
     summary = summary.set_index("Index", drop=False)
-    allowed = set(BASE_SHEETS) | {QUERY_SHEET} | set(EXPANDED_SOURCE_SHEETS)
+    allowed = set(CANDIDATE_SOURCE_SHEETS) | {QUERY_SHEET}
     selected = summary.loc[sorted(allowed)]
     if not selected["Library"].eq("Library-Small").all():
         raise ValueError("one of the selected sheets is not Library-Small")
@@ -100,13 +102,13 @@ def prepare_tables(
     loaded = {sheet: _load_sheet(excel, summary.loc[sheet]) for sheet in sorted(allowed)}
     base = pd.concat([loaded[sheet] for sheet in BASE_SHEETS], ignore_index=True)
     query = loaded[QUERY_SHEET].reset_index(drop=True)
-    expanded_all = pd.concat(
-        [loaded[sheet] for sheet in EXPANDED_SOURCE_SHEETS],
+    candidate_all = pd.concat(
+        [loaded[sheet] for sheet in CANDIDATE_SOURCE_SHEETS],
         ignore_index=True,
     )
-    expanded = _stratified_source_cap(
-        expanded_all,
-        cap=expanded_source_cap,
+    candidate = _stratified_source_cap(
+        candidate_all,
+        cap=candidate_source_cap,
         random_state=random_state,
     )
 
@@ -114,37 +116,37 @@ def prepare_tables(
         raise ValueError("base training cells differ from HEK293T+A549")
     if set(query["cell_line"]) != {"HeLa"}:
         raise ValueError("query sheet is not exclusively HeLa")
-    if "DLD1" in set(pd.concat([base, query, expanded])["cell_line"]):
+    if "DLD1" in set(pd.concat([base, query, candidate])["cell_line"]):
         raise RuntimeError("the sealed DLD1 cell entered an experiment table")
-    if set(expanded["source_sheet"]) & set(BASE_SHEETS):
-        raise RuntimeError("expanded source contains original training sheets")
+    if set(candidate["source_sheet"]) != set(CANDIDATE_SOURCE_SHEETS):
+        raise RuntimeError("the unified candidate pool is missing an allowed source sheet")
 
     output.mkdir(parents=True, exist_ok=True)
     base.to_parquet(output / "base_train.parquet", index=False)
     query.to_parquet(output / "query_hela.parquet", index=False)
-    expanded.to_parquet(output / "expanded_source.parquet", index=False)
+    candidate.to_parquet(output / "candidate_source.parquet", index=False)
     audit = {
         "sealed_test_opened": False,
         "features": list(FEATURES),
         "rows": {
             "base_train": len(base),
             "query_hela": len(query),
-            "expanded_source_before_cap": len(expanded_all),
-            "expanded_source_after_cap": len(expanded),
+            "candidate_source_before_cap": len(candidate_all),
+            "candidate_source_after_cap": len(candidate),
         },
         "base_sheets": list(BASE_SHEETS),
         "query_sheet": QUERY_SHEET,
-        "expanded_source_sheets": list(EXPANDED_SOURCE_SHEETS),
-        "expanded_source_counts": {
+        "candidate_source_sheets": list(CANDIDATE_SOURCE_SHEETS),
+        "candidate_source_counts": {
             str(key): int(value)
-            for key, value in expanded["source_sheet"].value_counts().sort_index().items()
+            for key, value in candidate["source_sheet"].value_counts().sort_index().items()
         },
     }
     (output / "data_audit.json").write_text(
         json.dumps(audit, ensure_ascii=False, indent=2) + "\n",
         encoding="utf-8",
     )
-    return CrossCellTables(base, query, expanded)
+    return CrossCellTables(base, query, candidate)
 
 
 def load_prepared_tables(output_dir: str | Path) -> CrossCellTables:
@@ -152,7 +154,7 @@ def load_prepared_tables(output_dir: str | Path) -> CrossCellTables:
     return CrossCellTables(
         pd.read_parquet(output / "base_train.parquet"),
         pd.read_parquet(output / "query_hela.parquet"),
-        pd.read_parquet(output / "expanded_source.parquet"),
+        pd.read_parquet(output / "candidate_source.parquet"),
     )
 
 
@@ -215,7 +217,7 @@ def _stratified_source_cap(
     random_state: int,
 ) -> pd.DataFrame:
     if cap < 1:
-        raise ValueError("expanded source cap must be positive")
+        raise ValueError("candidate source cap must be positive")
     if len(frame) <= cap:
         return frame.reset_index(drop=True)
     rng = np.random.default_rng(random_state)

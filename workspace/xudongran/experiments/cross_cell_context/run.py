@@ -74,7 +74,7 @@ def _prepare(config: dict[str, Any]) -> None:
     tables = prepare_tables(
         config["data_workbook"],
         config["artifact_dir"],
-        expanded_source_cap=int(config["expanded_source_cap"]),
+        candidate_source_cap=int(config["candidate_source_cap"]),
         random_state=int(config["random_state"]),
     )
     print(
@@ -82,7 +82,7 @@ def _prepare(config: dict[str, Any]) -> None:
             {
                 "base_train": len(tables.base_train),
                 "query_hela": len(tables.query_hela),
-                "expanded_source": len(tables.expanded_source),
+                "candidate_source": len(tables.candidate_source),
                 "sealed_test_opened": False,
             },
             indent=2,
@@ -95,6 +95,7 @@ def _direct(config: dict[str, Any]) -> None:
     tables = load_prepared_tables(config["artifact_dir"])
     X_base, y_base = arrays(tables.base_train)
     calibration, query = _split_hela(tables.query_hela, config)
+    X_calibration, y_calibration = arrays(calibration)
     X_query, y_query = arrays(query)
     budget = int(config["context_budget"])
     if budget != len(X_base):
@@ -106,8 +107,16 @@ def _direct(config: dict[str, Any]) -> None:
     started = time.perf_counter()
     zero_shot_prediction = tabpfn_predict(factory, X_base, y_base, X_query)
     zero_shot_seconds = time.perf_counter() - started
+    started = time.perf_counter()
+    target_only_prediction = tabpfn_predict(
+        factory,
+        X_calibration,
+        y_calibration,
+        X_query,
+    )
+    target_only_seconds = time.perf_counter() - started
     mixed_X, mixed_y = _mixed_context(
-        tables.base_train,
+        tables.candidate_source,
         calibration,
         budget=budget,
         random_state=int(config["random_state"]),
@@ -122,38 +131,52 @@ def _direct(config: dict[str, Any]) -> None:
             "hela_calibration_rows": 0,
             "fit_predict_seconds": zero_shot_seconds,
         },
-        "tabpfn3_calibrated_mixed_context": {
+        "tabpfn3_hela_only": {
+            **score_regression(y_query, target_only_prediction),
+            "context_rows": len(X_calibration),
+            "hela_calibration_rows": len(calibration),
+            "candidate_source_rows": 0,
+            "fit_predict_seconds": target_only_seconds,
+        },
+        "tabpfn3_unified_pool_calibrated": {
             **score_regression(y_query, calibrated_prediction),
             "context_rows": len(mixed_X),
             "hela_calibration_rows": len(calibration),
+            "candidate_source_rows": len(tables.candidate_source),
             "fit_predict_seconds": calibrated_seconds,
         },
     }
     for name, model in conventional_models().items():
         started = time.perf_counter()
-        model.fit(X_base, y_base)
+        model.fit(mixed_X, mixed_y)
         tree_prediction = np.asarray(model.predict(X_query), dtype=float)
         results[name] = {
             **score_regression(y_query, tree_prediction),
-            "context_rows": len(X_base),
-            "hela_calibration_rows": 0,
+            "context_rows": len(mixed_X),
+            "hela_calibration_rows": len(calibration),
+            "candidate_source_rows": len(tables.candidate_source),
             "fit_predict_seconds": time.perf_counter() - started,
         }
     np.savez_compressed(
         Path(config["artifact_dir"]) / "direct_predictions.npz",
         tabpfn3_zero_shot=zero_shot_prediction,
-        tabpfn3_calibrated=calibrated_prediction,
+        tabpfn3_hela_only=target_only_prediction,
+        tabpfn3_unified_pool_calibrated=calibrated_prediction,
     )
     _write_json(
         Path(config["artifact_dir"]) / "direct.json",
         {
             "status": "PASS",
-            "method": "direct_TabPFN3_zero_shot_and_calibrated",
+            "method": "unified_pool_baselines_and_original_reference",
             "context_budget": budget,
             "query_rows": len(X_query),
             "hela_calibration_rows": len(calibration),
             "hela_split_grouped_by": "target_locus_id",
             "base_training_rows": len(X_base),
+            "candidate_source_rows": len(tables.candidate_source),
+            "candidate_source_sheets": sorted(
+                map(int, tables.candidate_source["source_sheet"].unique())
+            ),
             "sealed_test_opened": False,
             "results": results,
         },
@@ -162,7 +185,7 @@ def _direct(config: dict[str, Any]) -> None:
 
 def _policy(config: dict[str, Any]) -> None:
     tables = load_prepared_tables(config["artifact_dir"])
-    X_source, y_source = arrays(tables.expanded_source)
+    X_source, y_source = arrays(tables.candidate_source)
     calibration, query = _split_hela(tables.query_hela, config)
     calibration_train, calibration_validation = _split_calibration(
         calibration,
@@ -265,9 +288,9 @@ def _policy(config: dict[str, Any]) -> None:
                 "original continuous labels are used by TabPFN3; no label-shift correction"
             ),
             "context_budget": budget,
-            "expanded_candidate_rows": len(X_source),
-            "expanded_source_sheets": sorted(
-                map(int, tables.expanded_source["source_sheet"].unique())
+            "candidate_source_rows": len(X_source),
+            "candidate_source_sheets": sorted(
+                map(int, tables.candidate_source["source_sheet"].unique())
             ),
             "query_rows": len(X_query),
             "hela_calibration_rows": len(calibration),
@@ -302,7 +325,7 @@ def _tl_andi(config: dict[str, Any]) -> None:
     X_calibration_validation, y_calibration_validation = arrays(calibration_validation)
     X_calibration, y_calibration = arrays(calibration)
     X_query, y_query = arrays(query)
-    X_source, y_source = arrays(tables.expanded_source)
+    X_source, y_source = arrays(tables.candidate_source)
     budget = int(config["context_budget"])
     anchor_budget = budget - len(calibration)
     tl_config = config["tl_andi"]
@@ -335,7 +358,7 @@ def _tl_andi(config: dict[str, Any]) -> None:
         X_calibration_validation,
     )
     direct_context_X, direct_context_y = _mixed_context(
-        tables.base_train,
+        tables.candidate_source,
         calibration_train,
         budget=budget,
         random_state=int(config["random_state"]),
@@ -354,7 +377,7 @@ def _tl_andi(config: dict[str, Any]) -> None:
             "validation_context_rows": len(X_calibration_train),
         },
         {
-            "method": "calibrated_mixed_context",
+            "method": "unified_pool_stratified_context",
             **score_regression(y_calibration_validation, direct_prediction),
             "source_anchor_rows": 0,
             "validation_context_rows": len(direct_context_X),
@@ -403,10 +426,12 @@ def _tl_andi(config: dict[str, Any]) -> None:
             str(row["method"]),
         )
 
-    # The paper registers target-only fitting as its safe candidate.  The mixed
-    # context baseline is useful for this experiment, but it is not part of the
+    # The paper registers target-only fitting as its safe candidate. The
+    # unified-pool baseline is useful for this experiment, but it is not part of the
     # TL-ANDI procedure and therefore must not replace the reported paper result.
-    paper_candidates = [row for row in candidates if row["method"] != "calibrated_mixed_context"]
+    paper_candidates = [
+        row for row in candidates if row["method"] != "unified_pool_stratified_context"
+    ]
     paper_best = min(paper_candidates, key=selection_key)
     experiment_safe_best = min(candidates, key=selection_key)
     best_transfer = min(
@@ -446,7 +471,7 @@ def _tl_andi(config: dict[str, Any]) -> None:
             residual_rows = 0
         else:
             final_context_X, final_context_y = _mixed_context(
-                tables.base_train,
+                tables.candidate_source,
                 calibration,
                 budget=budget,
                 random_state=int(config["random_state"]),
@@ -512,9 +537,9 @@ def _tl_andi(config: dict[str, Any]) -> None:
             "status": "PASS",
             "method": "full_tl_andi_with_hela_calibration_TabPFN3",
             "context_budget": budget,
-            "expanded_source_rows": len(X_source),
-            "expanded_source_sheets": sorted(
-                map(int, tables.expanded_source["source_sheet"].unique())
+            "candidate_source_rows": len(X_source),
+            "candidate_source_sheets": sorted(
+                map(int, tables.candidate_source["source_sheet"].unique())
             ),
             "query_rows": len(X_query),
             "hela_calibration_rows": len(calibration),
@@ -539,7 +564,7 @@ def _tl_andi(config: dict[str, Any]) -> None:
             "query_representatives_for_selection": tl_config["query_representatives"],
             "zero_gain_anchor_filling": False,
             "query_labels_used_for_context_selection": False,
-            "original_base_train_sheets_excluded_from_source_pool": True,
+            "all_comparison_methods_share_candidate_pool": True,
             "sealed_test_opened": False,
         },
     )
@@ -550,44 +575,67 @@ def _summarize(config: dict[str, Any]) -> None:
     direct = _read_json(artifact_dir / "direct.json")
     policy = _read_json(artifact_dir / "policy.json")
     tl_andi = _read_json(artifact_dir / "tl_andi.json")
-    rows = [
+    comparison_rows = [
         {
-            "method": "TabPFN3 + calibrated mixed context",
-            **direct["results"]["tabpfn3_calibrated_mixed_context"],
+            "method": "TabPFN3 + unified-pool stratified context",
+            "scope": "unified_pool_comparison",
+            **direct["results"]["tabpfn3_unified_pool_calibrated"],
         },
         {
             "method": "TabPFN3 + PolicyContext regression adaptation",
+            "scope": "unified_pool_comparison",
             **policy["final"],
         },
         {
             "method": f"TabPFN3 + full TL-ANDI ({tl_andi['final']['selected_method']})",
+            "scope": "unified_pool_comparison",
             **tl_andi["final"],
         },
         {
-            "method": "TabPFN3 + original context (zero-shot reference)",
-            **direct["results"]["tabpfn3_original_zero_shot"],
+            "method": "TabPFN3 + HeLa labeled data only",
+            "scope": "target_only_comparison",
+            **direct["results"]["tabpfn3_hela_only"],
         },
     ]
     for name, values in direct["results"].items():
         if name in {
-            "tabpfn3_calibrated_mixed_context",
+            "tabpfn3_unified_pool_calibrated",
+            "tabpfn3_hela_only",
             "tabpfn3_original_zero_shot",
         }:
             continue
-        rows.append({"method": f"{name} (zero-shot reference)", **values})
-    direct_spearman = float(direct["results"]["tabpfn3_calibrated_mixed_context"]["spearman"])
+        comparison_rows.append(
+            {
+                "method": f"{name} + unified-pool stratified context",
+                "scope": "unified_pool_comparison",
+                **values,
+            }
+        )
+    reference_rows = [
+        {
+            "method": "TabPFN3 + original 8,023-row context",
+            "scope": "historical_reproduction_reference",
+            **direct["results"]["tabpfn3_original_zero_shot"],
+        }
+    ]
+    rows = [*comparison_rows, *reference_rows]
+    direct_spearman = float(direct["results"]["tabpfn3_unified_pool_calibrated"]["spearman"])
     for row in rows:
-        row["spearman_delta_vs_calibrated_tabpfn3"] = float(row["spearman"]) - direct_spearman
+        row["spearman_delta_vs_unified_tabpfn3"] = float(row["spearman"]) - direct_spearman
     report = {
         "status": "PASS",
         "experiment": "labeled HeLa calibration to grouped held-out HeLa query",
         "primary_metric": "spearman",
         "context_budget_for_tabpfn3_methods": int(config["context_budget"]),
-        "retrieval_candidate_rows": int(policy["expanded_candidate_rows"]),
+        "candidate_pool_rows": int(policy["candidate_source_rows"]),
+        "candidate_pool_sheets": policy["candidate_source_sheets"],
+        "all_source_using_comparison_methods_share_candidate_pool": True,
         "hela_calibration_rows": int(direct["hela_calibration_rows"]),
         "query_rows_for_all_tabpfn3_methods": int(direct["query_rows"]),
         "tabpfn3_n_estimators": int(config["tabpfn_backend"]["kwargs"]["n_estimators"]),
         "gpu_policy": config["devices"],
+        "comparison_methods": comparison_rows,
+        "historical_references": reference_rows,
         "methods": rows,
         "policy_validation_selection": policy["validation"]["selected"],
         "tl_andi_paper_validation_selection": tl_andi["validation"]["paper_selected"],
@@ -607,20 +655,28 @@ def _summarize(config: dict[str, Any]) -> None:
         (
             "HeLa is split by target locus into a labeled 20% calibration partition and "
             "a held-out 80% query partition. Every method predicts the same held-out "
-            "query with an 8,023-row maximum context budget. PolicyContext and TL-ANDI "
-            "search a larger 20,000-row source pool; TL-ANDI counts source anchors plus "
-            "HeLa residual-calibration rows against the budget. Held-out query labels "
-            "are used only for final metrics. DLD1 was not opened."
+            "query with an 8,023-row maximum context budget. Every comparison method "
+            "that uses source data draws only from the same balanced 20,000-row pool, "
+            "which includes the original PE2max sheets and eleven additional allowed "
+            "sheets. TL-ANDI counts source anchors plus HeLa residual-calibration rows "
+            "against the budget. Held-out query labels are used only for final metrics. "
+            "DLD1 was not opened."
         ),
         "",
-        "| Method | Effective context | Spearman | Δ vs calibrated | MAE | MSE |",
-        "| --- | ---: | ---: | ---: | ---: | ---: |",
+        "| Scope | Method | Effective context | Spearman | Δ vs unified | MAE | MSE |",
+        "| --- | --- | ---: | ---: | ---: | ---: | ---: |",
     ]
+    scope_labels = {
+        "unified_pool_comparison": "unified pool",
+        "target_only_comparison": "target only",
+        "historical_reproduction_reference": "historical reference",
+    }
     for row in rows:
         lines.append(
-            f"| {row['method']} | {int(row['context_rows']):,} | "
+            f"| {scope_labels[row['scope']]} | {row['method']} | "
+            f"{int(row['context_rows']):,} | "
             f"{float(row['spearman']):.6f} | "
-            f"{float(row['spearman_delta_vs_calibrated_tabpfn3']):+.6f} | "
+            f"{float(row['spearman_delta_vs_unified_tabpfn3']):+.6f} | "
             f"{float(row['mae']):.6f} | {float(row['mse']):.6f} |"
         )
     lines.extend(
@@ -638,7 +694,7 @@ def _summarize(config: dict[str, Any]) -> None:
                 "uses anchors chosen for the actual held-out HeLa query features, stops "
                 "when anchor gain reaches zero, and compares against the paper's "
                 "target-only safety candidate. The separately recorded experiment-level "
-                "guard also allows the calibrated mixed-context baseline, but cannot "
+                "guard also allows the unified-pool stratified baseline, but cannot "
                 "replace the reported TL-ANDI result."
             ),
             "",
@@ -653,8 +709,8 @@ def _summarize(config: dict[str, Any]) -> None:
             (
                 "Spearman rank correlation is the primary metric inherited from the "
                 "original experiment. MAE and MSE are retained to expose absolute-scale "
-                "errors. Zero-shot rows use the original HEK293T+A549 context and do not "
-                "consume labeled HeLa calibration rows."
+                "errors. The original 8,023-row HEK293T+A549 result is retained only as "
+                "a historical reproduction reference outside the unified-pool ranking."
             ),
         ]
     )

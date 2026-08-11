@@ -68,7 +68,9 @@ PYTHONPATH=workspace/xudongran \
 
 `experiments/cross_cell_context/` 把 HeLa 按靶位点分成 20% 有标签校准集和 80%
 留出查询集，并在最大 8,023 行上下文预算下比较直接 TabPFN3、PolicyContext 中更强
-方法的回归适配版和完整 TL-ANDI；两个检索方法从 20,000 行候选池中选择上下文。
+方法的回归适配版和完整 TL-ANDI。所有使用源数据的比较方法共享同一个 20,000 行候选池；
+该池同时包含原始两个 PE2max 数据表和 11 个扩展数据表。原始 8,023 行结果只作为历史
+复现参考，不参与统一候选池排名。
 运行时只使用配置指定的 `cuda:4` 与 `cuda:5`，不会导入其他工作区或
 `/home/z/Projects/PolicyContext` 中的代码。完整结果见
 `reports/cross_cell_context/RESULT.md`；大表、预测数组和参数搜索明细位于被 Git 忽略的

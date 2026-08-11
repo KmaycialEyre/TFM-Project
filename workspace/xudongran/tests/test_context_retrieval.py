@@ -4,6 +4,7 @@ import json
 from pathlib import Path
 
 import numpy as np
+from experiments.cross_cell_context.data import BASE_SHEETS, CANDIDATE_SOURCE_SHEETS
 from modules.context_retrieval import (
     BalancedFloorQueryCoverConfig,
     farthest_first_indices,
@@ -57,14 +58,17 @@ def test_pure_floor_does_not_depend_on_query_features():
 
 def test_cross_cell_experiment_freezes_budget_pool_and_allowed_gpus():
     config_path = (
-        Path(__file__).resolve().parents[1]
-        / "experiments"
-        / "cross_cell_context"
-        / "config.json"
+        Path(__file__).resolve().parents[1] / "experiments" / "cross_cell_context" / "config.json"
     )
     config = json.loads(config_path.read_text(encoding="utf-8"))
     assert config["context_budget"] == 8_023
-    assert config["expanded_source_cap"] > config["context_budget"]
+    assert config["candidate_source_cap"] > config["context_budget"]
     assert 0.0 < config["hela_calibration_fraction"] < 1.0
+    assert config["calibration_validation_fraction"] == 0.5
     assert config["tl_andi"]["query_representatives"] is None
     assert set(config["devices"].values()) == {"cuda:4", "cuda:5"}
+
+
+def test_unified_candidate_pool_contains_original_source_sheets():
+    assert set(BASE_SHEETS).issubset(CANDIDATE_SOURCE_SHEETS)
+    assert len(CANDIDATE_SOURCE_SHEETS) == 13

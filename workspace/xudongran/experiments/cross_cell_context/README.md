@@ -6,17 +6,19 @@ partition and a held-out 80% query partition. The experiment compares three
 TabPFN v3 routes under an identical maximum 8,023-row context budget:
 
 1. a calibrated context containing every HeLa calibration row plus a fixed
-   sample of the original HEK293T+A549 rows;
+   stratified sample of the unified candidate pool;
 2. a regression adaptation of PolicyContext's formal `Ours no LS` selector;
 3. full TL-ANDI, including source distillation, query-aware anchors, a HeLa
    residual model, and the paper's target-only safety candidate.
 
-Both query-aware methods search the same larger 20,000-row pool spanning 11
-additional small DeepPrime datasets. PolicyContext fills the remaining budget
-after including calibration rows. TL-ANDI counts useful source anchors plus
-HeLa residual-calibration rows against the 8,023-row maximum and stops when the
-anchor objective has no positive gain. The original 8,023-row HEK293T+A549
-route is retained as a zero-shot reference.
+Every comparison method that uses source data draws from the same balanced
+20,000-row candidate pool. The pool combines the two original PE2max sheets and
+11 additional small DeepPrime sheets before applying its cap. PolicyContext and
+the stratified baseline fill the remaining budget after including calibration
+rows. TL-ANDI counts useful source anchors plus HeLa residual-calibration rows
+against the 8,023-row maximum and stops when the anchor objective has no
+positive gain. The original 8,023-row HEK293T+A549 route is retained only as a
+historical reproduction reference outside the unified-pool comparison.
 
 The PolicyContext implementation is self-contained in
 `modules/context_retrieval/balanced_floor_query_cover.py`. The original method
@@ -26,16 +28,16 @@ for the balanced floor; TabPFN v3 always receives the original continuous
 outcomes. The probability correction is omitted. Query labels are never used
 to build a context.
 
-The TL-ANDI source pool excludes the original HEK293T/A549 sheets, HeLa, sealed
-DLD1, ClinVar-scale tables, and off-target libraries. It is capped evenly across
-the 11 allowed source sheets so that the pool is larger and broader than the
-8,023-row base table without letting one sheet dominate.
+The unified source pool excludes HeLa, sealed DLD1, ClinVar-scale tables, and
+off-target libraries. It is capped evenly across the 13 allowed source sheets
+so that all source-using methods have the same larger search range without
+letting one sheet dominate.
 
-The calibration partition is split again by `target_locus_id` for parameter
-selection. TL-ANDI uses the paper's MSE selection rule and always builds anchors
+The calibration partition is split 50:50 again by `target_locus_id` for
+parameter selection. TL-ANDI uses the paper's MSE selection rule and always builds anchors
 for the actual held-out query features. Held-out query outcomes are read only
 to report final metrics. A separate experiment-level guard also considers the
-calibrated mixed-context baseline; it is stored distinctly and cannot replace
+unified-pool stratified baseline; it is stored distinctly and cannot replace
 the reported TL-ANDI result. DLD1 is never read. Generated tables, predictions,
 and search details are written under `workspace/xudongran/logs/` and remain
 ignored by Git. The small final summary is written under
