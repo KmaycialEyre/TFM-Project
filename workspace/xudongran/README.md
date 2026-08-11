@@ -63,3 +63,12 @@ PYTHONPATH=workspace/xudongran \
 ## TL-ANDI 流水线
 
 `pipelines/tl_andi/` 根据论文算法实现上下文受限的迁移学习，但不包含论文的数据生成或结果复现实验。具体实验只需准备源域、目标域和查询特征，再调用同一条流水线。服务器路径只存在于模型后端配置中，流水线代码没有写死权重位置。
+
+## 跨细胞上下文实验
+
+`experiments/cross_cell_context/` 独立复现 HEK293T+A549 到 HeLa 的实验，并在
+相同 8,023 行上下文预算下比较原始上下文、PolicyContext 中更强方法的回归适配版和
+TL-ANDI 检索；两个检索方法从 20,000 行候选池中选择上下文。运行时只使用配置指定的 `cuda:4` 与 `cuda:5`，不会导入其他工作区或
+`/home/z/Projects/PolicyContext` 中的代码。完整结果见
+`reports/cross_cell_context/RESULT.md`；大表、预测数组和参数搜索明细位于被 Git 忽略的
+`logs/experiments/cross_cell_context/`。

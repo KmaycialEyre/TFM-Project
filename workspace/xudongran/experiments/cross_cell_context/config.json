@@ -1,0 +1,34 @@
+{
+  "version": 1,
+  "random_state": 42,
+  "context_budget": 8023,
+  "expanded_source_cap": 20000,
+  "data_workbook": "../../../../data/deepprime/raw/1-s2.0-S0092867423003318-mmc2.xlsx",
+  "artifact_dir": "../../logs/experiments/cross_cell_context",
+  "report_dir": "../../reports/cross_cell_context",
+  "devices": {
+    "direct_and_policy": "cuda:4",
+    "tl_andi": "cuda:5"
+  },
+  "tabpfn_backend": {
+    "name": "tabpfn3",
+    "kwargs": {
+      "config_path": "../../configs/tfm_backends.json",
+      "n_estimators": 1,
+      "random_state": 42
+    }
+  },
+  "policy_context": {
+    "label_bins": 8,
+    "neighbor_depth": 10000,
+    "floor_fractions": [0.0, 0.25, 0.5, 0.75, 1.0],
+    "representative_ratios": [0.025, 0.1, 0.5]
+  },
+  "tl_andi": {
+    "bandwidth_quantiles": [0.05, 0.2],
+    "penalties": [0.0, 0.1, 0.5],
+    "bandwidth_sample_size": 2000,
+    "kernel_batch_size": 256,
+    "query_representatives": 512
+  }
+}

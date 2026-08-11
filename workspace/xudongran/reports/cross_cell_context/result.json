@@ -1,0 +1,91 @@
+{
+  "status": "PASS",
+  "experiment": "HEK293T+A549 context to full HeLa query",
+  "primary_metric": "spearman",
+  "context_budget_for_tabpfn3_methods": 8023,
+  "retrieval_candidate_rows": 20000,
+  "query_rows_for_all_tabpfn3_methods": 4050,
+  "tabpfn3_n_estimators": 1,
+  "gpu_policy": {
+    "direct_and_policy": "cuda:4",
+    "tl_andi": "cuda:5"
+  },
+  "methods": [
+    {
+      "method": "TabPFN3 + original HEK293T/A549 context",
+      "spearman": 0.7292803845527522,
+      "mae": 2.019579964741545,
+      "context_rows": 8023,
+      "fit_predict_seconds": 9.059755114954896,
+      "spearman_delta_vs_direct_tabpfn3": 0.0
+    },
+    {
+      "method": "TabPFN3 + PolicyContext regression adaptation",
+      "spearman": 0.7624874632693208,
+      "mae": 4.260434944516159,
+      "context_rows": 8023,
+      "floor_rows": 4012,
+      "query_conditioned_rows": 4011,
+      "maximum_neighbor_rank": 2,
+      "fit_select_predict_seconds": 20.890129172010347,
+      "spearman_delta_vs_direct_tabpfn3": 0.03320707871656858
+    },
+    {
+      "method": "TabPFN3 + TL-ANDI retrieval",
+      "spearman": 0.45006879857431553,
+      "mae": 4.8977328131099185,
+      "context_rows": 8023,
+      "fit_select_predict_seconds": 10.92896747298073,
+      "spearman_delta_vs_direct_tabpfn3": -0.2792115859784367
+    },
+    {
+      "method": "ElasticNet (full 8,023 reference)",
+      "spearman": 0.4329137928890781,
+      "mae": 3.804321544895208,
+      "context_rows": 8023,
+      "fit_predict_seconds": 0.06760829000268131,
+      "spearman_delta_vs_direct_tabpfn3": -0.29636659166367413
+    },
+    {
+      "method": "RandomForest (full 8,023 reference)",
+      "spearman": 0.7614771902467803,
+      "mae": 2.6947602809600646,
+      "context_rows": 8023,
+      "fit_predict_seconds": 0.9346562799764797,
+      "spearman_delta_vs_direct_tabpfn3": 0.03219680569402805
+    },
+    {
+      "method": "XGBoost (full 8,023 reference)",
+      "spearman": 0.6807083888628392,
+      "mae": 2.7993206328834046,
+      "context_rows": 8023,
+      "fit_predict_seconds": 0.6171166989952326,
+      "spearman_delta_vs_direct_tabpfn3": -0.048571995689912995
+    },
+    {
+      "method": "SmallMLP (full 8,023 reference)",
+      "spearman": 0.5611697231003544,
+      "mae": 3.15797436214013,
+      "context_rows": 8023,
+      "fit_predict_seconds": 2.8277898660162464,
+      "spearman_delta_vs_direct_tabpfn3": -0.16811066145239784
+    }
+  ],
+  "policy_validation_selection": {
+    "candidate_id": "bfqc__floor0.5__ratio0.5__bins8",
+    "floor_fraction": 0.5,
+    "representative_ratio": 0.5,
+    "maximum_neighbor_rank": 7,
+    "spearman": 0.6423259972681509,
+    "mae": 4.163449517104321,
+    "seconds": 10.22522907902021
+  },
+  "tl_andi_validation_selection": {
+    "bandwidth": 3.971851726982963,
+    "penalty": 0.5,
+    "spearman": 0.3746494243076353,
+    "mae": 7.684389748569412,
+    "seconds": 5.532560324063525
+  },
+  "sealed_test_opened": false
+}
