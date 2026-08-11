@@ -379,6 +379,24 @@ def selected_batch_size(run_root: str | Path, model_name: str, phase: str, fallb
     return int(fallback if selected is None else selected)
 
 
+def prune_training_checkpoints(
+    checkpoint_dir: str | Path,
+    *,
+    keep_best: bool,
+) -> list[str]:
+    """Remove derived resume files only after validated outputs are published."""
+
+    root = Path(checkpoint_dir)
+    names = ["last.pt"] if keep_best else ["last.pt", "best.pt"]
+    removed: list[str] = []
+    for name in names:
+        path = root / name
+        if path.is_file():
+            path.unlink()
+            removed.append(str(path))
+    return removed
+
+
 def _safe_spearman(y_true: np.ndarray, prediction: np.ndarray) -> float:
     if len(y_true) < 2:
         return float("-inf")

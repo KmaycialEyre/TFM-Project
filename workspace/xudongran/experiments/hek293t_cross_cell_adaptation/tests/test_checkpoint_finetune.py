@@ -2,7 +2,7 @@ from __future__ import annotations
 
 import numpy as np
 import torch
-from models.base import TorchFitConfig, fit_torch_regressor
+from models.base import TorchFitConfig, fit_torch_regressor, prune_training_checkpoints
 from models.mlp.model import UnifiedMLP
 from pipeline.checkpoints import load_torch_checkpoint
 
@@ -58,3 +58,12 @@ def test_zero_learning_rate_keeps_source_parameters(tmp_path) -> None:
         checkpoint_metadata={"model": "zero_lr"},
     )
     assert all(torch.equal(before[name], value) for name, value in model.state_dict().items())
+
+
+def test_checkpoint_pruning_keeps_only_published_best(tmp_path) -> None:
+    (tmp_path / "last.pt").write_bytes(b"resume")
+    (tmp_path / "best.pt").write_bytes(b"published")
+    removed = prune_training_checkpoints(tmp_path, keep_best=True)
+    assert removed == [str(tmp_path / "last.pt")]
+    assert not (tmp_path / "last.pt").exists()
+    assert (tmp_path / "best.pt").read_bytes() == b"published"

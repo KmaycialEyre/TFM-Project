@@ -9,7 +9,12 @@ from typing import Any
 
 import numpy as np
 import pandas as pd
-from models.base import TorchFitConfig, fit_torch_regressor, predict_torch_regressor
+from models.base import (
+    TorchFitConfig,
+    fit_torch_regressor,
+    predict_torch_regressor,
+    prune_training_checkpoints,
+)
 from models.data import ExperimentData
 from models.deepprime.model import ADAPTER as DEEPPRIME
 from models.mlp.model import tensors as mlp_tensors
@@ -244,6 +249,8 @@ def _smoke_neural(
     )
     if prediction.shape != (len(query),) or not np.isfinite(prediction).all():
         raise RuntimeError(f"{name} smoke prediction is invalid")
+    prune_training_checkpoints(root / "source", keep_best=True)
+    prune_training_checkpoints(root / "adapted", keep_best=True)
     return {
         "passed": True,
         "device": device,

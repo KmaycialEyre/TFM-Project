@@ -11,6 +11,7 @@ from models.base import (
     TorchFitConfig,
     fit_torch_regressor,
     predict_torch_regressor,
+    prune_training_checkpoints,
     selected_batch_size,
 )
 from models.data import ExperimentData
@@ -146,6 +147,7 @@ def search_source(config: ExperimentConfig, data: ExperimentData, *, force: bool
                             },
                             metrics={"spearman": result.best_spearman},
                         )
+                        prune_training_checkpoints(candidate_dir, keep_best=True)
                         candidates.append(record)
                     except BaseException as error:
                         candidate_state.fail(error)
@@ -300,6 +302,10 @@ def search_adaptation(
                             },
                             metrics=metrics,
                         )
+                        for fold in range(len(split_indices)):
+                            prune_training_checkpoints(
+                                candidate_root / f"fold_{fold}", keep_best=False
+                            )
                         records.append(record)
                     except BaseException as error:
                         candidate_state.fail(error)

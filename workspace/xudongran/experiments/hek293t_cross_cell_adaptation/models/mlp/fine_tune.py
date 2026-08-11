@@ -4,7 +4,12 @@ from __future__ import annotations
 
 from typing import Any
 
-from models.base import TorchFitConfig, fit_torch_regressor, selected_batch_size
+from models.base import (
+    TorchFitConfig,
+    fit_torch_regressor,
+    prune_training_checkpoints,
+    selected_batch_size,
+)
 from models.data import ExperimentData
 from pipeline.checkpoints import load_torch_checkpoint
 from pipeline.config import ExperimentConfig
@@ -100,6 +105,7 @@ def fine_tune(
             }
             atomic_json(manifest_path, manifest)
             state.complete(outputs={"manifest": str(manifest_path), "checkpoint": manifest["adapted_checkpoint"]})
+            prune_training_checkpoints(root, keep_best=True)
             return manifest
         except BaseException as error:
             state.fail(error)

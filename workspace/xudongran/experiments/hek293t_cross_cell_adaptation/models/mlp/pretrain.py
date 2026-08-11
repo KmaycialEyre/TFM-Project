@@ -5,7 +5,12 @@ from __future__ import annotations
 import time
 from typing import Any
 
-from models.base import TorchFitConfig, fit_torch_regressor, selected_batch_size
+from models.base import (
+    TorchFitConfig,
+    fit_torch_regressor,
+    prune_training_checkpoints,
+    selected_batch_size,
+)
 from models.data import ExperimentData
 from pipeline.config import ExperimentConfig
 from pipeline.features import SourceFeatureTransformer
@@ -87,6 +92,7 @@ def pretrain(config: ExperimentConfig, data: ExperimentData, *, force: bool = Fa
             }
             atomic_json(manifest_path, manifest)
             state.complete(outputs={"manifest": str(manifest_path), "checkpoint": manifest["checkpoint"]})
+            prune_training_checkpoints(root, keep_best=True)
             notify(
                 config.run_root,
                 "model_pretrain_completed",

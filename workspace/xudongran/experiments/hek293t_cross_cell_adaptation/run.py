@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import argparse
 import os
+import shutil
 import subprocess
 import sys
 import time
@@ -148,6 +149,12 @@ def _retry_stage(config: ExperimentConfig, name: str, function: Callable[[], Any
 
 
 def full(config: ExperimentConfig) -> None:
+    free_bytes = shutil.disk_usage(config.root).free
+    minimum_free = int(config.experiment["runtime"]["minimum_free_disk_gib"]) * 2**30
+    if free_bytes < minimum_free:
+        raise RuntimeError(
+            f"insufficient free disk for the formal run: {free_bytes / 2**30:.1f} GiB"
+        )
     _retry_stage(config, "prepare", lambda: prepare(config))
     _retry_stage(config, "audit", lambda: audit_models.run(config))
     _retry_stage(config, "smoke", lambda: smoke(config))
@@ -159,6 +166,7 @@ def full(config: ExperimentConfig) -> None:
         experiment_state = {
             "started_at_unix": time.time(),
             "config_dir": str(config.config_dir),
+            "free_disk_bytes_at_start": free_bytes,
         }
         atomic_json(experiment_state_path, experiment_state)
     notify(

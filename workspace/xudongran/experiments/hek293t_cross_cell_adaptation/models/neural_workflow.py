@@ -17,6 +17,7 @@ from models.base import (
     predict_torch_regressor,
     profile_predict_batches,
     profile_train_batches,
+    prune_training_checkpoints,
     selected_batch_size,
 )
 from models.data import ExperimentData
@@ -153,6 +154,7 @@ def source_search(
                             },
                             metrics=record,
                         )
+                        prune_training_checkpoints(candidate_dir, keep_best=True)
                         records.append(record)
                     except BaseException as error:
                         candidate_state.fail(error)
@@ -241,6 +243,7 @@ def source_pretrain(
             }
             atomic_json(manifest_path, manifest)
             state.complete(outputs={"manifest": str(manifest_path), "checkpoint": manifest["checkpoint"]})
+            prune_training_checkpoints(root, keep_best=True)
             notify(
                 config.run_root,
                 "model_pretrain_completed",
@@ -397,6 +400,10 @@ def adaptation_search(
                             },
                             metrics=metrics,
                         )
+                        for fold in range(len(folds)):
+                            prune_training_checkpoints(
+                                candidate_root / f"fold_{fold}", keep_best=False
+                            )
                         records.append(record)
                     except BaseException as error:
                         candidate_state.fail(error)
@@ -501,6 +508,7 @@ def target_fine_tune(
             }
             atomic_json(manifest_path, manifest)
             state.complete(outputs={"manifest": str(manifest_path), "checkpoint": manifest["adapted_checkpoint"]})
+            prune_training_checkpoints(root, keep_best=True)
             return manifest
         except BaseException as error:
             state.fail(error)
