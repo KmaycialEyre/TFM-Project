@@ -127,6 +127,7 @@ def pretrain(
                 "epochs_ran": epochs_ran,
                 "best_epoch": result.best_epoch,
                 "stopped_early": epochs_ran < max_epochs,
+                "stop_reason": "patience" if epochs_ran < max_epochs else "max_epochs",
                 "parameters": best["parameters"],
                 "search_validation_spearman": best["validation_spearman"],
                 "source_validation_spearman": result.best_spearman,
@@ -156,7 +157,7 @@ def pretrain(
                 config.run_root,
                 "model_pretrain_completed",
                 "MLP HEK293T预训练完成",
-                f"train_rows={len(train)} validation_rows={len(validation)} validation_spearman={result.best_spearman:.4f} best_epoch={result.best_epoch} epochs_ran={epochs_ran}/{max_epochs} patience={patience} elapsed={manifest['elapsed_seconds'] / 3600:.2f}h checkpoint={root / 'best.pt'} sha256={manifest['checkpoint_sha256']}",
+                f"train_rows={len(train)} validation_rows={len(validation)} validation_spearman={result.best_spearman:.4f} best_epoch={result.best_epoch} epochs_ran={epochs_ran}/{max_epochs} patience={patience} stop_reason={manifest['stop_reason']} elapsed={manifest['elapsed_seconds'] / 3600:.2f}h checkpoint={root / 'best.pt'} sha256={manifest['checkpoint_sha256']}",
                 metadata=manifest,
             )
             return manifest

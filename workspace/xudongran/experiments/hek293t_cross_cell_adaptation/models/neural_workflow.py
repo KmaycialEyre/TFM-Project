@@ -290,6 +290,7 @@ def source_pretrain(
                 "epochs_ran": epochs_ran,
                 "best_epoch": result.best_epoch,
                 "stopped_early": epochs_ran < max_epochs,
+                "stop_reason": "patience" if epochs_ran < max_epochs else "max_epochs",
                 "batch_size": batch_size,
                 "elapsed_seconds": time.perf_counter() - started,
                 "peak_memory_bytes": result.peak_memory_bytes,
@@ -316,7 +317,7 @@ def source_pretrain(
                 config.run_root,
                 "model_pretrain_completed",
                 f"{name} HEK293T预训练完成",
-                f"train_rows={len(train)} validation_rows={len(validation)} validation_spearman={result.best_spearman:.4f} best_epoch={result.best_epoch} epochs_ran={epochs_ran}/{max_epochs} patience={patience} batch={batch_size} elapsed={manifest['elapsed_seconds'] / 3600:.2f}h checkpoint={root / 'best.pt'} sha256={manifest['checkpoint_sha256']}",
+                f"train_rows={len(train)} validation_rows={len(validation)} validation_spearman={result.best_spearman:.4f} best_epoch={result.best_epoch} epochs_ran={epochs_ran}/{max_epochs} patience={patience} stop_reason={manifest['stop_reason']} batch={batch_size} elapsed={manifest['elapsed_seconds'] / 3600:.2f}h checkpoint={root / 'best.pt'} sha256={manifest['checkpoint_sha256']}",
                 metadata=manifest,
             )
             return manifest

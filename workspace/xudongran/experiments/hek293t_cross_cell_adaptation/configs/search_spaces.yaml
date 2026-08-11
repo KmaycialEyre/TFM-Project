@@ -13,9 +13,9 @@ search:
       - {additional_trees: 25, learning_rate: 0.03, max_depth: 2}
       - {additional_trees: 50, learning_rate: 0.01, max_depth: 2}
   mlp:
-    search_epochs: 40
-    final_max_epochs: 40
-    patience: 6
+    search_epochs: 100
+    final_max_epochs: 100
+    patience: 10
     candidates:
       - {learning_rate: 0.001, weight_decay: 0.00001}
       - {learning_rate: 0.0003, weight_decay: 0.0001}
@@ -26,9 +26,9 @@ search:
       - {learning_rate: 0.00001, weight_decay: 0.00001, epochs: 10, train_scope: all}
   oped:
     source_subset_rows: 20000
-    search_epochs: 20
-    final_max_epochs: 20
-    patience: 4
+    search_epochs: 60
+    final_max_epochs: 60
+    patience: 8
     candidates:
       - {learning_rate: 0.0001, weight_decay: 0.00001}
       - {learning_rate: 0.00003, weight_decay: 0.0001}
@@ -38,9 +38,9 @@ search:
       - {learning_rate: 0.000003, weight_decay: 0.00001, epochs: 8, train_scope: all}
   pridict2_74bp:
     source_subset_rows: 30000
-    search_epochs: 30
-    final_max_epochs: 30
-    patience: 5
+    search_epochs: 60
+    final_max_epochs: 60
+    patience: 8
     candidates:
       - {learning_rate: 0.0003, weight_decay: 0.0001}
       - {learning_rate: 0.0001, weight_decay: 0.0001}
@@ -50,9 +50,9 @@ search:
       - {learning_rate: 0.00001, weight_decay: 0.00001, epochs: 10, train_scope: all}
   deepprime:
     source_subset_rows: 30000
-    search_epochs: 30
-    final_max_epochs: 30
-    patience: 5
+    search_epochs: 60
+    final_max_epochs: 60
+    patience: 8
     candidates:
       - {learning_rate: 0.001, weight_decay: 0.00001}
       - {learning_rate: 0.0003, weight_decay: 0.0001}
