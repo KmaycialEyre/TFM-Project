@@ -286,8 +286,8 @@ def profile_train_batches(
     results: list[dict[str, Any]] = []
     for batch_size in map(int, candidates):
         torch.cuda.empty_cache()
-        torch.cuda.reset_peak_memory_stats(selected)
         model = model_factory().to(selected).train()
+        torch.cuda.reset_peak_memory_stats(selected.index)
         optimizer = torch.optim.AdamW(model.parameters(), lr=1e-4)
         started = time.perf_counter()
         completed = 0
@@ -303,7 +303,7 @@ def profile_train_batches(
                 loss.backward()
                 optimizer.step()
                 completed += len(target)
-            torch.cuda.synchronize(selected)
+            torch.cuda.synchronize(selected.index)
         except torch.cuda.OutOfMemoryError as exc:
             error = f"OutOfMemoryError: {exc}"
         elapsed = time.perf_counter() - started
@@ -314,7 +314,7 @@ def profile_train_batches(
                 "error": error,
                 "elapsed_seconds": elapsed,
                 "rows_per_second": completed / max(elapsed, 1e-9),
-                "peak_memory_bytes": int(torch.cuda.max_memory_allocated(selected)),
+                "peak_memory_bytes": int(torch.cuda.max_memory_allocated(selected.index)),
             }
         )
         del model, optimizer
@@ -335,8 +335,8 @@ def profile_predict_batches(
     results: list[dict[str, Any]] = []
     for batch_size in map(int, candidates):
         torch.cuda.empty_cache()
-        torch.cuda.reset_peak_memory_stats(selected)
         model = model_factory().to(selected).eval()
+        torch.cuda.reset_peak_memory_stats(selected.index)
         started = time.perf_counter()
         completed = 0
         error: str | None = None
@@ -349,7 +349,7 @@ def profile_predict_batches(
                     if not torch.isfinite(prediction).all():
                         raise FloatingPointError("non-finite prediction during batch profile")
                     completed += len(prediction)
-            torch.cuda.synchronize(selected)
+            torch.cuda.synchronize(selected.index)
         except torch.cuda.OutOfMemoryError as exc:
             error = f"OutOfMemoryError: {exc}"
         elapsed = time.perf_counter() - started
@@ -360,7 +360,7 @@ def profile_predict_batches(
                 "error": error,
                 "elapsed_seconds": elapsed,
                 "rows_per_second": completed / max(elapsed, 1e-9),
-                "peak_memory_bytes": int(torch.cuda.max_memory_allocated(selected)),
+                "peak_memory_bytes": int(torch.cuda.max_memory_allocated(selected.index)),
             }
         )
         del model

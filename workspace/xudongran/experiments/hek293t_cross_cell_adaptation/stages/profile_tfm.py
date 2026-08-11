@@ -67,7 +67,7 @@ def profile(config: ExperimentConfig, *, force: bool = False) -> dict[str, Any]:
             try:
                 model.predict(transformer.transform(query.iloc[:32]))
                 for batch_size in map(int, tfm["query_batch_candidates"]):
-                    torch.cuda.reset_peak_memory_stats(device)
+                    torch.cuda.reset_peak_memory_stats(device.index)
                     started = time.perf_counter()
                     completed = 0
                     error: str | None = None
@@ -76,7 +76,7 @@ def profile(config: ExperimentConfig, *, force: bool = False) -> dict[str, Any]:
                             stop = min(start + batch_size, len(query))
                             model.predict(transformer.transform(query.iloc[start:stop]))
                             completed += stop - start
-                        torch.cuda.synchronize(device)
+                        torch.cuda.synchronize(device.index)
                     except torch.cuda.OutOfMemoryError as exc:
                         error = f"OutOfMemoryError: {exc}"
                     elapsed = time.perf_counter() - started
@@ -87,7 +87,9 @@ def profile(config: ExperimentConfig, *, force: bool = False) -> dict[str, Any]:
                             "error": error,
                             "elapsed_seconds": elapsed,
                             "rows_per_second": completed / max(elapsed, 1e-9),
-                            "peak_memory_bytes": int(torch.cuda.max_memory_allocated(device)),
+                            "peak_memory_bytes": int(
+                                torch.cuda.max_memory_allocated(device.index)
+                            ),
                         }
                     )
                     state.heartbeat(batch_size=batch_size, success=error is None)
