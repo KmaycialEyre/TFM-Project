@@ -1,0 +1,56 @@
+# HEK293T 跨细胞少样本适配实验
+
+本目录是一个自包含实验：代码只读取统一大表、特征注册表和配置指定的 TabPFN v3 权重，不导入其他人的工作区代码。所有可变路径集中在 `configs/`，运行产物写入被 Git 忽略的 `runs/`。
+
+## 固定协议
+
+- HEK293T 的 360,809 行用于传统模型预训练，也是两种 TFM 方法完全相同的候选池。
+- 每个目标细胞使用五个固定拆分。通常为 64-shot；HepG2 为 12-shot。
+- 适配集与测试集按 `target_locus_id` 严格互斥。
+- 测试集最多 3,000 行；HepG2 因数据量和位点互斥限制使用剩余全部合格样本。
+- TabPFN v3 总上下文恒为 8,023 行。shot 本身占预算，因此 HEK293T 检索量为 `8023 - shot数`。
+- TFM 只比较随机上下文和 PolicyContext。PolicyContext 的测试查询仅含特征；shot 可以使用特征和标签。
+- GPU 只允许物理编号 4、5。GPU 4 运行 MLP、检索和 TabPFN；GPU 5 依次运行 OPED、DeepPrime-F1、PRIDICT2-74bp-F1。
+
+DeepPrime-F1 与 PRIDICT2-74bp-F1 是统一输入适配版。F1 注册表含 73 个原始字段，其中 PAM 和相邻碱基等 6 个字段是 DNA 字符串；它们按固定位置与 A/C/G/T 编成 40 个二值通道，替换原来的 6 列后总输入为 107 个数值通道。该编码规则固定，缩放和缺失值参数只在 HEK293T 上拟合。前者保留卷积、双向 GRU 和序列/数值融合骨架；后者保留双序列编码、注意力和融合骨架，并输出单个效率值。OPED 保留公开的三阶序列编码结构。模型名和 checkpoint 元数据会明确记录这些改造。
+
+## 运行
+
+在仓库根目录执行：
+
+```bash
+PYTHONPATH=workspace/xudongran/experiments/hek293t_cross_cell_adaptation \
+  .venv/bin/pytest -q workspace/xudongran/experiments/hek293t_cross_cell_adaptation/tests
+
+PYTHONPATH=workspace/xudongran/experiments/hek293t_cross_cell_adaptation \
+  .venv/bin/python workspace/xudongran/experiments/hek293t_cross_cell_adaptation/run.py smoke
+
+PYTHONPATH=workspace/xudongran/experiments/hek293t_cross_cell_adaptation \
+  .venv/bin/python workspace/xudongran/experiments/hek293t_cross_cell_adaptation/run.py full
+```
+
+正式后台启动时，先在环境变量中设置 `BARK_URL`，再用 `pipeline.retry` 包住 `run.py full`。地址不会写入代码、日志或 Git。重跑同一命令会依据状态文件、输入签名和产物校验值跳过已完成工作。
+
+也可以单独执行 `prepare`、`audit`、`smoke`、`profile`、`search_policy`、`contexts`、`tfm` 和 `summarize`。每个传统模型还提供自己的 `profile/search/pretrain/targets/full` 入口。
+
+## 恢复与检查
+
+- 神经网络每轮原子保存 `last.pt` 和 `best.pt`，其中 `last.pt` 包含优化器、当前轮数、随机数和数据加载顺序状态。
+- 参数搜索逐候选保存状态、预测和 checkpoint；PolicyContext 分别缓存查询邻居、shot 的联合特征/标签邻居以及最终选择。
+- TabPFN 逐查询块保存预测，每块带输入签名和行 ID；中断后只补缺失或失效的块。
+- 每个状态文件记录代码提交、尝试次数、心跳、输出路径和 SHA-256 校验值。失效输入不会被当作完成结果复用。
+- `smoke` 在真实数据和真实设备上逐个检查训练、保存、重载、从 `last` 恢复、shot 微调和无标签测试推理，并实际加载 TabPFN v3 权重。
+- `profile` 分别测预训练、64-shot、12-shot 和推理批量；仅选择峰值显存低于显卡容量 85%、且吞吐量接近最佳值的配置。
+- 失败任务会 Bark 并自动重试两次；恢复成功、预训练完成、模型测试完成和最终排名也会 Bark。
+
+主要输出位于 `runs/formal_v1/`：
+
+- `splits/`：冻结的数据拆分和校验值；
+- `profiles/`：批量、速度和峰值显存；
+- `models/`：搜索结果、预训练 checkpoint 和各目标微调结果；
+- `contexts/`、`retrieval_cache/`：上下文行 ID 和检索缓存；
+- `predictions/`：逐行预测；
+- `states/`、`logs/`：恢复状态、心跳和日志；
+- `results/`：逐任务指标、每细胞五种子均值/区间、主要宏平均和最终排名。
+
+完整实验设计和验收条件见 [goal.md](goal.md)。

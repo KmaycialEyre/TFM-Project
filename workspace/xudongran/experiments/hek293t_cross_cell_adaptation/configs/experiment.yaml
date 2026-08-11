@@ -1,0 +1,67 @@
+version: 1
+experiment_id: formal_v1
+repo_root: ../../../../..
+data:
+  wide_table: workspace/xudongran/data/prime_editing_training_wide_v1.1.parquet
+  feature_registry: workspace/xudongran/data/prime_editing_unified/v1.1/feature_registry_v1.yaml
+  label: editing_efficiency_fraction
+  row_id: observation_id
+  group_id: target_locus_id
+  source_cell: HEK293T
+  sealed_cells: [DLD1]
+  target_cells:
+    - A549
+    - HCT116
+    - HeLa
+    - HepG2
+    - K562
+    - K562-MLH1dn
+    - MDA-MB-231
+    - NIH3T3
+    - mouse_hepatocyte_in_vivo
+  default_shots: 64
+  shots_by_cell:
+    HepG2: 12
+  max_test_rows: 3000
+  split_seeds: [42, 43, 44, 45, 46]
+  source_validation_fraction: 0.10
+  source_split_seed: 42
+features:
+  set: F1_sequence_v1
+  imputation: source_median
+  scaling: source_standard
+tfm:
+  backend: tabpfn3
+  model_path: ${TABPFN3_REGRESSOR_WEIGHT:-/home/z/Projects/TabPFN/weights/tabpfn-v3-regressor-v3_default.ckpt}
+  device: cuda:4
+  context_budget: 8023
+  n_estimators_search: 1
+  n_estimators_final: 1
+  auto_scale_n_estimators: false
+  fit_mode: fit_with_cache
+  memory_saving_mode: auto
+  inference_precision: auto
+  query_batch_size: 256
+  query_batch_candidates: [128, 256, 512]
+  random_context_seeds: [1701]
+  policy:
+    device: cuda:4
+    query_representatives: 256
+    query_fraction: 0.70
+    shot_fraction: 0.30
+    label_weight: 1.0
+    neighbor_oversample: 3.0
+    source_label_bins: 8
+    floor_fraction: 0.25
+    development_cells: [A549, HeLa, K562]
+    development_seed: 42
+runtime:
+  run_root: workspace/xudongran/experiments/hek293t_cross_cell_adaptation/runs/formal_v1
+  allowed_gpus: [4, 5]
+  cpu_threads_per_process: 20
+  prediction_chunk_rows: 256
+  heartbeat_seconds: 60
+  stale_running_seconds: 1800
+  max_retries: 2
+  bark_enabled: true
+  notify_recovery: true
