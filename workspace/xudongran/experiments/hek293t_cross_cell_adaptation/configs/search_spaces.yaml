@@ -21,45 +21,45 @@ search:
       - {learning_rate: 0.0003, weight_decay: 0.0001}
       - {learning_rate: 0.0001, weight_decay: 0.0001}
     adaptation_candidates:
-      - {learning_rate: 0.00001, weight_decay: 0.0, epochs: 10, train_scope: head}
-      - {learning_rate: 0.00003, weight_decay: 0.00001, epochs: 20, train_scope: head}
-      - {learning_rate: 0.00001, weight_decay: 0.00001, epochs: 10, train_scope: all}
+      - {learning_rate: 0.00001, weight_decay: 0.0, max_epochs: 200, patience: 25, train_scope: head}
+      - {learning_rate: 0.00003, weight_decay: 0.00001, max_epochs: 200, patience: 25, train_scope: head}
+      - {learning_rate: 0.00001, weight_decay: 0.00001, max_epochs: 200, patience: 25, train_scope: all}
   oped:
     source_subset_rows: 20000
-    search_epochs: 60
-    final_max_epochs: 60
-    patience: 8
+    search_epochs: 100
+    final_max_epochs: 100
+    patience: 12
     candidates:
       - {learning_rate: 0.0001, weight_decay: 0.00001}
       - {learning_rate: 0.00003, weight_decay: 0.0001}
     adaptation_candidates:
-      - {learning_rate: 0.000003, weight_decay: 0.0, epochs: 8, train_scope: head}
-      - {learning_rate: 0.00001, weight_decay: 0.00001, epochs: 12, train_scope: head}
-      - {learning_rate: 0.000003, weight_decay: 0.00001, epochs: 8, train_scope: all}
+      - {learning_rate: 0.000003, weight_decay: 0.0, max_epochs: 200, patience: 25, train_scope: head}
+      - {learning_rate: 0.00001, weight_decay: 0.00001, max_epochs: 200, patience: 25, train_scope: head}
+      - {learning_rate: 0.000003, weight_decay: 0.00001, max_epochs: 200, patience: 25, train_scope: all}
   pridict2_74bp:
     source_subset_rows: 30000
-    search_epochs: 60
-    final_max_epochs: 60
-    patience: 8
+    search_epochs: 100
+    final_max_epochs: 100
+    patience: 12
     candidates:
       - {learning_rate: 0.0003, weight_decay: 0.0001}
       - {learning_rate: 0.0001, weight_decay: 0.0001}
     adaptation_candidates:
-      - {learning_rate: 0.00001, weight_decay: 0.0, epochs: 10, train_scope: head}
-      - {learning_rate: 0.00003, weight_decay: 0.00001, epochs: 20, train_scope: head}
-      - {learning_rate: 0.00001, weight_decay: 0.00001, epochs: 10, train_scope: all}
+      - {learning_rate: 0.00001, weight_decay: 0.0, max_epochs: 200, patience: 25, train_scope: head}
+      - {learning_rate: 0.00003, weight_decay: 0.00001, max_epochs: 200, patience: 25, train_scope: head}
+      - {learning_rate: 0.00001, weight_decay: 0.00001, max_epochs: 200, patience: 25, train_scope: all}
   deepprime:
     source_subset_rows: 30000
-    search_epochs: 60
-    final_max_epochs: 60
-    patience: 8
+    search_epochs: 100
+    final_max_epochs: 100
+    patience: 12
     candidates:
       - {learning_rate: 0.001, weight_decay: 0.00001}
       - {learning_rate: 0.0003, weight_decay: 0.0001}
     adaptation_candidates:
-      - {learning_rate: 0.00001, weight_decay: 0.0, epochs: 10, train_scope: head}
-      - {learning_rate: 0.00003, weight_decay: 0.00001, epochs: 20, train_scope: head}
-      - {learning_rate: 0.00001, weight_decay: 0.00001, epochs: 10, train_scope: all}
+      - {learning_rate: 0.00001, weight_decay: 0.0, max_epochs: 200, patience: 25, train_scope: head}
+      - {learning_rate: 0.00003, weight_decay: 0.00001, max_epochs: 200, patience: 25, train_scope: head}
+      - {learning_rate: 0.00001, weight_decay: 0.00001, max_epochs: 200, patience: 25, train_scope: all}
   policy_context:
     candidates:
       - {floor_fraction: 0.25, query_fraction: 0.75, label_weight: 0.5, query_representatives: 192}

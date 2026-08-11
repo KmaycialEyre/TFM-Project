@@ -14,6 +14,7 @@ import torch
 from models.base import (
     TorchFitConfig,
     fit_torch_regressor,
+    median_best_epoch,
     predict_torch_regressor,
     profile_predict_batches,
     profile_train_batches,
@@ -405,11 +406,12 @@ def adaptation_search(
                     candidate_state.start(candidate_signature)
                     try:
                         prediction = np.full(len(adaptation), np.nan, dtype=np.float32)
+                        fold_records: list[dict[str, Any]] = []
                         for fold, (train_index, valid_index) in enumerate(folds):
                             model = adapter.build_model(config, data.contract.encoded_width)
                             model.load_state_dict(source_state["model_state"])
                             model.set_train_scope(str(parameters["train_scope"]))
-                            fit_torch_regressor(
+                            result = fit_torch_regressor(
                                 model,
                                 adapter.tensors(adaptation.iloc[train_index], transformer),
                                 data.labels(adaptation.iloc[train_index]),
@@ -418,11 +420,11 @@ def adaptation_search(
                                 ),
                                 validation_y=data.labels(adaptation.iloc[valid_index]),
                                 fit=TorchFitConfig(
-                                    epochs=int(parameters["epochs"]),
+                                    epochs=int(parameters["max_epochs"]),
                                     batch_size=fine_tune_batch_size,
                                     learning_rate=float(parameters["learning_rate"]),
                                     weight_decay=float(parameters["weight_decay"]),
-                                    patience=int(parameters["epochs"]),
+                                    patience=int(parameters["patience"]),
                                     seed=seed * 1000 + candidate_index * 10 + fold,
                                     device=str(model_spec["device"]),
                                 ),
@@ -442,6 +444,20 @@ def adaptation_search(
                                     candidate_state.heartbeat(fold=fold, **progress)
                                 ),
                             )
+                            fold_records.append(
+                                {
+                                    "fold": fold,
+                                    "best_epoch": result.best_epoch,
+                                    "epochs_ran": len(result.history),
+                                    "validation_spearman": result.best_spearman,
+                                    "history": result.history,
+                                    "stop_reason": (
+                                        "patience"
+                                        if len(result.history) < int(parameters["max_epochs"])
+                                        else "max_epochs"
+                                    ),
+                                }
+                            )
                             prediction[valid_index] = predict_torch_regressor(
                                 model,
                                 adapter.tensors(adaptation.iloc[valid_index], transformer),
@@ -452,6 +468,11 @@ def adaptation_search(
                         record = {
                             "candidate": candidate_index,
                             "parameters": parameters,
+                            "selected_epochs": median_best_epoch(
+                                [int(value["best_epoch"]) for value in fold_records],
+                                max_epochs=int(parameters["max_epochs"]),
+                            ),
+                            "folds": fold_records,
                             "metrics": metrics,
                         }
                         atomic_parquet(
@@ -514,13 +535,22 @@ def target_fine_tune(
         force=force,
     )
     parameters = search["best"]["parameters"]
+    selected_epochs = int(search["best"]["selected_epochs"])
     root = config.run_root / "models" / name / "targets" / cell / f"seed_{seed}" / "fine_tune"
     manifest_path = root / "manifest.json"
+    history_path = root / "history.json"
     signature = stable_hash(
-        {"source": source_state["metadata"], "cell": cell, "seed": seed, "parameters": parameters}
+        {
+            "source": source_state["metadata"],
+            "cell": cell,
+            "seed": seed,
+            "candidate": search["best"]["candidate"],
+            "parameters": parameters,
+            "selected_epochs": selected_epochs,
+        }
     )
     state = UnitState(config.run_root, f"{name}/fine_tune/{cell}/{seed}")
-    if not force and state.is_complete(signature, [manifest_path, root / "best.pt"]):
+    if not force and state.is_complete(signature, [manifest_path, history_path, root / "best.pt"]):
         return read_json(manifest_path)
     with UnitLock(state.lock_path):
         state.start(signature)
@@ -547,11 +577,11 @@ def target_fine_tune(
                 validation_tensors=None,
                 validation_y=None,
                 fit=TorchFitConfig(
-                    epochs=int(parameters["epochs"]),
+                    epochs=selected_epochs,
                     batch_size=batch_size,
                     learning_rate=float(parameters["learning_rate"]),
                     weight_decay=float(parameters["weight_decay"]),
-                    patience=int(parameters["epochs"]),
+                    patience=selected_epochs,
                     seed=seed,
                     device=str(model_spec["device"]),
                 ),
@@ -562,11 +592,16 @@ def target_fine_tune(
                     "cell": cell,
                     "seed": seed,
                     "parameters": parameters,
+                    "selected_epochs": selected_epochs,
                     "source_checkpoint_metadata": source_state["metadata"],
                     "signature": signature,
                 },
                 resume=not force,
                 heartbeat=state.heartbeat,
+            )
+            atomic_json(
+                history_path,
+                {"selected_epochs": selected_epochs, "history": result.history},
             )
             manifest = {
                 "model": name,
@@ -574,7 +609,10 @@ def target_fine_tune(
                 "seed": seed,
                 "shots": len(adaptation),
                 "parameters": parameters,
+                "selected_epochs": selected_epochs,
+                "epochs_ran": len(result.history),
                 "batch_size": batch_size,
+                "history": str(history_path),
                 "source_checkpoint": str(source_root / "best.pt"),
                 "adapted_checkpoint": str(root / "best.pt"),
                 "resumed_from_epoch": result.resumed_from_epoch,
@@ -584,6 +622,7 @@ def target_fine_tune(
                 outputs={
                     "manifest": str(manifest_path),
                     "checkpoint": manifest["adapted_checkpoint"],
+                    "history": str(history_path),
                 }
             )
             prune_training_checkpoints(root, keep_best=True)
@@ -782,6 +821,7 @@ def global_adaptation_candidate(
     candidates: list[dict[str, Any]],
 ) -> dict[str, Any]:
     scores: dict[int, list[float]] = {index: [] for index in range(len(candidates))}
+    best_epochs: dict[int, list[int]] = {index: [] for index in range(len(candidates))}
     root = config.run_root / "models" / model_name / "targets"
     if root.exists():
         for path in root.glob("*/seed_*/search/best.json"):
@@ -791,10 +831,20 @@ def global_adaptation_candidate(
                 score = float(record.get("metrics", {}).get("spearman", float("nan")))
                 if np.isfinite(score):
                     scores[int(record["candidate"])].append(score)
+                if "selected_epochs" in record:
+                    best_epochs[int(record["candidate"])].append(int(record["selected_epochs"]))
     eligible = [(float(np.mean(values)), index) for index, values in scores.items() if values]
     index = max(eligible)[1] if eligible else 0
+    if not best_epochs[index]:
+        raise RuntimeError(
+            f"no development-cell best epochs are available for {model_name} candidate {index}"
+        )
     return {
         "candidate": index,
         "parameters": copy.deepcopy(candidates[index]),
+        "selected_epochs": median_best_epoch(
+            best_epochs[index], max_epochs=int(candidates[index]["max_epochs"])
+        ),
         "development_scores": scores[index],
+        "development_best_epochs": best_epochs[index],
     }

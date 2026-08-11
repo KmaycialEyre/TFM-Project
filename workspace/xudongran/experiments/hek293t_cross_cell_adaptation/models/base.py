@@ -393,6 +393,20 @@ def selected_batch_size(run_root: str | Path, model_name: str, phase: str, fallb
     return int(fallback if selected is None else selected)
 
 
+def median_best_epoch(best_epochs: Sequence[int], *, max_epochs: int) -> int:
+    """Choose a robust full-data epoch count from validation-fold optima."""
+
+    values = np.asarray(list(best_epochs), dtype=np.int64)
+    if values.size == 0:
+        raise ValueError("at least one validation-fold best epoch is required")
+    if np.any(values < 1):
+        raise ValueError(f"best epochs must be positive, found {values.tolist()}")
+    if int(max_epochs) < 1:
+        raise ValueError(f"max_epochs must be positive, found {max_epochs}")
+    rounded_median = int(np.floor(float(np.median(values)) + 0.5))
+    return min(rounded_median, int(max_epochs))
+
+
 def prune_training_checkpoints(
     checkpoint_dir: str | Path,
     *,

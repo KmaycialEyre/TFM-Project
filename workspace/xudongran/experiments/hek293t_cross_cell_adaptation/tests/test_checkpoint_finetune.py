@@ -1,15 +1,21 @@
 from __future__ import annotations
 
+from pathlib import Path
+
 import numpy as np
 import torch
+import yaml
 from models.base import (
     TorchFitConfig,
     fit_torch_regressor,
+    median_best_epoch,
     predict_torch_regressor,
     prune_training_checkpoints,
 )
 from models.mlp.model import UnifiedMLP
 from pipeline.checkpoints import load_torch_checkpoint
+
+EXPERIMENT_ROOT = Path(__file__).resolve().parents[1]
 
 
 def test_torch_checkpoint_resumes_optimizer_and_epoch(tmp_path) -> None:
@@ -156,3 +162,18 @@ def test_incompatible_resume_is_quarantined_and_restarted(tmp_path) -> None:
     assert len(list(quarantine.glob("last.*.pt"))) == 1
     assert len(list(quarantine.glob("best.*.pt"))) == 1
     assert load_torch_checkpoint(checkpoint_dir / "last.pt")["metadata"] == {"protocol": "new"}
+
+
+def test_validation_fold_epochs_use_rounded_median() -> None:
+    assert median_best_epoch([7, 11, 13, 40], max_epochs=200) == 12
+    assert median_best_epoch([250, 250, 250], max_epochs=200) == 200
+
+
+def test_neural_adaptation_search_has_high_cap_and_early_stopping() -> None:
+    config = yaml.safe_load((EXPERIMENT_ROOT / "configs" / "search_spaces.yaml").read_text())
+    for model_name in ("mlp", "oped", "deepprime", "pridict2_74bp"):
+        assert int(config["search"][model_name]["final_max_epochs"]) >= 100
+        for candidate in config["search"][model_name]["adaptation_candidates"]:
+            assert int(candidate["max_epochs"]) >= 100
+            assert 1 < int(candidate["patience"]) < int(candidate["max_epochs"])
+            assert "epochs" not in candidate
