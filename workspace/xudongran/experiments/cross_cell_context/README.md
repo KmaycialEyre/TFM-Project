@@ -34,9 +34,12 @@ so that all source-using methods have the same larger search range without
 letting one sheet dominate.
 
 The calibration partition is split 50:50 again by `target_locus_id` for
-parameter selection. TL-ANDI uses the paper's MSE selection rule and always builds anchors
-for the actual held-out query features. Held-out query outcomes are read only
-to report final metrics. A separate experiment-level guard also considers the
+parameter selection. The main configuration uses the paper's MSE selection
+rule. `config_spearman.json` keeps the model as a regression model but ranks
+hyperparameters by validation Spearman, using MSE only to break ties. TL-ANDI
+always builds anchors for the actual held-out query features. Held-out query
+outcomes are read only to report final metrics. A separate experiment-level
+guard also considers the
 unified-pool stratified baseline; it is stored distinctly and cannot replace
 the reported TL-ANDI result. DLD1 is never read. Generated tables, predictions,
 and search details are written under `workspace/xudongran/logs/` and remain
@@ -51,6 +54,10 @@ python -m experiments.cross_cell_context.run direct
 python -m experiments.cross_cell_context.run policy
 python -m experiments.cross_cell_context.run tl-andi
 python -m experiments.cross_cell_context.run summarize
+
+# Spearman-tuned variant (prepare once in its isolated artifact directory)
+python -m experiments.cross_cell_context.run prepare --config experiments/cross_cell_context/config_spearman.json
+python -m experiments.cross_cell_context.run tl-andi --config experiments/cross_cell_context/config_spearman.json
 ```
 
 The committed configuration restricts computation to `cuda:4` and `cuda:5`.

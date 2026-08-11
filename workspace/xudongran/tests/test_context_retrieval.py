@@ -5,6 +5,7 @@ from pathlib import Path
 
 import numpy as np
 from experiments.cross_cell_context.data import BASE_SHEETS, CANDIDATE_SOURCE_SHEETS
+from experiments.cross_cell_context.run import _validation_selection_key
 from modules.context_retrieval import (
     BalancedFloorQueryCoverConfig,
     farthest_first_indices,
@@ -66,7 +67,37 @@ def test_cross_cell_experiment_freezes_budget_pool_and_allowed_gpus():
     assert 0.0 < config["hela_calibration_fraction"] < 1.0
     assert config["calibration_validation_fraction"] == 0.5
     assert config["tl_andi"]["query_representatives"] is None
+    assert config["tl_andi"]["selection_metric"] == "mse"
     assert set(config["devices"].values()) == {"cuda:4", "cuda:5"}
+
+
+def test_spearman_variant_changes_only_the_tuning_objective():
+    experiment_dir = Path(__file__).resolve().parents[1] / "experiments" / "cross_cell_context"
+    mse_config = json.loads((experiment_dir / "config.json").read_text(encoding="utf-8"))
+    spearman_config = json.loads(
+        (experiment_dir / "config_spearman.json").read_text(encoding="utf-8")
+    )
+    assert spearman_config["tl_andi"]["selection_metric"] == "spearman"
+    ignored = {"artifact_dir", "report_dir", "tl_andi"}
+    assert {key: value for key, value in mse_config.items() if key not in ignored} == {
+        key: value for key, value in spearman_config.items() if key not in ignored
+    }
+    mse_tl = {**mse_config["tl_andi"]}
+    spearman_tl = {**spearman_config["tl_andi"]}
+    mse_tl.pop("selection_metric")
+    spearman_tl.pop("selection_metric")
+    assert mse_tl == spearman_tl
+
+
+def test_validation_selection_key_uses_requested_primary_metric():
+    lower_mse = {"method": "a", "mse": 1.0, "spearman": 0.2}
+    higher_spearman = {"method": "b", "mse": 2.0, "spearman": 0.8}
+    rows = [lower_mse, higher_spearman]
+    assert min(rows, key=lambda row: _validation_selection_key(row, "mse")) is lower_mse
+    assert (
+        min(rows, key=lambda row: _validation_selection_key(row, "spearman"))
+        is higher_spearman
+    )
 
 
 def test_unified_candidate_pool_contains_original_source_sheets():

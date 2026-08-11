@@ -419,12 +419,10 @@ def _tl_andi(config: dict[str, Any]) -> None:
             retrievals[(retrieval.bandwidth, penalty)] = retrieval
             print(candidates[-1], flush=True)
 
+    selection_metric = str(tl_config.get("selection_metric", "mse"))
+
     def selection_key(row: dict[str, Any]) -> tuple[float, float, str]:
-        return (
-            float(row["mse"]),
-            -_finite_or_negative_infinity(row["spearman"]),
-            str(row["method"]),
-        )
+        return _validation_selection_key(row, selection_metric)
 
     # The paper registers target-only fitting as its safe candidate. The
     # unified-pool baseline is useful for this experiment, but it is not part of the
@@ -520,8 +518,16 @@ def _tl_andi(config: dict[str, Any]) -> None:
     safe_output = (
         paper_output if experiment_safe_best is paper_best else run_final(experiment_safe_best)
     )
+    best_transfer_output = (
+        paper_output
+        if best_transfer is paper_best
+        else safe_output
+        if best_transfer is experiment_safe_best
+        else run_final(best_transfer)
+    )
     paper_prediction, paper_indices, paper_labels, _, _, _ = paper_output
     safe_prediction, safe_indices, safe_labels, _, _, _ = safe_output
+    transfer_prediction, transfer_indices, transfer_labels, _, _, _ = best_transfer_output
     np.savez_compressed(
         Path(config["artifact_dir"]) / "tl_andi_predictions.npz",
         paper_prediction=paper_prediction,
@@ -530,6 +536,9 @@ def _tl_andi(config: dict[str, Any]) -> None:
         experiment_safe_prediction=safe_prediction,
         experiment_safe_selected_indices=safe_indices,
         experiment_safe_distilled_labels=safe_labels,
+        best_transfer_prediction=transfer_prediction,
+        best_transfer_selected_indices=transfer_indices,
+        best_transfer_distilled_labels=transfer_labels,
     )
     _write_json(
         Path(config["artifact_dir"]) / "tl_andi.json",
@@ -549,7 +558,7 @@ def _tl_andi(config: dict[str, Any]) -> None:
                 "calibration_train_rows": len(calibration_train),
                 "calibration_validation_rows": len(calibration_validation),
                 "source_preparation_seconds": preparation_seconds,
-                "selection_metric": "mse",
+                "selection_metric": selection_metric,
                 "anchors_selected_for": "final held-out HeLa query features",
                 "candidates": candidates,
                 "paper_selected": paper_best,
@@ -560,6 +569,10 @@ def _tl_andi(config: dict[str, Any]) -> None:
             "experiment_safe_final": final_record(
                 experiment_safe_best,
                 safe_output,
+            ),
+            "best_transfer_final": final_record(
+                best_transfer,
+                best_transfer_output,
             ),
             "query_representatives_for_selection": tl_config["query_representatives"],
             "zero_gain_anchor_filling": False,
@@ -828,11 +841,35 @@ def _load_config(path: Path) -> dict[str, Any]:
     allowed = {"cuda:4", "cuda:5"}
     if set(config["devices"].values()) - allowed:
         raise RuntimeError("experiment config may use only cuda:4 and cuda:5")
+    selection_metric = str(config["tl_andi"].get("selection_metric", "mse"))
+    if selection_metric not in {"mse", "spearman"}:
+        raise ValueError("TL-ANDI selection_metric must be 'mse' or 'spearman'")
+    config["tl_andi"]["selection_metric"] = selection_metric
     return config
 
 
 def _finite_or_negative_infinity(value: float) -> float:
     return float(value) if math.isfinite(float(value)) else -math.inf
+
+
+def _validation_selection_key(
+    row: dict[str, Any],
+    primary_metric: str,
+) -> tuple[float, float, str]:
+    """Return an ascending key while keeping the task a regression problem."""
+    if primary_metric == "mse":
+        return (
+            float(row["mse"]),
+            -_finite_or_negative_infinity(row["spearman"]),
+            str(row["method"]),
+        )
+    if primary_metric == "spearman":
+        return (
+            -_finite_or_negative_infinity(row["spearman"]),
+            float(row["mse"]),
+            str(row["method"]),
+        )
+    raise ValueError(f"unsupported validation metric: {primary_metric}")
 
 
 def _write_json(path: Path, payload: dict[str, Any]) -> None:

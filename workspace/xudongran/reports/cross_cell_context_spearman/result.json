@@ -1,0 +1,56 @@
+{
+  "status": "PASS",
+  "task": "regression",
+  "primary_validation_metric": "spearman",
+  "tie_break_metric": "mse",
+  "context_budget": 8023,
+  "candidate_source_rows": 20000,
+  "mse_tuned_reference": {
+    "bandwidth": 4.508855672504428,
+    "penalty": 0.5,
+    "validation_spearman": 0.5003629006070117,
+    "source_anchor_rows": 1651,
+    "context_rows": 2463,
+    "spearman": 0.48528943168343613,
+    "mse": 12.012224954530604,
+    "mae": 2.0259442251041233
+  },
+  "spearman_tuned_tl_andi": {
+    "bandwidth": 2.980538535252373,
+    "penalty": 2.0,
+    "validation_spearman": 0.5175905495650718,
+    "validation_mse": 20.5695236973363,
+    "source_anchor_rows": 1200,
+    "context_rows": 2012,
+    "spearman": 0.5236900287238818,
+    "mse": 11.853746858156017,
+    "mae": 1.9635769739766935
+  },
+  "delta_vs_mse_tuning": {
+    "spearman": 0.03840059704044568,
+    "mse": -0.15847809637458687,
+    "mae": -0.0623672511274298,
+    "source_anchor_rows": -451
+  },
+  "paper_safety_selection": {
+    "selected_method": "target_only_hela",
+    "validation_spearman": 0.5435665649530843,
+    "spearman": 0.520600183846594,
+    "mse": 11.55284844718189,
+    "mae": 1.8929333623803613
+  },
+  "experiment_safe_selection": {
+    "selected_method": "unified_pool_stratified_context",
+    "validation_spearman": 0.6978420432976736,
+    "spearman": 0.7112605166442507,
+    "mse": 31.023070601655554,
+    "mae": 2.726427880046053
+  },
+  "comparison_references": {
+    "policy_context_spearman": 0.7264946834800732,
+    "unified_pool_tabpfn3_spearman": 0.7112605166442507
+  },
+  "prepared_table_checksums_match_mse_run": true,
+  "query_labels_used_for_selection": false,
+  "sealed_test_opened": false
+}
