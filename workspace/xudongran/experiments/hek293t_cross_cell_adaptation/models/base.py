@@ -258,6 +258,8 @@ def predict_torch_regressor(
     count = len(tensors[0])
     if any(len(value) != count for value in tensors):
         raise ValueError("prediction tensors are misaligned")
+    original_device = next(model.parameters()).device
+    was_training = model.training
     model.to(selected).eval()
     outputs: list[np.ndarray] = []
     with torch.inference_mode():
@@ -266,7 +268,8 @@ def predict_torch_regressor(
             inputs = tuple(value[start:stop].to(selected, non_blocking=True) for value in tensors)
             output = model(*inputs).reshape(-1)
             outputs.append(output.float().cpu().numpy())
-    model.to("cpu")
+    model.to(original_device)
+    model.train(was_training)
     prediction = np.concatenate(outputs) if outputs else np.empty(0, dtype=np.float32)
     if not np.isfinite(prediction).all():
         raise FloatingPointError("model produced non-finite predictions")
