@@ -1,10 +1,13 @@
 # xudongran 工作区
 
-这里是徐东冉负责的数据准备、模型接口与实验工作区。代码和运行记录放在本目录；共享数据只写入项目根目录的 `data/`。
+这里是徐东冉负责的数据准备、模型接口、可复用流水线与实验工作区。代码和运行记录放在本目录；共享数据只写入项目根目录的 `data/`。
 
 ## 当前入口
 
 - `tfm_interfaces/`：TabPFN3、TabFM、LimiX-16M 的统一分类/回归接口。
+- `modules/`：模型工厂、迁移学习计算等跨流水线共享模块。
+- `pipelines/`：可被多个实验调用的完整流水线；当前包含 TL-ANDI。
+- `experiments/`：按研究问题拆分的数据生成、运行配置和评估入口。
 - `configs/tfm_backends.json`：三种模型的源码、权重、设备和镜像索引。
 - `scripts/download_datasets.py`：关闭代理后下载项目数据；GitHub 文件通过镜像获取。
 - `dataset_manifest.json`：下载地址、目标路径、已知文件大小和校验值。
@@ -56,3 +59,7 @@ export TFM_BACKENDS_CONFIG=/path/to/tfm_backends.json
 PYTHONPATH=workspace/xudongran \
     .venv/bin/python -m pytest -q workspace/xudongran/tests
 ```
+
+## TL-ANDI 流水线
+
+`pipelines/tl_andi/` 根据论文算法实现上下文受限的迁移学习，但不包含论文的数据生成或结果复现实验。具体实验只需准备源域、目标域和查询特征，再调用同一条流水线。服务器路径只存在于模型后端配置中，流水线代码没有写死权重位置。
