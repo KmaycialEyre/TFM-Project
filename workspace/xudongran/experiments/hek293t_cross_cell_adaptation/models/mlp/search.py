@@ -31,7 +31,9 @@ def build_model(config: ExperimentConfig, input_dim: int) -> UnifiedMLP:
     return UnifiedMLP(input_dim, hidden_dims=spec["hidden_dims"], dropout=spec["dropout"])
 
 
-def search_source(config: ExperimentConfig, data: ExperimentData, *, force: bool = False) -> dict[str, Any]:
+def search_source(
+    config: ExperimentConfig, data: ExperimentData, *, force: bool = False
+) -> dict[str, Any]:
     output = config.run_root / "models" / "mlp" / "source_search"
     best_path = output / "best.json"
     signature = stable_hash({"model": config.model("mlp"), "search": config.search["mlp"]})
@@ -110,8 +112,8 @@ def search_source(config: ExperimentConfig, data: ExperimentData, *, force: bool
                             checkpoint_dir=candidate_dir,
                             checkpoint_metadata=metadata,
                             resume=not force,
-                            heartbeat=lambda candidate_state=candidate_state, **progress: candidate_state.heartbeat(
-                                **progress
+                            heartbeat=lambda candidate_state=candidate_state, **progress: (
+                                candidate_state.heartbeat(**progress)
                             ),
                         )
                         prediction = predict_torch_regressor(
@@ -124,6 +126,8 @@ def search_source(config: ExperimentConfig, data: ExperimentData, *, force: bool
                             "candidate": index,
                             "parameters": parameters,
                             "best_epoch": result.best_epoch,
+                            "epochs_ran": len(result.history),
+                            "history": result.history,
                             "validation_spearman": result.best_spearman,
                             "elapsed_seconds": result.elapsed_seconds,
                             "peak_memory_bytes": result.peak_memory_bytes,
@@ -177,7 +181,12 @@ def search_adaptation(
     best_path = output / "best.json"
     candidates_spec = config.search["mlp"]["adaptation_candidates"]
     signature = stable_hash(
-        {"cell": cell, "seed": seed, "source": source_state["metadata"], "candidates": candidates_spec}
+        {
+            "cell": cell,
+            "seed": seed,
+            "source": source_state["metadata"],
+            "candidates": candidates_spec,
+        }
     )
     state = UnitState(config.run_root, f"mlp/adaptation_search/{cell}/{seed}")
     if not force and state.is_complete(signature, [best_path]):
@@ -248,9 +257,7 @@ def search_adaptation(
                                 validation_y=data.labels(adaptation.iloc[valid_index]),
                                 fit=TorchFitConfig(
                                     epochs=int(parameters["epochs"]),
-                                    batch_size=int(
-                                        fine_tune_batch_size
-                                    ),
+                                    batch_size=int(fine_tune_batch_size),
                                     learning_rate=float(parameters["learning_rate"]),
                                     weight_decay=float(parameters["weight_decay"]),
                                     patience=int(parameters["epochs"]),
@@ -269,8 +276,8 @@ def search_adaptation(
                                     "signature": candidate_signature,
                                 },
                                 resume=not force,
-                                heartbeat=lambda fold=fold, candidate_state=candidate_state, **progress: candidate_state.heartbeat(
-                                    fold=fold, **progress
+                                heartbeat=lambda fold=fold, candidate_state=candidate_state, **progress: (
+                                    candidate_state.heartbeat(fold=fold, **progress)
                                 ),
                             )
                             prediction[valid_index] = predict_torch_regressor(

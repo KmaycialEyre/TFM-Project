@@ -121,20 +121,26 @@ def fit_torch_regressor(
     if resume and last_path.is_file():
         payload = load_torch_checkpoint(last_path)
         if payload.get("metadata") != checkpoint_metadata:
-            raise RuntimeError(f"checkpoint metadata mismatch; refusing unsafe resume: {last_path}")
-        model.load_state_dict(payload["model_state"])
-        optimizer.load_state_dict(payload["optimizer_state"])
-        history = list(payload.get("history", []))
-        best_epoch = int(payload.get("best_epoch", 0))
-        best_score = float(payload.get("best_spearman", float("-inf")))
-        best_state = payload.get("best_state")
-        stale_epochs = int(payload.get("stale_epochs", 0))
-        resumed_from = int(payload["epoch"])
-        start_epoch = resumed_from + 1
-        if "random_state" in payload:
-            restore_random_state(payload["random_state"])
-        if "loader_generator_state" in payload:
-            generator.set_state(payload["loader_generator_state"])
+            quarantine = output / "incompatible_checkpoints"
+            quarantine.mkdir(parents=True, exist_ok=True)
+            token = str(time.time_ns())
+            last_path.replace(quarantine / f"last.{token}.pt")
+            if best_path.is_file():
+                best_path.replace(quarantine / f"best.{token}.pt")
+        else:
+            model.load_state_dict(payload["model_state"])
+            optimizer.load_state_dict(payload["optimizer_state"])
+            history = list(payload.get("history", []))
+            best_epoch = int(payload.get("best_epoch", 0))
+            best_score = float(payload.get("best_spearman", float("-inf")))
+            best_state = payload.get("best_state")
+            stale_epochs = int(payload.get("stale_epochs", 0))
+            resumed_from = int(payload["epoch"])
+            start_epoch = resumed_from + 1
+            if "random_state" in payload:
+                restore_random_state(payload["random_state"])
+            if "loader_generator_state" in payload:
+                generator.set_state(payload["loader_generator_state"])
 
     loader = DataLoader(
         TensorPackDataset(train_tensors, train_y),
@@ -227,7 +233,12 @@ def fit_torch_regressor(
             last_path,
         )
         if heartbeat is not None:
-            heartbeat(epoch=epoch, epochs=fit.epochs, train_mse=record["train_mse"], validation_spearman=score)
+            heartbeat(
+                epoch=epoch,
+                epochs=fit.epochs,
+                train_mse=record["train_mse"],
+                validation_spearman=score,
+            )
         if validation_tensors is not None and stale_epochs >= int(fit.patience):
             break
     if best_state is None:

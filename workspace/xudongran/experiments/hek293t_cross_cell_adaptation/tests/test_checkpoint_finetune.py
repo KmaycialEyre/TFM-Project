@@ -94,3 +94,65 @@ def test_validation_prediction_preserves_training_mode_and_device(tmp_path) -> N
         checkpoint_metadata={"model": "validated"},
     )
     assert len(result.history) == 2
+
+
+def test_validation_early_stopping_runs_patience_after_epoch_one_best(tmp_path) -> None:
+    rng = np.random.default_rng(10)
+    x = torch.from_numpy(rng.normal(size=(32, 4)).astype(np.float32))
+    model = UnifiedMLP(4, hidden_dims=(8,), dropout=0)
+    with torch.inference_mode():
+        fixed_prediction = model(x).numpy().reshape(-1)
+    y = fixed_prediction + rng.normal(scale=0.01, size=len(x)).astype(np.float32)
+    result = fit_torch_regressor(
+        model,
+        (x,),
+        y,
+        validation_tensors=(x,),
+        validation_y=y,
+        fit=TorchFitConfig(
+            epochs=10,
+            batch_size=8,
+            learning_rate=0.0,
+            weight_decay=0.0,
+            patience=2,
+            seed=10,
+            device="cpu",
+        ),
+        checkpoint_dir=tmp_path / "early_stop",
+        checkpoint_metadata={"model": "early_stop"},
+    )
+    assert result.best_epoch == 1
+    assert [record["epoch"] for record in result.history] == [1, 2, 3]
+    assert load_torch_checkpoint(tmp_path / "early_stop" / "last.pt")["epoch"] == 3
+
+
+def test_incompatible_resume_is_quarantined_and_restarted(tmp_path) -> None:
+    rng = np.random.default_rng(11)
+    x = torch.from_numpy(rng.normal(size=(16, 3)).astype(np.float32))
+    y = rng.normal(size=16).astype(np.float32)
+    checkpoint_dir = tmp_path / "metadata_change"
+    fit_torch_regressor(
+        UnifiedMLP(3, hidden_dims=(6,), dropout=0),
+        (x,),
+        y,
+        validation_tensors=None,
+        validation_y=None,
+        fit=TorchFitConfig(1, 4, 1e-3, 0.0, 1, 11, "cpu"),
+        checkpoint_dir=checkpoint_dir,
+        checkpoint_metadata={"protocol": "old"},
+    )
+    result = fit_torch_regressor(
+        UnifiedMLP(3, hidden_dims=(6,), dropout=0),
+        (x,),
+        y,
+        validation_tensors=None,
+        validation_y=None,
+        fit=TorchFitConfig(2, 4, 1e-3, 0.0, 2, 11, "cpu"),
+        checkpoint_dir=checkpoint_dir,
+        checkpoint_metadata={"protocol": "new"},
+    )
+    assert result.resumed_from_epoch == 0
+    quarantine = checkpoint_dir / "incompatible_checkpoints"
+    assert len(list(quarantine.glob("last.*.pt"))) == 1
+    assert len(list(quarantine.glob("best.*.pt"))) == 1
+    assert load_torch_checkpoint(checkpoint_dir / "last.pt")["metadata"] == {"protocol": "new"}

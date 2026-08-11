@@ -62,8 +62,13 @@ def source_search(
             transformer = SourceFeatureTransformer.fit(train, data.contract)
             search_spec = config.search[name]
             rng = np.random.default_rng(int(config.search["source_search_seed"]))
-            cap = min(int(search_spec.get("source_subset_rows", config.search["source_subset_rows"])), len(train))
-            train = train.iloc[np.sort(rng.choice(len(train), size=cap, replace=False))].reset_index(drop=True)
+            cap = min(
+                int(search_spec.get("source_subset_rows", config.search["source_subset_rows"])),
+                len(train),
+            )
+            train = train.iloc[
+                np.sort(rng.choice(len(train), size=cap, replace=False))
+            ].reset_index(drop=True)
             train_tensors = adapter.tensors(train, transformer)
             validation_tensors = adapter.tensors(validation, transformer)
             model_spec = config.model(name)
@@ -75,8 +80,12 @@ def source_search(
                 candidate_dir = output / f"candidate_{index:02d}"
                 result_path = candidate_dir / "result.json"
                 prediction_path = candidate_dir / "validation_predictions.parquet"
-                candidate_signature = stable_hash({"signature": signature, "candidate": index, "parameters": parameters})
-                candidate_state = UnitState(config.run_root, f"{name}/source_search/candidate_{index:02d}")
+                candidate_signature = stable_hash(
+                    {"signature": signature, "candidate": index, "parameters": parameters}
+                )
+                candidate_state = UnitState(
+                    config.run_root, f"{name}/source_search/candidate_{index:02d}"
+                )
                 if not force and candidate_state.is_complete(
                     candidate_signature,
                     [result_path, prediction_path, candidate_dir / "best.pt"],
@@ -112,8 +121,8 @@ def source_search(
                                 "signature": candidate_signature,
                             },
                             resume=not force,
-                            heartbeat=lambda candidate_state=candidate_state, **progress: candidate_state.heartbeat(
-                                **progress
+                            heartbeat=lambda candidate_state=candidate_state, **progress: (
+                                candidate_state.heartbeat(**progress)
                             ),
                         )
                         prediction = predict_torch_regressor(
@@ -131,6 +140,8 @@ def source_search(
                             "candidate": index,
                             "parameters": parameters,
                             "best_epoch": result.best_epoch,
+                            "epochs_ran": len(result.history),
+                            "history": result.history,
                             "validation_spearman": result.best_spearman,
                             "elapsed_seconds": result.elapsed_seconds,
                             "peak_memory_bytes": result.peak_memory_bytes,
@@ -180,75 +191,132 @@ def source_pretrain(
     name = adapter.name
     root = config.run_root / "models" / name / "pretrain"
     manifest_path = root / "manifest.json"
+    history_path = root / "history.json"
     best = read_json(config.run_root / "models" / name / "source_search" / "best.json")["best"]
-    signature = stable_hash({"best": best, "model": config.model(name), "rows": 360809})
+    search_spec = config.search[name]
+    max_epochs = int(search_spec["final_max_epochs"])
+    patience = int(search_spec["patience"])
+    protocol = "source_group_validation_early_stopping_v1"
+    signature = stable_hash(
+        {
+            "best": best,
+            "model": config.model(name),
+            "rows": 360809,
+            "protocol": protocol,
+            "max_epochs": max_epochs,
+            "patience": patience,
+        }
+    )
     state = UnitState(config.run_root, f"{name}/pretrain")
-    if not force and state.is_complete(signature, [manifest_path, root / "best.pt", root / "transformer.npz"]):
+    if not force and state.is_complete(
+        signature, [manifest_path, history_path, root / "best.pt", root / "transformer.npz"]
+    ):
         return read_json(manifest_path)
     with UnitLock(state.lock_path):
         state.start(signature)
         started = time.perf_counter()
         try:
-            source = data.source()
-            if len(source) != 360_809:
-                raise ValueError(f"full HEK293T pretraining requires 360809 rows, found {len(source)}")
-            transformer = SourceFeatureTransformer.fit(source, data.contract)
+            train = data.source("source_train")
+            validation = data.source("source_validation")
+            source_rows = len(train) + len(validation)
+            if source_rows != 360_809:
+                raise ValueError(
+                    f"HEK293T train/validation split requires 360809 rows, found {source_rows}"
+                )
+            if not len(validation):
+                raise ValueError("HEK293T validation split is empty")
+            transformer = SourceFeatureTransformer.fit(train, data.contract)
             transformer.save(root / "transformer.npz")
             model_spec = config.model(name)
-            epochs = max(1, int(best["best_epoch"]))
             batch_size = selected_batch_size(
                 config.run_root, name, "pretrain", int(model_spec["pretrain_batch_size"])
             )
             model = adapter.build_model(config, data.contract.encoded_width)
             result = fit_torch_regressor(
                 model,
-                adapter.tensors(source, transformer),
-                data.labels(source),
-                validation_tensors=None,
-                validation_y=None,
+                adapter.tensors(train, transformer),
+                data.labels(train),
+                validation_tensors=adapter.tensors(validation, transformer),
+                validation_y=data.labels(validation),
                 fit=TorchFitConfig(
-                    epochs=epochs,
+                    epochs=max_epochs,
                     batch_size=batch_size,
                     learning_rate=float(best["parameters"]["learning_rate"]),
                     weight_decay=float(best["parameters"]["weight_decay"]),
-                    patience=epochs,
+                    patience=patience,
                     seed=int(config.search["source_search_seed"]),
                     device=str(model_spec["device"]),
                 ),
                 checkpoint_dir=root,
                 checkpoint_metadata={
                     **checkpoint_model_identity(name, data.contract),
-                    "phase": "full_source_pretrain",
+                    "phase": "source_train_validation_pretrain",
+                    "protocol": protocol,
                     "parameters": best["parameters"],
-                    "epochs": epochs,
-                    "source_rows": len(source),
+                    "max_epochs": max_epochs,
+                    "patience": patience,
+                    "source_train_rows": len(train),
+                    "source_validation_rows": len(validation),
                     "signature": signature,
                 },
                 resume=not force,
                 heartbeat=state.heartbeat,
             )
+            epochs_ran = int(result.history[-1]["epoch"])
+            atomic_json(
+                history_path,
+                {
+                    "protocol": protocol,
+                    "max_epochs": max_epochs,
+                    "patience": patience,
+                    "best_epoch": result.best_epoch,
+                    "best_validation_spearman": result.best_spearman,
+                    "history": result.history,
+                },
+            )
             manifest = {
-                "format": f"xudongran.{name}_f1_pretrain.v1",
+                "format": f"xudongran.{name}_f1_pretrain.v2",
                 "signature": signature,
-                "source_rows": len(source),
+                "protocol": protocol,
+                "source_rows": source_rows,
+                "source_train_rows": len(train),
+                "source_validation_rows": len(validation),
                 "parameters": best["parameters"],
-                "source_validation_spearman": best["validation_spearman"],
-                "epochs": epochs,
+                "search_validation_spearman": best["validation_spearman"],
+                "source_validation_spearman": result.best_spearman,
+                "max_epochs": max_epochs,
+                "patience": patience,
+                "epochs": epochs_ran,
+                "epochs_ran": epochs_ran,
+                "best_epoch": result.best_epoch,
+                "stopped_early": epochs_ran < max_epochs,
                 "batch_size": batch_size,
                 "elapsed_seconds": time.perf_counter() - started,
                 "peak_memory_bytes": result.peak_memory_bytes,
                 "checkpoint": str(root / "best.pt"),
                 "checkpoint_sha256": sha256_file(root / "best.pt"),
                 "transformer": str(root / "transformer.npz"),
+                "history": str(history_path),
             }
             atomic_json(manifest_path, manifest)
-            state.complete(outputs={"manifest": str(manifest_path), "checkpoint": manifest["checkpoint"]})
+            state.complete(
+                outputs={
+                    "manifest": str(manifest_path),
+                    "checkpoint": manifest["checkpoint"],
+                    "history": str(history_path),
+                },
+                metrics={
+                    "validation_spearman": result.best_spearman,
+                    "best_epoch": result.best_epoch,
+                    "epochs_ran": epochs_ran,
+                },
+            )
             prune_training_checkpoints(root, keep_best=True)
             notify(
                 config.run_root,
                 "model_pretrain_completed",
                 f"{name} HEK293T预训练完成",
-                f"rows={len(source)} validation_spearman={best['validation_spearman']:.4f} epochs={epochs} batch={batch_size} elapsed={manifest['elapsed_seconds'] / 3600:.2f}h checkpoint={root / 'best.pt'} sha256={manifest['checkpoint_sha256']}",
+                f"train_rows={len(train)} validation_rows={len(validation)} validation_spearman={result.best_spearman:.4f} best_epoch={result.best_epoch} epochs_ran={epochs_ran}/{max_epochs} patience={patience} batch={batch_size} elapsed={manifest['elapsed_seconds'] / 3600:.2f}h checkpoint={root / 'best.pt'} sha256={manifest['checkpoint_sha256']}",
                 metadata=manifest,
             )
             return manifest
@@ -278,7 +346,9 @@ def adaptation_search(
     output = config.run_root / "models" / name / "targets" / cell / f"seed_{seed}" / "search"
     best_path = output / "best.json"
     candidates = config.search[name]["adaptation_candidates"]
-    signature = stable_hash({"cell": cell, "seed": seed, "source": source_state["metadata"], "candidates": candidates})
+    signature = stable_hash(
+        {"cell": cell, "seed": seed, "source": source_state["metadata"], "candidates": candidates}
+    )
     state = UnitState(config.run_root, f"{name}/adaptation_search/{cell}/{seed}")
     if not force and state.is_complete(signature, [best_path]):
         return read_json(best_path)
@@ -367,8 +437,8 @@ def adaptation_search(
                                     "signature": candidate_signature,
                                 },
                                 resume=not force,
-                                heartbeat=lambda fold=fold, candidate_state=candidate_state, **progress: candidate_state.heartbeat(
-                                    fold=fold, **progress
+                                heartbeat=lambda fold=fold, candidate_state=candidate_state, **progress: (
+                                    candidate_state.heartbeat(fold=fold, **progress)
                                 ),
                             )
                             prediction[valid_index] = predict_torch_regressor(
@@ -445,7 +515,9 @@ def target_fine_tune(
     parameters = search["best"]["parameters"]
     root = config.run_root / "models" / name / "targets" / cell / f"seed_{seed}" / "fine_tune"
     manifest_path = root / "manifest.json"
-    signature = stable_hash({"source": source_state["metadata"], "cell": cell, "seed": seed, "parameters": parameters})
+    signature = stable_hash(
+        {"source": source_state["metadata"], "cell": cell, "seed": seed, "parameters": parameters}
+    )
     state = UnitState(config.run_root, f"{name}/fine_tune/{cell}/{seed}")
     if not force and state.is_complete(signature, [manifest_path, root / "best.pt"]):
         return read_json(manifest_path)
@@ -507,7 +579,12 @@ def target_fine_tune(
                 "resumed_from_epoch": result.resumed_from_epoch,
             }
             atomic_json(manifest_path, manifest)
-            state.complete(outputs={"manifest": str(manifest_path), "checkpoint": manifest["adapted_checkpoint"]})
+            state.complete(
+                outputs={
+                    "manifest": str(manifest_path),
+                    "checkpoint": manifest["adapted_checkpoint"],
+                }
+            )
             prune_training_checkpoints(root, keep_best=True)
             return manifest
         except BaseException as error:
@@ -525,7 +602,9 @@ def target_predict(
     force: bool = False,
 ) -> dict[str, Any]:
     name = adapter.name
-    adapted_root = config.run_root / "models" / name / "targets" / cell / f"seed_{seed}" / "fine_tune"
+    adapted_root = (
+        config.run_root / "models" / name / "targets" / cell / f"seed_{seed}" / "fine_tune"
+    )
     manifest = read_json(adapted_root / "manifest.json")
     checkpoint = load_torch_checkpoint(adapted_root / "best.pt")
     output = config.run_root / "predictions" / name / cell / f"seed_{seed}.parquet"
@@ -625,9 +704,7 @@ def batch_profile(
             selected = {
                 "pretrain": _select_batch(pretrain_results, capacity, name, "pretrain"),
                 "fine_tune": _select_batch(fine_tune_results, capacity, name, "fine_tune"),
-                "fine_tune_hepg2": _select_batch(
-                    hepg2_results, capacity, name, "fine_tune_hepg2"
-                ),
+                "fine_tune_hepg2": _select_batch(hepg2_results, capacity, name, "fine_tune_hepg2"),
                 "predict": _select_batch(prediction_results, capacity, name, "predict"),
             }
             result = {
@@ -650,23 +727,17 @@ def batch_profile(
             raise
 
 
-def _select_batch(
-    results: list[dict[str, Any]], capacity: int, model_name: str, phase: str
-) -> int:
+def _select_batch(results: list[dict[str, Any]], capacity: int, model_name: str, phase: str) -> int:
     successful = [
         value
         for value in results
         if value["success"] and int(value["peak_memory_bytes"]) <= int(0.85 * capacity)
     ]
     if not successful:
-        raise RuntimeError(
-            f"no {model_name}/{phase} batch candidate met the 85% memory limit"
-        )
+        raise RuntimeError(f"no {model_name}/{phase} batch candidate met the 85% memory limit")
     best_throughput = max(float(value["rows_per_second"]) for value in successful)
     efficient = [
-        value
-        for value in successful
-        if float(value["rows_per_second"]) >= 0.95 * best_throughput
+        value for value in successful if float(value["rows_per_second"]) >= 0.95 * best_throughput
     ]
     return int(max(efficient, key=lambda value: int(value["batch_size"]))["batch_size"])
 

@@ -4,7 +4,7 @@
 
 ## 固定协议
 
-- HEK293T 的 360,809 行用于传统模型预训练，也是两种 TFM 方法完全相同的候选池。
+- HEK293T 的 360,809 行用于非 TFM 模型的训练/验证，也是两种 TFM 方法完全相同的候选池。需要反向传播的模型按 `target_locus_id` 划分训练集和验证集；特征处理只在训练集拟合。
 - 每个目标细胞使用五个固定拆分。通常为 64-shot；HepG2 为 12-shot。
 - 适配集与测试集按 `target_locus_id` 严格互斥。
 - 测试集最多 3,000 行；HepG2 因数据量和位点互斥限制使用剩余全部合格样本。
@@ -36,6 +36,8 @@ PYTHONPATH=workspace/xudongran/experiments/hek293t_cross_cell_adaptation \
 ## 恢复与检查
 
 - 神经网络每轮原子保存 `last.pt` 和 `best.pt`，其中 `last.pt` 包含优化器、当前轮数、随机数和数据加载顺序状态。
+- MLP、OPED、DeepPrime-F1、PRIDICT2-74bp-F1 的正式 HEK293T 预训练逐轮计算验证集 Spearman 并早停。最大轮数分别为 40、20、30、30，patience 分别为 6、4、5、5；清单同时记录实际训练轮数和最佳轮数，完整逐轮曲线写入 `history.json`。
+- 若代码或协议变化导致临时 checkpoint 元数据不兼容，旧文件会先移入 `incompatible_checkpoints/`，随后从头训练，不能静默混用。
 - 参数候选或正式训练尚未完成时保留完整恢复 checkpoint；候选的留出预测发布后删除可重新生成的折内 checkpoint，正式模型完成后保留 `best` 并删除 `last`。这避免 OPED 的数百个交叉验证折占满磁盘，同时不损失未完成任务的恢复能力。
 - 参数搜索逐候选保存状态、预测和 checkpoint；PolicyContext 分别缓存查询邻居、shot 的联合特征/标签邻居以及最终选择。
 - TabPFN 逐查询块保存预测，每块带输入签名和行 ID；中断后只补缺失或失效的块。
