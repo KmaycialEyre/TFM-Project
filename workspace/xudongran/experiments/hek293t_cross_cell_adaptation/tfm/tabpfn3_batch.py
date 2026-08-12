@@ -12,7 +12,6 @@ at runtime.  Their task-batching implementations were used only as references.
 
 from __future__ import annotations
 
-import copy
 import dataclasses
 import time
 from collections.abc import Sequence
@@ -25,7 +24,8 @@ import torch
 
 from .tabpfn3 import TabPFN3Regressor
 
-PAIR_BATCH_ALGORITHM_VERSION = "tabpfn3_independent_pair_batch_v2"
+PAIR_BATCH_ALGORITHM_VERSION = "tabpfn3_independent_pair_batch_v6"
+QUERY_SET_BATCH_ALGORITHM_VERSION = "tabpfn3_independent_context_query_set_batch_v5"
 
 
 @dataclass(frozen=True)
@@ -36,6 +36,7 @@ class PairBatchPrediction:
     requested_batch_size: int
     model_forward_count: int
     tabpfn_version: str
+    queries_per_context: int = 1
 
 
 class TabPFN3ContextBatchRegressor(TabPFN3Regressor):
@@ -49,7 +50,40 @@ class TabPFN3ContextBatchRegressor(TabPFN3Regressor):
         *,
         model_seeds: Sequence[int] | None = None,
     ) -> PairBatchPrediction:
-        contexts, labels, queries, seeds = _validate_pair_batch(
+        queries = np.asarray(query_features, dtype=np.float32)
+        if queries.ndim == 1:
+            queries = queries.reshape(1, -1)
+        if queries.ndim != 2:
+            raise ValueError("pair queries must be a one- or two-dimensional array")
+        result = self.predict_query_sets(
+            context_features,
+            context_labels,
+            queries[:, None, :],
+            model_seeds=model_seeds,
+        )
+        return dataclasses.replace(
+            result,
+            predictions=result.predictions[:, 0],
+            queries_per_context=1,
+        )
+
+    def predict_query_sets(
+        self,
+        context_features: Sequence[np.ndarray],
+        context_labels: Sequence[np.ndarray],
+        query_features: np.ndarray,
+        *,
+        model_seeds: Sequence[int] | None = None,
+    ) -> PairBatchPrediction:
+        """Predict several independent query rows for every independent context.
+
+        ``query_features`` has shape ``[contexts, queries, features]``.  TabPFN's
+        test rows cannot attend to one another, so keeping all perturbations for
+        one biological query on the query-row axis reuses context preprocessing
+        without changing their predictions.
+        """
+
+        contexts, labels, queries, seeds = _validate_context_query_batch(
             context_features,
             context_labels,
             query_features,
@@ -57,12 +91,16 @@ class TabPFN3ContextBatchRegressor(TabPFN3Regressor):
             default_seed=int(self.estimator.random_state),
             model_seeds=model_seeds,
         )
-        predictions = np.empty(len(contexts), dtype=np.float32)
+        queries_per_context = int(queries.shape[1])
+        predictions = np.empty(
+            (len(contexts), queries_per_context),
+            dtype=np.float32,
+        )
         active: list[int] = []
         for position, target in enumerate(labels):
             unique = np.unique(target)
             if len(unique) == 1:
-                predictions[position] = float(unique[0])
+                predictions[position, :] = float(unique[0])
             else:
                 active.append(position)
 
@@ -90,10 +128,36 @@ class TabPFN3ContextBatchRegressor(TabPFN3Regressor):
             requested_batch_size=len(contexts),
             model_forward_count=int(model_forward_count),
             tabpfn_version=version("tabpfn"),
+            queries_per_context=queries_per_context,
         )
 
 
 def _validate_pair_batch(
+    context_features: Sequence[np.ndarray],
+    context_labels: Sequence[np.ndarray],
+    query_features: np.ndarray,
+    *,
+    context_budget: int,
+    default_seed: int,
+    model_seeds: Sequence[int] | None,
+) -> tuple[list[np.ndarray], list[np.ndarray], np.ndarray, list[int]]:
+    queries = np.asarray(query_features, dtype=np.float32)
+    if queries.ndim == 1:
+        queries = queries.reshape(1, -1)
+    if queries.ndim != 2 or len(queries) != len(context_features):
+        raise ValueError("one query row is required for every context")
+    contexts, labels, query_sets, seeds = _validate_context_query_batch(
+        context_features,
+        context_labels,
+        queries[:, None, :],
+        context_budget=context_budget,
+        default_seed=default_seed,
+        model_seeds=model_seeds,
+    )
+    return contexts, labels, query_sets[:, 0, :], seeds
+
+
+def _validate_context_query_batch(
     context_features: Sequence[np.ndarray],
     context_labels: Sequence[np.ndarray],
     query_features: np.ndarray,
@@ -107,11 +171,9 @@ def _validate_pair_batch(
     queries = np.asarray(query_features, dtype=np.float32)
     if not contexts or len(contexts) != len(labels):
         raise ValueError("context feature and label batches must be non-empty and aligned")
-    if queries.ndim == 1:
-        queries = queries.reshape(1, -1)
-    if queries.ndim != 2 or len(queries) != len(contexts):
-        raise ValueError("one query row is required for every context")
-    feature_width = int(queries.shape[1])
+    if queries.ndim != 3 or len(queries) != len(contexts) or queries.shape[1] < 1:
+        raise ValueError("query sets must have shape [contexts, non-empty queries, features]")
+    feature_width = int(queries.shape[2])
     for position, (features, target) in enumerate(zip(contexts, labels, strict=True)):
         if features.shape != (int(context_budget), feature_width):
             raise ValueError(
@@ -156,7 +218,6 @@ def _predict_regression_context_group_direct(
         FeatureSubsamplingMethod,
         TabPFNEnsemblePreprocessor,
     )
-    from tabpfn.preprocessing.transform import _transform_labels_one
     from tabpfn.regressor import _logits_to_output
     from tabpfn.utils import (
         get_autocast_context,
@@ -177,14 +238,6 @@ def _predict_regression_context_group_direct(
     standardized_distributions: list[Any] = []
     cpu_jobs: list[dict[str, Any]] = []
     device = model.devices_[0]
-    fast_inputs = _prepare_homogeneous_pair_inputs(
-        model,
-        contexts=contexts,
-        targets=targets,
-        queries=queries,
-        seeds=seeds,
-    )
-
     for position, (x_context, y_context, x_query, model_seed) in enumerate(
         zip(
             contexts,
@@ -194,45 +247,40 @@ def _predict_regression_context_group_direct(
             strict=True,
         )
     ):
-        if fast_inputs is None:
-            configs, x_valid, y_valid, standardized_distribution = (
-                model._initialize_dataset_preprocessing(
-                    X=x_context,
-                    y=y_context,
-                    random_state=int(model_seed),
-                )
+        # Dataset preprocessing is fitted independently for every retrieved
+        # context.  Reusing the first context's fitted CPU transforms made an
+        # intermediate task depend on which neighboring tasks shared its batch.
+        configs, x_valid, y_valid, standardized_distribution = (
+            model._initialize_dataset_preprocessing(
+                X=x_context,
+                y=y_context,
+                random_state=int(model_seed),
             )
-            feature_schema = model.inferred_feature_schema_
-            query_valid = ensure_compatible_predict_input_sklearn(
-                x_query.reshape(1, -1),
-                model,
-            )
-            categorical_indices = feature_schema.indices_for(
-                FeatureModality.CATEGORICAL
-            )
-            query_valid = fix_dtypes(
-                query_valid,
-                cat_indices=categorical_indices,
-            )
-            query_valid = process_text_na_dataframe(
-                query_valid,
-                ord_encoder=getattr(model, "ordinal_encoder_", None),
-                passthrough_inf=model.get_inference_config().PASSTHROUGH_INF,
-            )
-        else:
-            configs = copy.deepcopy(fast_inputs["configs"])
-            x_valid = fast_inputs["contexts"][position]
-            y_valid = y_context
-            standardized_distribution = fast_inputs["distribution"]
-            feature_schema = fast_inputs["feature_schema"]
-            query_valid = fast_inputs["queries"][position : position + 1]
+        )
+        feature_schema = model.inferred_feature_schema_
+        query_valid = ensure_compatible_predict_input_sklearn(
+            x_query,
+            model,
+        )
+        categorical_indices = feature_schema.indices_for(FeatureModality.CATEGORICAL)
+        query_valid = fix_dtypes(
+            query_valid,
+            cat_indices=categorical_indices,
+        )
+        query_valid = process_text_na_dataframe(
+            query_valid,
+            ord_encoder=getattr(model, "ordinal_encoder_", None),
+            passthrough_inf=model.get_inference_config().PASSTHROUGH_INF,
+        )
         target_mean = float(np.mean(y_valid))
         target_std = float(np.std(y_valid)) + 1e-20
         y_standardized = ((y_valid - target_mean) / target_std).astype(np.float32)
         standardized_distribution = standardized_distribution.to(model.devices_[0])
-        raw_distribution = FullSupportBarDistribution(
-            standardized_distribution.borders * target_std + target_mean
-        ).float().to(model.devices_[0])
+        raw_distribution = (
+            FullSupportBarDistribution(standardized_distribution.borders * target_std + target_mean)
+            .float()
+            .to(model.devices_[0])
+        )
         cpu_jobs.append(
             {
                 "configs": configs,
@@ -286,117 +334,9 @@ def _predict_regression_context_group_direct(
             for member in members
         ]
 
-    cpu_results: list[tuple[list[Any], list[dict[str, Any]]]] | None = None
-    if fast_inputs is not None and len(cpu_jobs) > 1:
-        # Feature pipelines are determined by the frozen feature schema and
-        # model seed.  Fit the first pipeline, transform the full pair batch in
-        # one vectorized call, and use an independently fitted final item as a
-        # sentinel before accepting the reuse.
-        first_result = prepare_cpu(cpu_jobs[0])
-        sentinel_result = prepare_cpu(cpu_jobs[-1])
-        first_members = first_result[1]
-        sentinel_members = sentinel_result[1]
-        reusable = bool(
-            len(first_members) == len(sentinel_members)
-            and all(
-                repr(first["feature_schema"]) == repr(last["feature_schema"])
-                and repr(first["gpu_preprocessor"])
-                == repr(last["gpu_preprocessor"])
-                and _equal_optional_indices(
-                    first["feature_indices"],
-                    last["feature_indices"],
-                )
-                for first, last in zip(
-                    first_members,
-                    sentinel_members,
-                    strict=True,
-                )
-            )
-        )
-        transformed_by_estimator: list[tuple[np.ndarray, np.ndarray]] = []
-        if reusable:
-            context_rows = int(cpu_jobs[0]["x_valid"].shape[0])
-            for member in first_members:
-                context_values = np.stack(
-                    [job["x_valid"] for job in cpu_jobs],
-                    axis=0,
-                )
-                query_values = np.concatenate(
-                    [job["query_valid"] for job in cpu_jobs],
-                    axis=0,
-                )
-                feature_indices = member["feature_indices"]
-                if feature_indices is not None:
-                    context_values = context_values[..., feature_indices]
-                    query_values = query_values[..., feature_indices]
-                flat_contexts = context_values.reshape(
-                    len(cpu_jobs) * context_rows,
-                    context_values.shape[-1],
-                )
-                transformed_contexts = member["cpu_preprocessor"].transform(
-                    flat_contexts
-                ).X.reshape(len(cpu_jobs), context_rows, -1)
-                transformed_queries = member["cpu_preprocessor"].transform(
-                    query_values
-                ).X
-                transformed_by_estimator.append(
-                    (transformed_contexts, transformed_queries)
-                )
-            reusable = all(
-                np.array_equal(contexts[0], first["context"])
-                and np.array_equal(contexts[-1], last["context"])
-                and np.array_equal(queries[0:1], first["query"])
-                and np.array_equal(queries[-1:], last["query"])
-                for (contexts, queries), first, last in zip(
-                    transformed_by_estimator,
-                    first_members,
-                    sentinel_members,
-                    strict=True,
-                )
-            )
-        if reusable:
-            cpu_results = []
-            for position, job in enumerate(cpu_jobs):
-                item_configs = copy.deepcopy(fast_inputs["configs"])
-                item_members: list[dict[str, Any]] = []
-                for estimator_index, config in enumerate(item_configs):
-                    transformed_contexts, transformed_queries = (
-                        transformed_by_estimator[estimator_index]
-                    )
-                    item_members.append(
-                        {
-                            "context": transformed_contexts[position],
-                            "query": transformed_queries[position : position + 1],
-                            "target": _transform_labels_one(
-                                config,
-                                job["y_standardized"],
-                            ),
-                            "feature_schema": first_members[estimator_index][
-                                "feature_schema"
-                            ],
-                            "gpu_preprocessor": first_members[estimator_index][
-                                "gpu_preprocessor"
-                            ],
-                        }
-                    )
-                cpu_results.append((item_configs, item_members))
-            reusable = all(
-                np.array_equal(
-                    cpu_results[position][1][estimator_index]["target"],
-                    reference["target"],
-                )
-                for position, reference_members in (
-                    (0, first_members),
-                    (len(cpu_jobs) - 1, sentinel_members),
-                )
-                for estimator_index, reference in enumerate(reference_members)
-            )
-            if not reusable:
-                cpu_results = None
-    if cpu_results is None:
-        # Four device workers provide outer CPU parallelism.  Additional Python
-        # threads were slower on this host because numerical kernels contend.
-        cpu_results = [prepare_cpu(job) for job in cpu_jobs]
+    # Fitted CPU transforms are context-specific.  They cannot be shared even
+    # when the feature schema and model seed match.
+    cpu_results = [prepare_cpu(job) for job in cpu_jobs]
 
     for configs, members in cpu_results:
         prepared_full: list[torch.Tensor] = []
@@ -445,9 +385,7 @@ def _predict_regression_context_group_direct(
         full_tensors = [item[estimator_index] for item in raw_full_members]
         target_tensors = [item[estimator_index] for item in raw_target_members]
         feature_schemas = [item[estimator_index] for item in feature_schemas_by_item]
-        gpu_preprocessors = [
-            item[estimator_index] for item in gpu_preprocessors_by_item
-        ]
+        gpu_preprocessors = [item[estimator_index] for item in gpu_preprocessors_by_item]
         train_row_counts = [int(value.shape[0]) for value in target_tensors]
         batch_gpu_preprocessing = _can_batch_gpu_preprocessing(
             full_tensors=full_tensors,
@@ -467,16 +405,10 @@ def _predict_regression_context_group_direct(
             )
             if model.forced_inference_dtype_ is not None:
                 full_batch = full_batch.type(model.forced_inference_dtype_)
-            categorical_indices = feature_schema.indices_for(
-                FeatureModality.CATEGORICAL
-            )
+            categorical_indices = feature_schema.indices_for(FeatureModality.CATEGORICAL)
             for batch_position, target_tensor in enumerate(target_tensors):
-                x_context_members[batch_position].append(
-                    full_batch[:train_rows, batch_position]
-                )
-                x_query_members[batch_position].append(
-                    full_batch[train_rows:, batch_position]
-                )
+                x_context_members[batch_position].append(full_batch[:train_rows, batch_position])
+                x_query_members[batch_position].append(full_batch[train_rows:, batch_position])
                 y_context_members[batch_position].append(target_tensor)
                 categorical_by_item[batch_position].append(categorical_indices)
         else:
@@ -545,27 +477,28 @@ def _predict_regression_context_group_direct(
             x_full = x_full.type(model.forced_inference_dtype_)
             y_full = y_full.type(model.forced_inference_dtype_)
 
-        configs_for_estimator = [
-            configs[estimator_index] for configs in configs_by_item
-        ]
+        configs_for_estimator = [configs[estimator_index] for configs in configs_by_item]
         model_indices = {int(config._model_index) for config in configs_for_estimator}
         if len(model_indices) != 1:
             raise RuntimeError(
                 "a fused TabPFN estimator batch selected more than one underlying model"
             )
         architecture = model.models_[model_indices.pop()]
-        categorical_indices = [
-            item[estimator_index] for item in categorical_by_item
-        ]
+        categorical_indices = [item[estimator_index] for item in categorical_by_item]
+        # A 16-context batch needs TabPFN's official peak-memory chunking to fit
+        # on a 16 GiB V100.  Scalar audits explicitly enable the same mode.
         performance_options = dataclasses.replace(
             architecture.get_default_performance_options(),
             save_peak_memory_factor=DEFAULT_SAVE_PEAK_MEMORY_FACTOR,
         )
         torch.cuda.synchronize(device)
         forward_started = time.perf_counter()
-        with torch.inference_mode(), get_autocast_context(
-            device,
-            enabled=model.use_autocast_,
+        with (
+            torch.inference_mode(),
+            get_autocast_context(
+                device,
+                enabled=model.use_autocast_,
+            ),
         ):
             raw_output = architecture(
                 x_full,
@@ -588,17 +521,14 @@ def _predict_regression_context_group_direct(
             standard_borders = (
                 standardized_distributions[batch_position].borders.detach().cpu().numpy()
             )
-            if config.target_transform is None:
-                transformed_borders = standard_borders.copy()
-                cancel_mask = None
-            else:
-                cancel_mask, _descending, transformed_borders = transform_borders_one(
-                    standard_borders,
-                    target_transform=config.target_transform,
-                    repair_nan_borders_after_transform=(
-                        model.inference_config_.FIX_NAN_BORDERS_AFTER_TARGET_TRANSFORM
-                    ),
-                )
+            cancel_mask, transformed_borders = _transform_regression_borders(
+                standard_borders,
+                target_transform=config.target_transform,
+                repair_nan_borders_after_transform=(
+                    model.inference_config_.FIX_NAN_BORDERS_AFTER_TARGET_TRANSFORM
+                ),
+                transform_borders=transform_borders_one,
+            )
             if cancel_mask is not None:
                 output = output.clone()
                 output[..., cancel_mask] = float("-inf")
@@ -613,7 +543,8 @@ def _predict_regression_context_group_direct(
 
         del x_full, y_full, x_context_batch, y_context_batch, x_query_batch, raw_output
 
-    predictions = np.empty(len(contexts), dtype=np.float32)
+    query_rows = int(queries.shape[1])
+    predictions = np.empty((len(contexts), query_rows), dtype=np.float32)
     for batch_position, translated_outputs in enumerate(translated_by_item):
         accumulated = torch.stack(translated_outputs).sum(dim=0)
         if model.average_before_softmax:
@@ -627,93 +558,35 @@ def _predict_regression_context_group_direct(
             criterion=raw_distributions[batch_position],
             quantiles=[0.1, 0.5, 0.9],
         )
-        predictions[batch_position] = float(np.asarray(prediction).reshape(-1)[0])
+        prediction_values = np.asarray(prediction, dtype=np.float32).reshape(-1)
+        if len(prediction_values) != query_rows:
+            raise RuntimeError(
+                f"TabPFN query-set output width changed: {len(prediction_values)} != {query_rows}"
+            )
+        predictions[batch_position] = prediction_values
     return predictions, preprocessing_seconds, forward_seconds, model_forward_count
 
 
-def _prepare_homogeneous_pair_inputs(
-    model: Any,
+def _transform_regression_borders(
+    standard_borders: np.ndarray,
     *,
-    contexts: list[np.ndarray],
-    targets: list[np.ndarray],
-    queries: np.ndarray,
-    seeds: list[int],
-) -> dict[str, Any] | None:
-    """Validate and encode a homogeneous pair batch in two estimator calls.
+    target_transform: Any,
+    repair_nan_borders_after_transform: bool,
+    transform_borders: Any,
+) -> tuple[np.ndarray | None, np.ndarray]:
+    """Apply TabPFN's target transform, including its rare descending branch."""
 
-    The official API repeatedly detects the same feature schema and fits the
-    same categorical encoder for every retrieved context.  These contexts all
-    originate from one frozen feature table.  We fit the encoder on the first
-    context, transform the whole batch at once, and independently initialize
-    the last context as a sentinel.  Any schema, configuration, or encoded
-    value difference disables this fast path for the batch.
-    """
-
-    if len(contexts) < 2 or len(set(map(int, seeds))) != 1:
-        return None
-    from tabpfn.preprocessing.clean import fix_dtypes, process_text_na_dataframe
-    from tabpfn.preprocessing.datamodel import FeatureModality
-    from tabpfn.validation import ensure_compatible_predict_input_sklearn
-
-    seed = int(seeds[0])
-    configs, first_x, first_y, distribution = (
-        model._initialize_dataset_preprocessing(
-            X=contexts[0],
-            y=targets[0],
-            random_state=seed,
-        )
+    if target_transform is None:
+        return None, np.asarray(standard_borders).copy()
+    cancel_mask, descending, transformed = transform_borders(
+        standard_borders,
+        target_transform=target_transform,
+        repair_nan_borders_after_transform=repair_nan_borders_after_transform,
     )
-    feature_schema = model.inferred_feature_schema_
-    categorical_indices = feature_schema.indices_for(FeatureModality.CATEGORICAL)
-    raw = np.concatenate(
-        [np.stack(contexts, axis=0).reshape(-1, contexts[0].shape[1]), queries],
-        axis=0,
-    )
-    encoded = ensure_compatible_predict_input_sklearn(raw, model)
-    encoded = fix_dtypes(encoded, cat_indices=categorical_indices)
-    encoded = process_text_na_dataframe(
-        encoded,
-        ord_encoder=getattr(model, "ordinal_encoder_", None),
-        passthrough_inf=model.get_inference_config().PASSTHROUGH_INF,
-    )
-    context_value_count = len(contexts) * len(contexts[0])
-    encoded_contexts = np.asarray(
-        encoded[:context_value_count],
-        dtype=np.float32,
-    ).reshape(len(contexts), len(contexts[0]), -1)
-    encoded_queries = np.asarray(encoded[context_value_count:], dtype=np.float32)
-    if not np.array_equal(encoded_contexts[0], np.asarray(first_x, dtype=np.float32)):
-        return None
-
-    sentinel_configs, sentinel_x, sentinel_y, _sentinel_distribution = (
-        model._initialize_dataset_preprocessing(
-            X=contexts[-1],
-            y=targets[-1],
-            random_state=seed,
-        )
-    )
-    compatible = bool(
-        repr(model.inferred_feature_schema_) == repr(feature_schema)
-        and repr(sentinel_configs) == repr(configs)
-        and np.array_equal(sentinel_x, encoded_contexts[-1])
-        and np.array_equal(first_y, targets[0])
-        and np.array_equal(sentinel_y, targets[-1])
-    )
-    if not compatible:
-        return None
-    return {
-        "configs": configs,
-        "contexts": encoded_contexts,
-        "queries": encoded_queries,
-        "feature_schema": feature_schema,
-        "distribution": distribution,
-    }
-
-
-def _equal_optional_indices(first: Any, second: Any) -> bool:
-    if first is None or second is None:
-        return first is None and second is None
-    return bool(np.array_equal(first, second))
+    transformed = np.asarray(transformed)
+    if descending:
+        transformed = np.flip(transformed, axis=-1).copy()
+    return cancel_mask, transformed
 
 
 def _can_batch_gpu_preprocessing(
@@ -808,9 +681,7 @@ def _run_independent_batch_gpu_preprocessing(
                 name_prefix=step.added_feature_prefix(),
             )
         if result.schema_permutation is not None:
-            feature_schema = feature_schema.apply_permutation(
-                result.schema_permutation
-            )
+            feature_schema = feature_schema.apply_permutation(result.schema_permutation)
     _restore_inf_masks(x, feature_schema, inf_masks)
     return x, feature_schema.clear_gpu_transform_marks()
 
