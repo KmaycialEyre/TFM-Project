@@ -2,17 +2,16 @@
 
 from __future__ import annotations
 
-import hashlib
 import json
 import subprocess
+from collections.abc import Callable
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Any, Callable
+from typing import Any
 
 import numpy as np
 import pandas as pd
 import yaml
-
 from pipeline.io import atomic_json, atomic_parquet, sha256_file, stable_hash
 from pipeline.metrics import regression_metrics
 from pipeline.state import UnitLock, UnitState
@@ -31,7 +30,7 @@ class OfficialReferenceConfig:
     config_path: Path
 
     @classmethod
-    def load(cls, path: str | Path | None = None) -> "OfficialReferenceConfig":
+    def load(cls, path: str | Path | None = None) -> OfficialReferenceConfig:
         selected = (
             Path(path).resolve()
             if path is not None
@@ -77,6 +76,7 @@ class OfficialReferenceConfig:
             int(self.runtime["deepprime_physical_gpu"]),
             int(self.runtime["pridict2_physical_gpu"]),
             int(self.runtime["oped_physical_gpu"]),
+            int(self.runtime["contamination_audit_physical_gpu"]),
         }
         if not physical <= {4, 5}:
             raise ValueError(f"official references may use only physical GPUs 4 and 5, found {physical}")
@@ -196,6 +196,47 @@ def git_source_record(config: OfficialReferenceConfig, name: str) -> dict[str, A
 
 def verify_sources(config: OfficialReferenceConfig) -> dict[str, Any]:
     records = {name: git_source_record(config, name) for name in ("deepprime", "pridict2", "oped")}
+    pridict_spec = config.sources["pridict2"]
+    supplement_repo = config.path(pridict_spec["supplement_repo"])
+    supplement_commit = subprocess.check_output(
+        ["git", "rev-parse", "HEAD"], cwd=supplement_repo, text=True
+    ).strip()
+    if supplement_commit != pridict_spec["supplement_expected_commit"]:
+        raise ValueError(
+            "PRIDICT supplement commit changed: "
+            f"expected {pridict_spec['supplement_expected_commit']}, found {supplement_commit}"
+        )
+    library1 = config.path(pridict_spec["pretraining_library1"])
+    library1_sha256 = sha256_file(library1)
+    if library1_sha256 != pridict_spec["pretraining_library1_sha256"]:
+        raise ValueError("PRIDICT Library 1 SHA-256 does not match the frozen config")
+    records["pridict_supplement"] = {
+        "configured_repo": str(supplement_repo),
+        "commit": supplement_commit,
+        "library1_sha256": library1_sha256,
+    }
+
+    oped_spec = config.sources["oped"]
+    training_repo = config.path(oped_spec["training_source_repo"])
+    training_commit = subprocess.check_output(
+        ["git", "rev-parse", "HEAD"], cwd=training_repo, text=True
+    ).strip()
+    if training_commit != oped_spec["training_source_expected_commit"]:
+        raise ValueError(
+            "OPED training-source commit changed: "
+            f"expected {oped_spec['training_source_expected_commit']}, found {training_commit}"
+        )
+    training_hashes = {}
+    for key in ("training_lib1", "training_lib2"):
+        actual = sha256_file(config.path(oped_spec[key]))
+        if actual != oped_spec[f"{key}_sha256"]:
+            raise ValueError(f"OPED training source {key} SHA-256 does not match the frozen config")
+        training_hashes[key] = actual
+    records["oped_training_source"] = {
+        "configured_repo": str(training_repo),
+        "commit": training_commit,
+        "files": training_hashes,
+    }
     deepprime_root = config.path(config.sources["deepprime"]["weights_root"])
     deepprime_files = sorted(deepprime_root.rglob("*.pt"))
     pridict_repo = config.path(config.sources["pridict2"]["repo"])

@@ -35,7 +35,17 @@ def prediction_files(config: OfficialReferenceConfig) -> list[Path]:
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument(
-        "stage", choices=["verify", "deepprime", "pridict2", "oped", "summarize", "smoke", "all"]
+        "stage",
+        choices=[
+            "verify",
+            "deepprime",
+            "pridict2",
+            "oped",
+            "contamination_audit",
+            "summarize",
+            "smoke",
+            "all",
+        ],
     )
     parser.add_argument("--config", type=Path)
     parser.add_argument("--limit", type=int)
@@ -44,7 +54,7 @@ def main() -> None:
     if args.stage == "verify":
         print(verify_sources(config))
         return
-    if args.stage in {"deepprime", "pridict2", "oped"}:
+    if args.stage in {"deepprime", "pridict2", "oped", "contamination_audit"}:
         _run_stage(config, args.stage, limit=args.limit)
         return
     if args.stage == "summarize":

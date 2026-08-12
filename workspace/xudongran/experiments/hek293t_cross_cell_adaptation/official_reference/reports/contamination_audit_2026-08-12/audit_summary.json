@@ -1,0 +1,147 @@
+{
+  "comparison_rows": {
+    "per_cell": 254,
+    "per_run": 1270,
+    "per_weight": 186
+  },
+  "coverage": [
+    {
+      "checkpoints": 5,
+      "prediction_rows": 130365,
+      "reference": "deepprime_base",
+      "strictly_clean_prediction_rows": 130365,
+      "unique_observations": 26073
+    },
+    {
+      "checkpoints": 160,
+      "prediction_rows": 521460,
+      "reference": "deepprime_matched",
+      "strictly_clean_prediction_rows": 83820,
+      "unique_observations": 26073
+    },
+    {
+      "checkpoints": 1,
+      "prediction_rows": 59672,
+      "reference": "oped_official",
+      "strictly_clean_prediction_rows": 59672,
+      "unique_observations": 59672
+    },
+    {
+      "checkpoints": 5,
+      "prediction_rows": 167000,
+      "reference": "pridict2_model_a_library1_hek",
+      "strictly_clean_prediction_rows": 33157,
+      "unique_observations": 33400
+    },
+    {
+      "checkpoints": 5,
+      "prediction_rows": 167000,
+      "reference": "pridict2_model_a_library1_k562",
+      "strictly_clean_prediction_rows": 33157,
+      "unique_observations": 33400
+    },
+    {
+      "checkpoints": 5,
+      "prediction_rows": 167000,
+      "reference": "pridict2_model_b_library1_clinvar_hek",
+      "strictly_clean_prediction_rows": 33155,
+      "unique_observations": 33400
+    },
+    {
+      "checkpoints": 5,
+      "prediction_rows": 167000,
+      "reference": "pridict2_model_b_library1_clinvar_k562",
+      "strictly_clean_prediction_rows": 33155,
+      "unique_observations": 33400
+    }
+  ],
+  "deepprime": {
+    "base_training_rows": 259910,
+    "matched_sheets": {
+      "13": {
+        "author_test_rows": 620,
+        "base_pretraining_overlaps_in_strict_rows": 0,
+        "exact_input_duplicates_in_training": 11,
+        "strict_clean_rows": 609
+      },
+      "14": {
+        "author_test_rows": 671,
+        "base_pretraining_overlaps_in_strict_rows": 0,
+        "exact_input_duplicates_in_training": 11,
+        "strict_clean_rows": 660
+      },
+      "15": {
+        "author_test_rows": 662,
+        "base_pretraining_overlaps_in_strict_rows": 0,
+        "exact_input_duplicates_in_training": 11,
+        "strict_clean_rows": 651
+      },
+      "16": {
+        "author_test_rows": 628,
+        "base_pretraining_overlaps_in_strict_rows": 0,
+        "exact_input_duplicates_in_training": 11,
+        "strict_clean_rows": 617
+      },
+      "17": {
+        "author_test_rows": 619,
+        "base_pretraining_overlaps_in_strict_rows": 0,
+        "exact_input_duplicates_in_training": 11,
+        "strict_clean_rows": 608
+      },
+      "18": {
+        "author_test_rows": 664,
+        "base_pretraining_overlaps_in_strict_rows": 0,
+        "exact_input_duplicates_in_training": 11,
+        "strict_clean_rows": 653
+      },
+      "19": {
+        "author_test_rows": 650,
+        "base_pretraining_overlaps_in_strict_rows": 0,
+        "exact_input_duplicates_in_training": 11,
+        "strict_clean_rows": 639
+      },
+      "9": {
+        "author_test_rows": 651,
+        "base_pretraining_overlaps_in_strict_rows": 0,
+        "exact_input_duplicates_in_training": 11,
+        "strict_clean_rows": 640
+      }
+    }
+  },
+  "definition": "strictly clean means the checkpoint's documented held-out/external row and no exact model-input identity in any published training corpus available to that checkpoint",
+  "oped": {
+    "evaluated_unique_observations": 59672,
+    "exact_training_input_overlaps": 0,
+    "training_source_rows": {
+      "training_lib1": 38692,
+      "training_lib2": 5549
+    },
+    "training_source_sha256": {
+      "training_lib1": "d45cc9b6b2f904249494e241262575bb97ca0aabff13b74b7fb2ad54f9e9383a",
+      "training_lib2": "d1fc2f7f5a26559c45bd9cde23a60a71cc191af4f532cf1596c71bac411828d5"
+    },
+    "training_unique_exact_inputs": 44241
+  },
+  "pridict2": {
+    "author_reproduction_by_head_fold": {
+      "HEK_fold_0": 3.8743019026288295e-07,
+      "HEK_fold_1": 3.5762786865234375e-07,
+      "HEK_fold_2": 3.4272670729196264e-07,
+      "HEK_fold_3": 3.427267071254292e-07,
+      "HEK_fold_4": 4.6193599723132195e-07,
+      "K562_fold_0": 3.427267072364515e-07,
+      "K562_fold_1": 3.5762786909643296e-07,
+      "K562_fold_2": 2.980232240434866e-07,
+      "K562_fold_3": 3.278255457095369e-07,
+      "K562_fold_4": 3.129243858479569e-07
+    },
+    "author_reproduction_max_absolute_error": 4.6193599723132195e-07,
+    "clinvar_pretraining_rows": 288793,
+    "conservative_clinvar_candidate_overlaps": 4,
+    "exact_library1_design_overlaps": 0,
+    "library1_pretraining_rows": 92423,
+    "library1_sha256": "ef24f5e5df906bb690552aa1b402018c22efb5c55ee13a0f59ed0e5081ea262c",
+    "library_diverse_rows": 29803,
+    "rows_with_author_fold": 25825
+  }
+}
