@@ -220,30 +220,50 @@ def profile(config: ExperimentConfig, *, force: bool = False) -> dict[str, Any]:
 
                 if reference is None:
                     raise RuntimeError("batch-size-1 TabPFN pair inference failed")
-                if 2 in predictions_by_batch and len(contexts) >= 3:
+                invariance_batch = next(
+                    (
+                        value
+                        for value in sorted(predictions_by_batch)
+                        if value > 1
+                    ),
+                    None,
+                )
+                if invariance_batch is not None:
+                    positions = np.arange(invariance_batch - 1, -1, -1)
                     reversed_pair = model.predict_pairs(
-                        [contexts[1], contexts[0]],
-                        [labels[1], labels[0]],
-                        query_x[[1, 0]],
-                        model_seeds=[42, 42],
-                    ).predictions[::-1]
+                        [contexts[position] for position in positions],
+                        [labels[position] for position in positions],
+                        query_x[positions],
+                        model_seeds=[42] * invariance_batch,
+                    ).predictions[positions]
                     order_invariance = _comparison(
-                        predictions_by_batch[2][:2],
+                        predictions_by_batch[invariance_batch][:invariance_batch],
                         reversed_pair,
                     )
-                    distractor_pair = model.predict_pairs(
-                        [contexts[0], contexts[2]],
-                        [labels[0], labels[2]],
-                        query_x[[0, 2]],
-                        model_seeds=[42, 42],
-                    ).predictions
-                    distractor_invariance = _comparison(
-                        predictions_by_batch[2][:1],
-                        distractor_pair[:1],
-                    )
-                    if not order_invariance["passed"] or not distractor_invariance[
-                        "passed"
-                    ]:
+                    if len(contexts) >= 2 * invariance_batch - 1:
+                        distractor_positions = np.concatenate(
+                            [
+                                np.asarray([0]),
+                                np.arange(
+                                    invariance_batch,
+                                    2 * invariance_batch - 1,
+                                ),
+                            ]
+                        )
+                        distractor_pair = model.predict_pairs(
+                            [contexts[position] for position in distractor_positions],
+                            [labels[position] for position in distractor_positions],
+                            query_x[distractor_positions],
+                            model_seeds=[42] * invariance_batch,
+                        ).predictions
+                        distractor_invariance = _comparison(
+                            predictions_by_batch[invariance_batch][:1],
+                            distractor_pair[:1],
+                        )
+                    if not order_invariance["passed"] or (
+                        distractor_invariance is not None
+                        and not distractor_invariance["passed"]
+                    ):
                         raise RuntimeError(
                             "TabPFN pair batching changed a prediction when only batch "
                             "order or the neighboring task changed"
