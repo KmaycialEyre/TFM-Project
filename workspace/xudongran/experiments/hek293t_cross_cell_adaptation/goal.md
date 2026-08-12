@@ -1,6 +1,6 @@
 # HEK293T 跨细胞少样本适配实验计划
 
-> 实现状态：预训练与 64/12-shot 微调的多轮验证早停协议已修正（2026-08-11 21:15）；完成测试、提交并重新启动后更新运行状态。
+> 实现状态：新增逐 query PolicyContext-1000 baseline；参数固定，不再搜索；使用 GPU 4–7 并行（2026-08-12）。
 
 ## 1. 实验目标
 
@@ -8,7 +8,7 @@
 
 1. 非 TFM 模型先在统一的 HEK293T 数据上预训练，再使用目标细胞的少量有标签样本微调，能否迁移到目标细胞？
 2. TabPFN v3 不训练模型，只从同一个 HEK293T 候选池构造上下文；PolicyContext 是否优于随机上下文？
-3. 当上下文总预算、目标测试样本和 HEK293T 候选池都相同时，检索策略本身能带来多大收益？
+3. 逐 query 检索在 1000 行低上下文预算下能达到怎样的准确率与速度？
 
 本目录包含这项实验的全部流水线代码；本文同时作为固定协议、实现约束和最终验收清单。
 
@@ -62,16 +62,16 @@
 ### 3.1 共同设置
 
 - 后端固定为 TabPFN v3。
-- 总上下文预算固定为 8023 行。
-- 目标细胞的有标签适配样本也占用上下文预算。若 shot 数为 `k`，则从 HEK293T 中搜索或随机抽取的预算严格为 `8023 - k`，不能额外再取 8023 行。
-- 因此普通目标细胞的 HEK293T 检索预算为 `8023 - 64 = 7959`，HepG2 的检索预算为 `8023 - 12 = 8011`。
-- 两种方法使用完全相同的：
+- 随机上下文沿用 8023 行总预算：普通目标细胞取 7959 个 HEK293T 样本并加入 64-shot，HepG2 取 8011 个并加入 12-shot。
+- 逐 query PolicyContext 是单独的 1000 行低上下文 baseline：普通目标细胞取 936 个 HEK293T 样本并加入 64-shot，HepG2 取 988 个并加入 12-shot。
+- 两种方法仍使用完全相同的：
   - HEK293T 候选池；
   - 目标适配集；
   - 目标测试集；
   - 输入特征；
   - TabPFN 模型参数；
-  - 查询批量与随机种子。
+  - 随机种子。
+- 两者上下文预算不同，结果表必须明确列出预算，不能把分数差异解释为纯检索策略差异。
 - 最终上下文不得有重复行。
 
 ### 3.2 随机上下文
@@ -82,7 +82,7 @@
 
 ### 3.3 PolicyContext 回归适配版
 
-PolicyContext 同样固定包含目标适配样本，剩余预算全部从 HEK293T 选择：
+PolicyContext 对每条 query 独立构造一个 1000 行上下文。目标适配样本固定包含在内，剩余预算全部从 HEK293T 选择：
 
 - 未标注测试查询只使用特征 `X`，绝不使用测试标签。
 - 已标注适配样本可以同时使用 `X` 和 `y`。
@@ -90,17 +90,14 @@ PolicyContext 同样固定包含目标适配样本，剩余预算全部从 HEK29
   1. 测试查询覆盖：在特征空间中选择能覆盖测试查询分布的 HEK293T 样本；
   2. 有标签适配检索：根据适配样本的特征和标签，在联合的 `X + y` 空间中选择 HEK293T 样本。
 - 两路结果按配置比例合并、去重并补足准确预算。
-- 标签距离权重、两路预算比例、查询代表比例和标签分布约束属于待搜索参数。
+- 多个不同的 context-query 对沿 TabPFN 的数据集批次维度合并进一次模型前向；批次位置或相邻任务不得改变预测排序。
 - 该方法在报告中明确称为“PolicyContext 64-shot/12-shot 回归适配版”，不与原始分类实现混写。
 
-### 3.4 PolicyContext 参数选择
+### 3.4 PolicyContext 固定参数
 
-- 不在测试集上搜索参数。
-- 从若干代表性目标细胞的适配集做内部验证，选择一套全局参数后冻结。
-- HepG2 只有 12-shot，不单独搜索参数，直接使用全局参数。
-- 参数选择以适配集内部的 Spearman 等级相关系数为主。
-- 为控制运行量，先做小参数网格，再对前几组配置使用完整 8023 上下文验证。
-- 参数搜索的“检索预算”同样遵守 `8023 - k`；完整 8023 指加入 k-shot 后交给 TabPFN 的最终上下文大小。
+- 本 baseline 不做新的参数搜索，也不读取旧搜索目录。
+- 固定参数为 `floor_fraction=0.25`、`query_fraction=0.75`、`label_weight=0.5`、`query_representatives=192`。
+- 参数来源在每个结果清单中标记为 `frozen_config`。
 
 ## 4. 非 TFM 模型实验
 
@@ -234,9 +231,11 @@ hek293t_cross_cell_adaptation/
 │   ├── base.py
 │   ├── random_context.py
 │   ├── policy_context.py
+│   ├── policy_context_per_query.py
 │   └── neighbor_cache.py
 ├── tfm/
-│   └── tabpfn3.py
+│   ├── tabpfn3.py
+│   └── tabpfn3_batch.py
 ├── stages/
 │   ├── prepare_splits.py
 │   ├── audit_models.py
@@ -246,6 +245,8 @@ hek293t_cross_cell_adaptation/
 │   ├── run_traditional.py
 │   ├── build_retrieval_cache.py
 │   ├── run_tfm.py
+│   ├── profile_tfm_per_query.py
+│   ├── run_tfm_per_query.py
 │   └── summarize.py
 ├── tests/
 │   ├── test_splits.py
@@ -281,10 +282,10 @@ prepare_splits
 │           └── search_adaptation
 │               └── run_traditional
 └── build_retrieval_cache
-    └── search_policy
-        └── run_tfm_random + run_tfm_policy
+    ├── run_tfm_random_8023
+    └── run_tfm_policy_per_query_1000
 
-run_traditional + run_tfm_random + run_tfm_policy
+run_traditional + run_tfm_random_8023 + run_tfm_policy_per_query_1000
 └── summarize
 ```
 
@@ -312,7 +313,7 @@ run_traditional + run_tfm_random + run_tfm_policy
 
 ## 8. 计算与并行计划
 
-只使用 GPU 4 和 GPU 5，不使用 GPU 0、1、2、3、6、7。
+传统模型仍沿用既有资源编排；逐 query PolicyContext-1000 经授权使用物理 GPU 4、5、6、7，不使用 GPU 0–3。
 
 ### 8.1 初始批量
 
@@ -322,10 +323,11 @@ run_traditional + run_tfm_random + run_tfm_policy
 | OPED | 64，探测 128 | 8–16；HepG2 可用 4–6 | 256 |
 | PRIDICT2-74bp | 256，探测 512 | 16；HepG2 可用 4–6 | 1024 |
 | MLP | 2048 | 16；HepG2 可用 4–6 | 4096 |
-| TabPFN v3 | 上下文固定 8023 | 不训练 | 查询分块从 256 开始，探测 512 |
+| TabPFN v3 随机 | 上下文固定 8023 | 不训练 | 共享上下文，批量预测 query |
+| TabPFN v3 PolicyContext | 每 query 独立 1000 行 | 不训练 | 探测 1/8/24/48/56 对 context-query |
 | XGBoost | 无固定批量 | 继续增加少量树 | 分块预测 |
 
-- 每种模型启动前用短探测运行选择批量，峰值显存目标不超过约 85%。
+- 每种模型启动前用短探测运行选择批量；逐 query TabPFN 的峰值显存目标不超过 88%。
 - V100 支持半精度计算；仅在数值稳定性测试通过后对神经网络启用。
 - 小样本微调不能把全部 64 条一次送入，否则每轮只有一次参数更新。
 
@@ -353,12 +355,13 @@ run_traditional + run_tfm_random + run_tfm_policy
 
 ### 8.3 资源安排
 
-- 启动阶段：GPU 4 运行 MLP，GPU 5 独立运行计算最慢的 OPED。
-- MLP 完成后，GPU 4 运行 PolicyContext 和 TabPFN；TFM 完成后，同一张卡继续依次运行 DeepPrime-F1 和 PRIDICT2-74bp-F1，与 GPU 5 上的 OPED 并行。
+- 启动阶段的传统模型仍按既有 GPU 4/5 流水线运行。
+- 逐 query PolicyContext-1000 启动前等待既有 GPU 任务释放，再把 45 个独立细胞/种子任务平均分到 GPU 4、5、6、7。
+- 每张卡把 HEK293T 检索矩阵常驻显存，并在当前预测块运行时预取下一块；每个查询块均原子保存，支持中断恢复。
 - 同一张 GPU 同时只运行一个高显存任务。
 - XGBoost 优先使用 CPU，每个进程限制 16–24 个线程。
 - 检索缓存先构建一次，所有参数和随机种子复用标准化后的 HEK293T 特征。
-- PolicyContext 先选择查询代表，再为代表计算邻居，避免对所有 3000 个查询做不必要的深邻居搜索。
+- PolicyContext 为每条 query 精确检索自己的邻居，上下文不在 query 之间共享。
 
 ## 9. 运行规模
 
@@ -366,7 +369,7 @@ run_traditional + run_tfm_random + run_tfm_policy
 - 5 个随机拆分种子，共 45 个目标任务。
 - 每个非 TFM 模型需要 1 次 HEK293T 预训练和 45 次小样本微调/测试。
 - 两种 TFM 检索方法共有 90 个最终条件。
-- PolicyContext 参数搜索只在适配集开发任务上进行，不乘到全部正式测试条件。
+- PolicyContext 使用配置中冻结的参数，不运行参数搜索。
 
 先按以下顺序扩大规模：
 
@@ -413,7 +416,7 @@ run_traditional + run_tfm_random + run_tfm_policy
 1. 适配集与测试集行 ID 无交集；
 2. 适配集与测试集 `target_locus_id` 无交集；
 3. 两种 TFM 方法的候选 HEK293T 行 ID 完全一致；
-4. 每个 TFM 上下文恰好 8023 行且无重复，HEK293T 检索行数严格等于 `8023 - k`；
+4. Random 上下文恰好 8023 行；逐 query PolicyContext 上下文恰好 1000 行。两者均无重复，HEK293T 行数分别严格等于 `8023 - k` 与 `1000 - k`；
 5. 测试标签在最终评估前不可访问；
 6. 零学习率微调后，预测与源 checkpoint 一致；
 7. 正常微调的初始参数与源 checkpoint 一致；
@@ -421,7 +424,7 @@ run_traditional + run_tfm_random + run_tfm_policy
 9. 同一配置和种子重复运行得到相同拆分、上下文和预测；
 10. 模型输入字段和数据单位通过显式契约检查；
 11. HepG2 的 shot 数严格为 12，其他目标细胞严格为 64；
-12. 所有任务只能看到 GPU 4、5。
+12. 逐 query PolicyContext 只能使用 GPU 4–7；其他任务遵守各自配置，所有任务均不能使用 GPU 0–3。
 13. 中断后能够从最近的有效 checkpoint、超参数候选或查询分块继续。
 14. 模型训练完成、测试完成、失败和最终汇总都会生成对应 Bark 事件。
 
@@ -433,7 +436,7 @@ run_traditional + run_tfm_random + run_tfm_policy
 - 每个模型具有独立子过程文件和模型级入口，并由根目录总编排器统一串联；
 - HEK293T 预训练 checkpoint 可复用且带完整来源记录；
 - 所有目标细胞和种子的非 TFM 与两种 TFM 条件均有完成标记；
-- 无测试标签泄漏、上下文预算差异或候选池差异；
+- 无测试标签泄漏或候选池差异；所有方法的上下文预算均在结果中显式记录；
 - 汇总报告能够从逐行预测重新生成；
 - 临时结果足以在进程、SSH 会话或服务器任务中断后继续执行；
 - 所有强制 Bark 里程碑均有发送记录，最终通知包含完整主要指标；
@@ -448,7 +451,7 @@ run_traditional + run_tfm_random + run_tfm_policy
 - 16 项测试全部通过，并通过 Ruff 静态检查与 Python 编译检查。
 - 五个非 TFM 模型和 TabPFN v3 均已在真实数据、真实权重上完成训练、保存、重新加载、断点续训、少样本微调和无标签测试推理的冒烟测试。
 - 正式任务由重试监督进程管理，当前监督进程 PID 为 `2800060`，工作进程 PID 为 `2859655`；退出 SSH 不会终止任务。
-- GPU 4 负责 MLP、PolicyContext 与 TabPFN，随后运行 DeepPrime-F1 和 PRIDICT2-74bp-F1；GPU 5 独立运行 OPED；XGBoost 使用 20 个 CPU 线程。未使用 GPU 0、1、2、3、6、7。
+- 当时 GPU 4 负责 MLP、PolicyContext 与 TabPFN，GPU 5 独立运行 OPED；这是 2026-08-11 的历史运行记录。2026-08-12 新增的逐 query PolicyContext-1000 已改为 GPU 4–7 四卡执行。
 - 批量探测已完成：MLP/OPED/DeepPrime/PRIDICT 的 HEK293T 批量分别为 16384/2048/4096/4096，TabPFN 查询批量为 1024；均来自 V100 实测，不是硬编码估计。
 - 正式运行已完成 XGBoost 的 45/45 个目标任务；MLP 和 OPED 正在稳定执行。旧提交留下的一份 MLP 临时 checkpoint 已移入运行目录内的隔离区，自动重试随后从干净状态完成预训练并继续目标任务。
 - 运行目录约占 0.6 GiB，启动时可用磁盘约 66 GiB；搜索候选和正式训练只保留必要 checkpoint，并设置 20 GiB 空间保护线。

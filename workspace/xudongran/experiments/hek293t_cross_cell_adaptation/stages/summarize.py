@@ -25,7 +25,23 @@ def prediction_path(config: ExperimentConfig, model: str, cell: str, seed: int) 
 
 def enabled_models(config: ExperimentConfig) -> list[str]:
     conventional = [name for name, spec in config.models.items() if bool(spec.get("enabled", False))]
-    return [*conventional, "tabpfn3_random", "tabpfn3_policy"]
+    per_query = config.experiment["tfm"].get("per_query", {})
+    per_query_budget = int(
+        per_query.get("context_budget", config.experiment["tfm"]["context_budget"])
+    )
+    per_query_model = f"tabpfn3_policy_per_query_ctx{per_query_budget}"
+    policy_model = (
+        per_query_model
+        if bool(per_query.get("enabled", False))
+        and bool(per_query.get("replace_shared_policy", False))
+        else "tabpfn3_policy"
+    )
+    models = [*conventional, "tabpfn3_random", policy_model]
+    if bool(per_query.get("enabled", False)) and not bool(
+        per_query.get("replace_shared_policy", False)
+    ):
+        models.append(per_query_model)
+    return models
 
 
 def summarize(

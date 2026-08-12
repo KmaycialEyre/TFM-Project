@@ -18,15 +18,21 @@ class TabPFN3Regressor:
         device: str,
         n_estimators: int,
         random_state: int,
+        context_budget: int = 8023,
         auto_scale_n_estimators: bool = False,
         fit_mode: str = "fit_with_cache",
         memory_saving_mode: Any = "auto",
         inference_precision: Any = "auto",
     ) -> None:
         selected = torch.device(device)
-        if selected.type != "cuda" or selected.index not in {4, 5}:
-            raise ValueError(f"TabPFN must use physical GPU 4 or 5, found {device}")
+        if selected.type != "cuda" or selected.index not in {4, 5, 6, 7}:
+            raise ValueError(
+                f"TabPFN must use physical GPU 4, 5, 6, or 7, found {device}"
+            )
         self.model_path = Path(model_path)
+        self.context_budget = int(context_budget)
+        if self.context_budget < 2:
+            raise ValueError("TabPFN context budget must be at least 2")
         if not self.model_path.is_file():
             raise FileNotFoundError(f"TabPFN v3 regressor weight is absent: {self.model_path}")
         from tabpfn import TabPFNRegressor
@@ -47,8 +53,11 @@ class TabPFN3Regressor:
     def fit(self, features: np.ndarray, labels: np.ndarray) -> TabPFN3Regressor:
         x = np.asarray(features, dtype=np.float32)
         y = np.asarray(labels, dtype=np.float32).reshape(-1)
-        if x.shape != (len(y), x.shape[1]) or len(x) != 8023:
-            raise ValueError(f"TabPFN context must have 8023 aligned rows, found {x.shape}/{y.shape}")
+        if x.shape != (len(y), x.shape[1]) or len(x) != self.context_budget:
+            raise ValueError(
+                f"TabPFN context must have {self.context_budget} aligned rows, "
+                f"found {x.shape}/{y.shape}"
+            )
         if not np.isfinite(x).all() or not np.isfinite(y).all():
             raise ValueError("TabPFN context contains non-finite values")
         self.estimator.fit(x, y)

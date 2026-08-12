@@ -43,6 +43,23 @@ tfm:
   inference_precision: auto
   query_batch_size: 256
   query_batch_candidates: [128, 256, 512, 1024]
+  per_query:
+    enabled: true
+    replace_shared_policy: true
+    context_budget: 1000
+    use_policy_search: false
+    policy:
+      floor_fraction: 0.25
+      query_fraction: 0.75
+      label_weight: 0.5
+      query_representatives: 192
+    pair_batch_size: 1
+    pair_batch_candidates: [1, 8, 24, 48, 56]
+    max_gpu_memory_fraction: 0.88
+    checkpoint_rows: 48
+    retrieval_query_batch_size: 48
+    prefetch_context_chunks: true
+    worker_devices: [cuda:4, cuda:5, cuda:6, cuda:7]
   random_context_seeds: [1701]
   policy:
     device: cuda:4
@@ -57,7 +74,7 @@ tfm:
     development_seed: 42
 runtime:
   run_root: workspace/xudongran/experiments/hek293t_cross_cell_adaptation/runs/formal_v1
-  allowed_gpus: [4, 5]
+  allowed_gpus: [4, 5, 6, 7]
   cpu_threads_per_process: 20
   prediction_chunk_rows: 256
   heartbeat_seconds: 60

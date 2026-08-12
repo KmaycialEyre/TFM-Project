@@ -101,8 +101,11 @@ class ExperimentConfig:
         if not self.data_path.is_file():
             raise FileNotFoundError(f"unified table does not exist: {self.data_path}")
         allowed = set(map(int, self.experiment["runtime"]["allowed_gpus"]))
-        if allowed != {4, 5}:
-            raise ValueError(f"this experiment must restrict CUDA to physical GPUs 4 and 5: {allowed}")
+        if allowed != {4, 5, 6, 7}:
+            raise ValueError(
+                "this experiment must restrict CUDA to physical GPUs 4, 5, 6, and 7: "
+                f"{allowed}"
+            )
         for name, spec in self.models.items():
             device = str(spec.get("device", "cpu"))
             if device.startswith("cuda:") and int(device.split(":", 1)[1]) not in allowed:
@@ -113,3 +116,27 @@ class ExperimentConfig:
         budget = int(self.experiment["tfm"]["context_budget"])
         if budget != 8023:
             raise ValueError(f"context budget must remain 8023, found {budget}")
+        per_query = dict(self.experiment["tfm"].get("per_query", {}))
+        if bool(per_query.get("enabled", False)):
+            per_query_budget = int(per_query.get("context_budget", budget))
+            maximum_shots = max(
+                int(self.experiment["data"]["default_shots"]),
+                *map(
+                    int,
+                    self.experiment["data"].get("shots_by_cell", {}).values(),
+                ),
+            )
+            if not maximum_shots < per_query_budget <= budget:
+                raise ValueError(
+                    "per-query PolicyContext budget must exceed the largest shot set "
+                    f"and not exceed {budget}, found {per_query_budget}"
+                )
+            for device in map(
+                str,
+                per_query.get("worker_devices", [tfm_device]),
+            ):
+                if (
+                    not device.startswith("cuda:")
+                    or int(device.split(":", 1)[1]) not in allowed
+                ):
+                    raise ValueError(f"per-query TFM requests forbidden device {device}")

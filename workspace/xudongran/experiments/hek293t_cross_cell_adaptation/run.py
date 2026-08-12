@@ -18,7 +18,9 @@ from stages import audit_models
 from stages.build_retrieval_cache import run as build_contexts
 from stages.prepare_splits import run as prepare
 from stages.profile_tfm import profile as profile_tfm
+from stages.profile_tfm_per_query import profile as profile_tfm_per_query
 from stages.run_tfm import run as run_tfm
+from stages.run_tfm_per_query import run as run_tfm_per_query
 from stages.search_adaptation import search_policy
 from stages.smoke_test import run as smoke
 from stages.summarize import summarize
@@ -75,6 +77,36 @@ def _profile_models(config: ExperimentConfig) -> None:
         if config.model(model).get("enabled", False):
             _run_model(config, model, "profile")
     _retry_stage(config, "tabpfn3/profile", lambda: profile_tfm(config))
+    if bool(config.experiment["tfm"].get("per_query", {}).get("enabled", False)):
+        _retry_stage(
+            config,
+            "tabpfn3/profile_per_query_pairs",
+            lambda: profile_tfm_per_query(config),
+        )
+
+
+def _build_tfm_contexts(config: ExperimentConfig, *, force: bool = False) -> None:
+    per_query = config.experiment["tfm"].get("per_query", {})
+    methods = (
+        ("random",)
+        if bool(per_query.get("enabled", False))
+        and bool(per_query.get("replace_shared_policy", False))
+        else ("random", "policy")
+    )
+    build_contexts(config, methods=methods, force=force)
+
+
+def _run_tfm_methods(config: ExperimentConfig, *, force: bool = False) -> None:
+    per_query = config.experiment["tfm"].get("per_query", {})
+    enabled = bool(per_query.get("enabled", False))
+    replace_shared = bool(per_query.get("replace_shared_policy", False))
+    run_tfm(
+        config,
+        methods=("random",) if enabled and replace_shared else ("random", "policy"),
+        force=force,
+    )
+    if enabled:
+        run_tfm_per_query(config, force=force)
 
 
 def _start_lane(
@@ -202,9 +234,36 @@ def full(config: ExperimentConfig) -> None:
     gpu4_code = lanes["gpu4"].wait()
     if gpu4_code:
         raise RuntimeError(f"GPU4 MLP lane failed with exit code {gpu4_code}")
-    _retry_stage(config, "search_policy", lambda: search_policy(config))
-    _retry_stage(config, "build_contexts", lambda: build_contexts(config))
-    _retry_stage(config, "run_tfm", lambda: run_tfm(config))
+    per_query = dict(config.experiment["tfm"].get("per_query", {}))
+    if bool(per_query.get("use_policy_search", True)):
+        _retry_stage(config, "search_policy", lambda: search_policy(config))
+    _retry_stage(config, "build_contexts", lambda: _build_tfm_contexts(config))
+    per_query_enabled = bool(per_query.get("enabled", False))
+    waited_lanes: set[str] = set()
+    if per_query_enabled:
+        shared_methods = (
+            ("random",)
+            if bool(per_query.get("replace_shared_policy", False))
+            else ("random", "policy")
+        )
+        _retry_stage(
+            config,
+            "run_tfm_shared",
+            lambda: run_tfm(config, methods=shared_methods),
+        )
+        # The per-query runner deliberately uses both allowed GPUs.  Wait for
+        # the OPED lane before it claims GPU 5; GPU 4 is already free here.
+        gpu5_code = lanes["gpu5"].wait()
+        waited_lanes.add("gpu5")
+        if gpu5_code:
+            raise RuntimeError(f"GPU5 OPED lane failed with exit code {gpu5_code}")
+        _retry_stage(
+            config,
+            "run_tfm_per_query",
+            lambda: run_tfm_per_query(config),
+        )
+    else:
+        _retry_stage(config, "run_tfm", lambda: _run_tfm_methods(config))
     gpu4_neural_commands = [
         _model_command(config, name, "full")
         for name in ("deepprime", "pridict2_74bp")
@@ -213,7 +272,7 @@ def full(config: ExperimentConfig) -> None:
     if gpu4_neural_commands:
         lanes["gpu4_neural"] = _start_lane(config, "gpu4_neural", gpu4_neural_commands)
     for name in ("cpu", "gpu5", "gpu4_neural"):
-        if name not in lanes:
+        if name not in lanes or name in waited_lanes:
             continue
         code = lanes[name].wait()
         if code:
@@ -237,6 +296,7 @@ def main() -> None:
             "search_policy",
             "contexts",
             "tfm",
+            "tfm_per_query",
             "summarize",
             "full",
         ],
@@ -257,9 +317,11 @@ def main() -> None:
     elif args.stage == "search_policy":
         search_policy(config, force=args.force)
     elif args.stage == "contexts":
-        build_contexts(config, force=args.force)
+        _build_tfm_contexts(config, force=args.force)
     elif args.stage == "tfm":
-        run_tfm(config, force=args.force)
+        _run_tfm_methods(config, force=args.force)
+    elif args.stage == "tfm_per_query":
+        run_tfm_per_query(config, force=args.force)
     elif args.stage == "summarize":
         summarize(
             config,

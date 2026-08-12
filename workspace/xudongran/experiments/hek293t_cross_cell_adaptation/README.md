@@ -8,9 +8,10 @@
 - 每个目标细胞使用五个固定拆分。通常为 64-shot；HepG2 为 12-shot。
 - 适配集与测试集按 `target_locus_id` 严格互斥。
 - 测试集最多 3,000 行；HepG2 因数据量和位点互斥限制使用剩余全部合格样本。
-- TabPFN v3 总上下文恒为 8,023 行。shot 本身占预算，因此 HEK293T 检索量为 `8023 - shot数`。
-- TFM 只比较随机上下文和 PolicyContext。PolicyContext 的测试查询仅含特征；shot 可以使用特征和标签。
-- GPU 只允许物理编号 4、5。GPU 4 先运行 MLP、检索和 TabPFN，释放后依次运行 DeepPrime-F1、PRIDICT2-74bp-F1；GPU 5 独立运行计算最慢的 OPED。这样在 OPED 多轮早停期间不会让 GPU 4 闲置。
+- 随机上下文沿用总预算 8,023。PolicyContext 作为逐 query 检索的低上下文 baseline，总预算固定为 1,000；普通细胞由 64 个 shot 加 936 个 HEK293T 样本组成，HepG2 由 12 个 shot 加 988 个 HEK293T 样本组成。
+- 每条测试 query 都独立检索一个 PolicyContext 并单独得到预测。测试查询仅含特征；shot 可以使用特征和标签。由于 Random 与这个 baseline 的上下文预算不同，汇总表明确记录预算，不把二者差值解释成纯检索策略收益。
+- 1000-context baseline 不重新搜索 PolicyContext 参数；`floor_fraction=0.25`、`query_fraction=0.75`、`label_weight=0.5`、`query_representatives=192` 固定写在配置中，运行时不读取旧的搜索产物。
+- 逐 query PolicyContext 可使用物理 GPU 4、5、6、7，按细胞和种子拆成四条任务线。每张卡内部把多个不同的 context-query 对合并进一次 TabPFN 前向，并在预测当前块时预取下一块。
 
 DeepPrime-F1 与 PRIDICT2-74bp-F1 是统一输入适配版。F1 注册表含 73 个原始字段，其中 PAM 和相邻碱基等 6 个字段是 DNA 字符串；它们按固定位置与 A/C/G/T 编成 40 个二值通道，替换原来的 6 列后总输入为 107 个数值通道。该编码规则固定，缩放和缺失值参数只在 HEK293T 上拟合。前者保留卷积、双向 GRU 和序列/数值融合骨架；后者保留双序列编码、注意力和融合骨架，并输出单个效率值。OPED 保留公开的三阶序列编码结构。模型名和 checkpoint 元数据会明确记录这些改造。
 
@@ -31,7 +32,7 @@ PYTHONPATH=workspace/xudongran/experiments/hek293t_cross_cell_adaptation \
 
 正式后台启动时，先在环境变量中设置 `BARK_URL`，再用 `pipeline.retry` 包住 `run.py full`。地址不会写入代码、日志或 Git。重跑同一命令会依据状态文件、输入签名和产物校验值跳过已完成工作。
 
-也可以单独执行 `prepare`、`audit`、`smoke`、`profile`、`search_policy`、`contexts`、`tfm` 和 `summarize`。每个传统模型还提供自己的 `profile/search/pretrain/targets/full` 入口。
+也可以单独执行 `prepare`、`audit`、`smoke`、`profile`、`search_policy`、`contexts`、`tfm`、`tfm_per_query` 和 `summarize`。每个传统模型还提供自己的 `profile/search/pretrain/targets/full` 入口。
 
 ## 恢复与检查
 
@@ -44,7 +45,7 @@ PYTHONPATH=workspace/xudongran/experiments/hek293t_cross_cell_adaptation \
 - TabPFN 逐查询块保存预测，每块带输入签名和行 ID；中断后只补缺失或失效的块。
 - 每个状态文件记录代码提交、尝试次数、心跳、输出路径和 SHA-256 校验值。失效输入不会被当作完成结果复用。
 - `smoke` 在真实数据和真实设备上逐个检查训练、保存、重载、从 `last` 恢复、shot 微调和无标签测试推理，并实际加载 TabPFN v3 权重。
-- `profile` 分别测预训练、64-shot、12-shot 和推理批量；仅选择峰值显存低于显卡容量 85%、且吞吐量接近最佳值的配置。
+- `profile` 分别测预训练、64-shot、12-shot 和推理批量。逐 query TabPFN 还验证批次顺序与相邻任务不会改变预测排序，只选择峰值显存低于显卡容量 88%、且吞吐量接近最佳值的配置。1000-context 的实测中，48 对一批达到约 2.18 query/s，峰值约 24.3 GB；96 对会内存溢出。
 - 失败任务会 Bark 并自动重试两次；恢复成功、预训练完成、模型测试完成和最终排名也会 Bark。
 - 正式启动要求至少保留 20 GiB 空间；按当前模型大小和清理策略，预计本实验运行产物约占 5–10 GiB。
 
