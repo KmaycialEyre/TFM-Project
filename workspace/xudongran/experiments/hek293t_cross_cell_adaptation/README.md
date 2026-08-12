@@ -15,6 +15,26 @@
 
 DeepPrime-F1 与 PRIDICT2-74bp-F1 是统一输入适配版。F1 注册表含 73 个原始字段，其中 PAM 和相邻碱基等 6 个字段是 DNA 字符串；它们按固定位置与 A/C/G/T 编成 40 个二值通道，替换原来的 6 列后总输入为 107 个数值通道。该编码规则固定，缩放和缺失值参数只在 HEK293T 上拟合。前者保留卷积、双向 GRU 和序列/数值融合骨架；后者保留双序列编码、注意力和融合骨架，并输出单个效率值。OPED 保留公开的三阶序列编码结构。模型名和 checkpoint 元数据会明确记录这些改造。
 
+## 官方权重参考组
+
+`official_reference/` 独立运行 DeepPrime、PRIDICT2 和 OPED 的作者权重，不覆盖本实验自行训练、再用少量目标细胞样本适配的结果。所有仓库、权重、原始补充表和输出路径都由 `configs/official_weights.yaml` 指定；配置只允许物理 GPU 4、5。
+
+- `deepprime_official_base` 使用作者的 HEK293T/PE2 基础模型；`deepprime_official_matched` 使用对应细胞与编辑器的模型。后者可能在训练时见过当前测试来源中的行，只作为同条件上限参考。
+- PRIDICT2 分别报告 HEK 与 K562 两个输出头。带 `oof` 的结果在作者提供折号的行上只采用没有训练该行的那一折；没有折号的外部小表使用作者预计算的五折平均。带 `ensemble` 的结果始终使用五折平均，可能包含训练重合。
+- `oped_official` 使用作者发布的旧版完整模型文件，通过兼容层严格载入全部参数。该 checkpoint 的全连接宽度为 `1024, 2048, 2048, 1024, 1024, 256`；这也暴露出当前自行训练 OPED 少构造最后一个 256 宽度层的问题，既有自训练结果暂不在参考运行中改写。
+
+参考组按相同的正式测试拆分输出逐行预测与指标，但不会混入主榜排名。运行方式：
+
+```bash
+PYTHONPATH=workspace/xudongran/experiments/hek293t_cross_cell_adaptation \
+  .venv/bin/python -m official_reference.run smoke
+
+PYTHONPATH=workspace/xudongran/experiments/hek293t_cross_cell_adaptation \
+  .venv/bin/python -m official_reference.run all
+```
+
+运行会先核验三个官方仓库提交、工作区洁净状态和 OPED 权重的 SHA-256。DeepPrime 按来源表、PRIDICT2 按作者折、OPED 按行块保存中间结果，意外中断后可继续。
+
 ## 运行
 
 在仓库根目录执行：
