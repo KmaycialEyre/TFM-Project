@@ -28,6 +28,42 @@ TFM-Project/
 [`workspace/wangheyi/`](workspace/wangheyi/README.md)。共享模块位于
 [`src/tfm_pe/`](src/tfm_pe/)，不应复制进个人目录。
 
+## 无模型 PRIDICT2 候选生成器
+
+共享包提供不加载 PRIDICT2 或 DeepCas9 模型的 PE2-NGG 候选生成、无评分
+PE3/PE3b guide、NGS primer，以及冻结的73列序列特征：
+
+```bash
+UV_CACHE_DIR=.uv-cache uv run python -m tfm_pe.generation.pridict2 batch \
+  --input projects/prime-editing-tfm/examples/pridict2_batch_example.csv \
+  --output-dir reports/pridict2-generator-example \
+  --nicking --ngs-primers
+```
+
+批量入口使用 `batch --input <csv>`，输入表必须包含唯一的 `sequence_name` 和
+`editseq`。默认写出 Parquet 分表和可审计的 `manifest.json`；非空输出目录不会
+被覆盖。TFM输入可在Python中通过 `tfm_feature_frame(result)` 取得。
+
+```python
+from tfm_pe.generation.pridict2 import (
+    EditRequest,
+    GenerationConfig,
+    generate,
+    tfm_feature_frame,
+)
+
+editseq = "A" * 100 + "(A/C)" + "GG" + "T" * 98
+result = generate(
+    EditRequest("example", editseq),
+    GenerationConfig(include_nicking=True),
+)
+features_73 = tfm_feature_frame(result)
+```
+
+`result` 分别提供 `requests`、`candidates`、`features`、`nicking_guides`、
+`primers` 和 `errors` 六张表。单条CLI使用 `single --sequence-name <name>
+--sequence <editseq>`；传入 `--format csv` 可改写为CSV分表。
+
 ## 环境
 
 项目使用 Python 3.11 和 `uv`。服务器首次创建环境时执行：

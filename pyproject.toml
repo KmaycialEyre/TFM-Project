@@ -9,11 +9,12 @@ description = "Leakage-safe tabular foundation model benchmark for pegRNA effici
 readme = "README.md"
 requires-python = ">=3.11,<3.13"
 dependencies = [
-  "biopython>=1.84,<2",
+  "biopython==1.88",
   "joblib>=1.4,<2",
   "numpy>=1.26,<3",
   "openpyxl>=3.1,<4",
   "pandas>=2.2,<3",
+  "primer3-py==2.3.0",
   "pyarrow>=16,<24",
   "pyyaml>=6,<7",
   "requests>=2.32,<3",

@@ -624,6 +624,20 @@ wheels = [
 ]
 
 [[package]]
+name = "primer3-py"
+version = "2.3.0"
+source = { registry = "https://mirrors.aliyun.com/pypi/simple" }
+sdist = { url = "https://mirrors.aliyun.com/pypi/packages/38/4b/23ff61b72304856cc1132e6012ac82dcfe4e1c3dc945bef34dfc8983218a/primer3_py-2.3.0.tar.gz", hash = "sha256:234fb6e3c9eb0ca537eb30befa03c9880bbb411a4066693ba59d8abcf7c813be" }
+wheels = [
+    { url = "https://mirrors.aliyun.com/pypi/packages/3c/34/1721417952637874631e7afa8d06f3ea7f4ddc50774acadc608773f22b5e/primer3_py-2.3.0-cp311-cp311-macosx_10_14_x86_64.whl", hash = "sha256:132379eabe42ed87b0fa4770435e4a22d4332541f5fa64a35e70d2a4f9328ed5" },
+    { url = "https://mirrors.aliyun.com/pypi/packages/49/e4/b3f22f05e855507e2fc49eb9c3f15347d09d0526fb81e8f7554321938979/primer3_py-2.3.0-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:cbf2df9607daf64e13452076bca3ba6e8bd8df194d93e4f43dfe18b1e7698176" },
+    { url = "https://mirrors.aliyun.com/pypi/packages/01/46/ca408791f81e2c88eca63db949a0fcf47ca9b772b6669518f278ab632af9/primer3_py-2.3.0-cp311-cp311-win_amd64.whl", hash = "sha256:0311a7f6f17e990630db1c4e730503c59ff92a7aabe468b496da9ad6bfa876b0" },
+    { url = "https://mirrors.aliyun.com/pypi/packages/5b/1d/22db305c1ce121a502b0690c6cc0cf389846f12507be74e29d632d98a82f/primer3_py-2.3.0-cp312-cp312-macosx_10_14_x86_64.whl", hash = "sha256:1d0d63676c4347e7d95ae91f166909b891dd95be8065d4e68993abc4d2ce61e3" },
+    { url = "https://mirrors.aliyun.com/pypi/packages/be/40/a19f69eb32cc416b41b3f3ada8d96eb8681c43c28bef5d45b971d44feb45/primer3_py-2.3.0-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:189493472e27e8f9532dee47ab57dde9aec7d6fcfd3c9bc6b7d9934e50a79e5a" },
+    { url = "https://mirrors.aliyun.com/pypi/packages/39/50/d5011b47e3c2460f4cbd37f35a390f9769c274038138b42d3d229be6b249/primer3_py-2.3.0-cp312-cp312-win_amd64.whl", hash = "sha256:7353cdede7f810c009711b41232d13a11762143dcbdfd8cec7f53beeab1deeb4" },
+]
+
+[[package]]
 name = "psutil"
 version = "7.2.2"
 source = { registry = "https://mirrors.aliyun.com/pypi/simple" }
@@ -1071,6 +1085,7 @@ dependencies = [
     { name = "numpy", version = "2.5.2", source = { registry = "https://mirrors.aliyun.com/pypi/simple" }, marker = "python_full_version >= '3.12'" },
     { name = "openpyxl" },
     { name = "pandas" },
+    { name = "primer3-py" },
     { name = "pyarrow" },
     { name = "pyyaml" },
     { name = "requests" },
@@ -1096,11 +1111,12 @@ tfm = [
 
 [package.metadata]
 requires-dist = [
-    { name = "biopython", specifier = ">=1.84,<2" },
+    { name = "biopython", specifier = "==1.88" },
     { name = "joblib", specifier = ">=1.4,<2" },
     { name = "numpy", specifier = ">=1.26,<3" },
     { name = "openpyxl", specifier = ">=3.1,<4" },
     { name = "pandas", specifier = ">=2.2,<3" },
+    { name = "primer3-py", specifier = "==2.3.0" },
     { name = "pyarrow", specifier = ">=16,<24" },
     { name = "pytest", marker = "extra == 'dev'", specifier = ">=8.3,<10" },
     { name = "pyyaml", specifier = ">=6,<7" },

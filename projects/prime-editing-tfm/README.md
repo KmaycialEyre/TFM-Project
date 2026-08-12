@@ -8,6 +8,14 @@
 
 可运行的当前主流程位于 `../../workspace/wangheyi/`。
 
+## PRIDICT2纯生成器
+
+模型无关的PE2-NGG、PE3/PE3b和NGS primer生成器位于共享Python包
+`tfm_pe.generation.pridict2`。冻结参数见
+[`configs/pridict2_generator_v1.yaml`](configs/pridict2_generator_v1.yaml)，官方样例、
+73列特征、CLI和性能验收见
+[`PRIDICT2_GENERATOR_REPORT.md`](PRIDICT2_GENERATOR_REPORT.md)。
+
 ## DeepPrime + PRIDICT2 统一数据工程（contract v1 / package v1.1）
 
 冻结规范位于 `configs/`：

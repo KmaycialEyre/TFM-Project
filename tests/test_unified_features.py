@@ -3,6 +3,8 @@ from __future__ import annotations
 import pytest
 
 from tfm_pe.data.unified.features import (
+    F0_CORE_V1_COLUMNS,
+    F1_SEQUENCE_V1_COLUMNS,
     CanonicalDesign,
     compute_f0,
     compute_f1_sequence,
@@ -43,6 +45,8 @@ def test_frozen_feature_widths_and_invariants() -> None:
     assert len(f0_columns) == 17
     assert len(f1_columns) == 73
     assert len(context_columns) == 82
+    assert list(F0_CORE_V1_COLUMNS) == f0_columns
+    assert list(F1_SEQUENCE_V1_COLUMNS) == f1_columns
     assert set(f0_columns) == set(f0)
     assert set(f1_columns) == set(f1)
     assert f0["extension_length"] == f0["pbs_length"] + f0["rtt_length"]

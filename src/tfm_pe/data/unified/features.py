@@ -15,6 +15,49 @@ DNA_ALPHABET = frozenset("ACGT")
 BASES = "ACGT"
 REGIONS = ("spacer", "pbs", "rtt", "extension")
 
+F0_CORE_V1_COLUMNS = (
+    "pbs_length",
+    "rtt_length",
+    "extension_length",
+    "edit_position",
+    "edit_length",
+    "right_homology_arm_length",
+    "edit_type_substitution",
+    "edit_type_insertion",
+    "edit_type_deletion",
+    *(f"gc_count_{region}" for region in REGIONS),
+    *(f"gc_fraction_{region}" for region in REGIONS),
+)
+F1_SEQUENCE_V1_COLUMNS = (
+    *F0_CORE_V1_COLUMNS,
+    *(f"base_fraction_{base.lower()}_{region}" for region in REGIONS for base in BASES),
+    *(f"max_run_{base.lower()}_{region}" for region in REGIONS for base in BASES),
+    "poly_t_max_run_spacer_extension",
+    "poly_t_risk_ge4",
+    "poly_t_risk_ge5",
+    "poly_t_risk_ge6",
+    "pam_before",
+    "pam_after",
+    "pam_length",
+    "pam_disrupted",
+    "base_before_edit",
+    "base_after_edit",
+    "base_before_nick",
+    "base_after_nick",
+    "tm_pbs_rna_dna",
+    "tm_rtt_dna_dna_original",
+    "tm_rtt_dna_dna_edited",
+    "tm_rtt_dna_dna_mismatch",
+    "tm_rtt_rna_dna",
+    "delta_tm_edited_original",
+    "mfe_extension_plain",
+    "mfe_extension_deepprime_poly_u6",
+    "mfe_spacer_canonical",
+    "mfe_spacer_u6",
+    "mfe_rtt",
+    "mfe_pbs",
+)
+
 
 def stable_hash(prefix: str, payload: Any) -> str:
     """Return a deterministic full SHA-256 identifier."""
