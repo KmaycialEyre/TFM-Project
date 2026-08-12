@@ -304,6 +304,17 @@ def main() -> None:
     parser.add_argument("--config-dir")
     parser.add_argument("--force", action="store_true")
     parser.add_argument("--allow-partial", action="store_true")
+    parser.add_argument(
+        "--seeds",
+        nargs="+",
+        type=int,
+        help="Run only these configured split seeds (tfm_per_query stage).",
+    )
+    parser.add_argument(
+        "--devices",
+        nargs="+",
+        help="Override configured CUDA devices (tfm_per_query stage).",
+    )
     args = parser.parse_args()
     config = ExperimentConfig.load(args.config_dir)
     if args.stage == "prepare":
@@ -321,7 +332,12 @@ def main() -> None:
     elif args.stage == "tfm":
         _run_tfm_methods(config, force=args.force)
     elif args.stage == "tfm_per_query":
-        run_tfm_per_query(config, force=args.force)
+        run_tfm_per_query(
+            config,
+            force=args.force,
+            seeds=args.seeds,
+            devices=args.devices,
+        )
     elif args.stage == "summarize":
         summarize(
             config,

@@ -19,7 +19,10 @@ from retrieval.policy_context_per_query import (
     PolicyContextPerQueryIndex,
 )
 from scipy.stats import spearmanr
-from tfm.tabpfn3_batch import TabPFN3ContextBatchRegressor
+from tfm.tabpfn3_batch import (
+    PAIR_BATCH_ALGORITHM_VERSION,
+    TabPFN3ContextBatchRegressor,
+)
 
 from .build_retrieval_cache import prepare_tfm_features
 from .run_tfm_per_query import _assemble_context_arrays, _policy_values
@@ -51,6 +54,7 @@ def profile(config: ExperimentConfig, *, force: bool = False) -> dict[str, Any]:
     signature = stable_hash(
         {
             "algorithm": ALGORITHM_VERSION,
+            "pair_batch_algorithm": PAIR_BATCH_ALGORITHM_VERSION,
             "model_path": tfm["model_path"],
             "n_estimators": tfm["n_estimators_final"],
             "candidates": candidates,

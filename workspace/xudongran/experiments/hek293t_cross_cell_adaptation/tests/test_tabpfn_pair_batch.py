@@ -2,8 +2,15 @@ from __future__ import annotations
 
 import numpy as np
 import pytest
-from stages.run_tfm_per_query import _assemble_context_arrays
-from tfm.tabpfn3_batch import _validate_pair_batch
+from stages.run_tfm_per_query import (
+    _assemble_context_arrays,
+    _balanced_device_assignments,
+)
+from tfm.tabpfn3_batch import (
+    _equal_optional_indices,
+    _independent_batch_svd_step,
+    _validate_pair_batch,
+)
 
 
 def test_pair_batch_contract_accepts_distinct_contexts() -> None:
@@ -71,3 +78,56 @@ def test_pair_batch_contract_supports_low_context_baseline() -> None:
     assert labels[0].shape == (1000,)
     assert queries.shape == (1, 2)
     assert seeds == [42]
+
+
+def test_device_assignments_balance_query_rows() -> None:
+    tasks = [("cell", seed) for seed in range(9)]
+    query_rows = {
+        task: 70 if task[1] == 8 else 3000
+        for task in tasks
+    }
+    assignments = _balanced_device_assignments(
+        tasks,
+        query_rows=query_rows,
+        device_count=4,
+    )
+    flattened = [task for lane in assignments for task in lane]
+    loads = [sum(query_rows[task] for task in lane) for lane in assignments]
+    assert sorted(flattened) == sorted(tasks)
+    assert max(loads) - min(loads) == 70
+
+
+def test_optional_feature_indices_compare_by_value() -> None:
+    assert _equal_optional_indices(None, None)
+    assert _equal_optional_indices(np.asarray([1, 3]), np.asarray([1, 3]))
+    assert not _equal_optional_indices(None, np.asarray([1]))
+    assert not _equal_optional_indices(np.asarray([1]), np.asarray([2]))
+
+
+def test_batched_svd_keeps_dataset_decompositions_independent() -> None:
+    import torch
+    from tabpfn.preprocessing.torch.steps import TorchAddSVDFeaturesStep
+
+    generator = torch.Generator().manual_seed(7)
+    values = torch.randn(12, 3, 5, generator=generator)
+    step = TorchAddSVDFeaturesStep("svd_quarter_components")
+    batched = _independent_batch_svd_step(
+        step,
+        values,
+        column_indices=list(range(5)),
+        num_train_rows=10,
+    ).added_columns
+    assert batched is not None
+    scalar = []
+    for position in range(values.shape[1]):
+        result = TorchAddSVDFeaturesStep(
+            "svd_quarter_components"
+        ).fit_transform(
+            values[:, position : position + 1],
+            column_indices=list(range(5)),
+            num_train_rows=10,
+        )
+        assert result.added_columns is not None
+        scalar.append(result.added_columns)
+    expected = torch.cat(scalar, dim=1)
+    torch.testing.assert_close(batched, expected, atol=1e-5, rtol=1e-5)

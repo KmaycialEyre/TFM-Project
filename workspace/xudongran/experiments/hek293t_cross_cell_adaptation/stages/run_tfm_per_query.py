@@ -16,6 +16,7 @@ from models.data import ExperimentData
 from pipeline.config import ExperimentConfig
 from pipeline.features import SourceFeatureTransformer
 from pipeline.io import atomic_json, atomic_parquet, read_json, stable_hash
+from pipeline.metrics import regression_metrics
 from pipeline.notifications import notify
 from pipeline.schema import ROW_ID
 from pipeline.state import UnitLock, UnitState
@@ -25,7 +26,11 @@ from retrieval.policy_context_per_query import (
     ALGORITHM_VERSION,
     PolicyContextPerQueryIndex,
 )
-from tfm.tabpfn3_batch import PairBatchPrediction, TabPFN3ContextBatchRegressor
+from tfm.tabpfn3_batch import (
+    PAIR_BATCH_ALGORITHM_VERSION,
+    PairBatchPrediction,
+    TabPFN3ContextBatchRegressor,
+)
 
 from .build_retrieval_cache import prepare_tfm_features
 from .run_tfm import _valid_chunk
@@ -42,6 +47,7 @@ def run_one(
     force: bool = False,
     device: str | None = None,
     pair_batch_size: int | None = None,
+    shared_model: TabPFN3ContextBatchRegressor | None = None,
 ) -> dict[str, Any]:
     tfm = config.experiment["tfm"]
     per_query = dict(tfm.get("per_query", {}))
@@ -119,6 +125,7 @@ def run_one(
             "n_estimators": int(tfm["n_estimators_final"]),
             "model_seed": int(seed),
             "model_seed_scope": "fixed_across_queries",
+            "pair_batch_algorithm": PAIR_BATCH_ALGORITHM_VERSION,
             "pair_batch_size": selected_batch_size,
             "checkpoint_rows": checkpoint_rows,
             "device": selected_device,
@@ -170,7 +177,8 @@ def run_one(
                 bool(spec["prediction_needed"]) for spec in chunk_specs
             )
             unfinished_contexts = any(bool(spec["context_needed"]) for spec in chunk_specs)
-            model: TabPFN3ContextBatchRegressor | None = None
+            model: TabPFN3ContextBatchRegressor | None = shared_model
+            owns_model = False
             neighbor_index: ExactGpuKnnIndex | None = None
             executor: ThreadPoolExecutor | None = None
             current_batch_limit = selected_batch_size
@@ -186,18 +194,14 @@ def run_one(
                 per_query.get("prefetch_context_chunks", True)
             ) and len(chunk_specs) > 1
             try:
-                if unfinished_predictions:
-                    model = TabPFN3ContextBatchRegressor(
-                        model_path=config.path(tfm["model_path"]),
+                if unfinished_predictions and model is None:
+                    model = _new_pair_model(
+                        config,
                         device=selected_device,
-                        n_estimators=int(tfm["n_estimators_final"]),
                         random_state=int(seed),
                         context_budget=context_budget,
-                        auto_scale_n_estimators=bool(tfm["auto_scale_n_estimators"]),
-                        fit_mode=str(tfm["fit_mode"]),
-                        memory_saving_mode=tfm["memory_saving_mode"],
-                        inference_precision=tfm["inference_precision"],
                     )
+                    owns_model = True
                 if unfinished_contexts:
                     neighbor_index = ExactGpuKnnIndex(
                         np.asarray(source_x),
@@ -306,7 +310,7 @@ def run_one(
                     executor.shutdown(wait=True, cancel_futures=True)
                 if neighbor_index is not None:
                     neighbor_index.close()
-                if model is not None:
+                if owns_model and model is not None:
                     model.release()
 
             predictions = pd.concat(
@@ -371,6 +375,7 @@ def run_one(
                 "n_estimators": int(tfm["n_estimators_final"]),
                 "model_seed": int(seed),
                 "model_seed_scope": "fixed_across_queries",
+                "pair_batch_algorithm": PAIR_BATCH_ALGORITHM_VERSION,
                 "test_labels_used": False,
                 "shot_labels_used": True,
                 "policy_parameters": policy_values,
@@ -419,46 +424,87 @@ def run_one(
             raise
 
 
-def run(config: ExperimentConfig, *, force: bool = False) -> None:
+def run(
+    config: ExperimentConfig,
+    *,
+    force: bool = False,
+    seeds: list[int] | None = None,
+    devices: list[str] | None = None,
+) -> dict[str, Any]:
     data = ExperimentData.load(config, include_sequences=False)
     transformer, source_x = prepare_tfm_features(config, data, force=False)
     cells = list(map(str, config.experiment["data"]["target_cells"]))
-    seeds = list(map(int, config.experiment["data"]["split_seeds"]))
-    tasks = [(cell, seed) for cell in cells for seed in seeds]
+    configured_seeds = list(map(int, config.experiment["data"]["split_seeds"]))
+    selected_seeds = configured_seeds if seeds is None else list(dict.fromkeys(seeds))
+    if not selected_seeds or any(seed not in configured_seeds for seed in selected_seeds):
+        raise ValueError(
+            f"selected seeds must be a non-empty subset of {configured_seeds}: "
+            f"{selected_seeds}"
+        )
+    tasks = [(cell, seed) for cell in cells for seed in selected_seeds]
     per_query = dict(config.experiment["tfm"].get("per_query", {}))
-    devices = list(
+    selected_devices = list(
         dict.fromkeys(
-            map(
+            map(str, devices)
+            if devices is not None
+            else map(
                 str,
-                per_query.get("worker_devices", [config.experiment["tfm"]["device"]]),
+                per_query.get(
+                    "worker_devices",
+                    [config.experiment["tfm"]["device"]],
+                ),
             )
         )
     )
     allowed = set(map(int, config.experiment["runtime"]["allowed_gpus"]))
-    if not devices or any(
+    if not selected_devices or any(
         not value.startswith("cuda:")
         or int(value.split(":", 1)[1]) not in allowed
-        for value in devices
+        for value in selected_devices
     ):
-        raise ValueError(f"invalid per-query worker devices: {devices}")
-    if len(devices) == 1:
-        for cell, seed in tasks:
-            run_one(
-                config,
-                data,
-                transformer,
-                source_x,
-                cell=cell,
-                seed=seed,
-                force=force,
-                device=devices[0],
+        raise ValueError(f"invalid per-query worker devices: {selected_devices}")
+    if len(selected_devices) == 1:
+        context_budget = int(
+            per_query.get(
+                "context_budget",
+                config.experiment["tfm"]["context_budget"],
             )
+        )
+        model = _new_pair_model(
+            config,
+            device=selected_devices[0],
+            random_state=int(selected_seeds[0]),
+            context_budget=context_budget,
+        )
+        try:
+            for cell, seed in tasks:
+                run_one(
+                    config,
+                    data,
+                    transformer,
+                    source_x,
+                    cell=cell,
+                    seed=seed,
+                    force=force,
+                    device=selected_devices[0],
+                    shared_model=model,
+                )
+        finally:
+            model.release()
     else:
         # Feature creation is complete before spawning, so workers only read the
         # shared mmap and write disjoint cell/seed checkpoints.
+        query_rows = {
+            (cell, seed): len(data.target_unlabeled(cell, seed))
+            for cell, seed in tasks
+        }
         del source_x, transformer, data
         gc.collect()
-        assignments = [tasks[position:: len(devices)] for position in range(len(devices))]
+        assignments = _balanced_device_assignments(
+            tasks,
+            query_rows=query_rows,
+            device_count=len(selected_devices),
+        )
         context = mp.get_context("spawn")
         workers = [
             context.Process(
@@ -466,7 +512,7 @@ def run(config: ExperimentConfig, *, force: bool = False) -> None:
                 name=f"tabpfn-per-query-{device.replace(':', '-')}",
                 args=(str(config.config_dir), device, assignment, force),
             )
-            for device, assignment in zip(devices, assignments, strict=True)
+            for device, assignment in zip(selected_devices, assignments, strict=True)
         ]
         for worker in workers:
             worker.start()
@@ -479,13 +525,23 @@ def run(config: ExperimentConfig, *, force: bool = False) -> None:
         ]
         if failed:
             raise RuntimeError("per-query GPU lane failed: " + ", ".join(failed))
+    summary = _write_scope_summary(config, tasks)
+    macro = summary["macro_excluding_hepg2"]
+    cell_scores = " | ".join(
+        f"{row['cell']}={row['spearman']:.4f}"
+        for row in summary["per_cell"]
+    )
     notify(
         config.run_root,
         "model_test_completed",
-        "TabPFN逐查询PolicyContext全部预测完成",
-        f"completed={len(tasks)}/{len(tasks)}; devices={','.join(devices)}; "
-        f"predictions={config.run_root / 'predictions' / _method_name(int(per_query.get('context_budget', config.experiment['tfm']['context_budget'])))}",
+        f"PolicyContext种子{','.join(map(str, selected_seeds))}完成",
+        f"tasks={len(tasks)}/{len(tasks)}; devices={','.join(selected_devices)}; "
+        f"macro Spearman={macro['spearman']:.4f}, Pearson={macro['pearson']:.4f}, "
+        f"MAE={macro['mae']:.4f}, RMSE={macro['rmse']:.4f}; {cell_scores}; "
+        f"report={summary['path']}",
+        metadata=summary,
     )
+    return summary
 
 
 def _run_device_lane(
@@ -497,17 +553,143 @@ def _run_device_lane(
     config = ExperimentConfig.load(config_dir)
     data = ExperimentData.load(config, include_sequences=False)
     transformer, source_x = prepare_tfm_features(config, data, force=False)
+    tfm = config.experiment["tfm"]
+    per_query = dict(tfm.get("per_query", {}))
+    context_budget = int(per_query.get("context_budget", tfm["context_budget"]))
+    model = _new_pair_model(
+        config,
+        device=str(device),
+        random_state=int(tasks[0][1]) if tasks else 0,
+        context_budget=context_budget,
+    )
+    try:
+        for cell, seed in tasks:
+            run_one(
+                config,
+                data,
+                transformer,
+                source_x,
+                cell=str(cell),
+                seed=int(seed),
+                force=bool(force),
+                device=str(device),
+                shared_model=model,
+            )
+    finally:
+        model.release()
+
+
+def _new_pair_model(
+    config: ExperimentConfig,
+    *,
+    device: str,
+    random_state: int,
+    context_budget: int,
+) -> TabPFN3ContextBatchRegressor:
+    tfm = config.experiment["tfm"]
+    return TabPFN3ContextBatchRegressor(
+        model_path=config.path(tfm["model_path"]),
+        device=str(device),
+        n_estimators=int(tfm["n_estimators_final"]),
+        random_state=int(random_state),
+        context_budget=int(context_budget),
+        auto_scale_n_estimators=bool(tfm["auto_scale_n_estimators"]),
+        fit_mode=str(tfm["fit_mode"]),
+        memory_saving_mode=tfm["memory_saving_mode"],
+        inference_precision=tfm["inference_precision"],
+    )
+
+
+def _balanced_device_assignments(
+    tasks: list[tuple[str, int]],
+    *,
+    query_rows: dict[tuple[str, int], int],
+    device_count: int,
+) -> list[list[tuple[str, int]]]:
+    """Deterministically balance predicted query work across GPU lanes."""
+
+    if device_count < 1:
+        raise ValueError("device_count must be positive")
+    assignments: list[list[tuple[str, int]]] = [[] for _ in range(device_count)]
+    loads = [0] * device_count
+    for task in sorted(
+        tasks,
+        key=lambda value: (-int(query_rows[value]), value[0], value[1]),
+    ):
+        lane = min(range(device_count), key=lambda index: (loads[index], index))
+        assignments[lane].append(task)
+        loads[lane] += int(query_rows[task])
+    return assignments
+
+
+def _write_scope_summary(
+    config: ExperimentConfig,
+    tasks: list[tuple[str, int]],
+) -> dict[str, Any]:
+    """Evaluate one completed seed scope and persist its standalone report."""
+
+    data = ExperimentData.load(config, include_sequences=False)
+    per_query = dict(config.experiment["tfm"].get("per_query", {}))
+    context_budget = int(
+        per_query.get("context_budget", config.experiment["tfm"]["context_budget"])
+    )
+    method_name = _method_name(context_budget)
+    rows: list[dict[str, Any]] = []
     for cell, seed in tasks:
-        run_one(
-            config,
-            data,
-            transformer,
-            source_x,
-            cell=str(cell),
-            seed=int(seed),
-            force=bool(force),
-            device=str(device),
+        path = (
+            config.run_root
+            / "predictions"
+            / method_name
+            / cell
+            / f"seed_{seed}"
+            / "predictions.parquet"
         )
+        if not path.is_file():
+            raise FileNotFoundError(f"completed scope is missing predictions: {path}")
+        truth = data.target(cell, seed, "test")
+        prediction = pd.read_parquet(path).set_index(ROW_ID)
+        expected_ids = truth[ROW_ID].astype(str)
+        if set(prediction.index.astype(str)) != set(expected_ids):
+            raise RuntimeError(f"prediction IDs differ from frozen test split: {path}")
+        values = prediction.loc[expected_ids, "prediction"].to_numpy(dtype=np.float64)
+        rows.append(
+            {
+                "cell": str(cell),
+                "seed": int(seed),
+                **regression_metrics(data.labels(truth), values),
+            }
+        )
+    frame = pd.DataFrame(rows)
+    metric_names = ["spearman", "pearson", "mae", "rmse"]
+    per_cell_frame = (
+        frame.groupby("cell", as_index=False)[metric_names]
+        .mean()
+        .sort_values("cell")
+    )
+    primary = per_cell_frame.loc[~per_cell_frame["cell"].eq("HepG2")]
+    macro = {
+        key: float(primary[key].mean())
+        for key in metric_names
+    }
+    selected_seeds = sorted({int(seed) for _cell, seed in tasks})
+    seed_label = "_".join(map(str, selected_seeds))
+    root = config.run_root / "results" / "per_query_scopes"
+    output_path = root / f"{method_name}__seeds_{seed_label}.json"
+    per_run_path = root / f"{method_name}__seeds_{seed_label}.parquet"
+    atomic_parquet(frame.sort_values(["cell", "seed"]), per_run_path)
+    summary = {
+        "format": "xudongran.policy_context_per_query_scope.v1",
+        "method": method_name,
+        "seeds": selected_seeds,
+        "tasks": len(tasks),
+        "query_rows": int(frame["n"].sum()),
+        "macro_excluding_hepg2": macro,
+        "per_cell": per_cell_frame.to_dict(orient="records"),
+        "per_run_path": str(per_run_path),
+        "path": str(output_path),
+    }
+    atomic_json(output_path, summary)
+    return summary
 
 
 def _policy_values(config: ExperimentConfig) -> dict[str, Any]:
