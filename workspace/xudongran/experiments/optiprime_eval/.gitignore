@@ -1,0 +1,23 @@
+# Generated inputs, row-level predictions, caches, and legacy run artifacts.
+/inputs/
+/outputs/
+/comparison.csv
+/comparison.json
+/logs_*.txt
+/*.log
+
+# This local legacy watcher contains a private notification key and implements
+# the superseded cell-based evaluation protocol. It must never be published.
+/notify_when_done.py
+
+# Keep the run tree local except for compact, machine-readable metric reports.
+/runs/*
+!/runs/corrected_v2_seedwise/
+/runs/corrected_v2_seedwise/*
+!/runs/corrected_v2_seedwise/results/
+/runs/corrected_v2_seedwise/results/*
+!/runs/corrected_v2_seedwise/results/through_seed_*/
+/runs/corrected_v2_seedwise/results/through_seed_*/*
+!/runs/corrected_v2_seedwise/results/through_seed_*/summary.json
+!/runs/corrected_v2_seedwise/results/through_seed_*/metrics_by_cell_seed.csv
+!/runs/corrected_v2_seedwise/results/through_seed_*/metrics_by_protocol_cell.csv

@@ -1,0 +1,81 @@
+{
+  "schema_version": 1,
+  "experiment_id": "optiprime_corrected_v2_seedwise",
+  "description": "Released OptiPrime checkpoint evaluation on the frozen formal_v1 cross-cell test splits, with corrected source-to-model mappings.",
+  "published_snapshot": {
+    "created_at_utc": "2026-08-13T07:59:35.413589+00:00",
+    "completed_seeds": [
+      42
+    ],
+    "remaining_seeds": [
+      43,
+      44,
+      45,
+      46
+    ],
+    "status": "preliminary"
+  },
+  "data": {
+    "wide_table": "workspace/xudongran/data/prime_editing_training_wide_v1.1.parquet",
+    "unified_tables_version": "v1.1",
+    "split_root": "workspace/xudongran/experiments/hek293t_cross_cell_adaptation/runs/formal_v1/splits/targets",
+    "split_role": "test"
+  },
+  "optiprime": {
+    "repository": "https://github.com/alvin-hsu/optiprime-src.git",
+    "commit": "475db8a43d2fb69b030a8a781e2d365306119cc5",
+    "released_checkpoint_directories": [
+      "weights/model_1",
+      "weights/model_2",
+      "weights/model_3",
+      "weights/model_4",
+      "weights/model_5"
+    ],
+    "aggregation": "row-wise arithmetic mean of the five released checkpoints"
+  },
+  "cells": [
+    "A549",
+    "HCT116",
+    "HeLa",
+    "HepG2",
+    "K562",
+    "K562-MLH1dn",
+    "MDA-MB-231",
+    "NIH3T3",
+    "mouse_hepatocyte_in_vivo"
+  ],
+  "seeds": [
+    42,
+    43,
+    44,
+    45,
+    46
+  ],
+  "execution": {
+    "order": "strictly seedwise",
+    "parallelism": "cells are balanced across up to four idle GPUs within each seed",
+    "per_seed_result": "runs/corrected_v2_seedwise/results/through_seed_<seed>"
+  },
+  "evaluation_protocols": {
+    "strict_held_out": "DeepPrime rows whose source upstream_split is Test",
+    "training_source_overlap": "DeepPrime rows whose source upstream_split is Train",
+    "nested_cv_unresolved": "PRIDICT2 Library-Diverse rows without a released OptiPrime row-to-fold mapping",
+    "arrayed_source_overlap_unknown": "PRIDICT2 Arrayed-PE rows whose checkpoint overlap cannot be established",
+    "all_rows_descriptive": "all frozen test rows; descriptive only"
+  },
+  "git_artifact_policy": {
+    "tracked": [
+      "implementation and tests",
+      "this manifest and README",
+      "per-seed summary.json",
+      "per-seed metrics_by_cell_seed.csv",
+      "per-seed metrics_by_protocol_cell.csv"
+    ],
+    "ignored": [
+      "generated OptiPrime input CSV files",
+      "row-level predictions and comparison tables",
+      "feature caches",
+      "logs and process state"
+    ]
+  }
+}
