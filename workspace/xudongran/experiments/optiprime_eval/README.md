@@ -44,13 +44,31 @@
 | NIH3T3 | 0.6944 | 0.7141 | 0.7888 |
 | **严格留出宏平均** | **0.6202** | **0.6449** | **0.7679** |
 
-修复使严格留出宏平均提高 0.0247，其中 HeLa 提高 0.0933。OptiPrime 在严格留出集上的平均绝对误差为 0.0325，PolicyContext 为 0.0424；OptiPrime 的效率数值更接近真实值，PolicyContext 的样本排序更强。当前只有一个种子，结论属于初步结果，五个种子完成后再报告均值和波动范围。
+修复使种子 42 的严格留出宏平均提高 0.0247，其中 HeLa 提高 0.0933。OptiPrime 在严格留出集上的平均绝对误差为 0.0325，PolicyContext 为 0.0424；OptiPrime 的效率数值更接近真实值，PolicyContext 的样本排序更强。上表保留种子 42 的修复前后直接对照。
+
+### 最新累计结果：种子 42–43
+
+两个种子共完成 18 个“细胞—种子”任务。下表为每个细胞的两种子均值：
+
+| 细胞 | OptiPrime | PolicyContext |
+|---|---:|---:|
+| A549 | 0.6431 | 0.6662 |
+| HCT116 | 0.6635 | 0.7927 |
+| HeLa | 0.6709 | 0.8526 |
+| MDA-MB-231 | 0.5591 | 0.7265 |
+| NIH3T3 | 0.6975 | 0.7849 |
+| **严格留出宏平均** | **0.6468** | **0.7646** |
+
+两种子累计的严格留出平均绝对误差为 OptiPrime 0.0325、PolicyContext 0.0415。当前结果仍属阶段性结果，五个种子完成后再报告最终均值和波动范围。
 
 机器可读结果：
 
 - [`summary.json`](runs/corrected_v2_seedwise/results/through_seed_42/summary.json)
 - [`metrics_by_cell_seed.csv`](runs/corrected_v2_seedwise/results/through_seed_42/metrics_by_cell_seed.csv)
 - [`metrics_by_protocol_cell.csv`](runs/corrected_v2_seedwise/results/through_seed_42/metrics_by_protocol_cell.csv)
+- [种子 42–43 累计 `summary.json`](runs/corrected_v2_seedwise/results/through_seed_43/summary.json)
+- [种子 42–43 累计逐任务指标](runs/corrected_v2_seedwise/results/through_seed_43/metrics_by_cell_seed.csv)
+- [种子 42–43 累计分层指标](runs/corrected_v2_seedwise/results/through_seed_43/metrics_by_protocol_cell.csv)
 - [`experiment_manifest.json`](experiment_manifest.json)
 
 ## 文件说明
