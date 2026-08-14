@@ -21,6 +21,7 @@ from stages.profile_tfm import profile as profile_tfm
 from stages.profile_tfm_per_query import profile as profile_tfm_per_query
 from stages.run_tfm import run as run_tfm
 from stages.run_tfm_per_query import run as run_tfm_per_query
+from stages.run_tfm_shot_sweep import run as run_tfm_shot_sweep
 from stages.search_adaptation import search_policy
 from stages.smoke_test import run as smoke
 from stages.summarize import summarize
@@ -297,6 +298,7 @@ def main() -> None:
             "contexts",
             "tfm",
             "tfm_per_query",
+            "tfm_shot_sweep",
             "summarize",
             "full",
         ],
@@ -308,12 +310,12 @@ def main() -> None:
         "--seeds",
         nargs="+",
         type=int,
-        help="Run only these configured split seeds (tfm_per_query stage).",
+        help="Run only these configured split seeds (per-query stages).",
     )
     parser.add_argument(
         "--devices",
         nargs="+",
-        help="Override configured CUDA devices (tfm_per_query stage).",
+        help="Override configured CUDA devices (per-query stages).",
     )
     args = parser.parse_args()
     config = ExperimentConfig.load(args.config_dir)
@@ -333,6 +335,13 @@ def main() -> None:
         _run_tfm_methods(config, force=args.force)
     elif args.stage == "tfm_per_query":
         run_tfm_per_query(
+            config,
+            force=args.force,
+            seeds=args.seeds,
+            devices=args.devices,
+        )
+    elif args.stage == "tfm_shot_sweep":
+        run_tfm_shot_sweep(
             config,
             force=args.force,
             seeds=args.seeds,

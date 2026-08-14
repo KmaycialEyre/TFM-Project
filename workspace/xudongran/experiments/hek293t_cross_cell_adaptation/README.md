@@ -52,7 +52,9 @@ PYTHONPATH=workspace/xudongran/experiments/hek293t_cross_cell_adaptation \
 
 正式后台启动时，先在环境变量中设置 `BARK_URL`，再用 `pipeline.retry` 包住 `run.py full`。地址不会写入代码、日志或 Git。重跑同一命令会依据状态文件、输入签名和产物校验值跳过已完成工作。
 
-也可以单独执行 `prepare`、`audit`、`smoke`、`profile`、`search_policy`、`contexts`、`tfm`、`tfm_per_query` 和 `summarize`。每个传统模型还提供自己的 `profile/search/pretrain/targets/full` 入口。
+也可以单独执行 `prepare`、`audit`、`smoke`、`profile`、`search_policy`、`contexts`、`tfm`、`tfm_per_query`、`tfm_shot_sweep` 和 `summarize`。每个传统模型还提供自己的 `profile/search/pretrain/targets/full` 入口。
+
+`tfm_shot_sweep` 使用现有最大-shot拆分的嵌套前缀，并固定测试 query。普通细胞运行 4/8/16/32/64-shot，HepG2 运行 2/4/8/12-shot；已完成的 64/12-shot 结果直接复用。该阶段按 42–46 的顺序逐个种子运行，每完成一个种子就在 `runs/formal_v1/results/shot_sweep/through_seed_<seed>/` 写出可独立读取的汇总。
 
 ## 恢复与检查
 

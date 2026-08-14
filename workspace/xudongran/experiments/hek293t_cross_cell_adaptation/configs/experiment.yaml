@@ -47,6 +47,12 @@ tfm:
     enabled: true
     replace_shared_policy: true
     context_budget: 1000
+    shot_sweep:
+      enabled: true
+      default_levels: [4, 8, 16, 32, 64]
+      levels_by_cell:
+        HepG2: [2, 4, 8, 12]
+      reuse_max_shot_predictions: true
     use_policy_search: false
     policy:
       floor_fraction: 0.25

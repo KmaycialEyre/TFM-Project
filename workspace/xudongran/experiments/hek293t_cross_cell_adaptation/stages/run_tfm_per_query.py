@@ -48,11 +48,12 @@ def run_one(
     device: str | None = None,
     pair_batch_size: int | None = None,
     shared_model: TabPFN3ContextBatchRegressor | None = None,
+    shot_count: int | None = None,
 ) -> dict[str, Any]:
     tfm = config.experiment["tfm"]
     per_query = dict(tfm.get("per_query", {}))
     context_budget = int(per_query.get("context_budget", tfm["context_budget"]))
-    method_name = _method_name(context_budget)
+    method_name = _method_name(context_budget, shot_count=shot_count)
     selected_device = str(device or tfm["device"])
     selected_batch_size = int(
         pair_batch_size or _selected_pair_batch_size(config, per_query)
@@ -67,7 +68,10 @@ def run_one(
     source = data.source()
     source_y = data.labels(source)
     source_ids = source[ROW_ID].astype(str).to_numpy()
-    shots = data.target(cell, seed, "adaptation")
+    shots = _nested_shots(
+        data.target(cell, seed, "adaptation"),
+        shot_count=shot_count,
+    )
     query = data.target_unlabeled(cell, seed)
     shot_x = transformer.transform(shots)
     shot_y = data.labels(shots)
@@ -720,8 +724,26 @@ def _selected_pair_batch_size(
     return int(per_query.get("pair_batch_size", 1))
 
 
-def _method_name(context_budget: int) -> str:
-    return f"tabpfn3_policy_per_query_ctx{int(context_budget)}"
+def _method_name(context_budget: int, *, shot_count: int | None = None) -> str:
+    base = f"tabpfn3_policy_per_query_ctx{int(context_budget)}"
+    return base if shot_count is None else f"{base}_shot{int(shot_count)}"
+
+
+def _nested_shots(
+    adaptation: pd.DataFrame,
+    *,
+    shot_count: int | None,
+) -> pd.DataFrame:
+    """Use a prefix of the frozen maximum-shot split without changing queries."""
+
+    if shot_count is None:
+        return adaptation
+    selected = int(shot_count)
+    if selected < 1 or selected > len(adaptation):
+        raise ValueError(
+            f"shot count must lie in [1, {len(adaptation)}], received {selected}"
+        )
+    return adaptation.iloc[:selected].copy()
 
 
 def _chunk_specs(
