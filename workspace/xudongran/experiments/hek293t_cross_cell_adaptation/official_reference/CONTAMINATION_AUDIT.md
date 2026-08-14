@@ -59,6 +59,7 @@ DeepPrime 的匹配权重针对相应细胞/编辑器训练，因此普通训练
 
 - 完整 186 行逐权重结果：`reports/contamination_audit_2026-08-12/pairwise_per_weight.csv`
 - 污染计数与覆盖摘要：`reports/contamination_audit_2026-08-12/audit_summary.json`
+- Git 可追踪的逐权重、逐细胞和逐随机种子全表：`../reports/formal_v1/official_weights/contamination_audit/`
 - 逐细胞和逐随机种子的运行产物：`runs/formal_v1/official_reference/contamination_audit/`
 - 审计实现：`contamination.py`、`contamination_audit.py`
 - 配置：`../configs/official_weights.yaml`

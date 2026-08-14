@@ -1,0 +1,50 @@
+{
+  "config_sha256": "f6a19a598ad04a69a36803c8b20a3bd07af4e1866d2fb050aedc1f71ab3bc2ee",
+  "download_policy": {
+    "mirror": "ghfast GitHub mirror recorded in each download_remote",
+    "proxy": "disabled during fetch"
+  },
+  "sources": {
+    "deepprime": {
+      "canonical_url": "https://github.com/hkimlab/DeepPrime",
+      "checkpoint_bytes": 510604810,
+      "checkpoint_count": 370,
+      "clean": true,
+      "commit": "99272383d1420576551d271d865b9972a63466c0",
+      "configured_repo": "workspace/xudongran/external/pegrna_baselines/DeepPrime",
+      "download_remote": "https://ghfast.top/https://github.com/hkimlab/DeepPrime.git"
+    },
+    "oped": {
+      "canonical_url": "https://github.com/wenjiegroup/OPED",
+      "checkpoint_bytes": 53116255,
+      "checkpoint_count": 1,
+      "checkpoint_sha256": "2d41a217091394fb3787aa7922314ea65e2a7db841f282beb1199405a12e19f8",
+      "clean": true,
+      "commit": "511b5c6dd2a18928c72ea7d938f5271676edbfb7",
+      "configured_repo": "workspace/xudongran/external/pegrna_baselines/OPED",
+      "download_remote": "https://ghfast.top/https://github.com/wenjiegroup/OPED.git"
+    },
+    "oped_training_source": {
+      "commit": "e9b9c33779913f03a668c74f490cb52f71f9b8db",
+      "configured_repo": "workspace/xudongran/external/pegrna_baselines/easy_prime",
+      "files": {
+        "training_lib1": "d45cc9b6b2f904249494e241262575bb97ca0aabff13b74b7fb2ad54f9e9383a",
+        "training_lib2": "d1fc2f7f5a26559c45bd9cde23a60a71cc191af4f532cf1596c71bac411828d5"
+      }
+    },
+    "pridict2": {
+      "canonical_url": "https://github.com/uzh-dqbm-cmi/PRIDICT2",
+      "checkpoint_bytes": 94864412,
+      "checkpoint_count": 380,
+      "clean": true,
+      "commit": "c133c35e205062e766bf515d1766169167e993b9",
+      "configured_repo": "workspace/xudongran/external/pegrna_baselines/PRIDICT2",
+      "download_remote": "https://ghfast.top/https://github.com/uzh-dqbm-cmi/PRIDICT2.git"
+    },
+    "pridict_supplement": {
+      "commit": "dc652463992b83c1b8944f79c319e5822859f926",
+      "configured_repo": "workspace/xudongran/external/pegrna_baselines/PRIDICT_supplement",
+      "library1_sha256": "ef24f5e5df906bb690552aa1b402018c22efb5c55ee13a0f59ed0e5081ea262c"
+    }
+  }
+}

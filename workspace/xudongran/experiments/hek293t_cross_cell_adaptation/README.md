@@ -81,4 +81,6 @@ PYTHONPATH=workspace/xudongran/experiments/hek293t_cross_cell_adaptation \
 - `states/`、`logs/`：恢复状态、心跳和日志；
 - `results/`：逐任务指标、每细胞五种子均值/区间、主要宏平均和最终排名。
 
+适合协作和版本追踪的小型结果表发布在 [`reports/formal_v1/`](reports/formal_v1/README.md)。其中同时包含主实验的 315 个运行汇总、官方权重的 165 个运行汇总、逐权重污染审计以及来源校验信息。模型权重、逐行预测和缓存仍保存在被 Git 忽略的 `runs/` 中。
+
 完整实验设计和验收条件见 [goal.md](goal.md)。

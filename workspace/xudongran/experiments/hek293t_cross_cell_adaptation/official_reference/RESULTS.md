@@ -57,5 +57,6 @@ PRIDICT2 的 HEK 输出头在作者外部小表的 90 行没有发布分数，�
 - 实现：`official_reference/`
 - 逐行预测与指标：`runs/formal_v1/official_reference/results/`
 - 版本、校验值及覆盖记录：`runs/formal_v1/official_reference/provenance/`
+- Git 可追踪的完整汇总表：`reports/formal_v1/official_weights/`
 
-`runs/` 和 `workspace/xudongran/external/` 均受根目录 `.gitignore` 保护；Git 只提交配置、实现、测试和本结果说明，不提交约 1.2 GiB 的仓库/权重或 73 MiB 的运行产物。
+`runs/` 和 `workspace/xudongran/external/` 均受根目录 `.gitignore` 保护；Git 提交配置、实现、测试、结果说明和小型汇总表，不提交约 1.2 GiB 的仓库/权重、逐行预测或缓存。

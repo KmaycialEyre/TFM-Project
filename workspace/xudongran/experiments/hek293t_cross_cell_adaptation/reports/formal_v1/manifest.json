@@ -1,0 +1,272 @@
+{
+  "artifacts": [
+    {
+      "bytes": 5730,
+      "path": "main_experiment/summary.json",
+      "sha256": "5a6c1b3fb76e58f39da7963beffc865fe35be00553a34aebd6fbfb21261452d4",
+      "source": "results/summary_final.json",
+      "source_sha256": "66b8fbd4b8e51c8e2a02d04150bcc310e55d0bc4cc89d8dd2a4d3d73704b215f"
+    },
+    {
+      "bytes": 57063,
+      "columns": [
+        "model",
+        "cell",
+        "seed",
+        "n",
+        "spearman",
+        "pearson",
+        "mae",
+        "rmse",
+        "seen_in_hek293t_n",
+        "seen_in_hek293t_spearman",
+        "seen_in_hek293t_pearson",
+        "seen_in_hek293t_mae",
+        "seen_in_hek293t_rmse",
+        "unseen_in_hek293t_n",
+        "unseen_in_hek293t_spearman",
+        "unseen_in_hek293t_pearson",
+        "unseen_in_hek293t_mae",
+        "unseen_in_hek293t_rmse"
+      ],
+      "path": "main_experiment/per_run_metrics.csv",
+      "rows": 315,
+      "sha256": "9957b6dd861f05ded10441f31f73ae93f2e2f95e92af5317b37d4f3fdc240880",
+      "source": "results/per_run_metrics_final.parquet",
+      "source_sha256": "7cc1ca972a25caa6cb7a23f83cdae8254f1c9dcc5a6a7b240ff0673e1f2354ca"
+    },
+    {
+      "bytes": 13845,
+      "columns": [
+        "model",
+        "cell",
+        "spearman",
+        "pearson",
+        "mae",
+        "rmse",
+        "seed_count",
+        "spearman_std",
+        "spearman_ci95",
+        "pearson_std",
+        "pearson_ci95",
+        "mae_std",
+        "mae_ci95",
+        "rmse_std",
+        "rmse_ci95"
+      ],
+      "path": "main_experiment/per_cell_metrics.csv",
+      "rows": 63,
+      "sha256": "96050f9ff3d5f0bad555a9bdae6415fff16194f83ce0a76d6b32c316939d5db5",
+      "source": "results/per_cell_metrics_final.parquet",
+      "source_sha256": "aed4874c38d07d3c2cd57a8d4e341a96e8b31e2e87008c7a983611d0b8fe2550"
+    },
+    {
+      "bytes": 545,
+      "columns": [
+        "model",
+        "spearman",
+        "pearson",
+        "mae",
+        "rmse"
+      ],
+      "path": "main_experiment/ranking.csv",
+      "rows": 7,
+      "sha256": "90dd97b7196db1608e7384c109e4a9946905ec9823b03fb289fbf05ff4acf0d8",
+      "source": "results/ranking_final.parquet",
+      "source_sha256": "520f26772611bdc5c1ab2bec63f17e282738b430a7a065235b2b7b8191588763"
+    },
+    {
+      "bytes": 3534,
+      "path": "official_weights/summary.json",
+      "sha256": "1e39ad761a5b8d0cadf94b947ba849b1db605a7182dc439d819dfbd3a571d4bb",
+      "source": "official_reference/results/summary.json",
+      "source_sha256": "1e39ad761a5b8d0cadf94b947ba849b1db605a7182dc439d819dfbd3a571d4bb"
+    },
+    {
+      "bytes": 31416,
+      "columns": [
+        "model",
+        "cell",
+        "seed",
+        "coverage",
+        "prediction_mode",
+        "evaluation_tier",
+        "n",
+        "spearman",
+        "pearson",
+        "mae",
+        "rmse"
+      ],
+      "path": "official_weights/per_run_metrics.csv",
+      "rows": 165,
+      "sha256": "1f0bace9cecd0121ced39e7be17edc48042d38cc9fe0e6bad2bf9be5ea19cae0",
+      "source": "official_reference/results/per_run_metrics.parquet",
+      "source_sha256": "7bcd7ddc0ec79d5136ec54e5e7a3e577f854ccc788f18927dfa7e526fb43d90c"
+    },
+    {
+      "bytes": 5326,
+      "columns": [
+        "model",
+        "cell",
+        "seeds",
+        "n",
+        "spearman_mean",
+        "spearman_std",
+        "pearson_mean",
+        "mae_mean",
+        "rmse_mean",
+        "evaluation_tier"
+      ],
+      "path": "official_weights/cell_summary.csv",
+      "rows": 33,
+      "sha256": "5e4bbc264221eb3ad49d722eded16008cb90413ab3570a206d152306a78b5a55",
+      "source": "official_reference/results/cell_summary.parquet",
+      "source_sha256": "e57459b0f127bbedab1d33dff02db06bad26e4b4c448cd64f8ddb3f65a672fdf"
+    },
+    {
+      "bytes": 1340,
+      "columns": [
+        "reference_rank",
+        "primary_reference_rank",
+        "model",
+        "cells",
+        "spearman_macro",
+        "pearson_macro",
+        "mae_macro",
+        "rmse_macro",
+        "evaluation_tier",
+        "primary_cells",
+        "spearman_macro_excluding_hepg2",
+        "pearson_macro_excluding_hepg2"
+      ],
+      "path": "official_weights/macro_summary.csv",
+      "rows": 7,
+      "sha256": "94421facead0fe52e4deb05d80e5725769c9fd1be523a2a5ff06fa14897b12e6",
+      "source": "official_reference/results/macro_summary.parquet",
+      "source_sha256": "4b75e1219c6141865315bbbee9cdf46aa4b90b913b2c1bda04d1ff1e6b67e237"
+    },
+    {
+      "bytes": 6653,
+      "columns": [
+        "reference",
+        "cells",
+        "reference_spearman",
+        "baseline",
+        "baseline_spearman",
+        "reference_minus_baseline"
+      ],
+      "path": "official_weights/same_cell_comparison.csv",
+      "rows": 49,
+      "sha256": "8531ccb4509450ba0be706f53be90ee0aca0efe0f7fe9ce8bafa7aba6de9c5df",
+      "source": "official_reference/results/same_cell_comparison.parquet",
+      "source_sha256": "0c69bcd3ee034fbcb23cca9a59c97cb7c618d9792f813f0f4c943fbad64bd3d9"
+    },
+    {
+      "bytes": 2229,
+      "path": "official_weights/provenance/verification.json",
+      "sha256": "76c37881ccfc1e21b5b4f1960acfd60f0a9d90029e12091972f72266e996329d",
+      "source": "official_reference/provenance/verification.json",
+      "source_sha256": "c8f24b3649f86ab724544de9db6c4d769690b15288d080b716d07250506e0cef"
+    },
+    {
+      "bytes": 2341,
+      "path": "official_weights/provenance/pridict2_coverage.json",
+      "sha256": "5988934d894235984866b0fb811367d28e9089c3f1f775202d1ee899b0784456",
+      "source": "official_reference/provenance/pridict2_coverage.json",
+      "source_sha256": "5988934d894235984866b0fb811367d28e9089c3f1f775202d1ee899b0784456"
+    },
+    {
+      "bytes": 483,
+      "path": "official_weights/provenance/pridict2_reproduction.json",
+      "sha256": "fb69baea5269ce7725f891e3f859a51b0de7877e71604135330be71d44713632",
+      "source": "official_reference/provenance/pridict2_reproduction.json",
+      "source_sha256": "fb69baea5269ce7725f891e3f859a51b0de7877e71604135330be71d44713632"
+    },
+    {
+      "bytes": 4711,
+      "path": "official_weights/contamination_audit/audit_summary.json",
+      "sha256": "c5eb8eedc878004801f77c37ac6b310ec186a3476859318cd05847830d7b6d89",
+      "source": "official_reference/contamination_audit/audit_summary.json",
+      "source_sha256": "c5eb8eedc878004801f77c37ac6b310ec186a3476859318cd05847830d7b6d89"
+    },
+    {
+      "bytes": 304220,
+      "columns": [
+        "reference",
+        "checkpoint_id",
+        "cell",
+        "seed",
+        "n",
+        "clean_reason",
+        "official_spearman",
+        "policy_spearman",
+        "official_minus_policy",
+        "official_pearson",
+        "policy_pearson",
+        "official_mae",
+        "policy_mae"
+      ],
+      "path": "official_weights/contamination_audit/pairwise_per_run.csv",
+      "rows": 1270,
+      "sha256": "f5fd48b4b1982904dc71ef382aa1e5500680cef75981417568f8518165134b52",
+      "source": "official_reference/contamination_audit/pairwise_per_run.parquet",
+      "source_sha256": "4433fc5233ccb2642ef01cca52834f03bd838f0bb4ed690c2a8ef3db655d1d8c"
+    },
+    {
+      "bytes": 52996,
+      "columns": [
+        "reference",
+        "checkpoint_id",
+        "cell",
+        "seeds",
+        "n_mean",
+        "official_spearman",
+        "policy_spearman",
+        "official_minus_policy",
+        "official_pearson",
+        "policy_pearson",
+        "clean_reason"
+      ],
+      "path": "official_weights/contamination_audit/pairwise_per_cell.csv",
+      "rows": 254,
+      "sha256": "cd540b5e8d0818c0be407b06290e5a08e210c82376d3eb47d7bfbbe634484ff0",
+      "source": "official_reference/contamination_audit/pairwise_per_cell.csv",
+      "source_sha256": "f1edb0a2ca762a35228403024862a16a1290fd24c992297c8e9d6592ef65170a"
+    },
+    {
+      "bytes": 37858,
+      "columns": [
+        "reference",
+        "checkpoint_id",
+        "cells",
+        "seeds",
+        "n_per_run_mean",
+        "official_spearman_macro",
+        "policy_spearman_macro",
+        "official_minus_policy",
+        "official_pearson_macro",
+        "policy_pearson_macro",
+        "clean_reason"
+      ],
+      "path": "official_weights/contamination_audit/pairwise_per_weight.csv",
+      "rows": 186,
+      "sha256": "06fb7a74a046e7eef7d22491de0115143307e555c135b5452a46eb2d4d44d6f9",
+      "source": "official_reference/contamination_audit/pairwise_per_weight.csv",
+      "source_sha256": "c5e32821b215ff78482150f86024ecb01f46601093cf5a62504d525f08c36f1b"
+    }
+  ],
+  "experiment_id": "formal_v1",
+  "exported_at_utc": "2026-08-14T13:49:41.301854+00:00",
+  "format": "xudongran.hek293t_cross_cell_published_results.v1",
+  "intentionally_excluded": [
+    "model checkpoints and downloaded official weights",
+    "row-level predictions and labels",
+    "data splits, retrieved contexts, and feature caches",
+    "training logs, restart states, and temporary checkpoints"
+  ],
+  "main_experiment_complete_runs": {
+    "available": 315,
+    "expected": 315
+  },
+  "source_git_commit": "e681bb64849361d27c42cd295918166551a3ca1d"
+}
