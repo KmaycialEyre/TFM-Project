@@ -1,0 +1,132 @@
+{
+  "bootstrap_iterations": 1000,
+  "cells": [
+    "A549",
+    "HeLa",
+    "K562",
+    "mouse_hepatocyte_in_vivo"
+  ],
+  "exact_released_context_pairs": 3027,
+  "format": "xudongran.tfm_optiprime_pseudorate_alignment.v1",
+  "groups": [
+    "design_geometry",
+    "extension_composition",
+    "spacer_and_local_sequence"
+  ],
+  "interpretation_boundary": "TFM changes one feature group in a matched context. OptiPrime compares two complete real sequences whose complement features are close but not identical. The result is exploratory cross-model correspondence rather than causal evidence.",
+  "invariant_within_pair_rates": [
+    "muts_on",
+    "pe_off",
+    "u_fen1"
+  ],
+  "pairs": 4097,
+  "prediction_boundary_corrections": {
+    "count": 12,
+    "maximum_absolute_deviation": 1.5271122e-07,
+    "total_predictions": 21675
+  },
+  "primary_scope": "released_group_exact",
+  "proxy_context_pairs": 1070,
+  "rates": [
+    "pe_on",
+    "pe_off",
+    "syn",
+    "u_fen1",
+    "rep_u",
+    "rep_e",
+    "muts_on",
+    "muts_off",
+    "mmr"
+  ],
+  "raw_sequence_input": true,
+  "released_models": [
+    "model_1",
+    "model_2",
+    "model_3",
+    "model_4",
+    "model_5"
+  ],
+  "top_rates_by_absolute_spearman": [
+    {
+      "group": "design_geometry",
+      "n": 875,
+      "rate": "rep_e",
+      "spearman": 0.23542027791336592,
+      "spearman_ci_high": 0.2918963886136504,
+      "spearman_ci_low": 0.1667922177167939,
+      "spearman_q": 1.0488229831009187e-11
+    },
+    {
+      "group": "design_geometry",
+      "n": 875,
+      "rate": "muts_off",
+      "spearman": -0.23147233181225846,
+      "spearman_ci_high": -0.16642634138966905,
+      "spearman_ci_low": -0.2929125937573202,
+      "spearman_q": 1.8723892511063562e-11
+    },
+    {
+      "group": "design_geometry",
+      "n": 875,
+      "rate": "mmr",
+      "spearman": -0.1907290151707247,
+      "spearman_ci_high": -0.1286729295983528,
+      "spearman_ci_low": -0.2472592083490396,
+      "spearman_q": 4.6803798904799584e-08
+    },
+    {
+      "group": "extension_composition",
+      "n": 1029,
+      "rate": "pe_on",
+      "spearman": 0.2394260708649423,
+      "spearman_ci_high": 0.28743374168759905,
+      "spearman_ci_low": 0.18925604130522983,
+      "spearman_q": 6.300217411095145e-14
+    },
+    {
+      "group": "extension_composition",
+      "n": 1029,
+      "rate": "rep_e",
+      "spearman": 0.1641270225527622,
+      "spearman_ci_high": 0.22009293242488032,
+      "spearman_ci_low": 0.10439250921862958,
+      "spearman_q": 3.070246108897446e-07
+    },
+    {
+      "group": "extension_composition",
+      "n": 1029,
+      "rate": "rep_u",
+      "spearman": -0.06403010148186809,
+      "spearman_ci_high": -0.004822189070656174,
+      "spearman_ci_low": -0.1310535483865492,
+      "spearman_q": 0.06002591262513971
+    },
+    {
+      "group": "spacer_and_local_sequence",
+      "n": 1123,
+      "rate": "pe_on",
+      "spearman": 0.43596521765419144,
+      "spearman_ci_high": 0.4780151633354026,
+      "spearman_ci_low": 0.39236157526900134,
+      "spearman_q": 4.757131622165498e-52
+    },
+    {
+      "group": "spacer_and_local_sequence",
+      "n": 1123,
+      "rate": "rep_e",
+      "spearman": 0.1572515474040871,
+      "spearman_ci_high": 0.21755867962172543,
+      "spearman_ci_low": 0.1018345902979833,
+      "spearman_q": 3.070246108897446e-07
+    },
+    {
+      "group": "spacer_and_local_sequence",
+      "n": 1123,
+      "rate": "syn",
+      "spearman": -0.08079543800172719,
+      "spearman_ci_high": -0.022094970362024475,
+      "spearman_ci_low": -0.1382011291977282,
+      "spearman_q": 0.012148789778288729
+    }
+  ]
+}
