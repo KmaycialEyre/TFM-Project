@@ -1,5 +1,8 @@
 # Project Context
 
+> 完善版项目背景与研究动机（基于 46 篇相关论文的横向比较）见
+> [`reports/PE_LANDSCAPE_REVIEW_AND_PROJECT_MOTIVATION.md`](reports/PE_LANDSCAPE_REVIEW_AND_PROJECT_MOTIVATION.md)。
+
 ## 项目简介
 
 本项目面向第一届全球大学生生命科学挑战赛，计划参加本科生组“AI 基因编辑与核酸工具设计”赛道。
