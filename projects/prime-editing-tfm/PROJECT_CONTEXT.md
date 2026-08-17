@@ -25,10 +25,11 @@ Prime Editing 是一种能够实现碱基替换、小片段插入和缺失等精
 
 ## 当前项目构想
 
-项目目前考虑将 pegRNA 设计流程理解为两个主要部分：
+项目目前考虑将 pegRNA 设计流程理解为三个相互衔接的部分：
 
 1. 候选 pegRNA 的生成；
-2. 候选 pegRNA 编辑效率的预测与排序。
+2. 候选 pegRNA 编辑效率的预测与排序；
+3. 多轮实验的滚动决策：每一轮实验结果即时回流到模型 context，更新排序并用 Bayesian optimization / 不确定性 + 多样性策略选择下一轮实验。
 
 已有工具如 PRIDICT 提供了成熟的 pegRNA 设计和预测体系。本项目可以借鉴或调用已有候选生成方法，并围绕 pegRNA efficiency prediction 开展新的模型和数据研究。
 
@@ -73,6 +74,9 @@ Prime Editing 是一种能够实现碱基替换、小片段插入和缺失等精
 
 **Interpretable**
 分析影响 pegRNA 编辑效率的重要因素及其相互关系。
+
+**Iterative / adaptive**
+实验通常是多轮的。模型的显式 context 允许每一轮实验结果即时回流：做完第一轮，把第一轮标签追加进 context，重新排序剩余候选，再用 Bayesian optimization / 不确定性 + 多样性策略选择下一轮实验，无需重新训练模型。
 
 **Reproducible**
 保存数据来源、预处理、模型配置、实验结果和版本信息，使计算结果能够复现。
