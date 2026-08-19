@@ -1,0 +1,42 @@
+# Frozen in-silico BO protocol. Do not retune after seeing replay curves.
+version: 1
+name: insilico_bo_v1
+purpose: Replay multi-round pegRNA selection on already-labeled historical rows.
+not_a_wet_experiment: true
+
+budget:
+  rounds: 5
+  batch_size: 8
+  seed_shots: 0
+
+strategies:
+  - oneshot
+  - random
+  - rule
+  - bo
+
+acquisition:
+  beta: 1.0
+  lambda_div: 0.5
+
+surrogate:
+  kind: extra_trees
+  n_estimators: 64
+  min_samples_leaf: 2
+  random_state: 42
+
+evaluation:
+  hit_threshold: null
+  hit_quantile: 0.75
+  hit_quantile_is_oracle: true
+
+leakage:
+  forbidden_cells: [DLD1, dld1, DLD-1]
+  reveal_only_selected_labels: true
+  drop_selected_from_query_pool: true
+
+io:
+  required_columns: [candidate_id, y]
+  optional_columns: [locus_id, cell]
+  id_column: candidate_id
+  label_column: y
