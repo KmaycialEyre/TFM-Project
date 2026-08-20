@@ -8,6 +8,7 @@
 - `pegrna_baselines/`：DeepPrime、OPED、PRIDICT2 适配版和树模型的从头训练、推理、能力检查与公平数据划分；不使用官方权重。
 - `modules/`：模型工厂、迁移学习计算等跨流水线共享模块。
 - `pipelines/`：可被多个实验调用的完整流水线；当前包含 TL-ANDI。
+- `pipelines/generator_ranker/`：PRIDICT2 兼容候选生成器与可替换排序器组成的端到端流水线。
 - `pipelines/unified_data/`：DeepPrime + PRIDICT2 v1.1 的工作区内自包含副本，并生成可直接建模的统一宽表。
 - `experiments/`：按研究问题拆分的数据生成、运行配置和评估入口。
 - `configs/tfm_backends.json`：三种模型的源码、权重、设备和镜像索引。
