@@ -1,0 +1,88 @@
+{
+  "all_metrics": [
+    {
+      "k": 4,
+      "kendall_tau": 0.5010262001352414,
+      "loci": 3503,
+      "locus_mean_spearman": 0.6576046378031273,
+      "mae": 0.01957666666114052,
+      "prediction_max": 0.6573331356048584,
+      "prediction_min": -0.0006137427408248186,
+      "rmse": 0.04964240149563332,
+      "rows": 4050,
+      "spearman": 0.6666071788310862
+    },
+    {
+      "k": 8,
+      "kendall_tau": 0.500347737707384,
+      "loci": 3503,
+      "locus_mean_spearman": 0.6572047659771795,
+      "mae": 0.01904410427872902,
+      "prediction_max": 0.6545435190200806,
+      "prediction_min": -0.0005199733423069119,
+      "rmse": 0.04819192163277118,
+      "rows": 4050,
+      "spearman": 0.665765096255483
+    },
+    {
+      "k": 16,
+      "kendall_tau": 0.5030529250072547,
+      "loci": 3503,
+      "locus_mean_spearman": 0.6584796626348912,
+      "mae": 0.018649056095465945,
+      "prediction_max": 0.6051936745643616,
+      "prediction_min": -0.0007326779305003583,
+      "rmse": 0.04706597040896097,
+      "rows": 4050,
+      "spearman": 0.6686203903453593
+    },
+    {
+      "k": 32,
+      "kendall_tau": 0.502183361283808,
+      "loci": 3503,
+      "locus_mean_spearman": 0.6581377078243777,
+      "mae": 0.018401782753522458,
+      "prediction_max": 0.6285833120346069,
+      "prediction_min": -0.000535692845005542,
+      "rmse": 0.04635951845533444,
+      "rows": 4050,
+      "spearman": 0.6671619301650745
+    },
+    {
+      "k": 64,
+      "kendall_tau": 0.4942969035175898,
+      "loci": 3503,
+      "locus_mean_spearman": 0.6487003195853664,
+      "mae": 0.018627496124795584,
+      "prediction_max": 0.645876407623291,
+      "prediction_min": -0.0007388699450530112,
+      "rmse": 0.047812294628891285,
+      "rows": 4050,
+      "spearman": 0.6585542213308474
+    }
+  ],
+  "format": "xudongran.pe2_hela_localshot_k_selection.v1",
+  "policy_signature": "0545f9efccbcbc44d08cba6e7b79fc174bbf83c9c1fde01123e3552215f4ebb8",
+  "primary_metric": "row-level Spearman correlation",
+  "query_labels_used_for_retrieval": false,
+  "same_locus_excluded_from_hela_and_hek293t": true,
+  "selected_k": 16,
+  "selected_metrics": {
+    "k": 16.0,
+    "kendall_tau": 0.5030529250072547,
+    "loci": 3503.0,
+    "locus_mean_spearman": 0.6584796626348912,
+    "mae": 0.018649056095465945,
+    "prediction_max": 0.6051936745643616,
+    "prediction_min": -0.0007326779305003583,
+    "rmse": 0.04706597040896097,
+    "rows": 4050.0,
+    "spearman": 0.6686203903453593
+  },
+  "tie_breakers": [
+    "locus-mean Spearman correlation",
+    "lower MAE",
+    "smaller k"
+  ],
+  "validation": "leave-one-target-locus-out over all HeLa rows"
+}
