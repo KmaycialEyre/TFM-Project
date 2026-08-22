@@ -56,8 +56,13 @@ recorded in every run manifest.
 - `consolidate_neighbor_cache.py`: validate and combine cache shards.
 - `run_validation_shard.py`: score one HeLa query shard for all candidate `k`.
 - `summarize_validation.py`: enforce leakage invariants and select `k`.
+- `prepare_generation_tasks.py`: validate and split an arbitrary task CSV.
+- `launch_generation.sh`: generate up to four RNA task tables concurrently.
 - `score_task.py`: score one generated RNA candidate table.
-- `consolidate_tasks.py`: combine four RNA outputs and run final QC.
+- `launch_scoring.sh`: score task directories in four-GPU batches.
+- `consolidate_tasks.py`: combine an arbitrary contiguous task set and run final QC.
+- `verify_run.py`: recheck input round-trip, rank completeness, retrieval quotas,
+  target exclusion, batch use, and primer/generator status.
 
 Every material output includes a JSON manifest or QC report. Candidate-level
 retrieval audits include the selected HeLa observation IDs, quota counts,
@@ -94,3 +99,12 @@ audits, shortlists, primers, and machine-readable QC. The workbook in
 `reports/` provides Summary, Validation, Shortlist, Oligos, Top10, Primers,
 RetrievalQC, and InputTasks sheets. Large reusable neighbour caches, source
 feature matrices, model weights, and transient logs remain outside Git.
+
+## Additional formal run (2026-08-22)
+
+The validated HEK3, EMX1, and HEK4 replacement set is stored in
+`runs/runx1_replacement_validated_v2/`. Its three tasks contain 2,907 designs
+and reuse the unchanged formal `k=16` validation and neighbour cache. Complete
+rankings, retrieval audits, selected HeLa shots, primers, QC, task manifests,
+the original input workbook, and an eight-sheet report are included with the
+run.

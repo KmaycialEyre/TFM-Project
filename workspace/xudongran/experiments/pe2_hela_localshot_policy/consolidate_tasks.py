@@ -1,4 +1,4 @@
-"""Consolidate four independently-scored RNA tasks and run final QC."""
+"""Consolidate independently-scored RNA tasks and run final QC."""
 
 from __future__ import annotations
 
@@ -59,8 +59,12 @@ def main() -> int:
         ignore_index=True,
     )
     expected_task_rows = sorted(int(value["source_task_row"]) for value in manifests)
-    if expected_task_rows != [1, 2, 3, 4]:
-        raise RuntimeError(f"expected task rows 1-4, found {expected_task_rows}")
+    contiguous_task_rows = list(range(1, len(manifests) + 1))
+    if expected_task_rows != contiguous_task_rows:
+        raise RuntimeError(
+            f"expected contiguous task rows {contiguous_task_rows}, "
+            f"found {expected_task_rows}"
+        )
     if any(int(value["selected_k"]) != selected_k for value in manifests):
         raise RuntimeError("task manifests do not use the selected validation k")
     if ranked["design_id"].isna().any() or ranked["design_id"].duplicated().any():
@@ -109,7 +113,7 @@ def main() -> int:
     qc = {
         "format": "xudongran.pe2_hela_localshot_consolidated_qc.v1",
         "passed": True,
-        "tasks": 4,
+        "tasks": len(manifests),
         "candidate_rows": len(ranked),
         "selected_k": selected_k,
         "context_rows_per_candidate": 1000,
