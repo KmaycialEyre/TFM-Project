@@ -1,0 +1,111 @@
+{
+  "baseline": "tabpfn3_hela_localshot_policy_per_query_ctx1000",
+  "candidate_rows": 765,
+  "checksums": {
+    "generation_candidates": "fb0b8b9cc7ef1d4391417e938d6fd600e0f52f17ec4aa41974e2ae2802008936",
+    "generation_features": "a725433f3cff991f7f390fa234d457b256c14030ef890f3bb99b77148de0e159",
+    "model": "311ce18d97e9533d8585eaadafe040fbdd8070533209ed8696641dadc97a7301",
+    "selected_k": "fc66504a1d94315719df8b158b77914c69aade603f1452ca989d719b6edc1524",
+    "transformer": "ea72699af2ffb4e92425f33b3e9a17371c1a47915627ed87a56b8801e2ba4d1e"
+  },
+  "device": "cuda:1",
+  "elapsed_seconds": 294.9892734210007,
+  "format": "xudongran.pe2_hela_localshot_task_scores.v1",
+  "policy": {
+    "context_budget": 1000,
+    "floor_fraction": 0.25,
+    "hela_neighbor_depth": 512,
+    "label_weight": 0.5,
+    "query_fraction": 0.75,
+    "random_state": 42,
+    "source_label_bins": 8,
+    "source_neighbor_depth": 1024
+  },
+  "policy_signature": "0545f9efccbcbc44d08cba6e7b79fc174bbf83c9c1fde01123e3552215f4ebb8",
+  "quotas": {
+    "context": 1000,
+    "hela_shots": 16,
+    "source_floor": 246,
+    "source_query": 554,
+    "source_shot_xy": 184,
+    "source_total": 984
+  },
+  "retrieval": {
+    "hela_knn": {
+      "elapsed_seconds": 1.3140139419119805,
+      "neighbors": 512,
+      "peak_memory_allocated_bytes": 28540928,
+      "peak_memory_reserved_bytes": 46137344,
+      "rows": 765
+    },
+    "hela_shots": "per-query feature kNN after target-locus exclusion",
+    "query_labels_used": false,
+    "shot_labels_used": true,
+    "source_floor": "label-stratified deterministic floor",
+    "source_knn": {
+      "elapsed_seconds": 0.19965562294237316,
+      "neighbors": 1024,
+      "peak_memory_allocated_bytes": 1647261696,
+      "peak_memory_reserved_bytes": 1820327936,
+      "rows": 765
+    },
+    "source_query": "per-query feature kNN",
+    "source_shot_xy": "depthwise allocation over labeled HeLa shots in feature+label space"
+  },
+  "score_range": {
+    "maximum": 0.7441220283508301,
+    "minimum": 0.0006270175217650831
+  },
+  "selected_k": 16,
+  "source_files": {
+    "assets_dir": "/home/z/Projects/TFM-Project/workspace/xudongran/logs/generator_ranker/pe2_runx1_replacement_validated_v2_20260822_tabpfn3_hela_localshot_policy_gpu0_2/assets",
+    "generation_dir": "/home/z/Projects/TFM-Project/workspace/xudongran/logs/generator_ranker/pe2_runx1_replacement_validated_v2_20260822_tabpfn3_hela_localshot_policy_gpu0_2/generation/task_000002",
+    "neighbor_cache": "/home/z/Projects/TFM-Project/workspace/xudongran/logs/generator_ranker/pe2_runx1_replacement_validated_v2_20260822_tabpfn3_hela_localshot_policy_gpu0_2/cache/hela_source_neighbors.npz",
+    "selected_k": "/home/z/Projects/TFM-Project/workspace/xudongran/logs/generator_ranker/pe2_runx1_replacement_validated_v2_20260822_tabpfn3_hela_localshot_policy_gpu0_2/validation/selected_k.json",
+    "source_scaled": "/home/z/Projects/TFM-Project/workspace/xudongran/experiments/hek293t_cross_cell_adaptation/runs/formal_v1/tfm/features/source_scaled.npy",
+    "transformer": "/home/z/Projects/TFM-Project/workspace/xudongran/experiments/hek293t_cross_cell_adaptation/runs/formal_v1/tfm/features/transformer.npz"
+  },
+  "source_task_row": 2,
+  "tabpfn": {
+    "actual_batch_sizes": [
+      56,
+      56,
+      56,
+      56,
+      56,
+      56,
+      56,
+      56,
+      56,
+      56,
+      56,
+      56,
+      56,
+      37
+    ],
+    "elapsed_seconds": 287.0944910719991,
+    "final_batch_limit": 56,
+    "forward_seconds": 45.89345360500738,
+    "model_forward_count": 14,
+    "model_path": "/home/z/Projects/TabPFN/weights/tabpfn-v3-regressor-v3_default.ckpt",
+    "model_seed": 42,
+    "n_estimators": 1,
+    "peak_memory_allocated_bytes": 27991155712,
+    "peak_memory_reserved_bytes": 32539410432,
+    "preprocessing_seconds": 231.76574659580365,
+    "requested_pair_batch_size": 56,
+    "tabpfn_version": "8.2.0"
+  },
+  "target_exclusion": {
+    "applied_to_every_candidate": true,
+    "excluded_hek293t_rows": 0,
+    "excluded_hela_rows": 0,
+    "task_canonical_target_locus_ids": [
+      "target_2713fa659219ebc9c7f065d7255e6de5ebc2925c1d6b21226cac9a38ac371fa4",
+      "target_2e783480c236d972865275b82fa20640d68e9df640ef6e3b177cd790fead1db6",
+      "target_82a5d3f0b597fef35ac5904e4bf40f616067c61cae3160bce8c58867c5e278a9",
+      "target_902e84e8f23fb56d7018c6c2af0cd630f7d3b4b4a6ae2773279c206b15d756a7",
+      "target_b4321fd43f75b9b4d7421420fcbefa29e6ecf4743d82dadead4688e563e77f06"
+    ]
+  }
+}
