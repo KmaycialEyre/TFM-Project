@@ -11,11 +11,11 @@ from pathlib import Path
 import pandas as pd
 
 from tfm_pe.data.split_policy import SplitPolicy
+from tfm_pe.paths import DATA_ROOT, WANGHEYI_WORKSPACE, repository_relative
 
-ROOT = Path(__file__).resolve().parents[1]
-DEFAULT_INPUT = ROOT / "data/raw/DeepPrime/1-s2.0-S0092867423003318-mmc2.xlsx"
-DEFAULT_OUTPUT = ROOT / "data/processed/deepprime_s2_pe2max"
-POLICY_PATH = ROOT / "configs/splits.yaml"
+DEFAULT_INPUT = DATA_ROOT / "deepprime/raw/1-s2.0-S0092867423003318-mmc2.xlsx"
+DEFAULT_OUTPUT = DATA_ROOT / "deepprime/processed/pe2max"
+POLICY_PATH = WANGHEYI_WORKSPACE / "configs/splits.yaml"
 
 CELL_ORDER = ("HEK293T", "A549", "HeLa", "DLD1")
 
@@ -199,8 +199,8 @@ def main() -> int:
     combined[manifest_columns].to_csv(args.output / "split_manifest.csv", index=False)
 
     report = {
-        "input": str(args.input.relative_to(ROOT)),
-        "policy": str(POLICY_PATH.relative_to(ROOT)),
+        "input": repository_relative(args.input),
+        "policy": repository_relative(POLICY_PATH),
         "outcome_column": "editing_efficiency",
         "outcome_statistics": "intentionally_not_computed_for_sealed_test",
         "splits": {
@@ -232,4 +232,3 @@ def main() -> int:
 
 if __name__ == "__main__":
     raise SystemExit(main())
-

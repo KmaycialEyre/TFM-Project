@@ -1,0 +1,70 @@
+version: 2
+policy_name: strict_cross_cell_pe2max
+
+# Every trainable model and every learned preprocessing step must obey this file.
+strict_track:
+  editor: PE2max
+  train_cells:
+    - HEK293T
+    - A549
+  cross_cell_validation_cell: HeLa
+  sealed_test_cell: DLD1
+  group_column: target_locus_id
+  internal_cv:
+    method: GroupKFold
+    n_splits: 5
+    allowed_cells:
+      - HEK293T
+      - A549
+  route_selection:
+    allowed_dataset: cross_cell_validation
+    allowed_cell: HeLa
+  final_test:
+    sealed_until_route_frozen: true
+    allowed_cell: DLD1
+
+# Context adaptation is a separate, paired evaluation track. Target-cell context
+# targets and query targets are always disjoint. DLD1 remains sealed until the
+# route is frozen; its zero-shot predictions are saved before context labels open.
+few_shot_track:
+  base_train_cells:
+    - HEK293T
+    - A549
+  validation_cell: HeLa
+  sealed_final_cell: DLD1
+  shot_counts:
+    - 0
+    - 16
+    - 32
+    - 64
+    - 128
+  sample_unit: target_locus_id
+  include_all_rows_for_selected_target: true
+  nested_context_sets: true
+  common_query_excludes_largest_context_pool: true
+  context_query_target_overlap_allowed: false
+  repeat_seeds:
+    - 20260811
+    - 20260812
+    - 20260813
+    - 20260814
+    - 20260815
+  sealed_final_order:
+    - save_zero_shot_predictions
+    - open_predeclared_context_labels
+    - run_context_adaptation
+    - evaluate_common_query
+
+global_exclusions:
+  never_use_for_internal_cv:
+    - HeLa
+    - DLD1
+  never_use_target_query_rows_for:
+    - preprocessing_fit
+    - model_fit
+    - context
+    - hyperparameter_selection
+  context_rows_may_be_used_only_in_few_shot_track: true
+  dataset_source_id_is_predictive_feature: false
+  literal_cell_name_in_zero_shot_features: false
+

@@ -1,15 +1,12 @@
-from pathlib import Path
-
 import pandas as pd
 import pytest
 
 from tfm_pe.data.split_policy import SplitPolicy, canonicalize_cell_line
-
-ROOT = Path(__file__).resolve().parents[1]
+from tfm_pe.paths import WANGHEYI_WORKSPACE
 
 
 def load_policy() -> SplitPolicy:
-    return SplitPolicy.from_yaml(ROOT / "configs" / "splits.yaml")
+    return SplitPolicy.from_yaml(WANGHEYI_WORKSPACE / "configs" / "splits.yaml")
 
 
 def test_canonical_cell_aliases() -> None:
@@ -51,4 +48,3 @@ def test_fit_accepts_only_train_cells() -> None:
         {"cell_line": ["HEK293T", "A549"], "editor_system": ["PE2max", "PE2max"]}
     )
     policy.assert_fit_frame(clean)
-

@@ -8,25 +8,44 @@
 .env.*
 !.env.example
 *.zip
+*.tar.gz
+*.tgz
 __pycache__/
 *.py[cod]
 .pytest_cache/
 .ruff_cache/
 
 # Downloaded public assets and generated artifacts.
-data/raw/**
-data/interim/**
-data/processed/**
-external/**
-models/checkpoints/**
-logs/**
-reports/smoke/**
+data/*/raw/**
+data/*/interim/**
+data/*/processed/**
+data/prime_editing_unified/**
+/data/raw/**
+/data/processed/**
+/external/**
+/models/checkpoints/**
+/reports/smoke/**
+workspace/*/external/**
+workspace/*/models/checkpoints/**
+workspace/*/logs/**
+workspace/*/reports/smoke/**
+workspace/xudongran/experiments/hek293t_cross_cell_adaptation/runs/**
+workspace/xudongran/experiments/tabpfn_feature_mechanism/runs/**
+workspace/xudongran/experiments/tfm_next_step_validation/**/runs/**
+workspace/xudongran/experiments/tfm_next_step_validation/**/reports/*_smoke/**
 
 # Keep directory documentation and manifests under version control.
-!data/raw/.gitkeep
-!data/interim/.gitkeep
-!data/processed/.gitkeep
-!external/.gitkeep
-!models/checkpoints/.gitkeep
-!logs/.gitkeep
-!reports/smoke/.gitkeep
+!data/*/raw/.gitkeep
+!data/*/interim/.gitkeep
+!data/*/processed/.gitkeep
+!workspace/*/external/.gitkeep
+!workspace/*/models/checkpoints/.gitkeep
+!workspace/*/logs/.gitkeep
+!workspace/*/reports/smoke/.gitkeep
+
+# Local before/after audit scratch artifacts; publish only the final repaired report.
+workspace/wangheyi/reports/unified_v1_1_audit_2026-08-11/artifact_before_repair.json
+workspace/wangheyi/reports/unified_v1_1_audit_2026-08-11/audit_results.json
+workspace/wangheyi/reports/unified_v1_1_audit_2026-08-11/audit_results_candidate.json
+workspace/wangheyi/reports/unified_v1_1_audit_2026-08-11/report_before_repair.html
+workspace/wangheyi/reports/unified_v1_1_audit_2026-08-11/report_source_before_repair.sql

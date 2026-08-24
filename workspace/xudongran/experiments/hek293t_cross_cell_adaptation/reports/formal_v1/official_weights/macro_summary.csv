@@ -1,0 +1,8 @@
+reference_rank,primary_reference_rank,model,cells,spearman_macro,pearson_macro,mae_macro,rmse_macro,evaluation_tier,primary_cells,spearman_macro_excluding_hepg2,pearson_macro_excluding_hepg2
+1,2,deepprime_official_matched,5,0.783823379821,0.945925570229,0.00654499419904,0.0274277564738,matched_condition_possible_training_overlap,5,0.783823379821,0.945925570229
+2,1,pridict2_official_k562_ensemble,4,0.682443184925,0.617797755704,0.0986207169419,0.148737518111,five_fold_ensemble_possible_training_overlap,3,0.794115729661,0.703621930346
+3,3,pridict2_official_k562_oof,4,0.67253038406,0.582203166649,0.0997552188589,0.151709670057,author_fold_out_of_fold_where_available,3,0.78089866184,0.656162478273
+4,4,pridict2_official_hek_ensemble,3,0.566771348175,0.474113027819,0.38374819992,0.437669004431,five_fold_ensemble_possible_training_overlap,2,0.756594747783,0.610543386053
+5,5,pridict2_official_hek_oof,3,0.560148761409,0.466052827744,0.384247753044,0.438953788139,author_fold_out_of_fold_where_available,2,0.746660867633,0.59845308594
+6,6,deepprime_official_base,5,0.48197309542,0.389966654054,0.0305548840411,0.0768262550381,zero_shot_HEK293T_PE2,5,0.48197309542,0.389966654054
+7,7,oped_official,9,0.328550654983,0.231206659293,0.069520035024,0.109459123004,external_pretrained_unknown_training_overlap,8,0.359927806989,0.252481378247

@@ -1,0 +1,89 @@
+version: 1
+updated: "2026-08-10"
+
+assets:
+  pridict2_repository:
+    category: external_code_and_weights
+    upstream: PRIDICT2
+    url: https://github.com/uzh-dqbm-cmi/PRIDICT2/archive/refs/heads/main.zip
+    local_path: data/pridict2/raw/PRIDICT2-main.zip
+    extract_to: workspace/wangheyi/external/PRIDICT2
+    upstream_ref: main
+    license_url: https://github.com/uzh-dqbm-cmi/PRIDICT2/blob/main/LICENSE
+    status: downloaded_verified
+
+  pridict2_data_23k:
+    category: processed_dataset
+    upstream: PRIDICT2
+    url: https://raw.githubusercontent.com/uzh-dqbm-cmi/PRIDICT2/main/dataset/proc_v2/data_23k_v1.csv
+    local_path: workspace/wangheyi/external/PRIDICT2/dataset/proc_v2/data_23k_v1.csv
+    license_url: https://github.com/uzh-dqbm-cmi/PRIDICT2/blob/main/LICENSE
+    status: available_in_repository
+
+  pridict2_diverse_ranking:
+    category: processed_dataset
+    upstream: PRIDICT2
+    url: https://raw.githubusercontent.com/uzh-dqbm-cmi/PRIDICT2/main/dataset/20230913_Library_Diverse_Ranking_Percentile.csv
+    local_path: workspace/wangheyi/external/PRIDICT2/dataset/20230913_Library_Diverse_Ranking_Percentile.csv
+    license_url: https://github.com/uzh-dqbm-cmi/PRIDICT2/blob/main/LICENSE
+    status: available_in_repository
+
+  pridict2_supplementary_tables:
+    category: supplementary_dataset
+    upstream: PRIDICT2_article
+    url: https://media.springernature.com/original/springer-static/esm/art%3A10.1038%2Fs41587-024-02268-2/MediaObjects/41587_2024_2268_MOESM3_ESM.xlsx
+    local_path: data/pridict2/raw/41587_2024_2268_MOESM3_ESM.xlsx
+    article_url: https://www.nature.com/articles/s41587-024-02268-2
+    license_status: check_article_and_table_terms_before_redistribution
+    bytes: 63547345
+    sha256: 4ecaef896047a96605f232d26525883052d28322494a459ca34c79f67db9ee12
+    status: downloaded_verified
+
+  deepprime_repository:
+    category: external_code_and_weights
+    upstream: DeepPrime
+    url: https://github.com/hkimlab/DeepPrime/archive/refs/heads/main.zip
+    local_path: data/deepprime/raw/DeepPrime-main.zip
+    extract_to: workspace/wangheyi/external/DeepPrime
+    upstream_ref: main
+    license_status: no_repository_license_file_found_check_before_redistribution
+    status: downloaded_verified
+
+  deepprime_supplementary_table_s2:
+    category: supplementary_dataset
+    upstream: DeepPrime_article
+    url: https://ars.els-cdn.com/content/image/1-s2.0-S0092867423003318-mmc2.xlsx
+    local_path: data/deepprime/raw/1-s2.0-S0092867423003318-mmc2.xlsx
+    article_url: https://www.cell.com/cell/fulltext/S0092-8674(23)00331-8
+    license_status: check_article_and_table_terms_before_redistribution
+    bytes: 84548442
+    sha256: 22d996020e5ddbb05da5eb1b6b2e26ab5bef7d70e4b61f32e736d8c44ed32673
+    status: downloaded_verified
+
+  pridict_repository:
+    category: external_code_and_weights
+    upstream: PRIDICT
+    url: https://github.com/uzh-dqbm-cmi/PRIDICT/archive/refs/heads/master.zip
+    local_path: data/pridict/raw/PRIDICT-master.zip
+    extract_to: workspace/wangheyi/external/PRIDICT
+    upstream_ref: master
+    license_url: https://github.com/uzh-dqbm-cmi/PRIDICT/blob/master/LICENSE
+    status: downloaded_verified
+
+model_assets:
+  tabicl_regressor_v2:
+    package: tabicl
+    package_version: 2.1.1
+    checkpoint: tabicl-regressor-v2-20260212.ckpt
+    acquisition: package_runtime_download
+    local_path: workspace/wangheyi/models/checkpoints/tabicl-regressor-v2-20260212.ckpt
+    bytes: 114324594
+    sha256: 0db9cb538f114e79026bf08f45f41ad8dd7ad2de2aaca9a5ca8cd3bd9748ae7a
+    status: downloaded_verified_smoke_pass
+
+  tabpfn_3_regressor:
+    package: tabpfn
+    package_version: 8.2.0
+    checkpoint: TabPFN-3-reg
+    acquisition: package_runtime_download_after_license_acceptance
+    status: blocked_pending_user_license_acceptance_and_TABPFN_TOKEN

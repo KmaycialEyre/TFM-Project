@@ -1,0 +1,51 @@
+{
+  "version": 1,
+  "updated": "2026-08-11",
+  "network_policy": {
+    "proxy": "disabled",
+    "github_mirror": "https://ghfast.top/",
+    "huggingface_mirror": "https://hf-mirror.com"
+  },
+  "datasets": {
+    "pridict2_repository": {
+      "url": "https://ghfast.top/https://github.com/uzh-dqbm-cmi/PRIDICT2/archive/refs/heads/main.zip",
+      "upstream_url": "https://github.com/uzh-dqbm-cmi/PRIDICT2/archive/refs/heads/main.zip",
+      "destination": "data/pridict2/raw/PRIDICT2-main.zip",
+      "source_kind": "github_mirror"
+    },
+    "pridict2_supplement": {
+      "url": "https://media.springernature.com/original/springer-static/esm/art%3A10.1038%2Fs41587-024-02268-2/MediaObjects/41587_2024_2268_MOESM3_ESM.xlsx",
+      "destination": "data/pridict2/raw/41587_2024_2268_MOESM3_ESM.xlsx",
+      "source_kind": "publisher_direct_no_public_mirror",
+      "bytes": 63547345,
+      "sha256": "4ecaef896047a96605f232d26525883052d28322494a459ca34c79f67db9ee12"
+    },
+    "deepprime_repository": {
+      "url": "https://ghfast.top/https://github.com/hkimlab/DeepPrime/archive/refs/heads/main.zip",
+      "upstream_url": "https://github.com/hkimlab/DeepPrime/archive/refs/heads/main.zip",
+      "destination": "data/deepprime/raw/DeepPrime-main.zip",
+      "source_kind": "github_mirror"
+    },
+    "deepprime_supplement": {
+      "url": "https://ars.els-cdn.com/content/image/1-s2.0-S0092867423003318-mmc2.xlsx",
+      "destination": "data/deepprime/raw/1-s2.0-S0092867423003318-mmc2.xlsx",
+      "source_kind": "publisher_direct_no_public_mirror",
+      "bytes": 84548442,
+      "sha256": "22d996020e5ddbb05da5eb1b6b2e26ab5bef7d70e4b61f32e736d8c44ed32673"
+    },
+    "pridict_repository": {
+      "url": "https://ghfast.top/https://github.com/uzh-dqbm-cmi/PRIDICT/archive/refs/heads/master.zip",
+      "upstream_url": "https://github.com/uzh-dqbm-cmi/PRIDICT/archive/refs/heads/master.zip",
+      "destination": "data/pridict/raw/PRIDICT-master.zip",
+      "source_kind": "github_mirror"
+    },
+    "primenet_repository_and_dataset": {
+      "url": "https://ghfast.top/https://github.com/bm2-lab/PrimeNet/archive/refs/heads/main.zip",
+      "upstream_url": "https://github.com/bm2-lab/PrimeNet/archive/refs/heads/main.zip",
+      "destination": "data/primenet/raw/PrimeNet-main.zip",
+      "source_kind": "github_mirror",
+      "bytes": 156928284,
+      "sha256": "e13b9f6b500c7732c65686f5b64e0393b58a879c5e4fe32bed2b20153dc1cec6"
+    }
+  }
+}

@@ -1,0 +1,69 @@
+{
+  "benchmark_version": 2,
+  "date": "2026-08-12",
+  "platform": "Apple Silicon macOS",
+  "golden_fixture": {
+    "name": "official_readme_smoke_seq1",
+    "candidate_rows": 765,
+    "forward_rows": 459,
+    "reverse_rows": 306,
+    "candidate_key_sha256": "4c38ec4f0e7f36a235b38f436790028b8dee4d360c17a1f7c925f0f65f2b1482",
+    "exact_non_score_key_match_to_upstream": true
+  },
+  "single_request_comparison": {
+    "measurement": "/usr/bin/time -l",
+    "model_free_generator": {
+      "python": "3.11.15",
+      "wall_seconds": 0.95,
+      "maximum_resident_set_bytes": 143310848,
+      "includes": [
+        "765 PE2 candidate rows",
+        "765 frozen F1_sequence_v1 feature rows",
+        "Parquet tables and manifest"
+      ]
+    },
+    "upstream_full_pridict2": {
+      "python": "3.10.20",
+      "wall_seconds": 7.80,
+      "maximum_resident_set_bytes": 845332480,
+      "includes": [
+        "765 PE2 candidate rows",
+        "PRIDICT2 HEK and K562 inference",
+        "rank and percentile output"
+      ]
+    },
+    "wall_time_reduction_fraction": 0.8782,
+    "maximum_resident_set_reduction_fraction": 0.8305
+  },
+  "batch_scaling_method": "Each size runs in a fresh Python subprocess; wall time and tracemalloc peak are measured around generate_batch, and process peak RSS uses getrusage.",
+  "batch_scaling_with_tracemalloc": [
+    {
+      "requests": 1,
+      "candidate_rows": 765,
+      "unique_feature_rows": 765,
+      "errors": 0,
+      "wall_seconds": 1.547632,
+      "python_peak_bytes": 15265693,
+      "process_peak_rss_bytes": 138952704
+    },
+    {
+      "requests": 10,
+      "candidate_rows": 7650,
+      "unique_feature_rows": 765,
+      "errors": 0,
+      "wall_seconds": 4.355012,
+      "python_peak_bytes": 45039346,
+      "process_peak_rss_bytes": 196820992
+    },
+    {
+      "requests": 100,
+      "candidate_rows": 76500,
+      "unique_feature_rows": 765,
+      "errors": 0,
+      "wall_seconds": 33.447955,
+      "python_peak_bytes": 353516074,
+      "process_peak_rss_bytes": 616087552
+    }
+  ],
+  "interpretation_boundary": "The comparison measures the intended removal of model inference; it does not claim improved biological ranking performance."
+}

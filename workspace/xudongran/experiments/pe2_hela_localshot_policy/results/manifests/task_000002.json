@@ -1,0 +1,104 @@
+{
+  "baseline": "tabpfn3_hela_localshot_policy_per_query_ctx1000",
+  "candidate_rows": 459,
+  "checksums": {
+    "generation_candidates": "81b67622a8f823c8de4c13357a61397cbac434de729df5e49b0aaa68d01e0ad7",
+    "generation_features": "4e05da8f9d6406f0821ef23b02ce0ddcc86af48cb4cf841ff70b161fef7cac7c",
+    "model": "311ce18d97e9533d8585eaadafe040fbdd8070533209ed8696641dadc97a7301",
+    "selected_k": "fc66504a1d94315719df8b158b77914c69aade603f1452ca989d719b6edc1524",
+    "transformer": "ea72699af2ffb4e92425f33b3e9a17371c1a47915627ed87a56b8801e2ba4d1e"
+  },
+  "device": "cuda:1",
+  "elapsed_seconds": 187.24449559487402,
+  "format": "xudongran.pe2_hela_localshot_task_scores.v1",
+  "policy": {
+    "context_budget": 1000,
+    "floor_fraction": 0.25,
+    "hela_neighbor_depth": 512,
+    "label_weight": 0.5,
+    "query_fraction": 0.75,
+    "random_state": 42,
+    "source_label_bins": 8,
+    "source_neighbor_depth": 1024
+  },
+  "policy_signature": "0545f9efccbcbc44d08cba6e7b79fc174bbf83c9c1fde01123e3552215f4ebb8",
+  "quotas": {
+    "context": 1000,
+    "hela_shots": 16,
+    "source_floor": 246,
+    "source_query": 554,
+    "source_shot_xy": 184,
+    "source_total": 984
+  },
+  "retrieval": {
+    "hela_knn": {
+      "elapsed_seconds": 1.491134983021766,
+      "neighbors": 512,
+      "peak_memory_allocated_bytes": 25944064,
+      "peak_memory_reserved_bytes": 46137344,
+      "rows": 459
+    },
+    "hela_shots": "per-query feature kNN after target-locus exclusion",
+    "query_labels_used": false,
+    "shot_labels_used": true,
+    "source_floor": "label-stratified deterministic floor",
+    "source_knn": {
+      "elapsed_seconds": 0.14859789493493736,
+      "neighbors": 1024,
+      "peak_memory_allocated_bytes": 1418389504,
+      "peak_memory_reserved_bytes": 1763704832,
+      "rows": 459
+    },
+    "source_query": "per-query feature kNN",
+    "source_shot_xy": "depthwise allocation over labeled HeLa shots in feature+label space"
+  },
+  "score_range": {
+    "maximum": 0.5703281164169312,
+    "minimum": 0.0003853646630886942
+  },
+  "selected_k": 16,
+  "source_files": {
+    "assets_dir": "/home/z/Projects/TFM-Project/workspace/xudongran/logs/generator_ranker/pe2_four_rnas_20260821_tabpfn3_hela_localshot_policy_gpu0_3/assets",
+    "generation_dir": "/home/z/Projects/TFM-Project/workspace/xudongran/logs/generator_ranker/pe2_four_rnas_20260821_gpu0_3/outputs/task_000002",
+    "neighbor_cache": "/home/z/Projects/TFM-Project/workspace/xudongran/logs/generator_ranker/pe2_four_rnas_20260821_tabpfn3_hela_localshot_policy_gpu0_3/cache/hela_source_neighbors.npz",
+    "selected_k": "/home/z/Projects/TFM-Project/workspace/xudongran/logs/generator_ranker/pe2_four_rnas_20260821_tabpfn3_hela_localshot_policy_gpu0_3/validation/selected_k.json",
+    "source_scaled": "/home/z/Projects/TFM-Project/workspace/xudongran/experiments/hek293t_cross_cell_adaptation/runs/formal_v1/tfm/features/source_scaled.npy",
+    "transformer": "/home/z/Projects/TFM-Project/workspace/xudongran/experiments/hek293t_cross_cell_adaptation/runs/formal_v1/tfm/features/transformer.npz"
+  },
+  "source_task_row": 2,
+  "tabpfn": {
+    "actual_batch_sizes": [
+      56,
+      56,
+      56,
+      56,
+      56,
+      56,
+      56,
+      56,
+      11
+    ],
+    "elapsed_seconds": 179.7865002360195,
+    "final_batch_limit": 56,
+    "forward_seconds": 28.30398553283885,
+    "model_forward_count": 9,
+    "model_path": "/home/z/Projects/TabPFN/weights/tabpfn-v3-regressor-v3_default.ckpt",
+    "model_seed": 42,
+    "n_estimators": 1,
+    "peak_memory_allocated_bytes": 27991897600,
+    "peak_memory_reserved_bytes": 32551993344,
+    "preprocessing_seconds": 143.3149849108886,
+    "requested_pair_batch_size": 56,
+    "tabpfn_version": "8.2.0"
+  },
+  "target_exclusion": {
+    "applied_to_every_candidate": true,
+    "excluded_hek293t_rows": 0,
+    "excluded_hela_rows": 0,
+    "task_canonical_target_locus_ids": [
+      "target_5e07d80b5e75c3245ea011b912fc55f6af50e9c1b7d45e158822b4c7a89b2158",
+      "target_b407705cf6ee49d1d702a78c51a86041e22bfbe52abb62996651496433e796ee",
+      "target_d6cad3e4644b401cb7cadc650f3f859c5fecfb9f7e900ff8c88f455b3e9dbbc5"
+    ]
+  }
+}

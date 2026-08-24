@@ -1,0 +1,69 @@
+{
+  "fixture": "official_readme_smoke_seq1",
+  "upstream_source_sha256": "b9e13ec84b20a41c3f8ca36c605dd5706582437ac24db179fcef0848d20142ea",
+  "candidate_key_sha256": "4c38ec4f0e7f36a235b38f436790028b8dee4d360c17a1f7c925f0f65f2b1482",
+  "candidate_rows": 765,
+  "target_strand_rows": {
+    "Fw": 459,
+    "Rv": 306
+  },
+  "pbs_lengths": [7, 8, 9, 10, 11, 12, 13, 14, 15],
+  "rt_overhang_lengths": [3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19],
+  "official_batch": {
+    "deletion1": {
+      "candidate_rows": 459,
+      "target_strand_rows": {"Fw": 306, "Rv": 153},
+      "candidate_key_sha256": "d9d1ae0e83600caaeba39fc847ee434aad1a802a9ab6a503149e75f02bd5af2a",
+      "nicking_rows": 43,
+      "nicking_key_sha256": "2e9bddc0015aa7a287af68683461264a6fc5b263201a611f5150b2316aaecee5",
+      "left_primer": "CGTAGACGTCGTGACAGAGG",
+      "right_primer": "ACAGGTCGAAACGGACATCC",
+      "product_size": 152,
+      "primer_pair_penalty": 0.1325057423239286
+    },
+    "replacement1": {
+      "candidate_rows": 459,
+      "target_strand_rows": {"Fw": 306, "Rv": 153},
+      "candidate_key_sha256": "550e8088d33eae6c9b2066343e9ea5ba655f56c06bb88a8460b9e8d57feb9122",
+      "nicking_rows": 7,
+      "nicking_key_sha256": "266e61a45f87b72c4850042f3389c1a54788835274f4d48fc91f9a4687af2478",
+      "left_primer": "ACGGATTATTGAGTGTCTTCATATT",
+      "right_primer": "GTTTTCCTGCTGTGAATCAATTT",
+      "product_size": 200,
+      "primer_pair_penalty": 15.078547447328276
+    },
+    "insertion1": {
+      "candidate_rows": 612,
+      "target_strand_rows": {"Fw": 306, "Rv": 306},
+      "candidate_key_sha256": "f194cb238f53a21df4b16d01590d4ed1def46657eae0267fbda3f7841eb6fb51",
+      "nicking_rows": 52,
+      "nicking_key_sha256": "ba366bf77b1a66fef4b77d32fff8842bd8a6d937310627f129c374b8e4350d0b",
+      "left_primer": "GCAGAAGCTGGAGGAGGAAG",
+      "right_primer": "GCCCACCCTAGTCATTGGAG",
+      "product_size": 133,
+      "primer_pair_penalty": 0.2891016355514466
+    },
+    "multireplacement1": {
+      "candidate_rows": 459,
+      "target_strand_rows": {"Fw": 306, "Rv": 153},
+      "candidate_key_sha256": "36a4ecf201e8c38b8cca393a29668fc794e4d83546cc2bcf673175bb573c4391",
+      "nicking_rows": 7,
+      "nicking_key_sha256": "278b3e31837bde6fc104cffa7ba46564dba1b473b3d365221ffbbfd7a20841af",
+      "left_primer": "ACGGATTATTGAGTGTCTTCATATT",
+      "right_primer": "GTTTTCCTGCTGTGAATCAATTT",
+      "product_size": 200,
+      "primer_pair_penalty": 15.078547447328276
+    },
+    "separatedreplacement1": {
+      "candidate_rows": 153,
+      "target_strand_rows": {"Rv": 153},
+      "candidate_key_sha256": "903bae240c711ef16afa914130a2aa0f40de93517797be5e0dc6afc3208d62fd",
+      "nicking_rows": 7,
+      "nicking_key_sha256": "466a27c5e844273378f493afac65dccb23f465b9e377cbb025321c5265a88722",
+      "left_primer": "ACGGATTATTGAGTGTCTTCATATT",
+      "right_primer": "GTTTTCCTGCTGTGAATCAATTT",
+      "product_size": 200,
+      "primer_pair_penalty": 15.078547447328276
+    }
+  }
+}

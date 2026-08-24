@@ -1,0 +1,114 @@
+version: 1
+policy_name: paired_zero_and_context_cross_cell_evaluation
+
+feature_set:
+  name: F1_main
+  minimum_width: 70
+  maximum_width: 100
+
+models:
+  tfms:
+    - TabICLRegressor
+    - TabPFNRegressor
+  retrained_baselines:
+    - ElasticNet
+    - RandomForestRegressor
+    - XGBRegressor
+    - MLPRegressor
+
+domains:
+  development:
+    cell: HeLa
+    role: cross_cell_validation_and_route_selection
+  final:
+    cell: DLD1
+    role: sealed_test
+    requires_route_frozen: true
+
+paired_protocol:
+  context_unit: target_locus_id
+  shot_counts:
+    - 0
+    - 16
+    - 32
+    - 64
+    - 128
+  repeat_seeds:
+    - 20260811
+    - 20260812
+    - 20260813
+    - 20260814
+    - 20260815
+  sampling:
+    choose_without_target_labels: true
+    nested_context_sets: true
+    nesting: 16_subset_32_subset_64_subset_128
+    include_all_rows_for_selected_target: true
+  common_query:
+    definition: all_target_cell_targets_minus_128_context_pool
+    same_query_for_all_shot_counts: true
+    context_query_target_overlap_allowed: false
+
+zero_shot:
+  target_cell_labeled_context_count: 0
+  tfm_context: source_training_cells_only
+  baseline_fit_data: source_training_cells_only
+
+few_shot_context:
+  tfm_operation: append_labeled_target_context_for_inference
+  tfm_checkpoint_weights_frozen: true
+  optimizer_steps: 0
+  gradient_updates: false
+  model_parameter_updates: false
+  target_cell_hyperparameter_tuning: false
+  baseline_operation: refit_on_source_training_plus_same_target_context
+  baseline_hyperparameters_frozen: true
+
+sealed_final_order:
+  - save_zero_shot_predictions_without_reading_target_labels
+  - open_only_predeclared_context_labels
+  - run_16_32_64_128_context_predictions
+  - evaluate_the_common_query_once
+
+metrics:
+  primary:
+    - Spearman
+  secondary:
+    - MAE
+    - within_target_top_k_when_multiple_candidates_exist
+    - improvement_over_paired_zero_shot
+    - fit_or_context_seconds
+    - predict_seconds
+    - peak_memory
+
+result_contract:
+  required_model_records_per_shot:
+    - TabICLRegressor
+    - TabPFNRegressor
+  required_fields:
+    - cell
+    - shot_count
+    - repeat_seed
+    - context_target_ids_hash
+    - query_target_ids_hash
+    - feature_set
+    - feature_count
+    - model_name
+    - model_version
+    - checkpoint_hash
+    - weights_changed
+    - metrics
+    - fit_or_context_seconds
+    - predict_seconds
+    - peak_memory
+    - status
+  stage_complete_only_if_both_tfms_present: true
+
+success_targets:
+  context_adaptation:
+    shot_counts_of_interest:
+      - 32
+      - 64
+    median_improvement_over_zero_shot_must_be_positive: true
+  baseline_comparison:
+    minimum_retrained_baselines_exceeded_by_at_least_one_tfm: 2

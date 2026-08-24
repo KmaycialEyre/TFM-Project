@@ -9,17 +9,19 @@ description = "Leakage-safe tabular foundation model benchmark for pegRNA effici
 readme = "README.md"
 requires-python = ">=3.11,<3.13"
 dependencies = [
-  "biopython>=1.84,<2",
+  "biopython==1.88",
   "joblib>=1.4,<2",
   "numpy>=1.26,<3",
   "openpyxl>=3.1,<4",
   "pandas>=2.2,<3",
+  "primer3-py==2.3.0",
   "pyarrow>=16,<24",
   "pyyaml>=6,<7",
   "requests>=2.32,<3",
   "scikit-learn>=1.5,<2",
   "scipy>=1.12,<2",
   "tqdm>=4.66,<5",
+  "ViennaRNA==2.7.2",
   "xgboost>=2.1,<4",
 ]
 
@@ -29,6 +31,7 @@ dev = [
   "ruff>=0.8,<1",
 ]
 tfm = [
+  "torch==2.8.0",
   "tabicl==2.1.1",
   "tabpfn==8.2.0",
 ]
@@ -43,3 +46,7 @@ testpaths = ["tests"]
 line-length = 100
 target-version = "py311"
 
+[[tool.uv.index]]
+name = "aliyun"
+url = "https://mirrors.aliyun.com/pypi/simple"
+default = true

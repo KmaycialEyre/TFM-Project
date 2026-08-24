@@ -1,0 +1,99 @@
+version: 1
+feature_set: F1_sequence_v1
+groups:
+  design_geometry:
+    description: Editing type and geometric design lengths or positions.
+    features:
+      - pbs_length
+      - rtt_length
+      - extension_length
+      - edit_position
+      - edit_length
+      - right_homology_arm_length
+      - edit_type_substitution
+      - edit_type_insertion
+      - edit_type_deletion
+
+  spacer_and_local_sequence:
+    description: Spacer composition, PAM identity, and bases adjacent to editing or nicking sites.
+    features:
+      - gc_count_spacer
+      - gc_fraction_spacer
+      - base_fraction_a_spacer
+      - base_fraction_c_spacer
+      - base_fraction_g_spacer
+      - base_fraction_t_spacer
+      - max_run_a_spacer
+      - max_run_c_spacer
+      - max_run_g_spacer
+      - max_run_t_spacer
+      - pam_before
+      - pam_after
+      - pam_length
+      - pam_disrupted
+      - base_before_edit
+      - base_after_edit
+      - base_before_nick
+      - base_after_nick
+
+  extension_composition:
+    description: Base composition and homopolymer summaries of PBS, RTT, and the full extension.
+    features:
+      - gc_count_pbs
+      - gc_count_rtt
+      - gc_count_extension
+      - gc_fraction_pbs
+      - gc_fraction_rtt
+      - gc_fraction_extension
+      - base_fraction_a_pbs
+      - base_fraction_c_pbs
+      - base_fraction_g_pbs
+      - base_fraction_t_pbs
+      - base_fraction_a_rtt
+      - base_fraction_c_rtt
+      - base_fraction_g_rtt
+      - base_fraction_t_rtt
+      - base_fraction_a_extension
+      - base_fraction_c_extension
+      - base_fraction_g_extension
+      - base_fraction_t_extension
+      - max_run_a_pbs
+      - max_run_c_pbs
+      - max_run_g_pbs
+      - max_run_t_pbs
+      - max_run_a_rtt
+      - max_run_c_rtt
+      - max_run_g_rtt
+      - max_run_t_rtt
+      - max_run_a_extension
+      - max_run_c_extension
+      - max_run_g_extension
+      - max_run_t_extension
+
+  termination_risk:
+    description: Poly-T summaries associated with premature transcription termination.
+    features:
+      - poly_t_max_run_spacer_extension
+      - poly_t_risk_ge4
+      - poly_t_risk_ge5
+      - poly_t_risk_ge6
+
+  thermodynamics:
+    description: PBS and RTT melting temperatures and edited-versus-original temperature shifts.
+    features:
+      - tm_pbs_rna_dna
+      - tm_rtt_dna_dna_original
+      - tm_rtt_dna_dna_edited
+      - tm_rtt_dna_dna_mismatch
+      - tm_rtt_rna_dna
+      - delta_tm_edited_original
+
+  rna_structure:
+    description: Minimum-free-energy summaries for extension, spacer, RTT, and PBS structures.
+    features:
+      - mfe_extension_plain
+      - mfe_extension_deepprime_poly_u6
+      - mfe_spacer_canonical
+      - mfe_spacer_u6
+      - mfe_rtt
+      - mfe_pbs

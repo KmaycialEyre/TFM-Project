@@ -1,0 +1,43 @@
+version: 1
+updated: "2026-08-10"
+
+models:
+  primenet_2025:
+    role: frozen_external_reference
+    article: https://academic.oup.com/bib/article/26/3/bbaf293/8169298
+    repository: https://github.com/bm2-lab/PrimeNet
+    license: Apache-2.0
+    archive_path: data/primenet/raw/PrimeNet-main.zip
+    archive_bytes: 156928284
+    archive_sha256: e13b9f6b500c7732c65686f5b64e0393b58a879c5e4fe32bed2b20153dc1cec6
+    extracted_to: workspace/wangheyi/external/PrimeNet
+    variants:
+      no_epigenetics:
+        checkpoint: workspace/wangheyi/external/PrimeNet/PrimeNet_noEpigenetics.pth
+        bytes: 18811038
+        sha256: 242bddcc34186fb4f909516026bce4caae3cdf73031ac768c539f06942508354
+        parameters: 4698107
+        state_dict_load: PASS
+        synthetic_forward: PASS
+      full_epigenetics:
+        checkpoint: workspace/wangheyi/external/PrimeNet/PrimeNet.pth
+        bytes: 4194304
+        sha256: 0330a350faf201cfdedecf0b247a07c18cef2b4ee21aa57ffcbe01cf332cc67e
+        state_dict_load: FAIL_UPSTREAM_CHECKPOINT_TRUNCATED
+        evidence: official_raw_file_matches_archive_and_has_no_zip_central_directory
+    comparison_policy: use_only_on_compatible_inputs_and_label_as_external_reference
+
+  optiprime_2026:
+    role: literature_watchlist_not_required_baseline
+    article: https://www.biorxiv.org/content/10.64898/2026.02.20.706353v1
+    status: preprint_found_no_public_reproducible_repository_identified
+    action: recheck_before_final_competition_submission
+
+  primenet_dataset_note:
+    role: optional_source_not_main_strict_split
+    status: available_inside_external_repository
+    archive: workspace/wangheyi/external/PrimeNet/data/merged_data_all.tar.xz
+    caution:
+      - inspect_cell_and_condition_provenance_before_use
+      - never_add_HeLa_or_DLD1_to_training
+      - do_not_use_author_model_predictions_as_features

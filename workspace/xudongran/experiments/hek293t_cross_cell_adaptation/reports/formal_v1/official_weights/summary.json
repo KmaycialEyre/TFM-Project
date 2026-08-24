@@ -1,0 +1,103 @@
+{
+  "references": [
+    {
+      "cells": 5,
+      "evaluation_tier": "matched_condition_possible_training_overlap",
+      "mae_macro": 0.0065449942,
+      "model": "deepprime_official_matched",
+      "pearson_macro": 0.9459255702,
+      "pearson_macro_excluding_hepg2": 0.9459255702,
+      "primary_cells": 5,
+      "primary_reference_rank": 2,
+      "reference_rank": 1,
+      "rmse_macro": 0.0274277565,
+      "spearman_macro": 0.7838233798,
+      "spearman_macro_excluding_hepg2": 0.7838233798
+    },
+    {
+      "cells": 4,
+      "evaluation_tier": "five_fold_ensemble_possible_training_overlap",
+      "mae_macro": 0.0986207169,
+      "model": "pridict2_official_k562_ensemble",
+      "pearson_macro": 0.6177977557,
+      "pearson_macro_excluding_hepg2": 0.7036219303,
+      "primary_cells": 3,
+      "primary_reference_rank": 1,
+      "reference_rank": 2,
+      "rmse_macro": 0.1487375181,
+      "spearman_macro": 0.6824431849,
+      "spearman_macro_excluding_hepg2": 0.7941157297
+    },
+    {
+      "cells": 4,
+      "evaluation_tier": "author_fold_out_of_fold_where_available",
+      "mae_macro": 0.0997552189,
+      "model": "pridict2_official_k562_oof",
+      "pearson_macro": 0.5822031666,
+      "pearson_macro_excluding_hepg2": 0.6561624783,
+      "primary_cells": 3,
+      "primary_reference_rank": 3,
+      "reference_rank": 3,
+      "rmse_macro": 0.1517096701,
+      "spearman_macro": 0.6725303841,
+      "spearman_macro_excluding_hepg2": 0.7808986618
+    },
+    {
+      "cells": 3,
+      "evaluation_tier": "five_fold_ensemble_possible_training_overlap",
+      "mae_macro": 0.3837481999,
+      "model": "pridict2_official_hek_ensemble",
+      "pearson_macro": 0.4741130278,
+      "pearson_macro_excluding_hepg2": 0.6105433861,
+      "primary_cells": 2,
+      "primary_reference_rank": 4,
+      "reference_rank": 4,
+      "rmse_macro": 0.4376690044,
+      "spearman_macro": 0.5667713482,
+      "spearman_macro_excluding_hepg2": 0.7565947478
+    },
+    {
+      "cells": 3,
+      "evaluation_tier": "author_fold_out_of_fold_where_available",
+      "mae_macro": 0.384247753,
+      "model": "pridict2_official_hek_oof",
+      "pearson_macro": 0.4660528277,
+      "pearson_macro_excluding_hepg2": 0.5984530859,
+      "primary_cells": 2,
+      "primary_reference_rank": 5,
+      "reference_rank": 5,
+      "rmse_macro": 0.4389537881,
+      "spearman_macro": 0.5601487614,
+      "spearman_macro_excluding_hepg2": 0.7466608676
+    },
+    {
+      "cells": 5,
+      "evaluation_tier": "zero_shot_HEK293T_PE2",
+      "mae_macro": 0.030554884,
+      "model": "deepprime_official_base",
+      "pearson_macro": 0.3899666541,
+      "pearson_macro_excluding_hepg2": 0.3899666541,
+      "primary_cells": 5,
+      "primary_reference_rank": 6,
+      "reference_rank": 6,
+      "rmse_macro": 0.076826255,
+      "spearman_macro": 0.4819730954,
+      "spearman_macro_excluding_hepg2": 0.4819730954
+    },
+    {
+      "cells": 9,
+      "evaluation_tier": "external_pretrained_unknown_training_overlap",
+      "mae_macro": 0.069520035,
+      "model": "oped_official",
+      "pearson_macro": 0.2312066593,
+      "pearson_macro_excluding_hepg2": 0.2524813782,
+      "primary_cells": 8,
+      "primary_reference_rank": 7,
+      "reference_rank": 7,
+      "rmse_macro": 0.109459123,
+      "spearman_macro": 0.328550655,
+      "spearman_macro_excluding_hepg2": 0.359927807
+    }
+  ],
+  "warning": "These are appendix references. Matched-condition DeepPrime and five-fold ensemble scores can include checkpoints trained on evaluated source rows."
+}

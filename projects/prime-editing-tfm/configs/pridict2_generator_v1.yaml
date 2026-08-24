@@ -1,0 +1,31 @@
+version: 1
+scope: model_free_pridict2_compatible_design
+upstream:
+  repository: https://github.com/uzh-dqbm-cmi/PRIDICT2
+  source_file: pridict2_pegRNA_design.py
+  source_sha256: b9e13ec84b20a41c3f8ca36c605dd5706582437ac24db179fcef0848d20142ea
+  license: MIT
+editor:
+  system: PE2-NGG
+  pam: NGG
+defaults:
+  pbs_lengths: [7, 8, 9, 10, 11, 12, 13, 14, 15]
+  rt_overhang_lengths: [3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]
+  max_edit_distance: 25
+  max_edit_length: 40
+validation_boundary:
+  paper_validated_max_edit_length: 15
+  accepted_flank_minimum_for_upstream_compatibility: 99
+  documented_flank_minimum: 100
+outputs:
+  pe2_feature_set: F1_sequence_v1
+  pe2_feature_width: 73
+  pe3_features: none
+  ngs_primer_features: none
+forbidden_outputs:
+  - PRIDICT_score
+  - PRIDICT2_score
+  - DeepCas9_score
+  - prediction
+  - rank
+  - percentile
