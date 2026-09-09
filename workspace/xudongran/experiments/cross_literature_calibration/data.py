@@ -1,27 +1,22 @@
-"""Data loader and probe sampler for cross-literature in-context calibration.
-
-Supports loading source (DeepPrime) and target (PRIDICT2 / cross-cell heldout),
-extracting shared feature spaces, applying locus-masking invariants,
-and drawing balanced calibration probes.
-"""
+"""Explicit study splits, registered sequence features and label-blind calibration pools."""
 
 from __future__ import annotations
 
-import logging
-from dataclasses import dataclass
+import sys
+from dataclasses import dataclass, field
 from pathlib import Path
-from typing import Sequence
 
 import numpy as np
 import pandas as pd
 
-logger = logging.getLogger(__name__)
+REPO_ROOT = Path(__file__).resolve().parents[4]
+for path in (REPO_ROOT / "src", REPO_ROOT / "workspace/xudongran"):
+    if str(path) not in sys.path:
+        sys.path.insert(0, str(path))
 
 
 @dataclass(frozen=True)
 class DatasetBundle:
-    """Holds aligned source and target matrices and locus identifiers."""
-
     X_source: np.ndarray
     y_source: np.ndarray
     loci_source: np.ndarray
@@ -31,186 +26,140 @@ class DatasetBundle:
     loci_target: np.ndarray
     target_name: str
     feature_names: list[str]
-
-    def __post_init__(self) -> None:
-        assert self.X_source.ndim == 2
-        assert self.X_source.shape[0] == len(self.y_source)
-        assert self.X_target.ndim == 2
-        assert self.X_target.shape[0] == len(self.y_target)
-        assert self.X_source.shape[1] == self.X_target.shape[1] == len(self.feature_names)
+    source_ids: np.ndarray | None = None
+    target_ids: np.ndarray | None = None
+    metadata: dict = field(default_factory=dict)
 
 
-def sample_probes(
-    y_target: np.ndarray,
-    loci_target: np.ndarray,
-    k: int,
-    seed: int,
-) -> tuple[np.ndarray, np.ndarray]:
-    """Sample k calibration probe indices from target domain and return (probe_idx, eval_idx).
+def split_target(loci: np.ndarray, seed: int, calibration_fraction: float = 0.2):
+    """Fix a held-out locus split before selecting any shots, without reading labels."""
+    unique = np.unique(loci.astype(str))
+    if len(unique) < 3:
+        raise ValueError("At least three target loci are required")
+    order = np.random.RandomState(seed).permutation(unique)
+    n_cal = min(len(unique) - 1, max(1, int(len(unique) * calibration_fraction)))
+    mask = np.isin(loci, order[:n_cal])
+    return np.flatnonzero(mask), np.flatnonzero(~mask)
 
-    Ensures that for k > 0, probe instances are sampled with diversity across outcome quantiles,
-    and eval_idx strictly excludes probe indices AND any same-locus instances to prevent
-    within-locus leakage. When k == 0, probe_idx is empty and eval_idx covers all targets.
-    """
-    n_total = len(y_target)
-    if k == 0:
-        return np.empty(0, dtype=int), np.arange(n_total, dtype=int)
 
-    if k >= n_total:
-        raise ValueError(f"k ({k}) must be strictly less than total target observations ({n_total}).")
-
+def probe_order(loci: np.ndarray, pool: np.ndarray, seed: int) -> np.ndarray:
+    """Select one random row per calibration locus in a label-independent nested order."""
     rng = np.random.RandomState(seed)
-
-    # Stratified quantile binning to ensure diverse dynamic range
-    n_bins = min(k, 4)
-    quantile_bins = pd.qcut(y_target, q=n_bins, labels=False, duplicates="drop")
-
-    selected_probes: list[int] = []
-    selected_loci: set[str] = set()
-
-    # Round-robin selection across quantile bins
-    indices_by_bin = [np.where(quantile_bins == b)[0] for b in range(n_bins)]
-    for idxs in indices_by_bin:
-        rng.shuffle(idxs)
-
-    bin_ptrs = [0] * n_bins
-    attempts = 0
-    max_attempts = n_total * 2
-
-    while len(selected_probes) < k and attempts < max_attempts:
-        for b in range(n_bins):
-            if len(selected_probes) >= k:
-                break
-            idxs = indices_by_bin[b]
-            while bin_ptrs[b] < len(idxs):
-                candidate = idxs[bin_ptrs[b]]
-                bin_ptrs[b] += 1
-                cand_locus = str(loci_target[candidate])
-                if cand_locus not in selected_loci:
-                    selected_probes.append(candidate)
-                    selected_loci.add(cand_locus)
-                    break
-            attempts += 1
-
-    # Fallback if distinct loci insufficient
-    if len(selected_probes) < k:
-        remaining = [i for i in range(n_total) if i not in set(selected_probes)]
-        rng.shuffle(remaining)
-        for i in remaining[: k - len(selected_probes)]:
-            selected_probes.append(i)
-            selected_loci.add(str(loci_target[i]))
-
-    probe_idx = np.array(sorted(selected_probes), dtype=int)
-
-    # Strict locus-masking for evaluation: remove any target sample sharing locus with probes
-    eval_mask = np.ones(n_total, dtype=bool)
-    eval_mask[probe_idx] = False
-    for i in range(n_total):
-        if eval_mask[i] and str(loci_target[i]) in selected_loci:
-            eval_mask[i] = False
-
-    eval_idx = np.where(eval_mask)[0]
-    if len(eval_idx) == 0:
-        # If all loci were masked, fallback to index-level exclusion only
-        eval_mask = np.ones(n_total, dtype=bool)
-        eval_mask[probe_idx] = False
-        eval_idx = np.where(eval_mask)[0]
-
-    return probe_idx, eval_idx
+    shuffled = rng.permutation(pool)
+    _, first = np.unique(loci[shuffled].astype(str), return_index=True)
+    return shuffled[np.sort(first)]
 
 
-def generate_synthetic_bundle(
-    n_source: int = 500,
-    n_target: int = 300,
-    n_features: int = 24,
-    seed: int = 42,
-) -> DatasetBundle:
-    """Generate synthetic source and target data with domain shift for tests and dry-runs."""
+def sample_probes(y_target, loci_target, k, seed):
+    # Compatibility helper; the runner computes this split once across all seeds and k.
+    pool, evaluation = split_target(np.asarray(loci_target), seed=20260909)
+    order = probe_order(np.asarray(loci_target), pool, seed)
+    if not 0 <= k <= len(order):
+        raise ValueError(f"Need {k} distinct calibration loci, have {len(order)}")
+    return order[:k], evaluation
+
+
+def generate_synthetic_bundle(n_source=1200, n_target=400, n_features=12, seed=42):
     rng = np.random.RandomState(seed)
-
-    feature_names = [f"feat_{i:02d}" for i in range(n_features)]
-
-    # Source domain: ground truth weights W
-    X_source = rng.randn(n_source, n_features)
-    W = rng.randn(n_features) / np.sqrt(n_features)
-    with np.errstate(all="ignore"):
-        y_source_latent = np.clip(np.dot(X_source, W) + rng.randn(n_source) * 0.2, -15.0, 15.0)
-        y_source = 1.0 / (1.0 + np.exp(-y_source_latent))
-    loci_source = np.array([f"locus_src_{i % 50}" for i in range(n_source)])
-
-    # Target domain with domain shift: affine scale shift + offset (e.g. lower efficiency in target cell)
-    X_target = rng.randn(n_target, n_features) * 1.1 + 0.2
-    with np.errstate(all="ignore"):
-        y_target_latent = np.clip(np.dot(X_target, W) * 0.7 - 0.8 + rng.randn(n_target) * 0.3, -15.0, 15.0)
-        y_target = (1.0 / (1.0 + np.exp(-y_target_latent))) * 0.6  # lower dynamic range
-    loci_target = np.array([f"locus_tgt_{i % 30}" for i in range(n_target)])
-
+    weight = rng.normal(size=n_features) / np.sqrt(n_features)
+    xs = rng.normal(size=(n_source, n_features)).astype(np.float32)
+    xt = rng.normal(size=(n_target, n_features)).astype(np.float32)
+    ys = 1 / (1 + np.exp(-(xs @ weight + rng.normal(0, 0.15, n_source))))
+    yt = 0.6 / (1 + np.exp(-(xt @ weight * 0.7 - 0.8 + rng.normal(0, 0.15, n_target))))
     return DatasetBundle(
-        X_source=X_source,
-        y_source=y_source,
-        loci_source=loci_source,
-        source_name="synthetic_deepprime_hek293t",
-        X_target=X_target,
-        y_target=y_target,
-        loci_target=loci_target,
-        target_name="synthetic_pridict2_target",
-        feature_names=feature_names,
+        xs,
+        ys.astype(np.float32),
+        np.array([f"s{i}" for i in range(n_source)]),
+        "synthetic_source",
+        xt,
+        yt.astype(np.float32),
+        np.array([f"t{i}" for i in range(n_target)]),
+        "synthetic_target",
+        [f"feat_{i}" for i in range(n_features)],
+        np.array([f"s{i}" for i in range(n_source)]),
+        np.array([f"t{i}" for i in range(n_target)]),
+        {"synthetic": True},
     )
 
 
-def load_dataset_bundle(
-    repo_root: Path,
-    config: dict,
-    dry_run: bool = False,
-) -> DatasetBundle:
-    """Attempt to load real unified data tables, with automatic synthetic fallback for dry-run."""
+def load_dataset_bundle(repo_root: Path, config: dict, dry_run=False) -> DatasetBundle:
     if dry_run:
-        logger.info("Using synthetic dataset bundle for dry-run validation.")
         return generate_synthetic_bundle()
+    from pipelines.generator_ranker.feature_encoding import (
+        F1FeatureEncoder,
+        encoded_feature_names,
+    )
 
-    # Search paths for precomputed wide training table or individual processed assets
-    wide_table_candidates = [
-        repo_root / "workspace/xudongran/data/prime_editing_training_wide_v1.1.parquet",
-        repo_root / "data/prime_editing_unified/v1.1/tasks/pegRNA_on_target_training.parquet",
-    ]
-
-    found_table: Path | None = None
-    for cand in wide_table_candidates:
-        if cand.exists():
-            found_table = cand
-            break
-
-    if found_table is not None:
-        logger.info("Loading unified wide table from: %s", found_table)
-        df = pd.read_parquet(found_table)
-        # Partition into source and target by dataset/cell
-        src_mask = df["cell_line"].isin(["HEK293T", "HEK293T-PE2max"]) if "cell_line" in df else np.ones(len(df), dtype=bool)
-        tgt_cell = config.get("target_domain", {}).get("fallback_cells", ["HeLa"])[0]
-        tgt_mask = df["cell_line"] == tgt_cell if "cell_line" in df else ~src_mask
-
-        # Extract numeric features
-        feature_cols = [c for c in df.columns if c.startswith(("feat_", "f1_", "PBS_", "RTT_", "Tm", "GC_", "MFE_"))]
-        if not feature_cols:
-            numeric_cols = df.select_dtypes(include=[np.number]).columns
-            feature_cols = [c for c in numeric_cols if not c.endswith(("_id", "efficiency", "fraction"))]
-
-        y_col = "editing_efficiency_fraction" if "editing_efficiency_fraction" in df else "editing_efficiency"
-        locus_col = "target_locus_id" if "target_locus_id" in df else df.columns[0]
-
-        df_src = df[src_mask].copy()
-        df_tgt = df[tgt_mask].copy()
-
-        return DatasetBundle(
-            X_source=df_src[feature_cols].to_numpy(dtype=float),
-            y_source=df_src[y_col].to_numpy(dtype=float),
-            loci_source=df_src[locus_col].astype(str).to_numpy(),
-            source_name="deepprime_hek293t",
-            X_target=df_tgt[feature_cols].to_numpy(dtype=float),
-            y_target=df_tgt[y_col].to_numpy(dtype=float),
-            loci_target=df_tgt[locus_col].astype(str).to_numpy(),
-            target_name=tgt_cell,
-            feature_names=feature_cols,
+    path = Path(
+        config.get(
+            "data_path",
+            repo_root / "workspace/xudongran/data/prime_editing_training_wide_v1.1.parquet",
         )
+    )
+    if not path.is_absolute():
+        path = repo_root / path
+    if not path.is_file():
+        raise FileNotFoundError(f"Real data required: {path}")
+    df = pd.read_parquet(path)
+    y = pd.to_numeric(df.editing_efficiency_fraction, errors="coerce")
+    valid = y.notna() & np.isfinite(y) & y.between(0, 1) & df.target_locus_id.notna()
 
-    logger.warning("No real parquet tables found on local machine. Falling back to synthetic bundle.")
-    return generate_synthetic_bundle()
+    def domain(spec):
+        mask = valid.copy()
+        for key, column in (
+            ("dataset", "source_study"),
+            ("cell", "cell_line"),
+            ("system", "editor_system"),
+        ):
+            mask &= df[column].astype(str).str.casefold().eq(str(spec[key]).casefold())
+        if str(spec["cell"]).upper() == "DLD1":
+            raise ValueError("DLD1 is sealed and cannot be used in this experiment")
+        selected = df.loc[mask].sort_values("observation_id").copy()
+        if selected.empty:
+            raise ValueError(f"No valid rows for {spec}")
+        return selected
+
+    source, target = domain(config["source_domain"]), domain(config["target_domain"])
+    original_count = len(source)
+    source = source[~source.target_locus_id.isin(target.target_locus_id)].copy()
+    n_disjoint = len(source)
+    limit = config.get("source_pool_size")
+    if limit and len(source) > int(limit):
+        # Only source labels are used for balancing the common source bank.
+        bins = pd.qcut(source.editing_efficiency_fraction.rank(method="first"), 10, labels=False)
+        rng = np.random.RandomState(config.get("source_seed", 17))
+        queues = [rng.permutation(np.flatnonzero(bins.to_numpy() == b)) for b in range(10)]
+        order = [q[j] for j in range(max(map(len, queues))) for q in queues if j < len(q)]
+        source = source.iloc[order[: int(limit)]].sort_values("observation_id")
+    if len(source) < config.get("context_size", 1000):
+        raise ValueError("Not enough locus-disjoint source rows for the context budget")
+    encoder = F1FeatureEncoder.fit(source)
+    xs, xt = encoder.transform(source), encoder.transform(target)
+    stat = path.stat()
+    metadata = {
+        "synthetic": False,
+        "data_path": str(path),
+        "data_size": stat.st_size,
+        "data_mtime_ns": stat.st_mtime_ns,
+        "source_before_locus_exclusion": original_count,
+        "source_after_locus_exclusion": n_disjoint,
+        "source_rows": len(source),
+        "target_rows": len(target),
+        "source_domain": config["source_domain"],
+        "target_domain": config["target_domain"],
+        "encoder": encoder.summary(),
+    }
+    return DatasetBundle(
+        xs,
+        source.editing_efficiency_fraction.to_numpy(np.float32),
+        source.target_locus_id.astype(str).to_numpy(),
+        str(config["source_domain"]),
+        xt,
+        target.editing_efficiency_fraction.to_numpy(np.float32),
+        target.target_locus_id.astype(str).to_numpy(),
+        str(config["target_domain"]),
+        list(encoded_feature_names()),
+        source.observation_id.astype(str).to_numpy(),
+        target.observation_id.astype(str).to_numpy(),
+        metadata,
+    )
