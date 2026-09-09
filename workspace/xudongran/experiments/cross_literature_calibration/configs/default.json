@@ -1,0 +1,40 @@
+{
+  "experiment_name": "cross_literature_in_context_calibration",
+  "version": "1.0.0",
+  "date": "2026-09-09",
+  "shots": [0, 2, 4, 8, 16, 32],
+  "seeds": [42, 43, 44, 45, 46],
+  "context_size": 1000,
+  "methods": [
+    "zero_shot_source",
+    "in_context_policy",
+    "target_only",
+    "ridge_adapter",
+    "mlp_finetune"
+  ],
+  "source_domain": {
+    "dataset": "deepprime",
+    "cell": "HEK293T",
+    "system": "PE2max"
+  },
+  "target_domain": {
+    "dataset": "pridict2",
+    "fallback_cells": ["HeLa", "K562", "A549"],
+    "system": "PE2"
+  },
+  "metrics": [
+    "spearman",
+    "kendall_tau",
+    "pearson",
+    "mae",
+    "rmse",
+    "ece",
+    "calibration_slope",
+    "calibration_intercept"
+  ],
+  "gpu": {
+    "devices": [0, 1, 2, 3],
+    "batch_size": 56,
+    "allow_cpu_fallback": true
+  }
+}
