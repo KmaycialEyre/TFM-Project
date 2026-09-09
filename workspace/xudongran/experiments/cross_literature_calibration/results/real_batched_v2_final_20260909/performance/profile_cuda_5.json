@@ -1,0 +1,59 @@
+{
+  "device": "cuda:5",
+  "n_pairs": 32,
+  "records": [
+    {
+      "batch_size": 1,
+      "seconds": 7.211032393854111,
+      "pairs_per_second": 4.437644743805793,
+      "forward_count": 32,
+      "preprocessing_seconds": 3.4042005105875432,
+      "forward_seconds": 3.540447638835758,
+      "peak_gb": 0.7153382301330566,
+      "equivalence": {
+        "max_abs_error": 0.0,
+        "passed": true
+      }
+    },
+    {
+      "batch_size": 16,
+      "seconds": 5.492930868640542,
+      "pairs_per_second": 5.82566953148634,
+      "forward_count": 2,
+      "preprocessing_seconds": 3.497685039881617,
+      "forward_seconds": 1.870713728480041,
+      "peak_gb": 8.027522087097168,
+      "equivalence": {
+        "max_abs_error": 5.0805509090423584e-05,
+        "passed": true
+      }
+    },
+    {
+      "batch_size": 32,
+      "seconds": 5.512796171009541,
+      "pairs_per_second": 5.804676793290535,
+      "forward_count": 1,
+      "preprocessing_seconds": 3.5171806309372187,
+      "forward_seconds": 1.874553748872131,
+      "peak_gb": 15.827037334442139,
+      "equivalence": {
+        "max_abs_error": 4.762411117553711e-05,
+        "passed": true
+      }
+    }
+  ],
+  "precision": "auto",
+  "n_estimators": 1,
+  "selected_batch_size": 16,
+  "scalar_seconds": 10.567653176374733,
+  "scalar_pairs_per_second": 0.3785135576688383,
+  "scalar_equivalence": {
+    "max_abs_error": 0.0005633831024169922,
+    "passed": true
+  },
+  "order_equivalence": {
+    "max_abs_error": 2.0276755094528198e-05,
+    "passed": true
+  },
+  "speedup_vs_scalar": 15.390913782230282
+}
