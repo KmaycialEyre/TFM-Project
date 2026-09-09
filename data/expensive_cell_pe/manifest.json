@@ -1,0 +1,244 @@
+{
+  "dataset": "expensive_cell_pe",
+  "updated": "2026-09-08",
+  "role": "exploratory SI dump; not in unified table",
+  "skipped": [
+    "In vivo 1-lead liver/retina/brain papers (D-grade; too few pegRNAs)",
+    "SRA/FASTQ",
+    "OptiPrime 64M synthetic pretrain",
+    "Li 2022 Zenodo NGS zip (593 MB)"
+  ],
+  "papers": [
+    {
+      "paper": "Mathis et al. Nat Biotechnol 2024 PRIDICT2",
+      "doi": "10.1038/s41587-024-02268-2",
+      "grade": "A",
+      "notes": "Official copy lives in data/pridict2/raw/. Local path is a symlink.",
+      "slug": "mathis_2024_pridict2",
+      "status": "downloaded",
+      "local_dir": "data/expensive_cell_pe/raw/mathis_2024_pridict2/",
+      "files": [
+        {
+          "name": "41587_2024_2268_MOESM3_ESM.xlsx",
+          "bytes": 63547345,
+          "sha256": "4ecaef896047a96605f232d26525883052d28322494a459ca34c79f67db9ee12"
+        }
+      ]
+    },
+    {
+      "paper": "Sousa et al. Nat Biomed Eng 2024 CFTR F508del",
+      "doi": "10.1038/s41551-024-01233-3",
+      "grade": "B",
+      "slug": "sousa_2024_natbme",
+      "status": "downloaded",
+      "local_dir": "data/expensive_cell_pe/raw/sousa_2024_natbme/",
+      "files": [
+        {
+          "name": "41551_2024_1233_MOESM3_ESM.xlsx",
+          "bytes": 766851,
+          "sha256": "8c7e5104f58ba3ece7784552bb2396df94008f1d132d8db1d741490f3d1d6e0a"
+        },
+        {
+          "name": "41551_2024_1233_MOESM4_ESM.xlsx",
+          "bytes": 108234,
+          "sha256": "079ff7cd6f2ca70453882eb01429d48712c781e3e13e4a4beee054f4bd866851"
+        }
+      ]
+    },
+    {
+      "paper": "Hsu et al. Nat Biotechnol 2026 OptiPrime",
+      "doi": "10.1038/s41587-026-03261-7",
+      "grade": "B",
+      "slug": "hsu_2026_optiprime",
+      "status": "downloaded",
+      "local_dir": "data/expensive_cell_pe/raw/hsu_2026_optiprime/",
+      "files": [
+        {
+          "name": "41587_2026_3261_MOESM3_ESM.xlsx",
+          "bytes": 5508103,
+          "sha256": "af55814d2f8b9d5d5c54751581751678c0cddf678377e40551b2837b73a47ff1"
+        }
+      ]
+    },
+    {
+      "paper": "Bulcaen et al. Cell Rep Med 2024",
+      "doi": "10.1016/j.xcrm.2024.101544",
+      "grade": "B",
+      "slug": "bulcaen_2024_cellrepmed",
+      "status": "downloaded",
+      "local_dir": "data/expensive_cell_pe/raw/bulcaen_2024_cellrepmed/",
+      "files": [
+        {
+          "name": "mmc2.xlsx",
+          "bytes": 14388,
+          "sha256": "0e155957e149a44cf3787bcf8638e3f1065fd998da08e006404c33ede1195c8c"
+        },
+        {
+          "name": "mmc3.xlsx",
+          "bytes": 15234,
+          "sha256": "736388ad59ebfd104e7da521ffbfa12f70146bac633a4cc1c6c4a203bd833754"
+        },
+        {
+          "name": "mmc4.xlsx",
+          "bytes": 30685,
+          "sha256": "0ed8e850c0ff24d2c922c2dc96b3f7a42640c404612fb891b95739eadeeb5f56"
+        },
+        {
+          "name": "mmc5.xlsx",
+          "bytes": 19804,
+          "sha256": "999cec8f5340566154e94cf1d43cd59221a8e50d06bdaa519723e1ec38978919"
+        }
+      ]
+    },
+    {
+      "paper": "Everette et al. Nat Biomed Eng 2023 HSPC",
+      "doi": "10.1038/s41551-023-01026-0",
+      "grade": "B",
+      "slug": "everette_2023_natbme",
+      "status": "downloaded",
+      "local_dir": "data/expensive_cell_pe/raw/everette_2023_natbme/",
+      "files": [
+        {
+          "name": "41551_2023_1026_MOESM2_ESM.xlsx",
+          "bytes": 151439,
+          "sha256": "a6cb312c55a481fbcad5f00cade4a5c05f2362957e356df31409adaf212892cb"
+        },
+        {
+          "name": "41551_2023_1026_MOESM3_ESM.xlsx",
+          "bytes": 42692,
+          "sha256": "603f18b452616b7f06ba58e9205a6603aba63b1876ef22125c2224194f9639c3"
+        }
+      ]
+    },
+    {
+      "paper": "Schene et al. Nat Commun 2020 organoids",
+      "doi": "10.1038/s41467-020-19136-7",
+      "grade": "C",
+      "slug": "schene_2020_natcommun",
+      "status": "downloaded",
+      "local_dir": "data/expensive_cell_pe/raw/schene_2020_natcommun/",
+      "files": [
+        {
+          "name": "41467_2020_19136_MOESM1_ESM.pdf",
+          "bytes": 6851738,
+          "sha256": "79dc9a0930e94720e7bb433151d31c4efd1b68f94ecf70e1eb1eed33fef4106e"
+        },
+        {
+          "name": "41467_2020_19136_MOESM2_ESM.xlsx",
+          "bytes": 38898,
+          "sha256": "589f1a774e65e0e15c5a2e2e8e5dec431d18aef70bfda0c7dbc4fe33cf13bdf0"
+        },
+        {
+          "name": "41467_2020_19136_MOESM6_ESM.xlsx",
+          "bytes": 16546,
+          "sha256": "6756998f37595e1de1ef1f196b8184e2706a08060f717a5cbf2c5a5ee71b3cc3"
+        }
+      ]
+    },
+    {
+      "paper": "Geurts et al. Life Sci Alliance 2021",
+      "doi": "10.26508/lsa.202000940",
+      "grade": "C",
+      "slug": "geurts_2021_lsa",
+      "status": "downloaded",
+      "local_dir": "data/expensive_cell_pe/raw/geurts_2021_lsa/",
+      "files": [
+        {
+          "name": "supplementary-material-1.xlsx",
+          "bytes": 10324,
+          "sha256": "cd70ff57a45dc9830b2d155f74f972b19827f454cb7858e5822ea832ca3963b8"
+        },
+        {
+          "name": "supplementary-material-2.xlsx",
+          "bytes": 9951,
+          "sha256": "45ce7d92400c2a4ccd90294dd12a19211345205836cfc90020d47f2076fd20bd"
+        }
+      ]
+    },
+    {
+      "paper": "Nelson et al. Nat Biotechnol 2022 epegRNA",
+      "doi": "10.1038/s41587-021-01039-7",
+      "grade": "C",
+      "slug": "nelson_2022_epegrna",
+      "status": "downloaded",
+      "local_dir": "data/expensive_cell_pe/raw/nelson_2022_epegrna/",
+      "files": [
+        {
+          "name": "41587_2021_1039_MOESM3_ESM.xlsx",
+          "bytes": 135130,
+          "sha256": "e37c36ff2c126306c047306da99c4cae96842f4e900e2d6e809dc29bb2bfdc0a"
+        }
+      ]
+    },
+    {
+      "paper": "Petri et al. Nat Biotechnol 2021 PE RNP",
+      "doi": "10.1038/s41587-021-00901-y",
+      "grade": "C",
+      "slug": "petri_2021_natbiotech",
+      "status": "downloaded",
+      "local_dir": "data/expensive_cell_pe/raw/petri_2021_natbiotech/",
+      "files": [
+        {
+          "name": "41587_2021_901_MOESM4_ESM.xlsx",
+          "bytes": 144463,
+          "sha256": "a70fae7b6f802b878b3ff707ce3386c90afb4c3a670590d1cc52f64323cdb09a"
+        }
+      ]
+    },
+    {
+      "paper": "Yan et al. Nature 2024 PE7",
+      "doi": "10.1038/s41586-024-07259-6",
+      "grade": "C",
+      "slug": "yan_2024_pe7",
+      "status": "downloaded",
+      "local_dir": "data/expensive_cell_pe/raw/yan_2024_pe7/",
+      "files": [
+        {
+          "name": "41586_2024_7259_MOESM3_ESM.xlsx",
+          "bytes": 33476100,
+          "sha256": "2c0ca4c8826048fb0142177334070e0c5066334d92932bb84b0ee214eb1ea664"
+        }
+      ]
+    },
+    {
+      "paper": "Lei et al. Nat Biotechnol 2024 L-epegRNA",
+      "doi": "10.1038/s41587-024-02394-x",
+      "grade": "C",
+      "slug": "lei_2024_lepegrna",
+      "status": "downloaded",
+      "local_dir": "data/expensive_cell_pe/raw/lei_2024_lepegrna/",
+      "files": [
+        {
+          "name": "41587_2024_2394_MOESM2_ESM.xlsx",
+          "bytes": 32845,
+          "sha256": "8cc3dd0b501a4a4c849db06c2a4101a5ad3ea293caa38db1b9ba43c424be8487"
+        }
+      ]
+    },
+    {
+      "paper": "Li / Soldner et al. eLife 2022",
+      "doi": "10.7554/eLife.79208",
+      "grade": "C",
+      "slug": "li_2022_elife",
+      "status": "downloaded",
+      "local_dir": "data/expensive_cell_pe/raw/li_2022_elife/",
+      "files": [
+        {
+          "name": "Tabular_final_v2.xlsx",
+          "bytes": 42126,
+          "sha256": "04183c34f9fffc7807ec5b683f75d99e16663c2c1797a91e328b80ecaedd29af"
+        }
+      ]
+    },
+    {
+      "slug": "bonnycastle_2024_crisprj",
+      "paper": "Bonnycastle et al. CRISPR J 2024",
+      "doi": "10.1089/crispr.2023.0066",
+      "grade": "B",
+      "status": "blocked",
+      "local_dir": "data/expensive_cell_pe/raw/bonnycastle_2024_crisprj/",
+      "notes": "Sage/Liebert Cloudflare 403; PMC recaptcha. Manual download: https://doi.org/10.1089/crispr.2023.0066 Supplementary Tables S1–S4.",
+      "files": []
+    }
+  ]
+}

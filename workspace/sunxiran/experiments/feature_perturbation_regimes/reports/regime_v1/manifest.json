@@ -1,0 +1,37 @@
+{
+  "analysis": "feature_perturbation_regimes",
+  "version": 1,
+  "not_a_species_comparison": true,
+  "prediction_std_available": false,
+  "prediction_std_reason": "per-query predictions live in gitignored runs/ and are not on this machine",
+  "sources": {
+    "exploration": "workspace/xudongran/experiments/tabpfn_feature_mechanism/reports/exploration_v1",
+    "alignment": "workspace/xudongran/experiments/tfm_next_step_validation/01_tfm_optiprime_pseudorate_alignment/reports/alignment_v1"
+  },
+  "regimes": {
+    "epithelial_adherent": "HeLa / A549（贴壁上皮）",
+    "high_mae_geometry": "K562 / 小鼠肝 in vivo"
+  },
+  "cells": {
+    "A549": {
+      "regime": "epithelial_adherent",
+      "species": "human",
+      "optiprime_spec": "exact_released"
+    },
+    "HeLa": {
+      "regime": "epithelial_adherent",
+      "species": "human",
+      "optiprime_spec": "exact_released"
+    },
+    "K562": {
+      "regime": "high_mae_geometry",
+      "species": "human",
+      "optiprime_spec": "exact_released"
+    },
+    "mouse_hepatocyte_in_vivo": {
+      "regime": "high_mae_geometry",
+      "species": "mouse",
+      "optiprime_spec": "out_of_spec_hela_default"
+    }
+  }
+}
