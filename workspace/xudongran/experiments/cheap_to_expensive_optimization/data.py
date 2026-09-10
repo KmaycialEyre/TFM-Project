@@ -337,3 +337,180 @@ def load_sousa_cftr_paired(base_path: Optional[str] = None) -> CandidatePool:
         metadata=metadata,
         hit_threshold=hit_threshold,
     )
+
+
+def load_optiprime_libmmr_paired(
+    excel_path: Optional[str] = None,
+    cache_path: Optional[str] = None,
+) -> Tuple[pd.DataFrame, List[str]]:
+    """
+    Loads paired HEK293T vs. HeLa dataset from OptiPrime Supp Table 4 (LibMMR).
+    Caches parsed DataFrame as parquet.
+    """
+    repo_root = Path(__file__).resolve().parents[4]
+    if cache_path is None:
+        cache_path = str(repo_root / "data" / "expensive_cell_pe" / "interim" / "optiprime_libmmr_paired.parquet")
+
+    if os.path.exists(cache_path):
+        df_valid = pd.read_parquet(cache_path)
+    else:
+        if excel_path is None:
+            excel_path = str(repo_root / "data" / "expensive_cell_pe" / "raw" / "hsu_2026_optiprime" / "41587_2026_3261_MOESM3_ESM.xlsx")
+        if not os.path.exists(excel_path):
+            raise FileNotFoundError(f"OptiPrime Excel file not found: {excel_path}")
+
+        df = pd.read_excel(excel_path, sheet_name="Supp Table 4 LibMMR")
+        df_valid = df.dropna(subset=["HEK293T_PE2_editing", "HeLa_PE2_editing"]).copy()
+
+        def calc_gc(s):
+            if not isinstance(s, str) or len(s) == 0:
+                return 0.5
+            s = s.upper()
+            return (s.count("G") + s.count("C")) / len(s)
+
+        df_valid["pbs_length"] = df_valid["PBS"].astype(str).str.len()
+        df_valid["homology_length"] = df_valid["Homology arm"].astype(str).str.len()
+        df_valid["spacer_gc"] = df_valid["Designed 5G pegRNA spacer"].apply(calc_gc)
+        df_valid["pbs_gc"] = df_valid["PBS"].apply(calc_gc)
+        df_valid["homology_gc"] = df_valid["Homology arm"].apply(calc_gc)
+
+        cats = pd.get_dummies(df_valid["Design category"], prefix="cat", dtype=float)
+        df_valid = pd.concat([df_valid, cats], axis=1)
+
+        os.makedirs(os.path.dirname(cache_path), exist_ok=True)
+        df_valid.to_parquet(cache_path, index=False)
+
+    feature_cols = [
+        "pbs_length", "homology_length", "spacer_gc", "pbs_gc", "homology_gc",
+        "cat_Contiguous SNPs", "cat_Endogenous", "cat_Indel, del", "cat_Indel, ins",
+        "cat_Non-contiguous SNPs", "cat_PAM SNP + indel, del", "cat_PAM SNP + indel, ins", "cat_Single SNP"
+    ]
+    feature_cols = [c for c in feature_cols if c in df_valid.columns]
+    return df_valid, feature_cols
+
+
+def get_optiprime_locus_pools(
+    df_valid: pd.DataFrame,
+    feature_cols: List[str],
+    min_candidates: int = 30,
+    max_loci: Optional[int] = None,
+    hit_percentile: float = 0.90,
+) -> List[CandidatePool]:
+    """
+    Constructs a list of CandidatePools for each target locus in OptiPrime LibMMR.
+    Each pool represents a genuine target locus with ~50 candidate designs.
+    """
+    counts = df_valid["Name, spacer-target"].value_counts()
+    valid_loci = counts[counts >= min_candidates].index.tolist()
+    if max_loci is not None:
+        valid_loci = valid_loci[:max_loci]
+
+    pools = []
+    for locus in valid_loci:
+        sub = df_valid[df_valid["Name, spacer-target"] == locus].reset_index(drop=True)
+        candidate_ids = [f"{locus}_cand_{i:02d}" for i in range(len(sub))]
+        features = sub[feature_cols].fillna(0.0)
+        y_cheap = sub["HEK293T_PE2_editing"].to_numpy() * 100.0   # Convert to %
+        y_expensive = sub["HeLa_PE2_editing"].to_numpy() * 100.0  # Convert to %
+
+        hit_thresh = float(np.percentile(y_expensive, hit_percentile * 100.0))
+
+        metadata = pd.DataFrame({
+            "candidate_id": candidate_ids,
+            "target_locus": [locus] * len(sub),
+            "design_category": sub["Design category"].values,
+            "pbs_length": sub["pbs_length"].values,
+            "homology_length": sub["homology_length"].values,
+        })
+
+        pool = CandidatePool(
+            pool_id=f"optiprime_{locus}",
+            intended_edit=f"OptiPrime_MMR_{locus}",
+            cheap_cell_type="HEK293T",
+            expensive_cell_type="HeLa",
+            candidate_ids=candidate_ids,
+            features=features,
+            y_cheap=y_cheap,
+            y_expensive=y_expensive,
+            metadata=metadata,
+            hit_threshold=hit_thresh,
+        )
+        pools.append(pool)
+    return pools
+
+
+def get_pridict2_clustered_pools(
+    df_paired: pd.DataFrame,
+    feature_cols: List[str],
+    n_clusters: int = 100,
+    pool_size: int = 40,
+    seed: int = 42,
+    hit_percentile: float = 0.90,
+) -> List[CandidatePool]:
+    """
+    Clusters PRIDICT2 in vivo dataset into structured candidate pools representing
+    distinct targeted prime editing optimization campaigns.
+    """
+    import warnings
+    from sklearn.cluster import KMeans
+    from sklearn.preprocessing import StandardScaler
+
+    cluster_features = [
+        c for c in ["RTTlength", "Editing_Position", "Spacer_GC_content",
+                    "Extension_GC_content", "MFE_protospacer", "MFE_extension", "deepcas9"]
+        if c in df_paired.columns
+    ]
+    X_raw = df_paired[cluster_features].fillna(0.0).values.astype(np.float64)
+    scaler = StandardScaler()
+    X_scaled = scaler.fit_transform(X_raw)
+
+    with warnings.catch_warnings():
+        warnings.filterwarnings("ignore", category=RuntimeWarning)
+        kmeans = KMeans(n_clusters=n_clusters, random_state=seed, n_init=3)
+        labels = kmeans.fit_predict(X_scaled)
+
+    df_clust = df_paired.copy()
+    df_clust["cluster_id"] = labels
+
+
+
+    rng = np.random.RandomState(seed)
+    pools = []
+    for cid, grp in df_clust.groupby("cluster_id"):
+        if len(grp) < 20:
+            continue
+        if len(grp) > pool_size:
+            idx = rng.choice(len(grp), size=pool_size, replace=False)
+            sub = grp.iloc[idx].reset_index(drop=True)
+        else:
+            sub = grp.reset_index(drop=True)
+
+        candidate_ids = [f"pridict2_c{cid}_cand_{i:02d}" for i in range(len(sub))]
+        features = sub[feature_cols].fillna(0.0)
+        y_cheap = sub["HEKaverageedited"].to_numpy()
+        y_expensive = sub["AdVaverageedited"].to_numpy()
+
+        hit_thresh = float(np.percentile(y_expensive, hit_percentile * 100.0))
+
+        metadata = pd.DataFrame({
+            "candidate_id": candidate_ids,
+            "cluster_id": [cid] * len(sub),
+            "Name": sub["Name"].values,
+            "Mutation_Type": sub["Mutation_Type"].values,
+        })
+
+        pool = CandidatePool(
+            pool_id=f"pridict2_cluster_{cid}",
+            intended_edit=f"PRIDICT2_InVivo_Cluster_{cid}",
+            cheap_cell_type="HEK293T",
+            expensive_cell_type="AdV_in_vivo_liver",
+            candidate_ids=candidate_ids,
+            features=features,
+            y_cheap=y_cheap,
+            y_expensive=y_expensive,
+            metadata=metadata,
+            hit_threshold=hit_thresh,
+        )
+        pools.append(pool)
+    return pools
+

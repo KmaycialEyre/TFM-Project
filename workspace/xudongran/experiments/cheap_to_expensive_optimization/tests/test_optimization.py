@@ -132,6 +132,33 @@ def test_metrics_calculation():
     assert "mean_regret" in summary
 
 
+def test_optiprime_multi_locus_pools():
+    from data import load_optiprime_libmmr_paired, get_optiprime_locus_pools
+    df_opt, feats_opt = load_optiprime_libmmr_paired()
+    pools = get_optiprime_locus_pools(df_opt, feats_opt, min_candidates=30, max_loci=3)
+    assert len(pools) == 3
+    for p in pools:
+        assert p.n_candidates >= 30
+        assert p.cheap_cell_type == "HEK293T"
+        assert p.expensive_cell_type == "HeLa"
+        assert not np.isnan(p.y_cheap).any()
+        assert not np.isnan(p.y_expensive).any()
+        assert p.hit_threshold > 0.0
+
+
+def test_pridict2_clustered_pools():
+    from data import load_pridict2_paired, get_pridict2_clustered_pools
+    df_pridict, feats_pridict = load_pridict2_paired()
+    pools = get_pridict2_clustered_pools(df_pridict, feats_pridict, n_clusters=5, pool_size=30)
+    assert len(pools) == 5
+    for p in pools:
+        assert p.n_candidates >= 20
+        assert p.cheap_cell_type == "HEK293T"
+        assert p.expensive_cell_type == "AdV_in_vivo_liver"
+        assert not np.isnan(p.y_cheap).any()
+        assert not np.isnan(p.y_expensive).any()
+
+
 if __name__ == "__main__":
     print("Running test_synthetic_pool_generation...")
     test_synthetic_pool_generation()
@@ -145,4 +172,9 @@ if __name__ == "__main__":
     test_all_strategies_run_cleanly()
     print("Running test_metrics_calculation...")
     test_metrics_calculation()
-    print("\nALL 6 UNIT TESTS PASSED SUCCESSFULLY!")
+    print("Running test_optiprime_multi_locus_pools...")
+    test_optiprime_multi_locus_pools()
+    print("Running test_pridict2_clustered_pools...")
+    test_pridict2_clustered_pools()
+    print("\nALL 8 UNIT TESTS PASSED SUCCESSFULLY!")
+
