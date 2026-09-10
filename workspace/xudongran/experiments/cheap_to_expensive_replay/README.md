@@ -27,3 +27,5 @@ python workspace/xudongran/experiments/cheap_to_expensive_replay/run.py run --de
 python workspace/xudongran/experiments/cheap_to_expensive_replay/run.py run --device cuda:1 --shard 1 --output <目录>
 python workspace/xudongran/experiments/cheap_to_expensive_replay/run.py collect --output <目录>
 ```
+
+已完成结果：[A549 回放结果与分析](results/a549_pe2max_interval_20260910/RESULTS.md)。逐轮记录、候选表和核查结果均在该目录。
