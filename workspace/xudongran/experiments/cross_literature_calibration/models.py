@@ -1,129 +1,128 @@
-"""Model wrappers for In-Context Calibration and comparative baselines.
-
-Wraps TabPFN3 (via tfm_interfaces or fallback surrogate), linear calibration
-adapters, and few-shot fine-tuning baselines.
-"""
+"""Real TabPFN independent context-pair batching and controlled calibration baselines."""
 
 from __future__ import annotations
 
-import logging
+import copy
 import sys
 from pathlib import Path
-from typing import Any
 
 import numpy as np
 from sklearn.linear_model import Ridge
 from sklearn.neural_network import MLPRegressor
 
-logger = logging.getLogger(__name__)
-
-EXPERIMENTS_DIR = Path(__file__).resolve().parents[1]
-TFM_INTERFACES_DIR = EXPERIMENTS_DIR / "tfm_interfaces"
-if str(TFM_INTERFACES_DIR) not in sys.path:
-    sys.path.insert(0, str(TFM_INTERFACES_DIR))
+ROOT = Path(__file__).resolve().parents[4]
+for path in (ROOT / "src", ROOT / "workspace/xudongran"):
+    if str(path) not in sys.path:
+        sys.path.insert(0, str(path))
 
 
 class MockTabPFNSurrogate:
-    """CPU surrogate for testing and dry-runs when TabPFN3 weights are absent."""
+    """Explicit synthetic smoke-test backend only."""
 
-    def __init__(self, seed: int = 42) -> None:
-        self.seed = seed
+    def __init__(self, seed=42):
         self.regressor = Ridge(alpha=1.0, random_state=seed)
 
-    def fit(self, X: np.ndarray, y: np.ndarray) -> None:
+    def fit(self, X, y):
         self.regressor.fit(X, y)
 
-    def predict(self, X: np.ndarray) -> np.ndarray:
+    def predict(self, X):
         return self.regressor.predict(X)
 
 
+def create_pair_model(
+    device, context_size, model_path, n_estimators=8, seed=42, precision="auto", fast_numeric=True
+):
+    """Reuse the existing v6 pair engine; adapt device placement for this experiment."""
+    import torch
+    from experiments.hek293t_cross_cell_adaptation.tfm.tabpfn3_batch import (
+        TabPFN3ContextBatchRegressor,
+    )
+    from tabpfn import TabPFNRegressor
+
+    if device not in ("cuda:3", "cuda:4", "cuda:5"):
+        raise ValueError("Only physical GPUs 3, 4, 5 are authorized")
+    torch.cuda.set_device(device)
+    if not Path(model_path).is_file():
+        raise FileNotFoundError(model_path)
+
+    # Its old experiment constructor restricts devices to 4-7. A narrow adapter
+    # initializes the same estimator without changing that experiment's contract.
+    class CalibrationPairModel(TabPFN3ContextBatchRegressor):
+        def __init__(self):
+            self.context_budget = context_size
+            self.model_path = Path(model_path)
+            self.estimator = TabPFNRegressor(
+                model_path=model_path,
+                device=device,
+                n_estimators=n_estimators,
+                auto_scale_n_estimators=False,
+                random_state=seed,
+                show_progress_bar=False,
+                fit_mode="fit_with_cache",
+                memory_saving_mode=False,
+                inference_precision=torch.float32 if precision == "float32" else precision,
+                keep_cache_on_device=True,
+                n_preprocessing_jobs=1,
+            )
+
+    model = CalibrationPairModel()
+    model.estimator.pair_save_peak_memory_factor = None
+    if fast_numeric:
+        from experiments.cross_literature_calibration.numeric_clean import enable_numeric_cleaning
+
+        enable_numeric_cleaning(model.estimator)
+    return model
+
+
 class TabPFNCalibrationModel:
-    """In-context calibration regressor using TabPFN3."""
+    """Compatibility API, with explicit surrogate opt-in and no automatic fallback."""
 
-    def __init__(self, device: str = "cuda:0", seed: int = 42, use_surrogate: bool = False) -> None:
-        self.device = device
-        self.seed = seed
-        self.use_surrogate = use_surrogate
-        self._model = None
-        self._init_backend()
-
-    def _init_backend(self) -> None:
-        if self.use_surrogate:
-            self._model = MockTabPFNSurrogate(seed=self.seed)
-            return
-
-        try:
+    def __init__(self, device="cuda:3", seed=42, use_surrogate=False):
+        if use_surrogate:
+            self._model = MockTabPFNSurrogate(seed)
+        else:
             from tfm_interfaces import create_tfm
 
-            self._model = create_tfm("tabpfn3", task="regression", device=self.device)
-            logger.info("Initialized real TabPFN3 backend on %s", self.device)
-        except Exception as exc:
-            logger.warning("Failed to initialize TabPFN3 (%s). Using CPU surrogate.", exc)
-            self._model = MockTabPFNSurrogate(seed=self.seed)
+            self._model = create_tfm("tabpfn3", task="regression", device=device, random_state=seed)
 
-    def predict_in_context(
-        self,
-        X_context: np.ndarray,
-        y_context: np.ndarray,
-        X_query: np.ndarray,
-    ) -> np.ndarray:
-        """Fit on in-context prompt table and infer query outcomes."""
+    def predict_in_context(self, X_context, y_context, X_query):
         self._model.fit(X_context, y_context)
-        preds = self._model.predict(X_query)
-        return np.asarray(preds, dtype=float)
+        return np.asarray(self._model.predict(X_query), dtype=float)
 
 
 class RidgeAdapterBaseline:
-    """Parametric calibration baseline: fits base on source, fits affine adapter on probes."""
-
-    def __init__(self, seed: int = 42) -> None:
+    def __init__(self, seed=42):
         self.base_model = Ridge(alpha=1.0, random_state=seed)
-        self.adapter = Ridge(alpha=0.1, random_state=seed)
-        self._fitted_base = False
 
-    def fit_source(self, X_source: np.ndarray, y_source: np.ndarray) -> None:
+    def fit_source(self, X_source, y_source):
         self.base_model.fit(X_source, y_source)
-        self._fitted_base = True
 
-    def fit_adapter_and_predict(
-        self,
-        X_probes: np.ndarray | None,
-        y_probes: np.ndarray | None,
-        X_query: np.ndarray,
-    ) -> np.ndarray:
-        base_query_preds = self.base_model.predict(X_query)
+    def fit_adapter_and_predict(self, X_probes, y_probes, X_query):
+        pred = self.base_model.predict(X_query)
         if X_probes is None or len(X_probes) == 0:
-            return base_query_preds
-
-        base_probe_preds = self.base_model.predict(X_probes).reshape(-1, 1)
-        self.adapter.fit(base_probe_preds, y_probes)
-        calibrated = self.adapter.predict(base_query_preds.reshape(-1, 1))
-        return np.asarray(calibrated, dtype=float)
+            return pred
+        adapter = Ridge(alpha=0.1)
+        adapter.fit(self.base_model.predict(X_probes).reshape(-1, 1), y_probes)
+        return adapter.predict(pred.reshape(-1, 1))
 
 
 class MLPFineTuneBaseline:
-    """Few-shot fine-tuning baseline: pretrains MLP on source, fine-tunes on probes."""
-
-    def __init__(self, seed: int = 42) -> None:
-        self.seed = seed
+    def __init__(self, seed=42):
         self.mlp = MLPRegressor(
             hidden_layer_sizes=(64, 32),
             max_iter=100,
             random_state=seed,
             warm_start=True,
+            early_stopping=False,
         )
 
-    def fit_source(self, X_source: np.ndarray, y_source: np.ndarray) -> None:
+    def fit_source(self, X_source, y_source):
         self.mlp.fit(X_source, y_source)
+        self.source_state = copy.deepcopy(self.mlp)
 
-    def finetune_and_predict(
-        self,
-        X_probes: np.ndarray | None,
-        y_probes: np.ndarray | None,
-        X_query: np.ndarray,
-    ) -> np.ndarray:
+    def finetune_and_predict(self, X_probes, y_probes, X_query):
+        model = copy.deepcopy(self.source_state)
         if X_probes is not None and len(X_probes) >= 2:
-            # Fine-tune a few iterations on small probe set
-            self.mlp.max_iter += 20
-            self.mlp.fit(X_probes, y_probes)
-        return self.mlp.predict(X_query)
+            model.max_iter = 20
+            model.fit(X_probes, y_probes)
+        return model.predict(X_query)

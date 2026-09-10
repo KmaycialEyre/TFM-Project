@@ -263,15 +263,19 @@ def _predict_regression_context_group_direct(
             model,
         )
         categorical_indices = feature_schema.indices_for(FeatureModality.CATEGORICAL)
-        query_valid = fix_dtypes(
-            query_valid,
-            cat_indices=categorical_indices,
-        )
-        query_valid = process_text_na_dataframe(
-            query_valid,
-            ord_encoder=getattr(model, "ordinal_encoder_", None),
-            passthrough_inf=model.get_inference_config().PASSTHROUGH_INF,
-        )
+        ordinal_encoder = getattr(model, "ordinal_encoder_", None)
+        if getattr(ordinal_encoder, "_numeric_array_transform", False):
+            query_valid = ordinal_encoder.transform(query_valid)
+        else:
+            query_valid = fix_dtypes(
+                query_valid,
+                cat_indices=categorical_indices,
+            )
+            query_valid = process_text_na_dataframe(
+                query_valid,
+                ord_encoder=getattr(model, "ordinal_encoder_", None),
+                passthrough_inf=model.get_inference_config().PASSTHROUGH_INF,
+            )
         target_mean = float(np.mean(y_valid))
         target_std = float(np.std(y_valid)) + 1e-20
         y_standardized = ((y_valid - target_mean) / target_std).astype(np.float32)
@@ -485,11 +489,13 @@ def _predict_regression_context_group_direct(
             )
         architecture = model.models_[model_indices.pop()]
         categorical_indices = [item[estimator_index] for item in categorical_by_item]
-        # A 16-context batch needs TabPFN's official peak-memory chunking to fit
-        # on a 16 GiB V100.  Scalar audits explicitly enable the same mode.
+        # Preserve existing callers' peak-memory chunking by default. Callers
+        # profiled on larger GPUs can explicitly opt out with None.
         performance_options = dataclasses.replace(
             architecture.get_default_performance_options(),
-            save_peak_memory_factor=DEFAULT_SAVE_PEAK_MEMORY_FACTOR,
+            save_peak_memory_factor=getattr(
+                model, "pair_save_peak_memory_factor", DEFAULT_SAVE_PEAK_MEMORY_FACTOR
+            ),
         )
         torch.cuda.synchronize(device)
         forward_started = time.perf_counter()

@@ -15,9 +15,9 @@ import logging
 from pathlib import Path
 
 import matplotlib
+
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
-import numpy as np
 import pandas as pd
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s [%(levelname)s] %(message)s")
@@ -38,7 +38,9 @@ def plot_scatter_comparison(df_preds: pd.DataFrame, output_path: Path) -> None:
         axes[0].plot(lims, lims, "k--", alpha=0.7, label="y = x")
         axes[0].set_xlim(lims)
         axes[0].set_ylim(lims)
-        axes[0].set_title("(a) Zero-Shot Transfer (k=0)\nUncalibrated Cross-Literature Drift", fontsize=11, fontweight="bold")
+        axes[0].set_title(
+            "(a) Zero-Shot Transfer (k=0)\nSource-Only Context", fontsize=11, fontweight="bold"
+        )
         axes[0].set_xlabel("Predicted Efficiency", fontsize=10)
         axes[0].set_ylabel("Measured Efficiency", fontsize=10)
         axes[0].grid(True, linestyle=":", alpha=0.6)
@@ -55,7 +57,11 @@ def plot_scatter_comparison(df_preds: pd.DataFrame, output_path: Path) -> None:
         axes[1].plot(lims, lims, "k--", alpha=0.7, label="y = x")
         axes[1].set_xlim(lims)
         axes[1].set_ylim(lims)
-        axes[1].set_title(f"(b) Parametric Fine-Tuning (k={target_k})\nProne to Overfitting & High Variance", fontsize=11, fontweight="bold")
+        axes[1].set_title(
+            f"(b) Parametric Fine-Tuning (k={target_k})\nSource-Trained MLP + Target Shots",
+            fontsize=11,
+            fontweight="bold",
+        )
         axes[1].set_xlabel("Predicted Efficiency", fontsize=10)
         axes[1].set_ylabel("Measured Efficiency", fontsize=10)
         axes[1].grid(True, linestyle=":", alpha=0.6)
@@ -70,7 +76,11 @@ def plot_scatter_comparison(df_preds: pd.DataFrame, output_path: Path) -> None:
         axes[2].plot(lims, lims, "k--", alpha=0.7, label="y = x")
         axes[2].set_xlim(lims)
         axes[2].set_ylim(lims)
-        axes[2].set_title(f"(c) UniPE In-Context Calibration (k={target_k})\nBayesian Scale Alignment to Target", fontsize=11, fontweight="bold")
+        axes[2].set_title(
+            f"(c) UniPE In-Context Calibration (k={target_k})\nSource Context + Target Shots",
+            fontsize=11,
+            fontweight="bold",
+        )
         axes[2].set_xlabel("Predicted Efficiency", fontsize=10)
         axes[2].set_ylabel("Measured Efficiency", fontsize=10)
         axes[2].grid(True, linestyle=":", alpha=0.6)
@@ -87,7 +97,9 @@ def plot_shot_saturation_curve(df_metrics: pd.DataFrame, output_path: Path) -> N
     fig, ax1 = plt.subplots(figsize=(8, 5), dpi=300)
 
     # Filter for in_context_policy (and zero_shot_source for k=0)
-    df_plot = df_metrics[df_metrics["method"].isin(["zero_shot_source", "in_context_policy"])].copy()
+    df_plot = df_metrics[
+        df_metrics["method"].isin(["zero_shot_source", "in_context_policy"])
+    ].copy()
     grouped = df_plot.groupby("k").agg({"spearman": ["mean", "std"], "mae": ["mean", "std"]})
 
     shots = grouped.index.to_numpy()
@@ -108,7 +120,9 @@ def plot_shot_saturation_curve(df_metrics: pd.DataFrame, output_path: Path) -> N
 
     ax2 = ax1.twinx()
     ax2.set_ylabel("Mean Absolute Error (MAE)", color=color_mae, fontsize=11, fontweight="bold")
-    line2 = ax2.plot(shots, mae_mean, "s--", color=color_mae, linewidth=2.0, label="MAE (Calibration Error)")
+    line2 = ax2.plot(
+        shots, mae_mean, "s--", color=color_mae, linewidth=2.0, label="MAE (Calibration Error)"
+    )
     ax2.fill_between(shots, mae_mean - mae_std, mae_mean + mae_std, color=color_mae, alpha=0.15)
     ax2.tick_params(axis="y", labelcolor=color_mae)
 
@@ -117,7 +131,12 @@ def plot_shot_saturation_curve(df_metrics: pd.DataFrame, output_path: Path) -> N
     labels = [l.get_label() for l in lines]
     ax1.legend(lines, labels, loc="center right", frameon=True)
 
-    plt.title("Calibration Scaling Frontier: Rapid Saturation at k ≤ 8 Shots", fontsize=12, fontweight="bold", pad=12)
+    plt.title(
+        "Cross-Literature Calibration: Performance Across Shot Counts",
+        fontsize=12,
+        fontweight="bold",
+        pad=12,
+    )
     plt.tight_layout()
     fig.savefig(output_path, dpi=300)
     plt.close(fig)
@@ -127,7 +146,9 @@ def plot_shot_saturation_curve(df_metrics: pd.DataFrame, output_path: Path) -> N
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--results-dir", type=Path, default=Path(__file__).parent / "results")
-    parser.add_argument("--output-dir", type=Path, default=Path(__file__).parent / "reports/figures")
+    parser.add_argument(
+        "--output-dir", type=Path, default=Path(__file__).parent / "reports/figures"
+    )
     args = parser.parse_args()
 
     args.output_dir.mkdir(parents=True, exist_ok=True)
@@ -141,7 +162,9 @@ def main() -> int:
 
     if preds_parquet.exists():
         df_preds = pd.read_parquet(preds_parquet)
-        plot_scatter_comparison(df_preds, args.output_dir / "Fig_scatter_calibration_comparison.png")
+        plot_scatter_comparison(
+            df_preds, args.output_dir / "Fig_scatter_calibration_comparison.png"
+        )
 
     return 0
 
