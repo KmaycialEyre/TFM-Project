@@ -1,0 +1,50 @@
+{
+  "status": "completed",
+  "total_records": 20,
+  "summary_table": [
+    {
+      "method": "in_context_policy",
+      "k": 64,
+      "n_seeds": 5,
+      "spearman": 0.6785091966,
+      "spearman_std": 0.0428031404,
+      "mae": 0.1975024015,
+      "mae_std": 0.0142097536,
+      "slope": 1.0618554804,
+      "intercept": 0.1377175273
+    },
+    {
+      "method": "mlp_finetune",
+      "k": 64,
+      "n_seeds": 5,
+      "spearman": 0.3748032647,
+      "spearman_std": 0.1806258015,
+      "mae": 0.2649950266,
+      "mae_std": 0.0067199676,
+      "slope": 2.293352464,
+      "intercept": 0.1825098647
+    },
+    {
+      "method": "ridge_adapter",
+      "k": 64,
+      "n_seeds": 5,
+      "spearman": 0.7085620228,
+      "spearman_std": 1.54e-08,
+      "mae": 0.2511262417,
+      "mae_std": 0.0022309147,
+      "slope": 3.9079856923,
+      "intercept": -0.7904997576
+    },
+    {
+      "method": "target_only",
+      "k": 64,
+      "n_seeds": 5,
+      "spearman": 0.7406767689,
+      "spearman_std": 0.0273168826,
+      "mae": 0.1585859686,
+      "mae_std": 0.0102272684,
+      "slope": 0.9669556109,
+      "intercept": 0.0221947989
+    }
+  ]
+}
