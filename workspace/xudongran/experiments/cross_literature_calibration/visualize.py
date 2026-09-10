@@ -46,8 +46,13 @@ def plot_scatter_comparison(df_preds: pd.DataFrame, output_path: Path) -> None:
         axes[0].grid(True, linestyle=":", alpha=0.6)
         axes[0].legend(frameon=True, loc="upper left")
 
-    # Subplot B: k=8 MLP Fine-tuning
-    target_k = 8 if 8 in df_preds["k"].values else (4 if 4 in df_preds["k"].values else 0)
+    if df_k0.empty:
+        axes[0].axis("off")
+        axes[0].text(0.5, 0.5, "Zero-shot reference: previous completed run",
+                     ha="center", va="center", wrap=True)
+
+    # Subplot B: MLP fine-tuning at an available shot count
+    target_k = 8 if 8 in df_preds["k"].values else int(df_preds["k"].max())
     df_k_tune = df_preds[df_preds["k"] == target_k]
     if not df_k_tune.empty:
         yt = df_k_tune["y_true"].to_numpy()
