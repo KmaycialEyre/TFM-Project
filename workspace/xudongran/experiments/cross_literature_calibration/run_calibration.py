@@ -474,7 +474,7 @@ def collect(config, output):
         folders = (
             [folder]
             if (folder / "complete.json").exists()
-            else [folder / f"shard_{i}" for i in range(3)]
+            else [folder / f"shard_{i}" for i in range(len(config["gpu"]["devices"]))]
         )
         if not all((f / "complete.json").exists() for f in folders):
             raise RuntimeError(f"Seed {seed} has incomplete workers")
@@ -510,7 +510,7 @@ def collect(config, output):
     samples = pd.concat(sample_frames, ignore_index=True)
     samples["pred_in_context"] = samples.get(
         "in_context_policy", pd.Series(np.nan, index=samples.index)
-    ).fillna(samples.get("zero_shot_source"))
+    ).fillna(samples.get("zero_shot_source", pd.Series(np.nan, index=samples.index)))
     samples = samples.rename(columns={"ridge_adapter": "pred_ridge", "mlp_finetune": "pred_mlp"})
     samples.to_parquet(output / "predictions_sample.parquet", index=False)
     from experiments.cross_literature_calibration.summarize import generate_report
@@ -537,7 +537,7 @@ def main():
     )
     p.add_argument("--device", default="cuda:3")
     p.add_argument("--seed", type=int)
-    p.add_argument("--shard-index", type=int, choices=[0, 1, 2])
+    p.add_argument("--shard-index", type=int, choices=list(range(7)))
     p.add_argument("--batch-size", type=int, default=8)
     p.add_argument("--candidates", type=int, nargs="+", default=[1, 2, 4, 8, 16])
     p.add_argument("--eval-limit", type=int, default=0)
@@ -557,7 +557,8 @@ def main():
         if any(saved.get(k) != v for k, v in config.items()):
             raise ValueError("Prepared data/config mismatch")
         for seed in [a.seed] if a.seed is not None else config["seeds"]:
-            run_seed(config, a.output_dir, a.device, seed, a.batch_size, a.dry_run, a.shard_index)
+            run_seed(config, a.output_dir, a.device, seed, a.batch_size, a.dry_run, a.shard_index,
+                num_shards=len(config["gpu"]["devices"]))
     if a.stage in ("collect", "all"):
         collect(config, a.output_dir)
 

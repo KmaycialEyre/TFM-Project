@@ -42,8 +42,8 @@ def exact_neighbors(source, queries, count, device="cpu", chunk_size=128):
         return np.concatenate(result)
     import torch
 
-    if device not in ("cuda:3", "cuda:4", "cuda:5"):
-        raise ValueError("Only physical GPUs 3, 4, 5 are authorized")
+    if device not in tuple(f"cuda:{i}" for i in range(7)):
+        raise ValueError("Only physical GPUs 0 through 6 are authorized")
     with torch.inference_mode():
         bank = torch.as_tensor(source, device=device, dtype=torch.float32)
         norms = bank.square().sum(1)
