@@ -39,8 +39,8 @@ def create_pair_model(
     )
     from tabpfn import TabPFNRegressor
 
-    if device not in tuple(f"cuda:{i}" for i in range(7)):
-        raise ValueError("Only physical GPUs 0 through 6 are authorized")
+    if device not in tuple(f"cuda:{i}" for i in range(8)):
+        raise ValueError("Only physical GPUs 0 through 7 are authorized")
     torch.cuda.set_device(device)
     if not Path(model_path).is_file():
         raise FileNotFoundError(model_path)

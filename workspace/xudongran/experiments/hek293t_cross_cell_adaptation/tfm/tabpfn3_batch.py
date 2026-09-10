@@ -37,6 +37,7 @@ class PairBatchPrediction:
     model_forward_count: int
     tabpfn_version: str
     queries_per_context: int = 1
+    uncertainty_half_widths: np.ndarray | None = None
 
 
 class TabPFN3ContextBatchRegressor(TabPFN3Regressor):
@@ -65,6 +66,9 @@ class TabPFN3ContextBatchRegressor(TabPFN3Regressor):
             result,
             predictions=result.predictions[:, 0],
             queries_per_context=1,
+            uncertainty_half_widths=None
+            if result.uncertainty_half_widths is None
+            else result.uncertainty_half_widths[:, 0],
         )
 
     def predict_query_sets(
@@ -96,6 +100,11 @@ class TabPFN3ContextBatchRegressor(TabPFN3Regressor):
             (len(contexts), queries_per_context),
             dtype=np.float32,
         )
+        uncertainty = (
+            np.zeros_like(predictions)
+            if getattr(self.estimator, "pair_collect_uncertainty", False)
+            else None
+        )
         active: list[int] = []
         for position, target in enumerate(labels):
             unique = np.unique(target)
@@ -118,6 +127,10 @@ class TabPFN3ContextBatchRegressor(TabPFN3Regressor):
                 )
             )
             predictions[np.asarray(active, dtype=np.int64)] = result
+            if uncertainty is not None:
+                uncertainty[np.asarray(active, dtype=np.int64)] = (
+                    self.estimator.pair_uncertainty_half_widths
+                )
 
         if not np.isfinite(predictions).all():
             raise FloatingPointError("batched TabPFN returned non-finite predictions")
@@ -129,6 +142,7 @@ class TabPFN3ContextBatchRegressor(TabPFN3Regressor):
             model_forward_count=int(model_forward_count),
             tabpfn_version=version("tabpfn"),
             queries_per_context=queries_per_context,
+            uncertainty_half_widths=uncertainty,
         )
 
 
@@ -551,6 +565,7 @@ def _predict_regression_context_group_direct(
 
     query_rows = int(queries.shape[1])
     predictions = np.empty((len(contexts), query_rows), dtype=np.float32)
+    uncertainty = np.zeros_like(predictions)
     for batch_position, translated_outputs in enumerate(translated_by_item):
         accumulated = torch.stack(translated_outputs).sum(dim=0)
         if model.average_before_softmax:
@@ -570,6 +585,12 @@ def _predict_regression_context_group_direct(
                 f"TabPFN query-set output width changed: {len(prediction_values)} != {query_rows}"
             )
         predictions[batch_position] = prediction_values
+        if getattr(model, "pair_collect_uncertainty", False):
+            distribution = raw_distributions[batch_position]
+            half_width = (distribution.icdf(logits, 0.9) - distribution.icdf(logits, 0.1)) / 2
+            uncertainty[batch_position] = half_width.clamp_min(0).detach().cpu().numpy().reshape(-1)
+    if getattr(model, "pair_collect_uncertainty", False):
+        model.pair_uncertainty_half_widths = uncertainty
     return predictions, preprocessing_seconds, forward_seconds, model_forward_count
 
 
