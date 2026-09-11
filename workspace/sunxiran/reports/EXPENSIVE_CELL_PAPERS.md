@@ -21,7 +21,7 @@
 | 2 | Sousa 2024 *Nat Biomed Eng* CFTR F508del | HEK 上扫了约 178 条 epegRNA，再下到患者气道上皮。最完整的便宜→贵战役 | B | `data/expensive_cell_pe/raw/sousa_2024_natbme/` |
 | 3 | Hsu 2026 *Nat Biotechnol* OptiPrime | 原代 T、RDEB 成纤维、Kif1a MEF/脑；SI Tables 3–5 | B | `data/expensive_cell_pe/raw/hsu_2026_optiprime/` |
 | 4 | Bulcaen 2024 *Cell Rep Med* | 约 20 条 pegRNA 先在 HEK/16HBE，再直肠类器官和鼻上皮 | B | `data/expensive_cell_pe/raw/bulcaen_2024_cellrepmed/` |
-| 5 | Bonnycastle 2024 *CRISPR J* | iPSC 21 条 unique pegRNA；同一套 RNA 组分在 HEK 对照过 | B | **未下**（Sage/PMC 拦） |
+| 5 | Bonnycastle 2024 *CRISPR J* | iPSC 21 条 unique pegRNA；同一套 RNA 组分在 HEK 对照过 | B | `data/expensive_cell_pe/raw/bonnycastle_2024_crisprj/` |
 | 6 | Schene 2020 *Nat Commun* | 肝/肠类器官与 HEK293T、Caco-2 同一批实验 | C | `data/expensive_cell_pe/raw/schene_2020_natcommun/` |
 
 ---
@@ -129,4 +129,4 @@ iPSC 里真正能数出「多设计 + HEK 对照」的，目前就是 **Bonnycas
 4. Bulcaen 2024、Bonnycastle 2024、Schene 2020 — 补类器官和 iPSC。  
 5. Petri 2021、Nelson 2022、Yan 2024 — 补「同一试剂跨 HEK→原代」的小配对。
 
-补充表已拉到 `data/expensive_cell_pe/raw/<paper_slug>/`（2026-09-08）。哈希与状态见 `data/expensive_cell_pe/manifest.json`。PRIDICT2 官方文件在 `data/pridict2/raw/`。Bonnycastle 被 Sage/PMC 拦住，需浏览器手动下。先不要并进统一大表。
+补充表已拉到 `data/expensive_cell_pe/raw/<paper_slug>/`（2026-09-10 补完 Bonnycastle、Chen、Frontiers CF LNP）。哈希与状态见 `data/expensive_cell_pe/manifest.json`。PRIDICT2 官方文件在 `data/pridict2/raw/`。Bonnycastle 的 Table S2 是 docx，不是 xlsx。先不要并进统一大表。

@@ -1,6 +1,6 @@
 {
   "dataset": "expensive_cell_pe",
-  "updated": "2026-09-08",
+  "updated": "2026-09-10",
   "role": "exploratory SI dump; not in unified table",
   "skipped": [
     "In vivo 1-lead liver/retina/brain papers (D-grade; too few pegRNAs)",
@@ -235,10 +235,113 @@
       "paper": "Bonnycastle et al. CRISPR J 2024",
       "doi": "10.1089/crispr.2023.0066",
       "grade": "B",
-      "status": "blocked",
+      "status": "downloaded",
       "local_dir": "data/expensive_cell_pe/raw/bonnycastle_2024_crisprj/",
-      "notes": "Sage/Liebert Cloudflare 403; PMC recaptcha. Manual download: https://doi.org/10.1089/crispr.2023.0066 Supplementary Tables S1–S4.",
-      "files": []
+      "notes": "Sage SI is docx not xlsx. sj-docx-3 = Table S2 (21 unique pegRNAs / 56 transfections). Aliases: Suppl_TableS1–S4, Suppl_FigS1.",
+      "files": [
+        {
+          "name": "sj-docx-1-tcj-10.1089_crispr.2023.0066.docx",
+          "bytes": 185419,
+          "sha256": "289d55ac77d1c2070aab3ce41ff5e84228aa35f002cd589995c117e1f354daf1"
+        },
+        {
+          "name": "sj-docx-2-tcj-10.1089_crispr.2023.0066.docx",
+          "bytes": 15406,
+          "sha256": "3189bccb567ea70927fd31270e26a2f3e2dbe524162a885e107dd88508887373"
+        },
+        {
+          "name": "sj-docx-3-tcj-10.1089_crispr.2023.0066.docx",
+          "bytes": 15851,
+          "sha256": "8246641bbb0ec6770a6fd493c5a709f428de9140e2aae0dc26b81d3deda9f0ba"
+        },
+        {
+          "name": "sj-docx-4-tcj-10.1089_crispr.2023.0066.docx",
+          "bytes": 24509,
+          "sha256": "22783d0118047c292182109a6eecd172b25583510b80e2d49bfcf0851dd84096"
+        },
+        {
+          "name": "sj-docx-5-tcj-10.1089_crispr.2023.0066.docx",
+          "bytes": 15460,
+          "sha256": "18250b736d40a8ea071ae28a6e0876ad352d9fe7cd3e48228f1a41c14517c0dd"
+        }
+      ]
+    },
+    {
+      "paper": "Chen et al. Cell 2021 PE4/PE5",
+      "doi": "10.1016/j.cell.2021.09.018",
+      "grade": "C",
+      "slug": "chen_2021_cell",
+      "status": "downloaded",
+      "local_dir": "data/expensive_cell_pe/raw/chen_2021_cell/",
+      "notes": "mmc3 is pegRNA table.",
+      "files": [
+        {
+          "name": "S0092867421010655-mmc1.xlsx",
+          "bytes": 177786,
+          "sha256": "4e148c6bc7506c2184e15998db83bfba50d7c7dbb7e82e5f12efe54fb8a9da94"
+        },
+        {
+          "name": "S0092867421010655-mmc2.xlsx",
+          "bytes": 256536,
+          "sha256": "9a0e682f87ebc6bd6276ab8dd8b20d1e1c8e6de087d0d939e28ba53acecc617d"
+        },
+        {
+          "name": "S0092867421010655-mmc3.xlsx",
+          "bytes": 156361,
+          "sha256": "5a03745884281186f16517738a88f1d25d1acc3c82d6474abc6300339147f04d"
+        },
+        {
+          "name": "S0092867421010655-mmc4.xlsx",
+          "bytes": 13789,
+          "sha256": "cdb98428226619d60ef6b3c049f131b7b9f25f9813c9e0c1bc4dc1b009a3b647"
+        },
+        {
+          "name": "S0092867421010655-mmc5.xlsx",
+          "bytes": 16598,
+          "sha256": "8d8992de8bc2a53341ecc291ae51556297da2dd69b51e60f8b6046ef41bf4709"
+        },
+        {
+          "name": "S0092867421010655-mmc6.xlsx",
+          "bytes": 178489,
+          "sha256": "386364fb392d7a79f98145e19bb5c7569f4b93802b6fd0571a1b84d7d30b460d"
+        }
+      ]
+    },
+    {
+      "paper": "Fiumara et al. Nat Biotechnol 2023 HSC genotoxicity",
+      "doi": "10.1038/s41587-023-01915-4",
+      "grade": "C",
+      "slug": "fiumara_2023_natbiotech",
+      "status": "downloaded",
+      "local_dir": "data/expensive_cell_pe/raw/fiumara_2023_natbiotech/",
+      "notes": "Mainly genotoxicity; not an efficiency training set.",
+      "files": [
+        {
+          "name": "41587_2023_1915_MOESM3_ESM.xlsx",
+          "bytes": 89509,
+          "sha256": "ae11317f67516759e8b5c1c314e3ae0c46a759d531851ec10763de6ca4e936af"
+        }
+      ]
+    },
+    {
+      "paper": "Frontiers 2025 CF LNP / pPEAR_CFTR",
+      "doi": "10.3389/fsysb.2025.1603749",
+      "grade": "C",
+      "slug": "fsysb_2025_cf_lnp",
+      "status": "downloaded",
+      "local_dir": "data/expensive_cell_pe/raw/fsysb_2025_cf_lnp/",
+      "files": [
+        {
+          "name": "Data_Sheet_1.xlsx",
+          "bytes": 47724,
+          "sha256": "3ee697330764a14dd7ca82f9c44cd1899e1330494b0f9dd5dd5fb178c679ea37"
+        },
+        {
+          "name": "Supplementary_file_1.docx",
+          "bytes": 1219197,
+          "sha256": "2a23efbcf9498f8917677aafbdda3379f55ead9c1031508dc9cf7ca2fc8502d5"
+        }
+      ]
     }
   ]
 }
