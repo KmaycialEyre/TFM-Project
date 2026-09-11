@@ -1,0 +1,143 @@
+{
+  "status": "completed",
+  "total_records": 9,
+  "methods_evaluated": [
+    "in_context_policy",
+    "mlp_finetune",
+    "ridge_adapter",
+    "zero_shot_source"
+  ],
+  "shots_evaluated": [
+    0,
+    4,
+    8
+  ],
+  "summary_table": [
+    {
+      "method": "in_context_policy",
+      "k": 4,
+      "spearman_mean": 0.856642394573429,
+      "spearman_std": NaN,
+      "pearson_mean": 0.8670828343917542,
+      "pearson_std": NaN,
+      "mae_mean": 0.3013986388957547,
+      "mae_std": NaN,
+      "ece_mean": 0.2966586602422417,
+      "ece_std": NaN,
+      "calibration_slope_mean": 0.3894044723268215,
+      "calibration_intercept_mean": 0.0041628079626243
+    },
+    {
+      "method": "in_context_policy",
+      "k": 8,
+      "spearman_mean": 0.8534624118830404,
+      "spearman_std": NaN,
+      "pearson_mean": 0.8651472587581577,
+      "pearson_std": NaN,
+      "mae_mean": 0.298958366859763,
+      "mae_std": NaN,
+      "ece_mean": 0.2933915185681522,
+      "ece_std": NaN,
+      "calibration_slope_mean": 0.3899551358711676,
+      "calibration_intercept_mean": 0.0056450111839827
+    },
+    {
+      "method": "mlp_finetune",
+      "k": 0,
+      "spearman_mean": 0.4223531372570806,
+      "spearman_std": NaN,
+      "pearson_mean": 0.4760261379602998,
+      "pearson_std": NaN,
+      "mae_mean": 0.3250266734108052,
+      "mae_std": NaN,
+      "ece_mean": 0.3147670460761689,
+      "ece_std": NaN,
+      "calibration_slope_mean": 0.1728700633551354,
+      "calibration_intercept_mean": 0.1115678560863659
+    },
+    {
+      "method": "mlp_finetune",
+      "k": 4,
+      "spearman_mean": 0.4147612561405663,
+      "spearman_std": NaN,
+      "pearson_mean": 0.4788399560947385,
+      "pearson_std": NaN,
+      "mae_mean": 0.2600969489874874,
+      "mae_std": NaN,
+      "ece_mean": 0.2459043092332712,
+      "ece_std": NaN,
+      "calibration_slope_mean": 0.1715088371600406,
+      "calibration_intercept_mean": 0.1241480181475545
+    },
+    {
+      "method": "mlp_finetune",
+      "k": 8,
+      "spearman_mean": 0.4099570051221944,
+      "spearman_std": NaN,
+      "pearson_mean": 0.4778101644739688,
+      "pearson_std": NaN,
+      "mae_mean": 0.2138948527613519,
+      "mae_std": NaN,
+      "ece_mean": 0.1922488207326237,
+      "ece_std": NaN,
+      "calibration_slope_mean": 0.1736152406768322,
+      "calibration_intercept_mean": 0.1353256064373791
+    },
+    {
+      "method": "ridge_adapter",
+      "k": 0,
+      "spearman_mean": 0.859166879631996,
+      "spearman_std": NaN,
+      "pearson_mean": 0.8682097389374966,
+      "pearson_std": NaN,
+      "mae_mean": 0.3105637268583738,
+      "mae_std": NaN,
+      "ece_mean": 0.3044567832718501,
+      "ece_std": NaN,
+      "calibration_slope_mean": 0.3904751664474659,
+      "calibration_intercept_mean": 0.0009009218292336
+    },
+    {
+      "method": "ridge_adapter",
+      "k": 4,
+      "spearman_mean": 0.8591426591426589,
+      "spearman_std": NaN,
+      "pearson_mean": 0.8679714785584026,
+      "pearson_std": NaN,
+      "mae_mean": 0.0403300196281703,
+      "mae_std": NaN,
+      "ece_mean": 0.0253827402058032,
+      "ece_std": NaN,
+      "calibration_slope_mean": 1.770351735038158,
+      "calibration_intercept_mean": -0.1478062905700049
+    },
+    {
+      "method": "ridge_adapter",
+      "k": 8,
+      "spearman_mean": 0.8585699554273285,
+      "spearman_std": NaN,
+      "pearson_mean": 0.8682611055704804,
+      "pearson_std": NaN,
+      "mae_mean": 0.0368794600707494,
+      "mae_std": NaN,
+      "ece_mean": 0.0191642399520053,
+      "ece_std": NaN,
+      "calibration_slope_mean": 1.4537138617248422,
+      "calibration_intercept_mean": -0.0824843280935028
+    },
+    {
+      "method": "zero_shot_source",
+      "k": 0,
+      "spearman_mean": 0.859166879631996,
+      "spearman_std": NaN,
+      "pearson_mean": 0.8682097389374968,
+      "pearson_std": NaN,
+      "mae_mean": 0.3105637268583738,
+      "mae_std": NaN,
+      "ece_mean": 0.3044567832718501,
+      "ece_std": NaN,
+      "calibration_slope_mean": 0.390475166447466,
+      "calibration_intercept_mean": 0.0009009218292336
+    }
+  ]
+}

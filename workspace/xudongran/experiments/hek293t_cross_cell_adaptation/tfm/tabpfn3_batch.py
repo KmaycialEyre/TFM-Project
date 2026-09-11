@@ -37,6 +37,7 @@ class PairBatchPrediction:
     model_forward_count: int
     tabpfn_version: str
     queries_per_context: int = 1
+    uncertainty_half_widths: np.ndarray | None = None
 
 
 class TabPFN3ContextBatchRegressor(TabPFN3Regressor):
@@ -65,6 +66,9 @@ class TabPFN3ContextBatchRegressor(TabPFN3Regressor):
             result,
             predictions=result.predictions[:, 0],
             queries_per_context=1,
+            uncertainty_half_widths=None
+            if result.uncertainty_half_widths is None
+            else result.uncertainty_half_widths[:, 0],
         )
 
     def predict_query_sets(
@@ -96,6 +100,11 @@ class TabPFN3ContextBatchRegressor(TabPFN3Regressor):
             (len(contexts), queries_per_context),
             dtype=np.float32,
         )
+        uncertainty = (
+            np.zeros_like(predictions)
+            if getattr(self.estimator, "pair_collect_uncertainty", False)
+            else None
+        )
         active: list[int] = []
         for position, target in enumerate(labels):
             unique = np.unique(target)
@@ -118,6 +127,10 @@ class TabPFN3ContextBatchRegressor(TabPFN3Regressor):
                 )
             )
             predictions[np.asarray(active, dtype=np.int64)] = result
+            if uncertainty is not None:
+                uncertainty[np.asarray(active, dtype=np.int64)] = (
+                    self.estimator.pair_uncertainty_half_widths
+                )
 
         if not np.isfinite(predictions).all():
             raise FloatingPointError("batched TabPFN returned non-finite predictions")
@@ -129,6 +142,7 @@ class TabPFN3ContextBatchRegressor(TabPFN3Regressor):
             model_forward_count=int(model_forward_count),
             tabpfn_version=version("tabpfn"),
             queries_per_context=queries_per_context,
+            uncertainty_half_widths=uncertainty,
         )
 
 
@@ -263,15 +277,19 @@ def _predict_regression_context_group_direct(
             model,
         )
         categorical_indices = feature_schema.indices_for(FeatureModality.CATEGORICAL)
-        query_valid = fix_dtypes(
-            query_valid,
-            cat_indices=categorical_indices,
-        )
-        query_valid = process_text_na_dataframe(
-            query_valid,
-            ord_encoder=getattr(model, "ordinal_encoder_", None),
-            passthrough_inf=model.get_inference_config().PASSTHROUGH_INF,
-        )
+        ordinal_encoder = getattr(model, "ordinal_encoder_", None)
+        if getattr(ordinal_encoder, "_numeric_array_transform", False):
+            query_valid = ordinal_encoder.transform(query_valid)
+        else:
+            query_valid = fix_dtypes(
+                query_valid,
+                cat_indices=categorical_indices,
+            )
+            query_valid = process_text_na_dataframe(
+                query_valid,
+                ord_encoder=getattr(model, "ordinal_encoder_", None),
+                passthrough_inf=model.get_inference_config().PASSTHROUGH_INF,
+            )
         target_mean = float(np.mean(y_valid))
         target_std = float(np.std(y_valid)) + 1e-20
         y_standardized = ((y_valid - target_mean) / target_std).astype(np.float32)
@@ -485,11 +503,13 @@ def _predict_regression_context_group_direct(
             )
         architecture = model.models_[model_indices.pop()]
         categorical_indices = [item[estimator_index] for item in categorical_by_item]
-        # A 16-context batch needs TabPFN's official peak-memory chunking to fit
-        # on a 16 GiB V100.  Scalar audits explicitly enable the same mode.
+        # Preserve existing callers' peak-memory chunking by default. Callers
+        # profiled on larger GPUs can explicitly opt out with None.
         performance_options = dataclasses.replace(
             architecture.get_default_performance_options(),
-            save_peak_memory_factor=DEFAULT_SAVE_PEAK_MEMORY_FACTOR,
+            save_peak_memory_factor=getattr(
+                model, "pair_save_peak_memory_factor", DEFAULT_SAVE_PEAK_MEMORY_FACTOR
+            ),
         )
         torch.cuda.synchronize(device)
         forward_started = time.perf_counter()
@@ -545,6 +565,7 @@ def _predict_regression_context_group_direct(
 
     query_rows = int(queries.shape[1])
     predictions = np.empty((len(contexts), query_rows), dtype=np.float32)
+    uncertainty = np.zeros_like(predictions)
     for batch_position, translated_outputs in enumerate(translated_by_item):
         accumulated = torch.stack(translated_outputs).sum(dim=0)
         if model.average_before_softmax:
@@ -564,6 +585,12 @@ def _predict_regression_context_group_direct(
                 f"TabPFN query-set output width changed: {len(prediction_values)} != {query_rows}"
             )
         predictions[batch_position] = prediction_values
+        if getattr(model, "pair_collect_uncertainty", False):
+            distribution = raw_distributions[batch_position]
+            half_width = (distribution.icdf(logits, 0.9) - distribution.icdf(logits, 0.1)) / 2
+            uncertainty[batch_position] = half_width.clamp_min(0).detach().cpu().numpy().reshape(-1)
+    if getattr(model, "pair_collect_uncertainty", False):
+        model.pair_uncertainty_half_widths = uncertainty
     return predictions, preprocessing_seconds, forward_seconds, model_forward_count
 
 

@@ -1,0 +1,322 @@
+{
+  "history": {
+    "strategy_name": "unipe_in_context_bo",
+    "pool_id": "optiprime_x221",
+    "intended_edit": "OptiPrime_MMR_x221",
+    "seed": 456,
+    "total_budget": 16,
+    "hit_threshold": 1.0377461927897806,
+    "selected_indices": [
+      5,
+      8,
+      0,
+      3,
+      26,
+      30,
+      40,
+      31,
+      1,
+      7,
+      11,
+      6,
+      2,
+      4,
+      10,
+      12
+    ],
+    "selected_candidate_ids": [
+      "x221_cand_05",
+      "x221_cand_08",
+      "x221_cand_00",
+      "x221_cand_03",
+      "x221_cand_26",
+      "x221_cand_30",
+      "x221_cand_40",
+      "x221_cand_31",
+      "x221_cand_01",
+      "x221_cand_07",
+      "x221_cand_11",
+      "x221_cand_06",
+      "x221_cand_02",
+      "x221_cand_04",
+      "x221_cand_10",
+      "x221_cand_12"
+    ],
+    "revealed_y": [
+      2.43173112787995,
+      1.25384312996227,
+      0.0,
+      1.44713075381865,
+      0.0,
+      0.208184801680104,
+      0.154970571781393,
+      0.237564048880635,
+      0.411149094655934,
+      0.155518557610696,
+      1.13572618682718,
+      0.230724732337731,
+      0.495903245408484,
+      0.476995817047236,
+      0.0,
+      1.06237155123729
+    ],
+    "cumulative_best_y": [
+      2.43173112787995,
+      2.43173112787995,
+      2.43173112787995,
+      2.43173112787995,
+      2.43173112787995,
+      2.43173112787995,
+      2.43173112787995,
+      2.43173112787995,
+      2.43173112787995,
+      2.43173112787995,
+      2.43173112787995,
+      2.43173112787995,
+      2.43173112787995,
+      2.43173112787995,
+      2.43173112787995,
+      2.43173112787995
+    ],
+    "is_hit": [
+      true,
+      true,
+      false,
+      true,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      true,
+      false,
+      false,
+      false,
+      false,
+      true
+    ],
+    "round_records": [
+      {
+        "round_idx": 1,
+        "batch_indices": [
+          5,
+          8,
+          0,
+          3
+        ],
+        "batch_candidate_ids": [
+          "x221_cand_05",
+          "x221_cand_08",
+          "x221_cand_00",
+          "x221_cand_03"
+        ],
+        "batch_revealed_y": [
+          2.43173112787995,
+          1.25384312996227,
+          0.0,
+          1.44713075381865
+        ],
+        "round_best_y": 2.43173112787995,
+        "cumulative_best_y": 2.43173112787995,
+        "new_hits": 3,
+        "total_cumulative_hits": 3
+      },
+      {
+        "round_idx": 2,
+        "batch_indices": [
+          26,
+          30,
+          40,
+          31
+        ],
+        "batch_candidate_ids": [
+          "x221_cand_26",
+          "x221_cand_30",
+          "x221_cand_40",
+          "x221_cand_31"
+        ],
+        "batch_revealed_y": [
+          0.0,
+          0.208184801680104,
+          0.154970571781393,
+          0.237564048880635
+        ],
+        "round_best_y": 0.237564048880635,
+        "cumulative_best_y": 2.43173112787995,
+        "new_hits": 0,
+        "total_cumulative_hits": 3
+      },
+      {
+        "round_idx": 3,
+        "batch_indices": [
+          1,
+          7,
+          11,
+          6
+        ],
+        "batch_candidate_ids": [
+          "x221_cand_01",
+          "x221_cand_07",
+          "x221_cand_11",
+          "x221_cand_06"
+        ],
+        "batch_revealed_y": [
+          0.411149094655934,
+          0.155518557610696,
+          1.13572618682718,
+          0.230724732337731
+        ],
+        "round_best_y": 1.13572618682718,
+        "cumulative_best_y": 2.43173112787995,
+        "new_hits": 1,
+        "total_cumulative_hits": 4
+      },
+      {
+        "round_idx": 4,
+        "batch_indices": [
+          2,
+          4,
+          10,
+          12
+        ],
+        "batch_candidate_ids": [
+          "x221_cand_02",
+          "x221_cand_04",
+          "x221_cand_10",
+          "x221_cand_12"
+        ],
+        "batch_revealed_y": [
+          0.495903245408484,
+          0.476995817047236,
+          0.0,
+          1.06237155123729
+        ],
+        "round_best_y": 1.06237155123729,
+        "cumulative_best_y": 2.43173112787995,
+        "new_hits": 1,
+        "total_cumulative_hits": 5
+      }
+    ]
+  },
+  "round_audit": [
+    {
+      "round": 1,
+      "previous_indices": [],
+      "previous_y": [],
+      "selected_indices": [
+        5,
+        8,
+        0,
+        3
+      ]
+    },
+    {
+      "round": 2,
+      "previous_indices": [
+        5,
+        8,
+        0,
+        3
+      ],
+      "previous_y": [
+        2.43173112787995,
+        1.25384312996227,
+        0.0,
+        1.44713075381865
+      ],
+      "selected_indices": [
+        26,
+        30,
+        40,
+        31
+      ]
+    },
+    {
+      "round": 3,
+      "previous_indices": [
+        5,
+        8,
+        0,
+        3,
+        26,
+        30,
+        40,
+        31
+      ],
+      "previous_y": [
+        2.43173112787995,
+        1.25384312996227,
+        0.0,
+        1.44713075381865,
+        0.0,
+        0.208184801680104,
+        0.154970571781393,
+        0.237564048880635
+      ],
+      "selected_indices": [
+        1,
+        7,
+        11,
+        6
+      ]
+    },
+    {
+      "round": 4,
+      "previous_indices": [
+        5,
+        8,
+        0,
+        3,
+        26,
+        30,
+        40,
+        31,
+        1,
+        7,
+        11,
+        6
+      ],
+      "previous_y": [
+        2.43173112787995,
+        1.25384312996227,
+        0.0,
+        1.44713075381865,
+        0.0,
+        0.208184801680104,
+        0.154970571781393,
+        0.237564048880635,
+        0.411149094655934,
+        0.155518557610696,
+        1.13572618682718,
+        0.230724732337731
+      ],
+      "selected_indices": [
+        2,
+        4,
+        10,
+        12
+      ]
+    }
+  ],
+  "model_contexts": [
+    {
+      "cheap_rows": 42,
+      "target_rows": 0
+    },
+    {
+      "cheap_rows": 42,
+      "target_rows": 4
+    },
+    {
+      "cheap_rows": 42,
+      "target_rows": 8
+    },
+    {
+      "cheap_rows": 42,
+      "target_rows": 12
+    }
+  ],
+  "pool_index": 156,
+  "code_hash": "58eabd65178785b61b1e53b566a90b729bce895d8b7552fb59567b1c22328d52"
+}

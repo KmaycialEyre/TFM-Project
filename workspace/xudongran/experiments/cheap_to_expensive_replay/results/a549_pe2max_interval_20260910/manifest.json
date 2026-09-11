@@ -1,0 +1,53 @@
+{
+  "code_hash": "ad51b0cd1bc75d624b12ad5c8b973e682f1d3beecae8da65ca04796314a9a89b",
+  "source_cell": "HEK293T",
+  "target_cell": "A549",
+  "system": "PE2max",
+  "study": "DeepPrime",
+  "n_source": 3868,
+  "n_target": 48,
+  "eligible_edits": [
+    "201dec08404f5c1d3c1fff77d7a7128b88c56244705f0d9ae7c35e18c46a29e0",
+    "2379a310df1d4c63fbd288bfd0cf5eb6220ed9d86f617a6612ba0cb2721587b1",
+    "23f9d4f01316315d8cd977e523bed93adbe6e9fd788ef321b1e48d7b32227644",
+    "3fabb2b1eb7602c748e30c8d25dcb79cb872e1b3ab103c49d32cba5c6685fad2",
+    "50ab51d20f6fc80fbfa724ea67122de3e29b51a4d02bf15e2f1fedfd7d2128a3",
+    "5639b8a11106d31e9e27f3b6701e6ea3b2542c7422fc69e55e3e13e9469be777",
+    "75d5c24387fcab76724158354ac5a5ba61c242fcc15f3c3910705ca66be11930",
+    "78343c1978e7c06d5fef4041a2a48efdf11efa33d434ccb5bb8719908d68d436",
+    "84dd169c5948e90ccd99b7d4e4011421824bde8920d9f27453a500fe8861b2d1",
+    "870fb09e19ff3532fe9151919d39cd99a6c0606f5380564d71939567a3cb07d2",
+    "92471441eaaf322bbc7e9105decb9d2451870e2861052530cf51db681be8947c",
+    "f364eb0df5eed384dc57259b2cfae22d629719dd1e8d551f48116c76e7546125"
+  ],
+  "ambiguous_rtt_mapping_excluded_from_pairing": {
+    "A549": 44,
+    "HEK293T": 42
+  },
+  "rounds": 3,
+  "batch_size": 1,
+  "seeds": [
+    42,
+    43,
+    44,
+    45,
+    46
+  ],
+  "strategies": [
+    "oneshot",
+    "random",
+    "rule",
+    "bo"
+  ],
+  "context_size": 1000,
+  "n_estimators": 1,
+  "target_label_access": "selected_only",
+  "uncertainty": "half width of TabPFN central 80 percent predictive interval",
+  "inference_precision": "float32",
+  "hit_threshold": "within-edit target 75th percentile; evaluation only",
+  "same_edit_source": "included before generic source contexts",
+  "candidate_eligibility": "four designs, independent of efficiency values",
+  "replicate_aggregation": "mean within cell and design",
+  "data_size": 93735636,
+  "data_mtime_ns": 1786439976109938042
+}

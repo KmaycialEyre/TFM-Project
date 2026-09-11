@@ -1,0 +1,15 @@
+{
+  "packages": {
+    "torch": "2.8.0",
+    "tabpfn": "8.2.0",
+    "numpy": "2.4.6",
+    "pandas": "2.3.3"
+  },
+  "physical_gpus": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "cuda_visible_devices": "unset, explicit physical cuda indices"
+}
