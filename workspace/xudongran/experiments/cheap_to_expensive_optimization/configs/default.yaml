@@ -1,0 +1,34 @@
+# Protocol configuration for cheap-to-expensive prime editing optimization (Q_accel)
+protocol_version: "1.0"
+
+optimization:
+  total_budget: 16       # Total expensive cell measurements allowed
+  rounds: 4              # Number of sequential decision rounds
+  batch_size: 4          # Candidates evaluated per round (rounds * batch_size = total_budget)
+  hit_percentile: 0.85   # Relative success threshold: top 15% of pool
+  hit_threshold_abs: 10.0 # Absolute success threshold: >= 10% editing efficiency
+
+acquisition:
+  method: "ucb"          # Upper Confidence Bound
+  beta: 1.5              # Trade-off between mean and predictive uncertainty
+  lambda_div: 0.3        # Sequence diversity bonus/penalty
+
+surrogate:
+  model_type: "extratrees" # 'extratrees' for fast CPU dry-run; 'tabpfn' for GPU TabPFN3
+  n_estimators: 100
+  tabpfn_device: "cuda"    # or 'cpu' if cuda not available
+  use_cheap_prior: true    # Condition on cheap cell measurements in context
+
+seeds:
+  - 42
+  - 123
+  - 456
+  - 789
+  - 999
+
+baselines:
+  - "naive_cheap_topk"    # Pick top-B directly from cheap screen (standard wet-lab heuristic)
+  - "random"              # Random exploration under same budget
+  - "rule_heuristic"      # Biological heuristics (PBS 13 nt, optimal RTT)
+  - "unipe_no_cheap_bo"   # Ablation: active BO in expensive cell WITHOUT cheap prior
+  - "unipe_in_context_bo" # Full method: cheap prior in context + active sequential BO

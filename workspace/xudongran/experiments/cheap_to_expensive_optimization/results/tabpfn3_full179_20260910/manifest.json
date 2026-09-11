@@ -1,0 +1,58 @@
+{
+  "base_commit": "3c1a0dc4a0f28ac28a9378c8a00076e440fef1a4",
+  "code_hash": "58eabd65178785b61b1e53b566a90b729bce895d8b7552fb59567b1c22328d52",
+  "raw_sha256": "af55814d2f8b9d5d5c54751581751678c0cddf678377e40551b2837b73a47ff1",
+  "data_sha256": "668df0bc9793bdafe4dddbc1da6f4c9252943fed60ff0bf0501b7b65276c4022",
+  "dataset": "OptiPrime Supp Table 4 LibMMR",
+  "synthetic": false,
+  "source": "HEK293T PE2",
+  "target": "HeLa PE2",
+  "n_pools": 179,
+  "n_candidates": 8286,
+  "min_candidates": 30,
+  "pool_definition": "Name, spacer-target; one group can contain several intended edits",
+  "features": [
+    "pbs_length",
+    "homology_length",
+    "spacer_gc",
+    "pbs_gc",
+    "homology_gc",
+    "cat_Contiguous SNPs",
+    "cat_Endogenous",
+    "cat_Indel, del",
+    "cat_Indel, ins",
+    "cat_Non-contiguous SNPs",
+    "cat_PAM SNP + indel, del",
+    "cat_PAM SNP + indel, ins",
+    "cat_Single SNP"
+  ],
+  "seeds": [
+    42,
+    123,
+    456
+  ],
+  "strategies": [
+    "unipe_in_context_bo",
+    "unipe_no_cheap_bo",
+    "naive_cheap_topk",
+    "rule_heuristic",
+    "random"
+  ],
+  "rounds": 4,
+  "batch_size": 4,
+  "total_budget": 16,
+  "hit_definition": "within-pool target 90th percentile, evaluation only",
+  "n_estimators": 1,
+  "weights": "/home/z/Projects/TabPFN/weights/tabpfn-v3-regressor-v3_default.ckpt",
+  "precision": "float32",
+  "uncertainty": "central 80% predictive interval half-width, in percentage points",
+  "acquisition_beta": 1.5,
+  "diversity_penalty": 0.3,
+  "physical_gpus": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "target_label_access": "selected batches only; hidden labels and threshold masked for strategy"
+}

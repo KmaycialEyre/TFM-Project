@@ -1,0 +1,6 @@
+strategy,n_loci,sr_at_b4,sr_at_b8,sr_at_b16,mean_budget_to_hit,std_budget_to_hit,mean_final_best,mean_regret
+naive_cheap_topk,50,100.0,100.0,100.0,1.4,0.63,52.61,0.3
+unipe_in_context_bo,50,88.0,97.3,100.0,2.27,1.94,50.84,2.07
+random,50,48.7,70.0,91.3,5.61,4.47,46.05,6.85
+unipe_no_cheap_bo,50,48.7,68.7,87.3,5.14,4.31,44.79,8.11
+rule_heuristic,50,26.0,42.0,72.0,6.89,4.57,41.24,11.66

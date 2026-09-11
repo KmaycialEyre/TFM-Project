@@ -9,6 +9,7 @@
 | `pridict2/` | PRIDICT2 补充表和公开数据 | 可选 HEK293T 扩展与外部比较 |
 | `pridict/` | PRIDICT 公开资源 | 历史外部参考 |
 | `primenet/` | PrimeNet 公开数据 | 可选扩展，使用前需审计实验条件 |
+| `expensive_cell_pe/` | 贵/半贵体系论文补充表（原代、类器官、iPSC、小鼠肝） | 探索下载，**未进统一大表**；清单见该目录 `manifest.json` |
 
 机器可读的下载地址、许可证提示、文件大小和 SHA-256 位于
 `workspace/wangheyi/configs/assets.yaml`。新增数据集时，需要同时更新该清单和本文件。
