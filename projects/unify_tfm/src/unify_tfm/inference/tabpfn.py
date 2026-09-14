@@ -23,6 +23,20 @@ def default_weights() -> Path:
     return Path(cache) / 'tabpfn-v3-regressor-v3_default.ckpt'
 
 
+def constant_feature_prediction(X, y, query_count):
+    """An explicit observed-only empirical predictor when no feature varies.
+
+    TabPFN removes every constant input column and cannot process this context.
+    No relation between candidate features and outcomes can be learned here.
+    The interval is the empirical 10th--90th percentile of observed outcomes.
+    """
+    if not np.all(X == X[:1]):
+        return None
+    low, high = np.quantile(y, [.1, .9])
+    return (np.full(query_count, float(np.mean(y, dtype=np.float64))),
+            np.full(query_count, float((high - low) / 2)))
+
+
 class TabPFNEngine:
     def __init__(self, device='cuda:0', model_path=None, n_estimators=8,
                  backend='resident', seed=42):
@@ -44,6 +58,7 @@ class TabPFNEngine:
         torch.cuda.set_device(device)
         torch.set_num_threads(4)
         self.device, self.backend = device, backend
+        self.last_prediction_kind = 'unfitted'
         self.model = TabPFNRegressor(
             model_path=model_path, device=device, n_estimators=n_estimators,
             auto_scale_n_estimators=False, random_state=seed, fit_mode='fit_preprocessors',
@@ -79,9 +94,16 @@ class TabPFNEngine:
         if not all(np.isfinite(v).all() for v in (X, y, queries)):
             raise ValueError('Inference requires finite numeric data')
         if len(queries) == 0:
+            self.last_prediction_kind = 'empty_query'
             return np.empty(0), np.empty(0)
         if np.unique(y).size == 1:
+            self.last_prediction_kind = 'constant_observed_target'
             return np.full(len(queries), float(y[0])), np.zeros(len(queries))
+        constant = constant_feature_prediction(X, y, len(queries))
+        if constant is not None:
+            self.last_prediction_kind = 'constant_features_observed_empirical'
+            return constant
+        self.last_prediction_kind = f'tabpfn_{self.backend}'
         if self.backend == 'public':
             self.model.random_state = seed
             self.model.fit(X, y)

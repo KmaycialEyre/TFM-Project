@@ -74,6 +74,7 @@ def select_next(X, cheap, observed_indices, observed_values, strategy, batch_siz
              'context_source_rows': len(X) if strategy in {'standard_ucb', 'uni_pe_mechanism'} else 0,
              'context_target_rows': len(observed) if mean is not None else 0}
     if mean is not None:
+        audit['prediction_backend'] = getattr(engine, 'last_prediction_kind', 'unspecified')
         audit['selected_prediction_percent'] = mean[chosen_relative].tolist()
         audit['selected_interval_half_width_percent'] = width[chosen_relative].tolist()
     return chosen, audit

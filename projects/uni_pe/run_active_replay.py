@@ -32,6 +32,7 @@ def worker(gpu, pools, cfg, out_string):
                          n_estimators=cfg['n_estimators'], backend=cfg['backend'])
     total = len(pools) * len(cfg['seeds']) * len(cfg['strategies'])
     done = 0
+    restored = 0
     records = []
     for group, frame in pools:
         X = frame[FEATURES].to_numpy(np.float32)
@@ -45,6 +46,7 @@ def worker(gpu, pools, cfg, out_string):
                 path = out / 'tasks' / f'{key}.json'
                 if path.exists():
                     result = json.loads(path.read_text())
+                    restored += 1
                 else:
                     tick = time.perf_counter()
                     result = run_replay(X, cheap, target, ids, strategy, cfg['batch_size'],
@@ -55,7 +57,7 @@ def worker(gpu, pools, cfg, out_string):
                     save_json(path, result)
                 records.append({k: v for k, v in result.items() if k != 'trajectories'})
                 done += 1
-                progress(out, gpu, done, total, started, key)
+                progress(out, gpu, done, total, started, key, restored=restored)
     return records
 
 
@@ -86,6 +88,7 @@ def main():
     provenance.update({'eligible_loci': len(pools), 'eligible_candidates': sum(len(f) for _, f in pools)})
     cfg = {k: str(v.resolve()) if isinstance(v, Path) else v for k, v in vars(args).items()}
     cfg.update({'precision': 'float32', 'initial_policy': 'common top source batch',
+                'constant_feature_policy': 'observed outcome mean and empirical 10th-90th percentile half-width; explicit per-round backend annotation',
                 'uncertainty': 'central 80% predictive interval half-width',
                 'target_access': 'observed batches only; full target vector is simulator/evaluation-only',
                 'conflict_weight': '(1 - observed source/target Spearman)/2, >=4 variable observations; heuristic, not a calibrated probability',

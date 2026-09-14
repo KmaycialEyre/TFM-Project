@@ -64,10 +64,12 @@ def begin_run(out: Path, config: dict, dataset: dict, root: Path, expected_tasks
     return lock
 
 
-def progress(out: Path, gpu: int, completed: int, total: int, started: float, task: str):
+def progress(out: Path, gpu: int, completed: int, total: int, started: float, task: str, *, restored: int = 0):
     elapsed = time.perf_counter() - started
     item = {'gpu': gpu, 'pid': os.getpid(), 'completed_tasks': completed, 'total_tasks': total,
+            'restored_tasks': restored, 'executed_tasks': completed - restored,
             'elapsed_seconds': elapsed, 'last_task': task, 'updated_at': utc_now(),
-            'estimated_remaining_seconds': elapsed / completed * (total - completed) if completed else None}
+            'estimated_remaining_seconds': elapsed / (completed - restored) * (total - completed)
+            if completed > restored else (0 if completed == total else None)}
     save_json(out / f'progress_gpu{gpu}.json', item)
     print(json.dumps(item), flush=True)

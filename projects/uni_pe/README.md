@@ -51,3 +51,8 @@ Uni PE bridges foundation model representations (`unify_tfm`) with rigorous mole
 - `toolkit`:
   - **Model-Free Candidate Generator**: Enumerates valid pegRNA designs (PBS/RTT window tiling, nicking guide pairing).
   - **Plate Exporter**: Interactive 96 / 384 well plate layout designer exporting ready-to-use wet-lab execution sheets.
+When every observed feature is identical and observed outcomes differ, TabPFN
+cannot retain an input column. This explicitly recorded boundary case predicts
+the observed outcome mean and uses the observed 10th--90th percentile half-width.
+The round is labeled `constant_features_observed_empirical`; no unobserved outcome
+is used and the result is not labeled as a TabPFN forward.

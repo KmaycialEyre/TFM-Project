@@ -32,12 +32,16 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--output', type=Path, default=ROOT / 'results/real_gpu_20260914')
     parser.add_argument('--worker', choices=list(JOBS))
+    parser.add_argument('--gpus', nargs='+', type=int, choices=[0, 1, 2])
     args = parser.parse_args()
     out = args.output.resolve()
     out.mkdir(parents=True, exist_ok=True)
     env = environment()
     if args.worker:
-        command = [PYTHON, *JOBS[args.worker], '--output', str(out)]
+        job = JOBS[args.worker]
+        if args.gpus is not None:
+            job = [job[0], '--gpus', *map(str, args.gpus)]
+        command = [PYTHON, *job, '--output', str(out)]
         result = subprocess.run(command, cwd=ROOT, env=env)
         (out / f'{args.worker}.exit_code').write_text(str(result.returncode) + '\n')
         (out / f'{args.worker}.exit_status.json').write_text(json.dumps({
