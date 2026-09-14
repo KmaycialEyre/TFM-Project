@@ -1,4 +1,4 @@
-"""Benchmark suite and baseline models for tabular distribution shifts."""
+"""Benchmark suite and models for tabular distribution shifts."""
 
 from .baselines import (
     BaseTabularModel,
@@ -6,10 +6,22 @@ from .baselines import (
     TabPFNWithMarkers,
     LLMTabularSurrogate,
 )
+from .nextgen_models import (
+    TargetOnlyModel,
+    TabPFNWithOTAlignment,
+    TabPFNWithSoftPrompt,
+    TabPFNWithResidualGate,
+    TabPFNNextGenUnify,
+)
 
 __all__ = [
     "BaseTabularModel",
     "ImportanceWeightedGBDT",
     "TabPFNWithMarkers",
     "LLMTabularSurrogate",
+    "TargetOnlyModel",
+    "TabPFNWithOTAlignment",
+    "TabPFNWithSoftPrompt",
+    "TabPFNWithResidualGate",
+    "TabPFNNextGenUnify",
 ]

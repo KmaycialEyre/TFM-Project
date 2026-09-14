@@ -9,8 +9,9 @@ import types
 _REPO_ROOT = Path(__file__).resolve().parents[1]
 _SRC_DIR = _REPO_ROOT / "src"
 _UNIFY_SRC = _REPO_ROOT / "projects" / "unify_tfm" / "src"
+_UNIFY_DIR = _REPO_ROOT / "projects" / "unify_tfm"
 
-for path in (_SRC_DIR, _UNIFY_SRC, _REPO_ROOT):
+for path in (_REPO_ROOT, _SRC_DIR, _UNIFY_SRC, _UNIFY_DIR):
     if str(path) not in sys.path:
         sys.path.insert(0, str(path))
 
@@ -20,7 +21,13 @@ if "pytest" not in sys.modules:
         import pytest  # noqa: F401
     except ImportError:
         shim = types.ModuleType("pytest")
-        shim.fixture = lambda *args, **kwargs: (lambda f: f)
+
+        def _fixture(*args, **kwargs):
+            if len(args) == 1 and callable(args[0]):
+                return args[0]
+            return lambda f: f
+
+        shim.fixture = _fixture
         shim.mark = types.SimpleNamespace(
             parametrize=lambda *args, **kwargs: (lambda f: f)
         )
@@ -55,11 +62,13 @@ if "Bio" not in sys.modules:
     except ImportError:
         bio_mod = types.ModuleType("Bio")
         sequtils = types.ModuleType("Bio.SeqUtils")
-        sequtils.MeltingTemp = types.SimpleNamespace(
+        mt = types.SimpleNamespace(
             Tm_NN=lambda *a, **k: 50.0,
             Tm_Wallace=lambda *a, **k: 50.0,
             Tm_GC=lambda *a, **k: 50.0,
         )
+        sequtils.MeltingTemp = mt
         bio_mod.SeqUtils = sequtils
         sys.modules["Bio"] = bio_mod
         sys.modules["Bio.SeqUtils"] = sequtils
+        sys.modules["Bio.SeqUtils.MeltingTemp"] = mt

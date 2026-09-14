@@ -174,6 +174,58 @@ class TestOptimalTransportAlignment(unittest.TestCase):
         self.assertEqual(len(selection.indices), 15)
         np.testing.assert_array_equal(selection.indices, np.arange(15))
 
+    def test_log_stabilized_sinkhorn_small_epsilon(self):
+        """Tier 2.6: Verify log-stabilized Sinkhorn operates without overflow on tiny epsilon=0.01."""
+        from unify_tfm.adaptation.ot_alignment import compute_sinkhorn_log_stabilized
+        rng = np.random.default_rng(505)
+        X_s = rng.normal(0.0, 1.0, size=(25, 4))
+        X_t = rng.normal(2.0, 1.0, size=(10, 4))
+
+        res = compute_sinkhorn_log_stabilized(X_s, X_t, epsilon=0.01, max_iter=100)
+        self.assertTrue(np.all(np.isfinite(res.transport_plan)))
+        self.assertAlmostEqual(float(np.sum(res.transport_plan)), 1.0, places=5)
+        self.assertGreater(res.wasserstein_distance, 0.0)
+
+    def test_cost_matrix_metrics_and_cosine(self):
+        """Tier 2.7: Verify cost matrix supports sqeuclidean, euclidean, and cosine."""
+        from unify_tfm.adaptation.ot_alignment import compute_cost_matrix
+        X_s = np.array([[1.0, 0.0], [0.0, 1.0]])
+        X_t = np.array([[1.0, 0.0], [-1.0, 0.0]])
+
+        C_sq = compute_cost_matrix(X_s, X_t, metric="sqeuclidean")
+        C_euc = compute_cost_matrix(X_s, X_t, metric="euclidean")
+        C_cos = compute_cost_matrix(X_s, X_t, metric="cosine")
+
+        self.assertEqual(C_sq.shape, (2, 2))
+        self.assertEqual(C_euc.shape, (2, 2))
+        self.assertEqual(C_cos.shape, (2, 2))
+        self.assertTrue(np.all(np.isfinite(C_cos)))
+
+    def test_ot_context_selector_fit_transform(self):
+        """Tier 2.8: Verify fit_transform returns aligned X, y, and sample weights."""
+        X_s = np.random.randn(50, 4)
+        y_s = np.random.randn(50)
+        X_t = np.random.randn(10, 4)
+
+        selector = OptimalTransportContextSelector(budget=20, epsilon=0.2)
+        X_sel, y_sel, w_sel = selector.fit_transform(X_s, y_s, X_t, k_select=20)
+
+        self.assertEqual(X_sel.shape, (20, 4))
+        self.assertEqual(y_sel.shape, (20,))
+        self.assertEqual(w_sel.shape, (20,))
+        self.assertAlmostEqual(float(np.sum(w_sel)), 1.0, places=5)
+
+    def test_pytorch_tensor_inputs(self):
+        """Tier 2.9: Verify PyTorch tensor inputs are processed correctly."""
+        import torch
+        X_s = torch.randn(20, 3)
+        X_t = torch.randn(10, 3)
+
+        res = compute_sinkhorn_transport(X_s, X_t, epsilon=0.2)
+        self.assertEqual(res.transport_plan.shape, (20, 10))
+        self.assertAlmostEqual(float(np.sum(res.transport_plan)), 1.0, places=5)
+
 
 if __name__ == "__main__":
     unittest.main()
+

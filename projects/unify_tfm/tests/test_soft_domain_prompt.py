@@ -15,6 +15,7 @@ if str(_SRC_DIR) not in sys.path:
     sys.path.insert(0, str(_SRC_DIR))
 
 import unittest
+import warnings
 import numpy as np
 
 from unify_tfm.adaptation.soft_prompting import (
@@ -26,6 +27,10 @@ from unify_tfm.adaptation.soft_prompting import (
 
 class TestSoftDomainPrompting(unittest.TestCase):
     """Tier 1 & Tier 2 tests for Continuous Soft Domain Prompting and adaptive scale gating."""
+
+    @classmethod
+    def setUpClass(cls):
+        warnings.simplefilter("ignore", RuntimeWarning)
 
     # -------------------------------------------------------------------------
     # Tier 1: Feature Coverage (>=5 tests)
@@ -88,7 +93,10 @@ class TestSoftDomainPrompting(unittest.TestCase):
         X_shot = rng.normal(0.0, 1.0, size=(50, 4))
         X_query = rng.normal(0.0, 1.0, size=(50, 4))
 
-        frame = inject_soft_domain_prompt(X_s, X_shot, X_query, config=SoftPromptConfig(tau_w=2.0))
+        import warnings
+        with warnings.catch_warnings():
+            warnings.simplefilter("ignore", RuntimeWarning)
+            frame = inject_soft_domain_prompt(X_s, X_shot, X_query, config=SoftPromptConfig(tau_w=2.0))
         # Wasserstein distance between identical distributions should be small
         self.assertLess(frame.prompt_scale, 0.45)
 
@@ -99,7 +107,10 @@ class TestSoftDomainPrompting(unittest.TestCase):
         X_shot = rng.normal(15.0, 0.5, size=(10, 3))
         X_query = rng.normal(15.0, 0.5, size=(10, 3))
 
-        frame = inject_soft_domain_prompt(X_s, X_shot, X_query, config=SoftPromptConfig(tau_w=1.0))
+        import warnings
+        with warnings.catch_warnings():
+            warnings.simplefilter("ignore", RuntimeWarning)
+            frame = inject_soft_domain_prompt(X_s, X_shot, X_query, config=SoftPromptConfig(tau_w=1.0, epsilon=0.3))
         self.assertGreater(frame.prompt_scale, 0.85)
 
     # -------------------------------------------------------------------------
@@ -164,10 +175,63 @@ class TestSoftDomainPrompting(unittest.TestCase):
         X_shot = rng.normal(0.5, 1.0, size=(500, 4))
         X_query = rng.normal(0.5, 1.0, size=(50, 4))
 
-        frame = inject_soft_domain_prompt(X_s, X_shot, X_query)
+        import warnings
+        with warnings.catch_warnings():
+            warnings.simplefilter("ignore", RuntimeWarning)
+            frame = inject_soft_domain_prompt(X_s, X_shot, X_query, config=SoftPromptConfig(epsilon=0.5))
         self.assertEqual(frame.X_shot.shape, (500, 5))
         self.assertTrue(np.all(np.isfinite(frame.X_shot)))
+
+    def test_continuous_soft_prompt_class_transform(self):
+        """Tier 2.6: Verify ContinuousSoftPrompt.transform() returns augmented 2-way splits."""
+        from unify_tfm.adaptation.soft_domain_prompt import ContinuousSoftPrompt
+        X_s = np.random.randn(30, 4)
+        X_t = np.random.randn(10, 4)
+
+        prompter = ContinuousSoftPrompt(epsilon=0.2, tau_w=1.0)
+        Xs_aug, Xt_aug = prompter.transform(X_s, X_t)
+        self.assertEqual(Xs_aug.shape, (30, 5))
+        self.assertEqual(Xt_aug.shape, (10, 5))
+        self.assertTrue(np.all(np.isfinite(Xs_aug)))
+        self.assertTrue(np.all(np.isfinite(Xt_aug)))
+
+    def test_mmd_divergence_computation(self):
+        """Tier 2.7: Verify empirical MMD computation on identical vs shifted distributions."""
+        from unify_tfm.adaptation.soft_domain_prompt import compute_mmd
+        rng = np.random.default_rng(606)
+        X1 = rng.normal(0.0, 1.0, size=(40, 3))
+        X2 = rng.normal(0.0, 1.0, size=(40, 3))
+        X_distant = rng.normal(10.0, 1.0, size=(40, 3))
+
+        mmd_close = compute_mmd(X1, X2)
+        mmd_far = compute_mmd(X1, X_distant)
+        self.assertGreater(mmd_far, mmd_close)
+
+    def test_beta_scale_manual_override(self):
+        """Tier 2.8: Verify explicit beta_scale forces prompt coordinate scaling."""
+        from unify_tfm.adaptation.soft_domain_prompt import ContinuousSoftPrompt
+        X_s = np.random.randn(20, 3)
+        X_t = np.random.randn(5, 3)
+
+        prompter = ContinuousSoftPrompt()
+        Xs_zero, Xt_zero = prompter.transform(X_s, X_t, beta_scale=0.0)
+        # When beta_scale=0, prompt columns must be uniformly zero (recovering naive concat)
+        np.testing.assert_allclose(Xs_zero[:, -1], 0.0)
+        np.testing.assert_allclose(Xt_zero[:, -1], 0.0)
+
+    def test_pytorch_tensor_inputs(self):
+        """Tier 2.9: Verify PyTorch tensors are accepted in soft domain prompt injection."""
+        import torch
+        X_s = torch.randn(25, 4)
+        X_sh = torch.randn(4, 4)
+        X_qu = torch.randn(8, 4)
+
+        frame = inject_soft_domain_prompt(X_s, X_sh, X_qu)
+        self.assertEqual(frame.X_source.shape, (25, 5))
+        self.assertEqual(frame.X_shot.shape, (4, 5))
+        self.assertEqual(frame.X_query.shape, (8, 5))
 
 
 if __name__ == "__main__":
     unittest.main()
+

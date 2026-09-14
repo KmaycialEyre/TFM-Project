@@ -12,15 +12,19 @@ from .prior_regularized_attention import regularize_few_shot_predictions
 from .ot_alignment import (
     SinkhornTransportResult,
     OTContextSelection,
+    compute_cost_matrix,
     compute_sinkhorn_transport,
+    compute_sinkhorn_log_stabilized,
     OptimalTransportContextSelector,
 )
-from .soft_prompting import (
+from .soft_domain_prompt import (
+    ContinuousSoftPrompt,
     SoftPromptConfig,
     SoftPromptFrame,
+    compute_mmd,
     inject_soft_domain_prompt,
 )
-from .attention_gate import (
+from .residual_gate import (
     DynamicAttentionGateConfig,
     GatingDecision,
     DynamicAttentionGate,
@@ -39,10 +43,14 @@ __all__ = [
     "RoutingDecision",
     "SinkhornTransportResult",
     "OTContextSelection",
+    "compute_cost_matrix",
     "compute_sinkhorn_transport",
+    "compute_sinkhorn_log_stabilized",
     "OptimalTransportContextSelector",
+    "ContinuousSoftPrompt",
     "SoftPromptConfig",
     "SoftPromptFrame",
+    "compute_mmd",
     "inject_soft_domain_prompt",
     "DynamicAttentionGateConfig",
     "GatingDecision",
