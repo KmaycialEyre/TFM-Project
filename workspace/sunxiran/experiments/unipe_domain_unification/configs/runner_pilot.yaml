@@ -1,0 +1,20 @@
+run_name: local_pilot_control
+mechanism: control
+data_seed: 7
+n_source: 320
+n_target: 280
+n_groups: 80
+strength: 1.0
+backend: extratrees
+vary: paired
+seconds_per_job_estimate: 0.5
+seeds: [42, 43]
+methods: [target_only, similarity_only, source_count_only, scale_calibration, conflict_info, full]
+selections: [policy_like]
+N: [64, 160]
+B: [16, 32]
+k: [0, 4, 16]
+source_compositions:
+  - name: single
+    sources: [synthetic_source]
+note: Small matrix only. Not a Cartesian product over all axes at once.

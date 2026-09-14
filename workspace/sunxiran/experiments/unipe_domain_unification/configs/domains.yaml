@@ -1,0 +1,79 @@
+# Inventory from unified contract + 2026-08-11 wangheyi audit.
+# Lab/era are null unless a registered metadata field exists.
+# DLD1 is listed only as sealed; do not load labels.
+package: prime_editing_unified
+package_version: v1.1
+label: editing_efficiency_fraction
+label_unit: fraction
+group_split_key: target_locus_id
+never_guess_lab_or_era_from_study_name: true
+sources:
+  DeepPrime: 381035
+  PRIDICT2: 84045
+cells:
+  - cell: HEK293T
+    rows_on_target_audit_20260811: 360821
+    sealed: false
+    lab: null
+    era: null
+    mmr: PRIDICT2 documents HEK293T MMR-deficient; DeepPrime MMR not assumed
+  - cell: K562
+    rows_on_target_audit_20260811: 22954
+    sealed: false
+    mmr: PRIDICT2 proficient
+  - cell: K562-MLH1dn
+    rows_on_target_audit_20260811: 20477
+    sealed: false
+    mmr: PRIDICT2 inhibited
+  - cell: mouse_hepatocyte_in_vivo
+    rows_on_target_audit_20260811: 17775
+    sealed: false
+    delivery: PRIDICT2 AAV+SB library with AdV5 editor
+    target_context_caveat: AAV targets may be SB-integrated or episomal
+  - cell: A549
+    rows_on_target_audit_20260811: 15828
+    sealed: false
+  - cell: DLD1
+    rows_on_target_audit_20260811: 11369
+    sealed: true
+    usage: sealed_final_test
+  - cell: HeLa
+    rows_on_target_audit_20260811: 4050
+    sealed: false
+  - cell: HCT116
+    rows_on_target_audit_20260811: 3985
+    sealed: false
+  - cell: NIH3T3
+    rows_on_target_audit_20260811: 3948
+    sealed: false
+  - cell: MDA-MB-231
+    rows_on_target_audit_20260811: 3765
+    sealed: false
+  - cell: HepG2
+    rows_on_target_audit_20260811: 108
+    sealed: false
+overlap_audit_20260811:
+  exact_shared_design_id: 4
+  exact_shared_target_locus_id: 76
+  hamming1_target_pairs: 86
+  action: report_only_no_automatic_merge
+dld1:
+  full_on_target_rows: 11369
+  strict_pe2max_rows: 4085
+  sealing: procedural_fail_closed_not_column_drop
+unknown_unless_registered:
+  - assay_type
+  - target_context
+  - delivery_context
+  - laboratory
+  - year
+development_pairs:
+  - source: DeepPrime HEK293T PE2
+    target: PRIDICT2 HEK293T PE2
+    question: Q_rank
+    already_used: true
+  - source: HEK293T
+    target: HeLa
+    question: Q_rank
+    already_used: true
+    note: non-sealed contrast; not for method selection on DLD1

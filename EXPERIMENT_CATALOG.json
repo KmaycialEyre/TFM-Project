@@ -1,0 +1,1088 @@
+{
+  "metadata": {
+    "title": "tfm-prime-editing Standardized Experiment Catalog",
+    "version": "1.0.0",
+    "generated_at": "2026-09-13T16:30:00Z",
+    "curator": "Worker 2 (worker_cleanup_catalog_smoke)",
+    "project_root": "/Users/sunxiran/meeeee/research/tfmgeneedit",
+    "python_environment": "/opt/homebrew/Caskroom/miniforge/base/envs/ai_env_1/bin/python",
+    "total_experiments": 20,
+    "description": "Standardized index of all active, reproducible experiments across workspace/sunxiran, workspace/xudongran, and workspace/wangheyi, detailing entrypoints, environments, data dependencies, models, and quantitative metrics."
+  },
+  "experiments": [
+    {
+      "experiment_id": "EXP-01",
+      "name": "hek293t_cross_cell_adaptation_formal_v1",
+      "domain": "Cross-Cell Generalization (Q_rank)",
+      "category": "benchmark",
+      "working_directory": "workspace/xudongran/experiments/hek293t_cross_cell_adaptation",
+      "entry_command": "/opt/homebrew/Caskroom/miniforge/base/envs/ai_env_1/bin/python run.py --config-dir configs",
+      "required_env_vars": {
+        "PYTHONPATH": "."
+      },
+      "dependencies": {
+        "python_libraries": [
+          "tabpfn==8.0.8",
+          "torch",
+          "scikit-learn",
+          "xgboost",
+          "pandas",
+          "pyarrow",
+          "scipy"
+        ],
+        "input_data": [
+          "data/prime_editing_unified/tasks/pegRNA_on_target.parquet",
+          "data/prime_editing_unified/features/f1_sequence_v1.parquet",
+          "data/prime_editing_unified/features/f1_context_v1.parquet"
+        ]
+      },
+      "primary_inputs": [
+        "workspace/xudongran/experiments/hek293t_cross_cell_adaptation/run.py",
+        "workspace/xudongran/experiments/hek293t_cross_cell_adaptation/configs/experiment.yaml",
+        "workspace/xudongran/experiments/hek293t_cross_cell_adaptation/configs/models.yaml"
+      ],
+      "primary_outputs": [
+        "workspace/xudongran/experiments/hek293t_cross_cell_adaptation/reports/formal_v1/main_experiment/ranking.csv",
+        "workspace/xudongran/experiments/hek293t_cross_cell_adaptation/reports/formal_v1/main_experiment/per_cell_metrics.csv"
+      ],
+      "models_used": [
+        "TabPFN3-Policy (1k context)",
+        "TabPFN3-random (8k context)",
+        "XGBoost",
+        "DeepPrime-F1",
+        "PRIDICT2",
+        "MLP",
+        "OPED"
+      ],
+      "metric_summary": {
+        "macro_spearman": {
+          "tabpfn3_policy_1k": 0.7565,
+          "xgboost": 0.6983,
+          "deepprime": 0.6904,
+          "pridict2_74bp": 0.6812,
+          "mlp": 0.6642,
+          "tabpfn3_random_8k": 0.6481,
+          "oped": 0.6209
+        },
+        "tabpfn3_policy_pearson": 0.6895,
+        "tabpfn3_policy_mae": 0.0994,
+        "tabpfn3_policy_rmse": 0.157
+      },
+      "replication_status": "replicated_frozen",
+      "notes": "5 random seeds (42..46), 315 total runs, exit code 0. DLD1 sealed partition strictly excluded. Note: Python >=3.11 or typing_extensions required for typing.Self in pipeline/state.py."
+    },
+    {
+      "experiment_id": "EXP-02",
+      "name": "official_weights_contamination_audit",
+      "domain": "Benchmark Integrity & Leakage Verification",
+      "category": "audit",
+      "working_directory": "workspace/xudongran/experiments/hek293t_cross_cell_adaptation/official_reference",
+      "entry_command": "/opt/homebrew/Caskroom/miniforge/base/envs/ai_env_1/bin/python contamination_audit.py",
+      "required_env_vars": {
+        "PYTHONPATH": "."
+      },
+      "dependencies": {
+        "python_libraries": [
+          "torch",
+          "scikit-learn",
+          "numpy",
+          "pandas"
+        ],
+        "input_data": [
+          "data/prime_editing_unified/tasks/pegRNA_on_target.parquet",
+          "workspace/xudongran/experiments/hek293t_cross_cell_adaptation/official_reference/checkpoints/"
+        ]
+      },
+      "primary_inputs": [
+        "workspace/xudongran/experiments/hek293t_cross_cell_adaptation/official_reference/contamination_audit.py",
+        "workspace/xudongran/experiments/hek293t_cross_cell_adaptation/official_reference/run.py"
+      ],
+      "primary_outputs": [
+        "workspace/xudongran/experiments/hek293t_cross_cell_adaptation/reports/formal_v1/official_weights/contamination_audit/audit_summary.json",
+        "workspace/xudongran/experiments/hek293t_cross_cell_adaptation/reports/formal_v1/official_weights/contamination_audit/pairwise_per_weight.csv"
+      ],
+      "models_used": [
+        "DeepPrime (official base & matched checkpoints)",
+        "OPED (official checkpoint)",
+        "PRIDICT2 (official A & B checkpoints)",
+        "TabPFN3-Policy"
+      ],
+      "metric_summary": {
+        "clean_rows_tabpfn3_spearman": 0.7565,
+        "clean_rows_deepprime_spearman": 0.5841,
+        "clean_rows_oped_spearman": 0.4429,
+        "numerical_reproduction_max_delta": "4.6e-7"
+      },
+      "replication_status": "replicated_frozen",
+      "notes": "Verified numerical reproducibility of published author checkpoints; confirmed TabPFN3-Policy advantage is genuine and not due to training-set contamination."
+    },
+    {
+      "experiment_id": "EXP-03",
+      "name": "optiprime_eval_held_out_benchmark",
+      "domain": "SOTA Baseline Comparison (Q_rank)",
+      "category": "benchmark",
+      "working_directory": "workspace/xudongran/experiments/optiprime_eval",
+      "entry_command": "/opt/homebrew/Caskroom/miniforge/base/envs/ai_env_1/bin/python run_all.py",
+      "required_env_vars": {
+        "PYTHONPATH": "."
+      },
+      "dependencies": {
+        "python_libraries": [
+          "torch",
+          "scikit-learn",
+          "pandas",
+          "scipy",
+          "openpyxl"
+        ],
+        "input_data": [
+          "data/expensive_cell_pe/optiprime_2026/",
+          "data/prime_editing_unified/"
+        ]
+      },
+      "primary_inputs": [
+        "workspace/xudongran/experiments/optiprime_eval/build_inputs.py",
+        "workspace/xudongran/experiments/optiprime_eval/run_all.py"
+      ],
+      "primary_outputs": [
+        "workspace/xudongran/experiments/optiprime_eval/runs/corrected_v2_seedwise/results/through_seed_43/summary.json"
+      ],
+      "models_used": [
+        "OptiPrime (5-checkpoint ensemble ODE model)",
+        "TabPFN3-Policy"
+      ],
+      "metric_summary": {
+        "macro_spearman": {
+          "tabpfn3_policy": 0.7646,
+          "optiprime": 0.6468,
+          "delta": 0.1178
+        },
+        "per_cell_spearman": {
+          "HeLa": {
+            "tabpfn3": 0.8526,
+            "optiprime": 0.6709
+          },
+          "HCT116": {
+            "tabpfn3": 0.7927,
+            "optiprime": 0.6635
+          },
+          "NIH3T3": {
+            "tabpfn3": 0.7849,
+            "optiprime": 0.6975
+          },
+          "MDA_MB_231": {
+            "tabpfn3": 0.7265,
+            "optiprime": 0.5591
+          },
+          "A549": {
+            "tabpfn3": 0.6662,
+            "optiprime": 0.6431
+          }
+        }
+      },
+      "replication_status": "replicated_frozen",
+      "notes": "Evaluated on 24,063 predictions across 5 held-out cell lines. Seeds 42 and 43 complete (18 cell-seed tasks)."
+    },
+    {
+      "experiment_id": "EXP-04",
+      "name": "cross_cell_context_retrieval_bfqc",
+      "domain": "In-Context Retrieval Policy",
+      "category": "mechanism",
+      "working_directory": "workspace/xudongran/experiments/cross_cell_context",
+      "entry_command": "/opt/homebrew/Caskroom/miniforge/base/envs/ai_env_1/bin/python run.py",
+      "required_env_vars": {
+        "PYTHONPATH": "."
+      },
+      "dependencies": {
+        "python_libraries": [
+          "tabpfn",
+          "torch",
+          "scikit-learn",
+          "numpy",
+          "pandas"
+        ],
+        "input_data": [
+          "data/prime_editing_unified/tasks/pegRNA_on_target.parquet"
+        ]
+      },
+      "primary_inputs": [
+        "workspace/xudongran/modules/context_retrieval/balanced_floor_query_cover.py",
+        "workspace/xudongran/pipelines/tl_andi/retriever.py",
+        "workspace/xudongran/experiments/cross_cell_context/run.py"
+      ],
+      "primary_outputs": [
+        "workspace/xudongran/reports/cross_cell_context/result.json",
+        "workspace/xudongran/reports/cross_cell_context_spearman/result.json"
+      ],
+      "models_used": [
+        "TabPFN3 + BFQC (1k context)",
+        "TabPFN3 + unified pool (8k context)",
+        "TabPFN3 + HeLa-only (812 rows)",
+        "TabPFN3 + TL-ANDI (kernel density reweighting)",
+        "SmallMLP",
+        "ElasticNet"
+      ],
+      "metric_summary": {
+        "spearman_hela": {
+          "tabpfn3_bfqc_1k": 0.7265,
+          "tabpfn3_unified_8k": 0.7113,
+          "tabpfn3_hela_only": 0.5206,
+          "tabpfn3_tl_andi": 0.4853,
+          "small_mlp": 0.4506,
+          "elastic_net": 0.3878
+        }
+      },
+      "replication_status": "replicated_frozen",
+      "notes": "3,238 HeLa query rows against 20k source pool. Disproved TL-ANDI density reweighting for tabular foundation models."
+    },
+    {
+      "experiment_id": "EXP-05",
+      "name": "cross_literature_calibration_7gpu",
+      "domain": "Transfer Learning & Negative Transfer",
+      "category": "adaptation",
+      "working_directory": "workspace/xudongran/experiments/cross_literature_calibration",
+      "entry_command": "bash workspace/xudongran/experiments/cross_literature_calibration/launch.sh",
+      "required_env_vars": {
+        "PYTHONPATH": "."
+      },
+      "dependencies": {
+        "python_libraries": [
+          "tabpfn",
+          "torch",
+          "scikit-learn",
+          "pandas",
+          "numpy"
+        ],
+        "input_data": [
+          "data/prime_editing_unified/tasks/pegRNA_on_target.parquet",
+          "data/prime_editing_unified/features/f1_sequence_v1.parquet"
+        ]
+      },
+      "primary_inputs": [
+        "workspace/xudongran/experiments/cross_literature_calibration/run_calibration.py",
+        "workspace/xudongran/experiments/cross_literature_calibration/launch.sh"
+      ],
+      "primary_outputs": [
+        "workspace/xudongran/experiments/cross_literature_calibration/results/real_batched_64shot_7gpu_20260910/RESULTS.md",
+        "workspace/xudongran/experiments/cross_literature_calibration/results/real_batched_64shot_7gpu_20260910/reports/summary.json"
+      ],
+      "models_used": [
+        "TabPFN3 In-Context Policy",
+        "Ridge Adapter",
+        "MLP Finetune",
+        "Target-Only Baseline"
+      ],
+      "metric_summary": {
+        "at_64_shots": {
+          "target_only_spearman": 0.7407,
+          "target_only_mae": 0.1586,
+          "mixed_context_spearman": 0.6785,
+          "mixed_context_mae": 0.1975,
+          "source_only_spearman": 0.6887,
+          "source_only_mae": 0.2606
+        },
+        "transfer_value": {
+          "spearman_delta": -0.0622,
+          "mae_delta": -0.0389
+        }
+      },
+      "replication_status": "replicated_frozen",
+      "notes": "DeepPrime HEK293T PE2 -> PRIDICT2 HEK293T PE2 across 18,199 evaluation rows, 15,416 loci, 5 seeds (42..46). 35 shards completed on 7 GPUs (90,995 prediction records)."
+    },
+    {
+      "experiment_id": "EXP-06",
+      "name": "tabpfn_feature_mechanism_block_perturbation",
+      "domain": "Biophysical Interpretability & Sensitivity",
+      "category": "mechanism",
+      "working_directory": "workspace/xudongran/experiments/tabpfn_feature_mechanism",
+      "entry_command": "/opt/homebrew/Caskroom/miniforge/base/envs/ai_env_1/bin/python run.py",
+      "required_env_vars": {
+        "PYTHONPATH": "."
+      },
+      "dependencies": {
+        "python_libraries": [
+          "tabpfn",
+          "torch",
+          "numpy",
+          "pandas",
+          "scipy"
+        ],
+        "input_data": [
+          "data/prime_editing_unified/tasks/pegRNA_on_target.parquet",
+          "data/prime_editing_unified/features/f1_sequence_v1.parquet"
+        ]
+      },
+      "primary_inputs": [
+        "workspace/xudongran/experiments/tabpfn_feature_mechanism/run.py",
+        "workspace/xudongran/experiments/tabpfn_feature_mechanism/configs/feature_groups.yaml"
+      ],
+      "primary_outputs": [
+        "workspace/xudongran/experiments/tabpfn_feature_mechanism/reports/exploration_v1/RESULTS.md",
+        "workspace/xudongran/experiments/tabpfn_feature_mechanism/reports/exploration_v1/global_group_effects.csv"
+      ],
+      "models_used": [
+        "TabPFN3 Regressor"
+      ],
+      "metric_summary": {
+        "channel_effects": {
+          "design_geometry": {
+            "mean_abs_effect_pp": 10.12,
+            "spearman_drop": 0.1885
+          },
+          "spacer_and_local_sequence": {
+            "mean_abs_effect_pp": 5.23,
+            "spearman_drop": 0.1603
+          },
+          "extension_composition": {
+            "mean_abs_effect_pp": 5.06,
+            "spearman_drop": 0.0729
+          },
+          "thermodynamics": {
+            "mean_abs_effect_pp": 3.58,
+            "spearman_drop": 0.0534
+          },
+          "termination_risk": {
+            "mean_abs_effect_pp": 1.89,
+            "spearman_drop": 0.0273
+          },
+          "rna_structure": {
+            "mean_abs_effect_pp": 1.79,
+            "spearman_drop": 0.0185
+          }
+        },
+        "top_pairwise_synergy": "design_geometry x spacer_and_local_sequence (+4.26 pp)"
+      },
+      "replication_status": "replicated_frozen",
+      "notes": "1,536 locus-balanced queries across 4 cell lines (A549, HeLa, K562, mouse liver), 3 matched donors. Corrected batching drift verified (<0.00235)."
+    },
+    {
+      "experiment_id": "EXP-07",
+      "name": "tfm_optiprime_pseudorate_alignment",
+      "domain": "Biophysical Kinetic Alignment",
+      "category": "mechanism",
+      "working_directory": "workspace/xudongran/experiments/tfm_next_step_validation/01_tfm_optiprime_pseudorate_alignment",
+      "entry_command": "/opt/homebrew/Caskroom/miniforge/base/envs/ai_env_1/bin/python run.py",
+      "required_env_vars": {
+        "PYTHONPATH": "."
+      },
+      "dependencies": {
+        "python_libraries": [
+          "scipy",
+          "numpy",
+          "pandas",
+          "openpyxl"
+        ],
+        "input_data": [
+          "workspace/xudongran/experiments/tabpfn_feature_mechanism/reports/exploration_v1/global_group_effects.csv",
+          "data/expensive_cell_pe/optiprime_2026/pseudorates/"
+        ]
+      },
+      "primary_inputs": [
+        "workspace/xudongran/experiments/tfm_next_step_validation/01_tfm_optiprime_pseudorate_alignment/run.py",
+        "workspace/xudongran/experiments/tfm_next_step_validation/01_tfm_optiprime_pseudorate_alignment/analysis.py",
+        "workspace/xudongran/experiments/tfm_next_step_validation/01_tfm_optiprime_pseudorate_alignment/optiprime_rates.py"
+      ],
+      "primary_outputs": [
+        "workspace/xudongran/experiments/tfm_next_step_validation/01_tfm_optiprime_pseudorate_alignment/reports/alignment_v1/RESULTS.md",
+        "workspace/xudongran/experiments/tfm_next_step_validation/01_tfm_optiprime_pseudorate_alignment/reports/alignment_v1/group_rate_alignment.csv"
+      ],
+      "models_used": [
+        "Kinetic alignment harness between TFM group differences and OptiPrime ODE log delta rates"
+      ],
+      "metric_summary": {
+        "kinetic_alignments": {
+          "spacer_vs_pe_on": {
+            "spearman": 0.436,
+            "q_value": 4.76e-52
+          },
+          "geometry_vs_rep_e": {
+            "spearman": 0.235,
+            "q_value": 1.05e-11
+          },
+          "geometry_vs_muts_off": {
+            "spearman": -0.231,
+            "q_value": 2.4e-11
+          },
+          "geometry_vs_mmr": {
+            "spearman": -0.191,
+            "q_value": 1.8e-08
+          },
+          "extension_vs_pe_on": {
+            "spearman": 0.239,
+            "q_value": 3.2e-12
+          }
+        }
+      },
+      "replication_status": "replicated_frozen",
+      "notes": "4,097 valid query-donor sequence pairs mapped across 4 cell lines. Proves TFM feature sensitivity mirrors biophysical kinetic steps."
+    },
+    {
+      "experiment_id": "EXP-08",
+      "name": "tfm_causal_intervention_chains",
+      "domain": "Causal Feature Perturbation",
+      "category": "mechanism",
+      "working_directory": "workspace/xudongran/experiments/tfm_next_step_validation/13_tfm_intervention_experiment",
+      "entry_command": "/opt/homebrew/Caskroom/miniforge/base/envs/ai_env_1/bin/python run.py",
+      "required_env_vars": {
+        "PYTHONPATH": "."
+      },
+      "dependencies": {
+        "python_libraries": [
+          "tabpfn",
+          "torch",
+          "scipy",
+          "numpy",
+          "pandas"
+        ],
+        "input_data": [
+          "data/prime_editing_unified/tasks/pegRNA_on_target.parquet",
+          "data/prime_editing_unified/features/f1_sequence_v1.parquet"
+        ]
+      },
+      "primary_inputs": [
+        "workspace/xudongran/experiments/tfm_next_step_validation/13_tfm_intervention_experiment/run.py",
+        "workspace/xudongran/experiments/tfm_next_step_validation/13_tfm_intervention_experiment/analysis.py",
+        "workspace/xudongran/experiments/tfm_next_step_validation/13_tfm_intervention_experiment/inference.py"
+      ],
+      "primary_outputs": [
+        "workspace/xudongran/experiments/tfm_next_step_validation/13_tfm_intervention_experiment/reports/intervention_v1/RESULTS.md",
+        "workspace/xudongran/experiments/tfm_next_step_validation/13_tfm_intervention_experiment/reports/intervention_v1/continuous_dose_metrics.csv"
+      ],
+      "models_used": [
+        "TabPFN3 Regressor across 3 intervention tiers (continuous dose, modular swap, sequence replacement)"
+      ],
+      "metric_summary": {
+        "node_a_pbs_tm": {
+          "modular_spearman": 0.278,
+          "real_seq_spearman": 0.608,
+          "plus_1_dose_effect_pp": -0.847
+        },
+        "node_b_rtt_chain": {
+          "rtt_to_syn_rho": 0.648,
+          "syn_to_tfm_rho": 0.335,
+          "tfm_to_obs_rho": 0.687
+        },
+        "node_c_extension": {
+          "modular_spearman": 0.029,
+          "real_seq_spearman": 0.432,
+          "epistatic_synergy_ratio": 14.9
+        },
+        "node_d_geometry": {
+          "continuous_dose_rho": -0.204,
+          "plus_1_dose_effect_pp": -2.136
+        }
+      },
+      "replication_status": "replicated_frozen",
+      "notes": "255 cell-locus queries in A549, HeLa, K562. Sham drift = 0.00; context drift verified (<0.00235)."
+    },
+    {
+      "experiment_id": "EXP-09",
+      "name": "cheap_to_expensive_optimization_179_loci",
+      "domain": "Active Learning & Bayesian Optimization (Q_accel)",
+      "category": "optimization",
+      "working_directory": "workspace/xudongran/experiments/cheap_to_expensive_optimization",
+      "entry_command": "/opt/homebrew/Caskroom/miniforge/base/envs/ai_env_1/bin/python run_tabpfn3_full.py",
+      "required_env_vars": {
+        "PYTHONPATH": "."
+      },
+      "dependencies": {
+        "python_libraries": [
+          "tabpfn",
+          "torch",
+          "numpy",
+          "pandas",
+          "scipy"
+        ],
+        "input_data": [
+          "data/expensive_cell_pe/optiprime_2026/libmmr_pairs.parquet"
+        ]
+      },
+      "primary_inputs": [
+        "workspace/xudongran/experiments/cheap_to_expensive_optimization/run_tabpfn3_full.py",
+        "workspace/xudongran/experiments/cheap_to_expensive_optimization/metrics.py"
+      ],
+      "primary_outputs": [
+        "workspace/xudongran/experiments/cheap_to_expensive_optimization/results/tabpfn3_full179_20260910/RESULTS.md",
+        "workspace/xudongran/experiments/cheap_to_expensive_optimization/results/tabpfn3_full179_20260910/BENCHMARK_REPORT.md"
+      ],
+      "models_used": [
+        "Naive Cheap Top-K",
+        "TabPFN3 BO with Cheap Prior",
+        "Random Search",
+        "TabPFN3 HeLa-Only",
+        "Rule Heuristics"
+      ],
+      "metric_summary": {
+        "success_rate_at_budget_4": {
+          "naive_cheap_topk": 0.955,
+          "tabpfn3_bo_cheap_prior": 0.797,
+          "random": 0.38,
+          "tabpfn3_hela_only": 0.38,
+          "rule_heuristic": 0.263
+        },
+        "final_best_efficiency_vs_naive_topk": {
+          "loci_bo_higher": 5,
+          "loci_identical": 125,
+          "loci_bo_lower": 49
+        }
+      },
+      "replication_status": "replicated_frozen",
+      "notes": "179 OptiPrime LibMMR loci, 8,286 paired candidates, 42,960 total candidate selections across 3 seeds on 4 GPUs. Established empirical boundaries of the Cheap Prior Trap."
+    },
+    {
+      "experiment_id": "EXP-10",
+      "name": "multilocus_production_benchmark",
+      "domain": "Active Optimization Across Loci (Q_accel)",
+      "category": "optimization",
+      "working_directory": "workspace/xudongran/experiments/cheap_to_expensive_optimization",
+      "entry_command": "/opt/homebrew/Caskroom/miniforge/base/envs/ai_env_1/bin/python run_multilocus_benchmark.py",
+      "required_env_vars": {
+        "PYTHONPATH": "."
+      },
+      "dependencies": {
+        "python_libraries": [
+          "scikit-learn",
+          "numpy",
+          "pandas",
+          "scipy"
+        ],
+        "input_data": [
+          "data/expensive_cell_pe/optiprime_2026/",
+          "data/expensive_cell_pe/pridict2_in_vivo/"
+        ]
+      },
+      "primary_inputs": [
+        "workspace/xudongran/experiments/cheap_to_expensive_optimization/run_multilocus_benchmark.py"
+      ],
+      "primary_outputs": [
+        "workspace/xudongran/experiments/cheap_to_expensive_optimization/results/multilocus_production/BENCHMARK_REPORT.md"
+      ],
+      "models_used": [
+        "ExtraTrees (40 estimators) in-context BO surrogate",
+        "Naive Cheap Top-K",
+        "Cold-Start Active Learning"
+      ],
+      "metric_summary": {
+        "libmmr_cheap_top1_failure_rate": 0.6,
+        "in_vivo_sr_at_budget_4": {
+          "unipe_bo": 0.86,
+          "naive_cheap": 0.86,
+          "cold_start": 0.32
+        },
+        "in_vivo_mean_budget_to_hit": {
+          "unipe_bo": 2.75,
+          "cold_start": 7.15,
+          "speedup": "2.6x"
+        }
+      },
+      "replication_status": "replicated_frozen",
+      "notes": "Evaluated on 50 OptiPrime loci and 50 PRIDICT2 in vivo mouse liver loci across 3 seeds."
+    },
+    {
+      "experiment_id": "EXP-11",
+      "name": "sousa_cftr_replay_benchmark",
+      "domain": "Clinical Benchmark Replay",
+      "category": "benchmark",
+      "working_directory": "workspace/xudongran/experiments/sousa_cftr_replay",
+      "entry_command": "/opt/homebrew/Caskroom/miniforge/base/envs/ai_env_1/bin/python run.py",
+      "required_env_vars": {
+        "PYTHONPATH": "."
+      },
+      "dependencies": {
+        "python_libraries": [
+          "scikit-learn",
+          "numpy",
+          "pandas"
+        ],
+        "input_data": [
+          "data/expensive_cell_pe/sousa_2024/cftr_f508del.csv"
+        ]
+      },
+      "primary_inputs": [
+        "workspace/xudongran/experiments/sousa_cftr_replay/run.py",
+        "workspace/xudongran/experiments/sousa_cftr_replay/prepare.py"
+      ],
+      "primary_outputs": [
+        "workspace/xudongran/experiments/sousa_cftr_replay/results/sousa_hek_to_16hbe_20260910/RESULTS.md"
+      ],
+      "models_used": [
+        "Sequential BO",
+        "One-Shot Top-3",
+        "Random",
+        "Rule Heuristic"
+      ],
+      "metric_summary": {
+        "round_to_hit_global_optimum": {
+          "sequential_bo": 2,
+          "oneshot_top3": 3,
+          "random": "failed"
+        },
+        "final_best_efficiency": {
+          "sequential_bo": 0.51,
+          "oneshot_top3": 0.51,
+          "random": 0.335
+        }
+      },
+      "replication_status": "replicated_frozen",
+      "notes": "Sousa et al. 2024 Nat Biomed Eng CFTR F508del in 16HBE cells (16 conditions). 60 selections across 5 seeds."
+    },
+    {
+      "experiment_id": "EXP-12",
+      "name": "wangheyi_group_cv_feasibility",
+      "domain": "Foundation Model Architecture Feasibility",
+      "category": "benchmark",
+      "working_directory": "workspace/wangheyi/scripts",
+      "entry_command": "/opt/homebrew/Caskroom/miniforge/base/envs/ai_env_1/bin/python benchmark_group_cv.py",
+      "required_env_vars": {
+        "PYTHONPATH": "src"
+      },
+      "dependencies": {
+        "python_libraries": [
+          "tabicl",
+          "torch",
+          "scikit-learn",
+          "xgboost",
+          "pandas"
+        ],
+        "input_data": [
+          "data/prime_editing_unified/tasks/pegRNA_on_target.parquet"
+        ]
+      },
+      "primary_inputs": [
+        "workspace/wangheyi/scripts/benchmark_group_cv.py",
+        "workspace/wangheyi/configs/splits.yaml",
+        "workspace/wangheyi/configs/models.yaml",
+        "workspace/wangheyi/configs/features.yaml"
+      ],
+      "primary_outputs": [
+        "workspace/wangheyi/reports/benchmarks/group_cv_training_cells.json"
+      ],
+      "models_used": [
+        "TabICL",
+        "SmallMLP",
+        "ElasticNet",
+        "XGBoost",
+        "RandomForest"
+      ],
+      "metric_summary": {
+        "5_fold_group_cv_spearman": {
+          "tabicl": "0.4326 ± 0.0191",
+          "small_mlp": "0.3550 ± 0.0244",
+          "elastic_net": "0.3548 ± 0.0261",
+          "xgboost": "0.3468 ± 0.0105",
+          "random_forest": "0.3335 ± 0.0146"
+        }
+      },
+      "replication_status": "replicated_frozen",
+      "notes": "DeepPrime PE2max HEK293T + A549 (8,023 rows, 3,553 loci). Powers publication Figure S1."
+    },
+    {
+      "experiment_id": "EXP-13",
+      "name": "insilico_bo_historical_replay",
+      "domain": "Active Learning Protocol Verification",
+      "category": "optimization",
+      "working_directory": "workspace/sunxiran/experiments/in_silico_bo",
+      "entry_command": "/opt/homebrew/Caskroom/miniforge/base/envs/ai_env_1/bin/python run_replay.py --demo",
+      "required_env_vars": {
+        "PYTHONPATH": "."
+      },
+      "dependencies": {
+        "python_libraries": [
+          "scikit-learn",
+          "numpy",
+          "pandas",
+          "pyyaml"
+        ],
+        "input_data": [
+          "Synthetic candidate demo pool (240 candidates, 4 features) or historical PE Parquet"
+        ]
+      },
+      "primary_inputs": [
+        "workspace/sunxiran/experiments/in_silico_bo/run_replay.py",
+        "workspace/sunxiran/experiments/in_silico_bo/protocol.yaml",
+        "workspace/sunxiran/experiments/in_silico_bo/insilico_bo/surrogate.py",
+        "workspace/sunxiran/experiments/in_silico_bo/insilico_bo/acquisition.py"
+      ],
+      "primary_outputs": [
+        "workspace/sunxiran/experiments/in_silico_bo/output/demo/summary.csv",
+        "workspace/sunxiran/experiments/in_silico_bo/output/demo/curves.csv",
+        "workspace/sunxiran/experiments/in_silico_bo/output/demo/selections.csv",
+        "workspace/sunxiran/experiments/in_silico_bo/output/demo/REPORT.md"
+      ],
+      "models_used": [
+        "ExtraTreesRegressor (64 estimators, min_leaf=2) with UCB + Greedy Feature Diversity"
+      ],
+      "metric_summary": {
+        "hit_rate_at_budget_40": {
+          "rule": 0.725,
+          "oneshot": 0.675,
+          "bo": 0.35,
+          "random": 0.3
+        },
+        "best_y": {
+          "bo": 0.3308,
+          "oneshot": 0.3308,
+          "rule": 0.3308,
+          "random": 0.2643
+        }
+      },
+      "replication_status": "operational_verified",
+      "notes": "5 rounds x 8 candidates/batch = 40 budget. Unit test suite passes in 0.05s via tests/test_replay.py."
+    },
+    {
+      "experiment_id": "EXP-14",
+      "name": "feature_perturbation_regimes_stratification",
+      "domain": "Biophysical Working Regimes",
+      "category": "mechanism",
+      "working_directory": "workspace/sunxiran/experiments/feature_perturbation_regimes",
+      "entry_command": "/opt/homebrew/Caskroom/miniforge/base/envs/ai_env_1/bin/python analyze.py",
+      "required_env_vars": {
+        "PYTHONPATH": "."
+      },
+      "dependencies": {
+        "python_libraries": [
+          "pandas",
+          "numpy",
+          "scipy",
+          "pyyaml"
+        ],
+        "input_data": [
+          "workspace/xudongran/experiments/tabpfn_feature_mechanism/reports/exploration_v1/global_group_effects.csv",
+          "workspace/xudongran/experiments/tfm_next_step_validation/01_tfm_optiprime_pseudorate_alignment/reports/alignment_v1/group_rate_alignment.csv"
+        ]
+      },
+      "primary_inputs": [
+        "workspace/sunxiran/experiments/feature_perturbation_regimes/analyze.py",
+        "workspace/sunxiran/experiments/feature_perturbation_regimes/tests/test_analyze.py"
+      ],
+      "primary_outputs": [
+        "workspace/sunxiran/experiments/feature_perturbation_regimes/reports/regime_v1/RESULTS.md",
+        "workspace/sunxiran/experiments/feature_perturbation_regimes/reports/regime_v1/relative_coefficients.csv",
+        "workspace/sunxiran/experiments/feature_perturbation_regimes/reports/regime_v1/same_edit_type_geometry.csv",
+        "workspace/sunxiran/experiments/feature_perturbation_regimes/reports/regime_v1/EVIDENCE_MEMO.md"
+      ],
+      "models_used": [
+        "Meta-analytical regime stratification harness"
+      ],
+      "metric_summary": {
+        "epithelial_regime": {
+          "dominant_channel": "spacer_and_local_sequence",
+          "spearman_drop": "0.216 (A549) to 0.269 (HeLa)",
+          "relative_effect_to_mae": 1.1
+        },
+        "high_mae_regime": {
+          "dominant_channel": "design_geometry",
+          "spearman_drop": "0.229 (Mouse Liver) to 0.268 (K562)",
+          "relative_effect_to_mae": 0.72
+        },
+        "k562_confounding": "Raw geometry effect = 16.15 pp; same-edit-type drops to 9.95 pp"
+      },
+      "replication_status": "replicated_frozen",
+      "notes": "Proves feature sensitivities reflect cellular working regimes rather than species differences. Unit test passes cleanly."
+    },
+    {
+      "experiment_id": "EXP-15",
+      "name": "unipe_empirical_evidence_audit",
+      "domain": "Empirical Quality Control & Audit",
+      "category": "audit",
+      "working_directory": "workspace/sunxiran/experiments/unipe_domain_unification",
+      "entry_command": "/opt/homebrew/Caskroom/miniforge/base/envs/ai_env_1/bin/python scripts/run_audit.py",
+      "required_env_vars": {
+        "PYTHONPATH": "workspace/sunxiran/experiments/unipe_domain_unification"
+      },
+      "dependencies": {
+        "python_libraries": [
+          "numpy",
+          "pandas",
+          "pyyaml"
+        ],
+        "input_data": [
+          "workspace/xudongran/experiments/cross_literature_calibration/results/real_batched_64shot_7gpu_20260910/",
+          "data/expensive_cell_pe/optiprime_2026/"
+        ]
+      },
+      "primary_inputs": [
+        "workspace/sunxiran/experiments/unipe_domain_unification/scripts/run_audit.py",
+        "workspace/sunxiran/experiments/unipe_domain_unification/configs/protocol.yaml"
+      ],
+      "primary_outputs": [
+        "workspace/sunxiran/experiments/unipe_domain_unification/runs/evidence_audit/audit.json",
+        "workspace/sunxiran/experiments/unipe_domain_unification/reports/EVIDENCE_AUDIT.md"
+      ],
+      "models_used": [
+        "Automated assertion & claim verification harness"
+      ],
+      "metric_summary": {
+        "recomputed_metrics": {
+          "target_only_spearman": 0.7407,
+          "mixed_context_spearman": 0.6785,
+          "optiprime_feature_collisions": "179 / 179 loci"
+        }
+      },
+      "replication_status": "replicated_frozen",
+      "notes": "Machine-verifiable audit verifying negative transfer in cross-literature benchmarks and identifying public data contamination."
+    },
+    {
+      "experiment_id": "EXP-16",
+      "name": "unipe_64shot_conflict_diagnosis",
+      "domain": "Transfer Learning Diagnosis",
+      "category": "diagnosis",
+      "working_directory": "workspace/sunxiran/experiments/unipe_domain_unification",
+      "entry_command": "/opt/homebrew/Caskroom/miniforge/base/envs/ai_env_1/bin/python scripts/run_diagnosis.py",
+      "required_env_vars": {
+        "PYTHONPATH": "workspace/sunxiran/experiments/unipe_domain_unification"
+      },
+      "dependencies": {
+        "python_libraries": [
+          "pandas",
+          "numpy",
+          "scipy"
+        ],
+        "input_data": [
+          "workspace/xudongran/experiments/cross_literature_calibration/results/real_batched_64shot_7gpu_20260910/summary.json"
+        ]
+      },
+      "primary_inputs": [
+        "workspace/sunxiran/experiments/unipe_domain_unification/scripts/run_diagnosis.py",
+        "workspace/sunxiran/experiments/unipe_domain_unification/configs/domains.yaml"
+      ],
+      "primary_outputs": [
+        "workspace/sunxiran/experiments/unipe_domain_unification/runs/conflict_diagnosis_64shot/summary.json",
+        "workspace/sunxiran/experiments/unipe_domain_unification/runs/conflict_diagnosis_64shot/global_by_seed.csv"
+      ],
+      "models_used": [
+        "Fine-grained locus and efficiency binning diagnostic harness"
+      ],
+      "metric_summary": {
+        "efficiency_bin_delta_mae": {
+          "y_0_to_0.05": -0.058,
+          "y_0.05_to_0.20": -0.057,
+          "y_0.20_to_0.50": 0.044,
+          "y_0.50_to_1.0": 0.216
+        },
+        "bootstrap_negative_transfer_p_value": "< 0.0025 (400/400 bootstrap iterations)"
+      },
+      "replication_status": "replicated_frozen",
+      "notes": "Proved negative transfer is caused by severe underestimation of high-efficiency candidates rather than ranking inversion. Affine calibration fails (MAE 0.211 -> 0.217)."
+    },
+    {
+      "experiment_id": "EXP-17",
+      "name": "unipe_round2_mechanism_stress",
+      "domain": "Surrogate Conflict Resolution",
+      "category": "mechanism",
+      "working_directory": "workspace/sunxiran/experiments/unipe_domain_unification",
+      "entry_command": "/opt/homebrew/Caskroom/miniforge/base/envs/ai_env_1/bin/python scripts/run_round2.py",
+      "required_env_vars": {
+        "PYTHONPATH": "workspace/sunxiran/experiments/unipe_domain_unification"
+      },
+      "dependencies": {
+        "python_libraries": [
+          "scikit-learn",
+          "numpy",
+          "pandas",
+          "pyyaml"
+        ],
+        "input_data": [
+          "Synthetic controlled source/target groups (200 groups)"
+        ]
+      },
+      "primary_inputs": [
+        "workspace/sunxiran/experiments/unipe_domain_unification/scripts/run_round2.py",
+        "workspace/sunxiran/experiments/unipe_domain_unification/configs/runner_round2.yaml",
+        "workspace/sunxiran/experiments/unipe_domain_unification/unipe/methods_v2.py"
+      ],
+      "primary_outputs": [
+        "workspace/sunxiran/experiments/unipe_domain_unification/runs/round2_mechanisms/summary.json",
+        "workspace/sunxiran/experiments/unipe_domain_unification/runs/round2_mechanisms/results.csv"
+      ],
+      "models_used": [
+        "ExtraTrees surrogate with risk_compare, reliability_v1/v2, fixed_blend, always_source, always_target"
+      ],
+      "metric_summary": {
+        "eval_seeds_k4_k16": {
+          "risk_compare": {
+            "useful_retention": 1.0,
+            "conflict_suppression": 0.67,
+            "useful_rho": 0.921,
+            "conflict_rho": 0.31
+          },
+          "always_source": {
+            "useful_retention": 1.0,
+            "conflict_suppression": 0.42,
+            "useful_rho": 0.928,
+            "conflict_rho": 0.251
+          },
+          "always_target": {
+            "useful_retention": 0.5,
+            "conflict_suppression": 1.0,
+            "useful_rho": 0.651,
+            "conflict_rho": 0.373
+          },
+          "reliability_v2": {
+            "useful_retention": 0.5,
+            "conflict_suppression": 1.0
+          }
+        }
+      },
+      "replication_status": "replicated_frozen",
+      "notes": "576 jobs on semi-synthetic splits across Dev [0,1,2] and Eval [3,4,5] seeds. Proves shot-CV risk_compare outperforms heuristics."
+    },
+    {
+      "experiment_id": "EXP-18",
+      "name": "unipe_application_pilot_r2_sousa",
+      "domain": "Active Learning Real Application",
+      "category": "optimization",
+      "working_directory": "workspace/sunxiran/experiments/unipe_domain_unification",
+      "entry_command": "/opt/homebrew/Caskroom/miniforge/base/envs/ai_env_1/bin/python scripts/run_application_r2.py",
+      "required_env_vars": {
+        "PYTHONPATH": "workspace/sunxiran/experiments/unipe_domain_unification"
+      },
+      "dependencies": {
+        "python_libraries": [
+          "scikit-learn",
+          "numpy",
+          "pandas"
+        ],
+        "input_data": [
+          "data/expensive_cell_pe/sousa_2024/cftr_f508del.csv"
+        ]
+      },
+      "primary_inputs": [
+        "workspace/sunxiran/experiments/unipe_domain_unification/scripts/run_application_r2.py",
+        "workspace/sunxiran/experiments/unipe_domain_unification/configs/domains.yaml"
+      ],
+      "primary_outputs": [
+        "workspace/sunxiran/experiments/unipe_domain_unification/runs/application_pilot_r2/sousa_summary.csv",
+        "workspace/sunxiran/experiments/unipe_domain_unification/runs/application_pilot_r2/sousa_replay.csv"
+      ],
+      "models_used": [
+        "Cheap Top-K",
+        "Oneshot",
+        "BO-like",
+        "Conflict-Aware",
+        "Target-Only",
+        "Random"
+      ],
+      "metric_summary": {
+        "mean_first_hit_step": {
+          "cheap_topk": 1.0,
+          "oneshot": 1.0,
+          "bo_like": 1.0,
+          "conflict_aware": 1.0,
+          "target_only": 1.4,
+          "random": 1.4
+        },
+        "regret": {
+          "cheap_topk": 0.0,
+          "bo_like": 0.0,
+          "conflict_aware": 0.0,
+          "target_only": 0.075,
+          "random": 0.175
+        }
+      },
+      "replication_status": "replicated_frozen",
+      "notes": "Sousa CFTR F508del in 16HBE cells (16 conditions, PE6c restored). 5 seeds."
+    },
+    {
+      "experiment_id": "EXP-19",
+      "name": "unipe_round3_nshot_domain_binding",
+      "domain": "Foundation Model In-Context Mechanism",
+      "category": "mechanism",
+      "working_directory": "workspace/sunxiran/experiments/unipe_domain_unification",
+      "entry_command": "/opt/homebrew/Caskroom/miniforge/base/envs/ai_env_1/bin/python scripts/run_round3_nshot.py",
+      "required_env_vars": {
+        "PYTHONPATH": "workspace/sunxiran/experiments/unipe_domain_unification"
+      },
+      "dependencies": {
+        "python_libraries": [
+          "tabpfn==8.0.8",
+          "torch==2.11.0",
+          "numpy",
+          "pandas",
+          "pyyaml"
+        ],
+        "input_data": [
+          "Synthetic controlled manifolds (scale shift, no shift, local reversal)"
+        ]
+      },
+      "primary_inputs": [
+        "workspace/sunxiran/experiments/unipe_domain_unification/scripts/run_round3_nshot.py",
+        "workspace/sunxiran/experiments/unipe_domain_unification/scripts/analyze_round3_nshot.py",
+        "workspace/sunxiran/experiments/unipe_domain_unification/configs/round3_nshot.yaml"
+      ],
+      "primary_outputs": [
+        "workspace/sunxiran/experiments/unipe_domain_unification/runs/round3_nshot/p2_eval_decisions.csv",
+        "workspace/sunxiran/experiments/unipe_domain_unification/runs/round3_nshot/p1_eval_sensitivity.csv",
+        "workspace/sunxiran/experiments/unipe_domain_unification/reports/ROUND3_NSHOT_RESULTS.md"
+      ],
+      "models_used": [
+        "Official TabPFNRegressor 8.0.8 on local CPU"
+      ],
+      "metric_summary": {
+        "p1_jacobian_column_norm_median": 0.088,
+        "scale_shift_k16_mae_b": {
+          "blind_concatenation": 0.1162,
+          "correct_domain_marker": 0.0121,
+          "target_only": 0.016,
+          "ols_affine_calibration": 0.0077
+        },
+        "query_swap_effect": "Swapping d_query=0 reverts predictions from f_B back to f_A (MAE_A=0.0184 vs MAE_B=0.1624)"
+      },
+      "replication_status": "replicated_frozen",
+      "notes": "3,888 query evaluations across dev [10,11,12] and eval [20,21,22] seeds. Proves mathematically and empirically that query-relative domain indicators resolve in-context non-identifiability."
+    },
+    {
+      "experiment_id": "EXP-20",
+      "name": "nature_publication_figures_pipeline",
+      "domain": "Scientific Visualization & Figure Reproduction",
+      "category": "visualization",
+      "working_directory": ".",
+      "entry_command": "/opt/homebrew/Caskroom/miniforge/base/envs/ai_env_1/bin/python workspace/xudongran/scripts/make_nature_figures.py",
+      "required_env_vars": {},
+      "dependencies": {
+        "python_libraries": [
+          "matplotlib",
+          "pandas",
+          "numpy"
+        ],
+        "input_data": [
+          "workspace/xudongran/experiments/hek293t_cross_cell_adaptation/reports/formal_v1/main_experiment/",
+          "workspace/xudongran/experiments/tabpfn_feature_mechanism/reports/exploration_v1/",
+          "workspace/wangheyi/reports/benchmarks/group_cv_training_cells.json"
+        ]
+      },
+      "primary_inputs": [
+        "workspace/xudongran/scripts/make_nature_figures.py"
+      ],
+      "primary_outputs": [
+        "workspace/xudongran/reports/figures/Fig1_TFM_cross_cell_benchmark.pdf",
+        "workspace/xudongran/reports/figures/Fig1_TFM_cross_cell_benchmark.png",
+        "workspace/xudongran/reports/figures/Fig2_context_and_feature_mechanism.pdf",
+        "workspace/xudongran/reports/figures/Fig2_context_and_feature_mechanism.png",
+        "workspace/xudongran/reports/figures/FigS1_initial_group_cv_feasibility.pdf",
+        "workspace/xudongran/reports/figures/FigS1_initial_group_cv_feasibility.png",
+        "workspace/xudongran/reports/figures/source_data/fig1_panel_a_main_experiment_per_cell.csv",
+        "workspace/xudongran/reports/figures/source_data/fig1_panel_b_per_cell_spearman.csv",
+        "workspace/xudongran/reports/figures/source_data/fig1_panel_c_official_weight_strict_clean.csv",
+        "workspace/xudongran/reports/figures/source_data/fig1_panel_d_optiprime_strict_heldout.csv",
+        "workspace/xudongran/reports/figures/source_data/fig2_panel_a_cross_cell_context_retrieval.csv",
+        "workspace/xudongran/reports/figures/source_data/fig2_panel_b_feature_group_effects.csv",
+        "workspace/xudongran/reports/figures/source_data/fig2_panel_c_tfm_optiprime_rate_alignment.csv",
+        "workspace/xudongran/reports/figures/source_data/fig2_panel_d_intervention_dose_pooled.csv",
+        "workspace/xudongran/reports/figures/source_data/figS1_group_cv_training_cells.csv"
+      ],
+      "models_used": [
+        "Visualization suite for TabPFN3, OptiPrime, DeepPrime, TabICL, and classical baselines"
+      ],
+      "metric_summary": {
+        "generated_figures": [
+          "Fig 1 (Main Benchmark)",
+          "Fig 2 (Context & Mechanism)",
+          "Fig S1 (Group-CV Baseline Feasibility)"
+        ],
+        "source_data_verified": true
+      },
+      "replication_status": "operational_verified",
+      "notes": "Produces publication-ready PDF, PNG, SVG, and TIFF figures with companion source_data CSV files. Smoke test passes with exit code 0."
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+run_name: round3_nshot
+backend: tabpfn3
+allow_tabpfn: true
+tabpfn_device: cpu
+n_estimators: 1
+n_source: 32
+n_query: 8
+fixed_B: 48
+k: [4, 16]
+curves: [growing, fixed_B]
+p1_mechanisms: [scale]
+p2_mechanisms: [none, scale, local_reversal]
+dev_seeds: [10, 11, 12]
+eval_seeds: [20, 21, 22]
+compute_jacobian: true
+order_control: true
+note: >
+  Official local TabPFN 8.0.8 with cached v3 regressor weights.
+  ExtraTrees is not a fallback. k=64 omitted unless smoke stays cheap.

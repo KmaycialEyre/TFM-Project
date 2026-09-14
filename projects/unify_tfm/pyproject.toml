@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "unify-tfm"
+version = "0.1.0"
+description = "Unify TFM: Tabular Foundation Models under Distribution Shifts and Few-Shot In-Context Adaptation"
+readme = "README.md"
+requires-python = ">=3.10"
+authors = [
+    { name = "Sun Xiran", email = "sunxiran@example.com" }
+]
+dependencies = [
+    "numpy>=1.23.0",
+    "scipy>=1.9.0",
+    "scikit-learn>=1.2.0",
+    "pandas>=1.5.0",
+    "torch>=2.0.0",
+    "tabpfn>=8.0.8",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0.0",
+]
+llm = [
+    "transformers>=4.30.0",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]

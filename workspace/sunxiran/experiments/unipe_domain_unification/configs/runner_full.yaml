@@ -1,0 +1,33 @@
+run_name: recoverable_full_not_started
+vary: document_only
+N: [200, 1000, 20000]
+B: [64, 256, 1000]
+k: [0, 4, 16, 32, 64]
+seeds: [42, 43, 44, 45, 46]
+methods: [target_only, similarity_only, source_count_only, scale_calibration, conflict_info, full]
+source_compositions:
+  - name: deepprime_hek_pe2
+    sources: [DeepPrime_HEK293T_PE2]
+  - name: leave_one_source_out
+    sources: [insufficient_real_sources_do_not_invent]
+primary_pair:
+  source: DeepPrime HEK293T PE2
+  target: PRIDICT2 HEK293T PE2
+  existing_split: workspace/xudongran/experiments/cross_literature_calibration/results/real_batched_64shot_7gpu_20260910
+contrast_dev_task:
+  source: HEK293T
+  target: HeLa
+  existing_split: workspace/xudongran/experiments/hek293t_cross_cell_adaptation/reports/formal_v1
+  already_used_for_development: true
+backend_required_for_tfm_claims: tabpfn3
+do_not_run_from_this_file: true
+resume_commands:
+  - |
+    # After wide table + TabPFN3 weights + GPU approval, reuse the existing
+    # cross-literature prepared split rather than peeking at test labels:
+    # python workspace/xudongran/experiments/cross_literature_calibration/run_calibration.py
+    #   --output-dir <new_dir> --shots 0 4 16 32 64
+  - |
+    PYTHONPATH=workspace/sunxiran/experiments/unipe_domain_unification \
+      /Users/sunxiran/bin/aipy workspace/sunxiran/experiments/unipe_domain_unification/scripts/run_pilot.py \
+      --config workspace/sunxiran/experiments/unipe_domain_unification/configs/runner_pilot.yaml

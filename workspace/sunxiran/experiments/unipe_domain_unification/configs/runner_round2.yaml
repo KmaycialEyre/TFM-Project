@@ -1,0 +1,34 @@
+run_name: round2_mechanisms
+n_source: 280
+n_target: 400
+n_groups: 200
+calib_fraction: 0.4
+backend: extratrees
+N: 200
+B: 64
+k: [4, 16, 64]
+dev_seeds: [0, 1, 2]
+eval_seeds: [3, 4, 5]
+methods:
+  - always_source
+  - always_target
+  - fixed_blend
+  - reliability_v1
+  - reliability_v2
+  - risk_compare
+mechanisms:
+  - control
+  - scale_shift
+  - local_reversal
+  - support_gap
+strength: 1.0
+mix_weight: 0.5
+strength_sweep:
+  mechanisms: [scale_shift, local_reversal, support_gap]
+  strengths: [0.5, 2.0]
+  k: [4, 16]
+  methods: [always_source, always_target, reliability_v2, risk_compare]
+  seeds: [3, 4, 5]
+note: >
+  Semi-synthetic ExtraTrees only. Development seeds choose min_gap.
+  Evaluation seeds are held out. Not biological evidence and not TabPFN3.

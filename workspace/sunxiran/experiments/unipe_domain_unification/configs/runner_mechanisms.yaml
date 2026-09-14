@@ -1,0 +1,17 @@
+run_name: mechanism_stress
+data_seed: 11
+n_source: 280
+n_target: 240
+n_groups: 80
+backend: extratrees
+vary: fixed_B_vary_N
+seconds_per_job_estimate: 0.4
+seeds: [42]
+methods: [target_only, scale_calibration, full]
+selections: [policy_like]
+N: [120]
+B: [24]
+k: [0, 4, 16]
+mechanisms: [control, scale_shift, support_gap, local_reversal, noise]
+strength: 1.0
+note: Semi-synthetic only. Not biological evidence.

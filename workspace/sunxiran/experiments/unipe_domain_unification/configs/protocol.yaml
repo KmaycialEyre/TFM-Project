@@ -1,0 +1,56 @@
+protocol_id: unipe_domain_unification_v1
+frozen_before_new_results: true
+questions:
+  Q_rank: grouped query ranking with shared-locus exclusion
+  Q_accel: same intended edit cheap prior, expensive labels revealed online
+hypotheses:
+  - id: H_scale
+    statement: Under a monotone observation-scale shift, source ranking remains useful after affine calibration.
+    status: conjecture_plus_semi_synthetic_test
+  - id: H_support
+    statement: When target support is far from source support, source context should be down-weighted or unused.
+    status: conjecture_plus_semi_synthetic_test
+  - id: H_reversal
+    statement: Local ranking reversal should be detected from target shots and trigger target-only fallback.
+    status: conjecture_plus_semi_synthetic_test
+  - id: H_not_additive
+    statement: Source value V depends on the already-included source set and is not assumed additive.
+    status: definition
+  - id: H_bo_not_guaranteed
+    statement: Conflict-aware selection is not assumed to beat cheap Top-K.
+    status: protocol_rule
+splits:
+  group_key_rank: target_locus_id
+  group_key_accel: intended_edit
+  calib_fraction: 0.2
+  nested_k: [0, 4, 16, 32, 64]
+  seeds: [42, 43, 44, 45, 46]
+  development_domains:
+    - DeepPrime HEK293T PE2 -> PRIDICT2 HEK293T PE2 existing 64-shot (already used; discovery only)
+    - semi-synthetic mechanisms
+    - Sousa 16HBE single-task interface check
+  confirmation_rule: new confirmatory biological runs need a later frozen split; existing public test numbers are not untouched test
+budgets:
+  B_pilot: [16, 32]
+  N_pilot: [64, 160]
+  note: Vary N at fixed B and B at fixed N separately. Do not interpret 1000 vs 8023 as retrieval-only.
+metrics:
+  ranking: Spearman; constant groups are undefined, never silently zeroed
+  calibration: MAE
+  cost: first hit with censoring at budget+1; do not drop failures
+  transfer_value: V = Risk_target_only - Risk_with_source; Risk in {MAE, -Spearman}
+backends:
+  local_default: extratrees
+  scientific_class: engineering_not_tabpfn3
+  tabpfn3: do not substitute; only if a real model is loaded
+sealed:
+  - DLD1
+forbidden_model_features:
+  - source_study
+  - cheap_efficiency_prior
+  - identifiers
+  - upstream scores
+application:
+  hit_threshold_rule: pre_registered_target_75th_percentile
+  do_not_retune_threshold_after_seeing_curves: true
+  cheap_topk_is_required_baseline: true
