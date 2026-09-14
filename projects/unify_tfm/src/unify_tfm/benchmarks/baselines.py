@@ -59,19 +59,25 @@ class ImportanceWeightedGBDT(BaseTabularModel):
 class TabPFNWithMarkers(BaseTabularModel):
     """TabPFN surrogate wrapper incorporating query-relative domain markers."""
 
-    def __init__(self, device: str = "cpu"):
+    def __init__(self, device: str = "cuda:0", model_path=None, n_estimators: int = 8,
+                 backend: str = "resident", random_state: int = 42):
         self.device = device
         self.model = None
+        self.model_path = model_path
+        self.n_estimators = n_estimators
+        self.backend = backend
+        self.random_state = random_state
+        self._context = None
 
     def fit(self, X_train: np.ndarray, y_train: np.ndarray, sample_weight: np.ndarray | None = None) -> "TabPFNWithMarkers":
-        try:
-            from tabpfn import TabPFNRegressor
-            self.model = TabPFNRegressor(device=self.device)
-            self.model.fit(X_train, y_train)
-        except ImportError:
-            # Fallback for environments where TabPFNRegressor is ExtraTrees surrogate
-            self.model = ExtraTreesRegressor(n_estimators=100, random_state=42)
-            self.model.fit(X_train, y_train)
+        if sample_weight is not None:
+            raise ValueError("TabPFN context inference does not support sample_weight")
+        if self.model is None:
+            from ..inference.tabpfn import TabPFNEngine
+            self.model = TabPFNEngine(self.device, self.model_path, self.n_estimators,
+                                     self.backend, self.random_state)
+        self._context = (np.asarray(X_train, dtype=np.float32).copy(),
+                         np.asarray(y_train, dtype=np.float32).copy())
         return self
 
     def predict_in_context_with_markers(
@@ -88,12 +94,13 @@ class TabPFNWithMarkers(BaseTabularModel):
         y_train = np.concatenate([y_source, y_shot])
 
         self.fit(X_train, y_train)
-        return self.model.predict(frame.X_query)
+        return self.predict(frame.X_query)
 
     def predict(self, X_test: np.ndarray) -> np.ndarray:
-        if self.model is None:
+        if self.model is None or self._context is None:
             raise RuntimeError("Model is not fitted")
-        return self.model.predict(X_test)
+        mean, _ = self.model.predict_context(*self._context, X_test, seed=self.random_state)
+        return mean
 
 
 class LLMTabularSurrogate(BaseTabularModel):

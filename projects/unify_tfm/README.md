@@ -1,5 +1,41 @@
 # Unify TFM: Tabular Foundation Models under Distribution Shift
 
+## Run the measured GPU benchmark
+
+From the repository root:
+
+```bash
+python projects/unify_tfm/run_benchmark.py --output results/ --gpus 0
+```
+
+The default input is the existing OptiPrime Supplementary Table 4 workbook
+(`--data` overrides it). The runner uses real paired HEK293T PE2 and HeLa PE2
+measurements, with percentages as the outcome unit. It holds out 25% of whole
+spacer-target groups from both source training and target adaptation. Seeds
+42, 123 and 456 generate nested 1/2/4/8/16-shot adaptation sets. All held-out rows
+are evaluated. The source context budget is 512 for both TabPFN transfer methods;
+the importance-weighted tree baseline uses the full permitted source partition.
+BFQC may inspect unlabeled query features when selecting source rows.
+
+The four baselines are importance-weighted GBDT, target-only TabPFN, concatenated
+source/target TabPFN, and BFQC with domain markers and prior regularization.
+Results include actual Spearman rank correlation, per-row predictions, complete
+split IDs, and transfer value relative to target-only TabPFN. The historical
+nearest-neighbor proxy called an LLM is excluded from this evaluation.
+
+TabPFN defaults to eight ensemble members, float32, explicit local v3 weights,
+and GPU inference. `--model-path` or `TFM_TABPFN_WEIGHTS` selects weights. The
+`resident` backend keeps weights loaded and preprocesses every context independently,
+using the existing monorepo inference implementation with TabPFN 8.2.0. It batches
+all query rows sharing one context. `--backend public` selects the official API.
+Multiple GPUs split independent seeds between persistent worker processes.
+
+Artifacts go to `results/unify_tfm/`. Every finished evaluation is checkpointed.
+Re-running identical arguments resumes a matching input/config/code manifest;
+changed inputs or settings require another output directory. `progress_gpu*.json`
+contains completed work and an elapsed-time estimate. `complete.json` is written
+only after all evaluations and aggregate outputs succeed.
+
 This project investigates how Tabular Foundation Models (TFMs, e.g., TabPFN, TabICL) can diagnose, adapt to, and generalize across diverse distribution shifts (Covariate Shift vs. Concept Shift) in low-sample (few-shot) regimes.
 
 ## Key Modules
