@@ -131,6 +131,47 @@ def evaluate_model(
             source_y=y_source,
             k_shots=k_shot,
         )
+    elif model_name == "unify_next_gen":
+        # Next-Gen Unify: OT Sinkhorn Alignment + Continuous Soft Prompting + Dynamic Attention Gate
+        from unify_tfm.adaptation.ot_alignment import OptimalTransportContextSelector
+        from unify_tfm.adaptation.soft_prompting import inject_soft_domain_prompt
+        from unify_tfm.adaptation.attention_gate import DynamicAttentionGate
+
+        ot_budget = min(64, len(X_source))
+        X_target_ref = np.vstack([X_shot, X_test]) if len(X_shot) > 0 else X_test
+        selector = OptimalTransportContextSelector(budget=ot_budget)
+        ot_sel = selector.select(X_source, X_target_ref)
+        X_src_selected = X_source[ot_sel.indices]
+        y_src_selected = y_source[ot_sel.indices]
+
+        # Continuous soft domain prompt injection
+        soft_frame = inject_soft_domain_prompt(
+            X_source=X_src_selected,
+            X_shot=X_shot,
+            X_query=X_test,
+        )
+
+        model = TabPFNWithMarkers(device="cpu")
+        X_train = np.vstack([soft_frame.X_source, soft_frame.X_shot]) if len(X_shot) > 0 else soft_frame.X_source
+        y_train = np.concatenate([y_src_selected, y_shot]) if len(X_shot) > 0 else y_src_selected
+        model.fit(X_train, y_train)
+        pred_unified = model.predict(soft_frame.X_query)
+
+        if k_shot >= 4:
+            tgt_model = TabPFNWithMarkers(device="cpu").fit(X_shot, y_shot)
+            pred_tgt = tgt_model.predict(X_test)
+            pred_unified_shot = model.predict(soft_frame.X_shot)
+            pred_tgt_shot = tgt_model.predict(X_shot)
+
+            gate = DynamicAttentionGate()
+            dec = gate.compute_gate(y_shot, pred_unified_shot, pred_tgt_shot)
+            preds = gate.blend(pred_unified, pred_tgt, dec)
+        else:
+            preds = regularize_few_shot_predictions(
+                y_pred_in_context=pred_unified,
+                source_y=y_source,
+                k_shots=k_shot,
+            )
     else:
         raise ValueError(f"Unknown model_name: {model_name}")
 
@@ -162,7 +203,7 @@ def run_benchmark(
     """Executes the full benchmark evaluation matrix."""
     shift_types = shift_types or ["covariate_only", "concept_only", "mixed"]
     shot_regimes = shot_regimes or [1, 2, 4, 8, 16, 32]
-    models = models or ["iw_gbdt", "llm_surrogate", "tabpfn_naive", "unify_tfm"]
+    models = models or ["iw_gbdt", "llm_surrogate", "tabpfn_naive", "unify_tfm", "unify_next_gen"]
 
     output_dir.mkdir(parents=True, exist_ok=True)
     records: list[dict] = []
@@ -265,7 +306,7 @@ def main():
     parser.add_argument("--output", type=str, default="results/unify_tfm", help="Output directory")
     parser.add_argument("--shifts", nargs="+", default=["covariate_only", "concept_only", "mixed"], help="Shift types to evaluate")
     parser.add_argument("--shots", nargs="+", type=int, default=[1, 2, 4, 8, 16], help="Few-shot regimes (k)")
-    parser.add_argument("--models", nargs="+", default=["iw_gbdt", "llm_surrogate", "tabpfn_naive", "unify_tfm"], help="Models to evaluate")
+    parser.add_argument("--models", nargs="+", default=["iw_gbdt", "llm_surrogate", "tabpfn_naive", "unify_tfm", "unify_next_gen"], help="Models to evaluate")
     parser.add_argument("--reps", type=int, default=2, help="Number of repetitions per condition")
     args = parser.parse_args()
 
