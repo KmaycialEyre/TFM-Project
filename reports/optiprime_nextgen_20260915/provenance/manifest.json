@@ -1,0 +1,91 @@
+{
+  "config": {
+    "output": "/home/z/Projects/TFM-Project/results/nextgen_optiprime_20260915",
+    "data": "/home/z/Projects/TFM-Project/workspace/xudongran/experiments/cheap_to_expensive_optimization/raw/41587_2026_3261_MOESM3_ESM.xlsx",
+    "gpus": [
+      0,
+      1,
+      2
+    ],
+    "shots": [
+      1,
+      2,
+      4,
+      8,
+      16
+    ],
+    "seeds": [
+      42,
+      123,
+      456
+    ],
+    "reps": null,
+    "models": [
+      "iw_gbdt",
+      "tabpfn_target_only",
+      "tabpfn_naive",
+      "unify_tfm",
+      "tabpfn_markers",
+      "unify_ot",
+      "unify_soft_prompt",
+      "unify_residual_gate",
+      "unify_nextgen"
+    ],
+    "context_budget": 512,
+    "test_fraction": 0.25,
+    "max_test_rows": 0,
+    "model_path": "/home/z/Projects/TabPFN/weights/tabpfn-v3-regressor-v3_default.ckpt",
+    "n_estimators": 8,
+    "backend": "resident",
+    "gate_folds": 4,
+    "split_policy": "locus-disjoint source/adaptation versus target test; nested random target shots",
+    "precision": "float32",
+    "gate_protocol": "group_crossfit_v1; target validation groups excluded from target context",
+    "query_feature_policy": "unlabeled test features may inform BFQC, OT selection and soft prompts",
+    "experiment_protocol": "optiprime_nextgen_20260915_v1"
+  },
+  "dataset": {
+    "dataset": "OptiPrime Supplementary Table 4 LibMMR",
+    "synthetic": false,
+    "input_path": "/home/z/Projects/TFM-Project/workspace/xudongran/experiments/cheap_to_expensive_optimization/raw/41587_2026_3261_MOESM3_ESM.xlsx",
+    "input_sha256": "af55814d2f8b9d5d5c54751581751678c0cddf678377e40551b2837b73a47ff1",
+    "source_cell": "HEK293T PE2",
+    "target_cell": "HeLa PE2",
+    "label_unit": "percent",
+    "raw_rows": 10000,
+    "paired_rows": 8672,
+    "excluded_unpaired_rows": 1328,
+    "features": [
+      "pbs_length",
+      "homology_length",
+      "spacer_gc",
+      "pbs_gc",
+      "homology_gc",
+      "cat_Contiguous SNPs",
+      "cat_Endogenous",
+      "cat_Indel, del",
+      "cat_Indel, ins",
+      "cat_Non-contiguous SNPs",
+      "cat_PAM SNP + indel, del",
+      "cat_PAM SNP + indel, ins",
+      "cat_Single SNP"
+    ],
+    "group_column": "Name, spacer-target",
+    "group_count": 207,
+    "group_definition": "spacer-target group; a group can contain multiple intended edits"
+  },
+  "code_sha256": "fae267ef0af31e9e3796142362bfcae06e9cde61aeece2fcbcb6b3ec705c461e",
+  "model_sha256": "311ce18d97e9533d8585eaadafe040fbdd8070533209ed8696641dadc97a7301",
+  "run_signature": "12b64fb5a2b7ff3d245603da238069da63909f5e7bcb49da91483302f43e61a4",
+  "created_at": "2026-09-15T00:40:30.133245+00:00",
+  "git_commit": "01c8230b8582448d328e7e4cf7ded369db95155f",
+  "versions": {
+    "torch": "2.8.0",
+    "tabpfn": "8.2.0",
+    "numpy": "2.4.6",
+    "pandas": "2.3.3",
+    "scikit-learn": "1.9.0"
+  },
+  "expected_tasks": 135,
+  "cuda_visible_devices": "0,1,2"
+}
