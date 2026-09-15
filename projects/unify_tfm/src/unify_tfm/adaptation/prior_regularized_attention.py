@@ -40,19 +40,32 @@ def regularize_few_shot_predictions(
     source_y: np.ndarray,
     k_shots: int,
     config: RegularizationConfig | None = None,
+    target_y: np.ndarray | None = None,
 ) -> np.ndarray:
     """Applies empirical Bayes prior shrinkage to guard against small-k attention collapse."""
     if config is None:
         config = RegularizationConfig()
 
     pred = np.asarray(y_pred_in_context, dtype=float)
-    if len(source_y) == 0:
+
+    # 0-shot setting: preserve query prediction variance and ranking rather than flattening to scalar mean
+    if k_shots <= 0:
+        return pred
+
+    # If target shots exist (k >= 1) and target_y is provided, anchor to target_y mean
+    # to avoid severe scale contamination across divergent domains.
+    # Otherwise fallback to source_y.
+    if target_y is not None and len(target_y) > 0 and np.any(np.isfinite(target_y)):
+        anchor_data = target_y
+    elif len(source_y) > 0:
+        anchor_data = source_y
+    else:
         return pred
 
     if config.prior_type == "source_median":
-        prior_val = float(np.nanmedian(source_y))
+        prior_val = float(np.nanmedian(anchor_data))
     else:
-        prior_val = float(np.nanmean(source_y))
+        prior_val = float(np.nanmean(anchor_data))
 
     if not np.isfinite(prior_val):
         return pred

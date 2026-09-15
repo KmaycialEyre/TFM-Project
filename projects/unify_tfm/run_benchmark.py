@@ -188,10 +188,12 @@ def evaluate_model(
         )
 
         # Apply extreme few-shot prior regularization for k <= 2
+        anchor_y = y_shot if (k_shot > 0 and len(y_shot) > 0) else y_source
         preds = regularize_few_shot_predictions(
             y_pred_in_context=raw_preds,
-            source_y=y_source,
+            source_y=anchor_y,
             k_shots=k_shot,
+            target_y=y_shot if k_shot > 0 else None,
         )
     else:
         raise ValueError(f"Unknown model_name: {model_name}")

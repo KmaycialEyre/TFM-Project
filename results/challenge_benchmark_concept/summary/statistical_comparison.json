@@ -1,0 +1,109 @@
+{
+  "baseline_method": "tabpfn_naive",
+  "candidate_methods": [
+    "target_only",
+    "unify_residual_gate",
+    "unify_nextgen"
+  ],
+  "comparisons": {
+    "target_only": {
+      "n_paired_runs": 9,
+      "wins": 9,
+      "losses": 0,
+      "ties": 0,
+      "win_rate": 1.0,
+      "mean_base_mae": 5.5978,
+      "mean_cand_mae": 1.8858,
+      "mae_reduction_pct": 66.31,
+      "mean_base_spearman": -0.0394,
+      "mean_cand_spearman": 0.7485,
+      "spearman_delta": 0.7879,
+      "t_statistic": 14.8616,
+      "p_value_ttest": 0.0,
+      "p_value_wilcoxon": 0.003906,
+      "concept_shift_metrics": {
+        "concept_mae_reduction_pct": 66.31,
+        "concept_spearman_delta": 0.7879
+      },
+      "dataset_breakdown": {
+        "concept_only": {
+          "n_runs": 9,
+          "base_mae": 5.5978,
+          "cand_mae": 1.8858,
+          "mae_reduction_pct": 66.31,
+          "spearman_delta": 0.7879
+        }
+      }
+    },
+    "unify_residual_gate": {
+      "n_paired_runs": 9,
+      "wins": 9,
+      "losses": 0,
+      "ties": 0,
+      "win_rate": 1.0,
+      "mean_base_mae": 5.5978,
+      "mean_cand_mae": 1.8931,
+      "mae_reduction_pct": 66.18,
+      "mean_base_spearman": -0.0394,
+      "mean_cand_spearman": 0.7447,
+      "spearman_delta": 0.7841,
+      "t_statistic": 14.9181,
+      "p_value_ttest": 0.0,
+      "p_value_wilcoxon": 0.003906,
+      "concept_shift_metrics": {
+        "concept_mae_reduction_pct": 66.18,
+        "concept_spearman_delta": 0.7841
+      },
+      "dataset_breakdown": {
+        "concept_only": {
+          "n_runs": 9,
+          "base_mae": 5.5978,
+          "cand_mae": 1.8931,
+          "mae_reduction_pct": 66.18,
+          "spearman_delta": 0.7841
+        }
+      }
+    },
+    "unify_nextgen": {
+      "n_paired_runs": 9,
+      "wins": 9,
+      "losses": 0,
+      "ties": 0,
+      "win_rate": 1.0,
+      "mean_base_mae": 5.5978,
+      "mean_cand_mae": 1.5076,
+      "mae_reduction_pct": 73.07,
+      "mean_base_spearman": -0.0394,
+      "mean_cand_spearman": 0.773,
+      "spearman_delta": 0.8124,
+      "t_statistic": 11.1946,
+      "p_value_ttest": 4e-06,
+      "p_value_wilcoxon": 0.003906,
+      "concept_shift_metrics": {
+        "concept_mae_reduction_pct": 73.07,
+        "concept_spearman_delta": 0.8124
+      },
+      "dataset_breakdown": {
+        "concept_only": {
+          "n_runs": 9,
+          "base_mae": 5.5978,
+          "cand_mae": 1.5076,
+          "mae_reduction_pct": 73.07,
+          "spearman_delta": 0.8124
+        }
+      }
+    }
+  },
+  "acceptance_evaluation": {
+    "criterion_specification": "MAE reduction >= 5.0% OR Spearman rho delta >= +0.03 on concept shift",
+    "acceptance_criterion_satisfied": true,
+    "primary_evaluated_models": [
+      "unify_nextgen",
+      "unify_residual_gate"
+    ],
+    "best_nextgen_model": "unify_nextgen",
+    "best_concept_mae_reduction_pct": 73.07,
+    "best_concept_spearman_delta": 0.8124,
+    "verdict": "PASS"
+  }
+}

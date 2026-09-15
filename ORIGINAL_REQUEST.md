@@ -45,3 +45,43 @@ Integrity mode: development
 
 ### 环境与代码可用性
 - [ ] 核心模块与重要实验入口在 `ai_env_1` 环境下执行基本导入与 smoke test 验证通过，无 syntax/import 报错。
+
+## 2026-09-14T14:49:46Z
+
+针对当前 Unify 方法在真实生信数据（OptiPrime LibMMR）上不如直接盲拼接（Naive Concatenation）的核心痛点，在多源、多类型分布偏移权威数据集（TableShift / PRIDICT2 / OptiPrime）上开展系统性机理归因，深入探究、研发并验证新一代表格基础模型（TFM）Unify 整合机制（最优传输对齐、连续软域嵌入、注意力门控加权等），形成兼具理论深度与实证优势的通用迁移自适应套件。
+
+Working directory: /Users/sunxiran/meeeee/research/tfmgeneedit
+Integrity mode: development
+
+## Requirements
+
+### R1. 多数据集分布偏移基准接入与实证归因
+- 接入涵盖通用表格与生物物理特异性的多源数据集：
+  - **TableShift 通用权威基准**：至少覆盖 `ACSIncome`（地理协变量偏移）与 `HELOC`（信用风险高维特征）；
+  - **生物先导编辑多表**：覆盖 `OptiPrime LibMMR`（HEK293T -> HeLa）与 `PRIDICT2`（多细胞跨位点）；
+  - **受控偏移动态仿真**：纯协变量偏移（Covariate-only）与严重概念偏移（Concept-only）。
+- 全面诊断当前方案的失效机理：从注意力权重分布、特征尺度压缩和先验收缩方差三个角度，严格归因为什么在弱概念偏移下直接拼接表现出极强稳健性，而显式离散域标记或刚性 BFQC 检索会引入偏差。
+
+### R2. 新一代 Unify 机制研发与算法工程落地
+在 `projects/unify_tfm` 模块下设计并实现至少 2 种超越简单直接拼接的新一代 Unify 机制：
+1. **最优传输（Optimal Transport, OT）上下文流形对齐**：使用 Wasserstein 距离或 Sinkhorn 算法，计算源域与目标域特征空间的最小代价传输图，自适应重赋权并筛选高质量参考样本，避免传统分位数检索的硬性截断；
+2. **可学习/连续软域嵌入（Soft Domain Prompting & Scaling）**：将刚性的离散域标记（d=0, 1）扩展为基于流形距离梯度的连续软嵌入向量，并引入自适应缩放因子，让注意力机制平滑感知域差异严重程度；
+3. **动态注意力门控/残差混合（Attention Gating & Residual Blend）**：根据预测置信度与样本级转移价值，实现从“直接利用源域”到“纯目标域自适应”的平滑门控过渡。
+
+### R3. 本地快速健全性验证与服务器 GPU 全量运行套件
+- 保持 `projects/unify_tfm` 架构纯粹、无断链依赖，所有新机制均接入通用 Runner 入口 `run_benchmark.py`；
+- 提供一键式本地轻量级验证套件，可在 `ai_env_1` 环境下瞬间完成冒烟检查；
+- 产出面向服务器多卡 GPU（CUDA）的全量评测启动脚本与结果自动归集脚本。
+
+## Acceptance Criteria
+
+### 机理归因报告
+- [ ] 产出深度的实证归因报告，量化解释“直接拼接在什么条件下占优，新 Unify 在什么条件下必胜”，给出清晰的分布偏移分界线理论图景。
+
+### 算法与工程实现
+- [ ] 在 `projects/unify_tfm` 中完成至少 2 种新一代 Unify 算法的工程化实现，接口与现有基准无缝对接。
+- [ ] 所有核心模块新增对应的单元测试，在 `/opt/homebrew/Caskroom/miniforge/base/envs/ai_env_1/bin/python` 下通过 `python -m unittest discover -s tests` 验证，测试通过率 100%。
+
+### 实验评测与结果交付
+- [ ] 在包含显著分布偏移的多数据集对比实验中，新一代 Unify 算法相较于原生盲拼接（`tabpfn_naive`）展现出统计学优势（在概念偏移区间 MAE 下降 >= 5% 或 Spearman 相关系数提升 >= 0.03）。
+- [ ] 实验产物（CSV/Parquet/Pivot 表格及元数据）规范输出至指定目录，且配套开箱即用的服务器 GPU 全量启动脚本。

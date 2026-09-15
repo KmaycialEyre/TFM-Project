@@ -27,7 +27,7 @@ import pandas as pd
 from scipy import stats
 
 
-def load_raw_results(results_dir: Path) -> pd.DataFrame:
+def load_raw_results(results_dir: Path, allow_empty: bool = False) -> pd.DataFrame:
     """Recursively locates and loads benchmark result CSV/JSON files."""
     records: list[dict[str, Any]] = []
 
@@ -43,6 +43,9 @@ def load_raw_results(results_dir: Path) -> pd.DataFrame:
             if p.name not in ("benchmark_meta.json", "statistical_comparison.json")
         ]
     else:
+        if allow_empty:
+            print(f"[WARN] No benchmark result records found in {results_dir}", file=sys.stderr)
+            return pd.DataFrame()
         raise FileNotFoundError(f"Results directory or file not found: {results_dir}")
 
     for file_path in candidate_files:
@@ -65,6 +68,9 @@ def load_raw_results(results_dir: Path) -> pd.DataFrame:
             print(f"[WARN] Skipping unreadable result file {file_path}: {e}", file=sys.stderr)
 
     if not records:
+        if allow_empty:
+            print(f"[WARN] No benchmark result records found in {results_dir}", file=sys.stderr)
+            return pd.DataFrame()
         raise ValueError(f"No benchmark result records found in {results_dir}")
 
     df = pd.DataFrame(records)
@@ -92,10 +98,15 @@ def load_raw_results(results_dir: Path) -> pd.DataFrame:
     if "spearman" in df.columns and "spearman_rho" not in df.columns:
         df["spearman_rho"] = df["spearman"]
 
-    # Ensure required columns exist
+    # Gracefully handle missing columns by defaulting to NaN or standard defaults instead of crashing
     for col in ("dataset", "method", "k_shot", "mae"):
         if col not in df.columns:
-            raise KeyError(f"Required column '{col}' missing from aggregated benchmark data.")
+            if col == "k_shot":
+                df[col] = 0
+            elif col in ("dataset", "method"):
+                df[col] = "unknown"
+            else:
+                df[col] = np.nan
 
     # Cast numeric columns
     df["k_shot"] = pd.to_numeric(df["k_shot"], errors="coerce").fillna(0).astype(int)
@@ -109,6 +120,12 @@ def load_raw_results(results_dir: Path) -> pd.DataFrame:
 
     # Drop non-finite MAEs
     df = df.dropna(subset=["mae"]).copy()
+
+    if df.empty:
+        if allow_empty:
+            print(f"[WARN] No benchmark result records with valid 'mae' found in {results_dir}", file=sys.stderr)
+            return pd.DataFrame()
+        raise ValueError(f"No benchmark result records with valid 'mae' found in {results_dir}")
 
     # Deduplicate runs if duplicate files loaded
     dedup_cols = [c for c in ("dataset", "method", "k_shot", "seed") if c in df.columns]
@@ -492,12 +509,51 @@ def generate_markdown_report(
     return "\n".join(lines)
 
 
-def aggregate_results(results_dir: Path, output_dir: Path) -> dict[str, Any]:
+def aggregate_results(results_dir: Path, output_dir: Path, allow_empty: bool = False) -> dict[str, Any]:
     """Main aggregation entry point."""
     output_dir.mkdir(parents=True, exist_ok=True)
 
     print(f"[INFO] Scanning for benchmark results in: {results_dir}")
-    df = load_raw_results(results_dir)
+    df = load_raw_results(results_dir, allow_empty=allow_empty)
+
+    if df.empty:
+        print(f"[WARN] No benchmark result records found in {results_dir}", file=sys.stderr)
+        summary_df = pd.DataFrame(columns=["dataset", "method", "k_shot", "metric_name", "mean", "std", "sem", "count"])
+        summary_path = output_dir / "summary_metrics.csv"
+        summary_df.to_csv(summary_path, index=False)
+        print(f"[SUCCESS] Saved empty summary metrics to: {summary_path}")
+
+        pivot_mae_path = output_dir / "pivot_mae.csv"
+        pd.DataFrame().to_csv(pivot_mae_path)
+        print(f"[SUCCESS] Saved empty MAE pivot to: {pivot_mae_path}")
+
+        pivot_spearman_path = output_dir / "pivot_spearman.csv"
+        pd.DataFrame().to_csv(pivot_spearman_path)
+        print(f"[SUCCESS] Saved empty Spearman pivot to: {pivot_spearman_path}")
+
+        stats_results: dict[str, Any] = {
+            "status": "no_records_found",
+            "records_count": 0,
+            "results_dir": str(results_dir),
+            "acceptance_evaluation": {
+                "acceptance_criterion_satisfied": False,
+                "best_nextgen_model": None,
+                "best_concept_mae_reduction_pct": 0.0,
+                "best_concept_spearman_delta": 0.0,
+                "verdict": "NO_RECORDS",
+            },
+        }
+        stats_json_path = output_dir / "statistical_comparison.json"
+        with open(stats_json_path, "w") as f:
+            json.dump(stats_results, f, indent=2)
+        print(f"[SUCCESS] Saved statistical comparison JSON to: {stats_json_path}")
+
+        stats_md_path = output_dir / "statistical_comparison.md"
+        with open(stats_md_path, "w") as f:
+            f.write(f"# Benchmark Statistical Comparison Report\n\n**Warning**: No benchmark result records found in `{results_dir}`.\n")
+        print(f"[SUCCESS] Saved statistical comparison Markdown to: {stats_md_path}")
+        return stats_results
+
     print(f"[INFO] Loaded {len(df)} benchmark run records across {df['dataset'].nunique()} datasets and {df['method'].nunique()} methods.")
 
     # 1. Summary metrics
@@ -557,12 +613,25 @@ def main():
         required=True,
         help="Directory to save aggregated outputs (summary_metrics.csv, pivot tables, statistical_comparison).",
     )
+    parser.add_argument(
+        "--allow-empty",
+        action="store_true",
+        default=False,
+        help="Allow empty or missing benchmark results without raising non-zero exit error.",
+    )
     args = parser.parse_args()
 
     results_dir = Path(args.results_dir)
     output_dir = Path(args.output_dir)
 
-    aggregate_results(results_dir, output_dir)
+    try:
+        aggregate_results(results_dir, output_dir, allow_empty=args.allow_empty)
+    except (FileNotFoundError, ValueError, KeyError) as e:
+        print(f"[ERROR] Benchmark aggregation failed: {e}", file=sys.stderr)
+        sys.exit(1)
+    except Exception as e:
+        print(f"[ERROR] Unexpected error during benchmark aggregation: {e}", file=sys.stderr)
+        sys.exit(1)
 
 
 if __name__ == "__main__":

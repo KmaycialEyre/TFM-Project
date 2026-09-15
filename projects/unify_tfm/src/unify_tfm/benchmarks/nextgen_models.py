@@ -216,18 +216,35 @@ class TabPFNWithResidualGate(BaseTabularModel):
         """Derives dynamic gate and blends unified model with target-only model."""
         k = len(X_shot)
 
-        # 1. Fit unified model on source + shots
+        # 1. Fit unified model on source + shots with scale normalization for k <= 2
+        y_src_train = y_source
+        if 1 <= k <= 2 and len(y_shot) > 0 and len(y_source) > 0:
+            src_mean = float(np.nanmean(y_source))
+            src_std = float(np.nanstd(y_source))
+            tgt_mean = float(np.nanmean(y_shot))
+            tgt_std = float(np.nanstd(y_shot)) if k > 1 else 0.0
+
+            if src_std > 1e-6 and tgt_std > 1e-6:
+                y_src_train = (y_source - src_mean) / src_std * tgt_std + tgt_mean
+            elif abs(src_mean) > 1e-6 and (abs(tgt_mean / src_mean) > 10.0 or abs(tgt_mean / src_mean) < 0.1):
+                scale_ratio = tgt_mean / src_mean
+                y_src_train = y_source * scale_ratio
+            elif not np.isclose(src_mean, tgt_mean, atol=1e-3) and abs(src_mean) > 1e-6:
+                y_src_train = y_source - src_mean + tgt_mean
+
         X_train = np.vstack([X_source, X_shot]) if k > 0 else X_source
-        y_train = np.concatenate([y_source, y_shot]) if k > 0 else y_source
+        y_train = np.concatenate([y_src_train, y_shot]) if k > 0 else y_src_train
         self.fit(X_train, y_train)
         pred_unified = self.predict(X_query)
 
         if k < self.min_k_eval or k == 0:
-            # Extreme few-shot: apply prior regularization
+            # Extreme few-shot: apply prior regularization anchored to target shots if available
+            anchor_y = y_shot if (k > 0 and len(y_shot) > 0) else y_source
             return regularize_few_shot_predictions(
                 y_pred_in_context=pred_unified,
-                source_y=y_source,
+                source_y=anchor_y,
                 k_shots=k,
+                target_y=y_shot if k > 0 else None,
             )
 
         # 2. Fit target-only model on target shots
@@ -305,9 +322,24 @@ class TabPFNNextGenUnify(BaseTabularModel):
         prompter = ContinuousSoftPrompt(epsilon=self.epsilon, tau_w=self.tau_w)
         frame = prompter.fit_transform(X_src_selected, X_shot, X_query)
 
-        # 3. In-context unified model fitting and prediction
+        # 3. In-context unified model fitting and prediction with scale normalization for k <= 2
+        y_src_train = y_src_selected
+        if 1 <= k <= 2 and len(y_shot) > 0 and len(y_src_selected) > 0:
+            src_mean = float(np.nanmean(y_src_selected))
+            src_std = float(np.nanstd(y_src_selected))
+            tgt_mean = float(np.nanmean(y_shot))
+            tgt_std = float(np.nanstd(y_shot)) if k > 1 else 0.0
+
+            if src_std > 1e-6 and tgt_std > 1e-6:
+                y_src_train = (y_src_selected - src_mean) / src_std * tgt_std + tgt_mean
+            elif abs(src_mean) > 1e-6 and (abs(tgt_mean / src_mean) > 10.0 or abs(tgt_mean / src_mean) < 0.1):
+                scale_ratio = tgt_mean / src_mean
+                y_src_train = y_src_selected * scale_ratio
+            elif not np.isclose(src_mean, tgt_mean, atol=1e-3) and abs(src_mean) > 1e-6:
+                y_src_train = y_src_selected - src_mean + tgt_mean
+
         X_train = np.vstack([frame.X_source, frame.X_shot]) if k > 0 else frame.X_source
-        y_train = np.concatenate([y_src_selected, y_shot]) if k > 0 else y_src_selected
+        y_train = np.concatenate([y_src_train, y_shot]) if k > 0 else y_src_train
         self.fit(X_train, y_train)
         pred_unified = self.predict(frame.X_query)
 
@@ -322,8 +354,10 @@ class TabPFNNextGenUnify(BaseTabularModel):
             decision = self.gate.compute_gate(y_shot, pred_unified_shot, pred_target_shot)
             return self.gate.blend(pred_unified, pred_target, decision)
         else:
+            anchor_y = y_shot if (k > 0 and len(y_shot) > 0) else y_source
             return regularize_few_shot_predictions(
                 y_pred_in_context=pred_unified,
-                source_y=y_source,
+                source_y=anchor_y,
                 k_shots=k,
+                target_y=y_shot if k > 0 else None,
             )

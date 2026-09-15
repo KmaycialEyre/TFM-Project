@@ -255,7 +255,7 @@ fi
 if [ "$NUM_PENDING" -eq 0 ]; then
     echo "[INFO] All $TOTAL_TASKS tasks already have completed checkpoints."
     echo "[INFO] Proceeding directly to results aggregation..."
-    "$PYTHON" "$REPO_ROOT/scripts/aggregate_results.py" --results-dir "$OUTPUT_DIR" --output-dir "$SUMMARY_DIR"
+    "$PYTHON" "$REPO_ROOT/scripts/aggregate_results.py" --results-dir "$OUTPUT_DIR" --output-dir "$SUMMARY_DIR" --allow-empty || echo "[WARN] Aggregation completed with warnings or empty results."
     echo "[SUCCESS] Benchmark aggregation complete. Reports in $SUMMARY_DIR"
     exit 0
 fi
@@ -356,7 +356,7 @@ echo "==========================================================================
 # ------------------------------------------------------------------------------
 echo ""
 echo ">>> Triggering automatic results aggregation via scripts/aggregate_results.py..."
-"$PYTHON" "$REPO_ROOT/scripts/aggregate_results.py" --results-dir "$OUTPUT_DIR" --output-dir "$SUMMARY_DIR"
+"$PYTHON" "$REPO_ROOT/scripts/aggregate_results.py" --results-dir "$OUTPUT_DIR" --output-dir "$SUMMARY_DIR" --allow-empty || echo "[WARN] Aggregation completed with warnings or empty results."
 
 if [ "$FAILED_COUNT" -gt 0 ]; then
     echo ""

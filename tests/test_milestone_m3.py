@@ -176,6 +176,34 @@ class TestMilestoneM3Features(unittest.TestCase):
         finally:
             shutil.rmtree(temp_dir, ignore_errors=True)
 
+    def test_aggregate_results_allow_empty_on_empty_and_missing_dir(self):
+        """Tier 5.3: aggregate_results with allow_empty handles empty and missing dirs cleanly."""
+        temp_dir = Path(tempfile.mkdtemp(prefix="unify_empty_test_"))
+        out_dir = temp_dir / "summary"
+        try:
+            # Empty directory with allow_empty=True
+            res_empty = aggregate_results(temp_dir, out_dir, allow_empty=True)
+            self.assertEqual(res_empty.get("status"), "no_records_found")
+            self.assertTrue((out_dir / "statistical_comparison.json").exists())
+            self.assertTrue((out_dir / "summary_metrics.csv").exists())
+
+            # Missing directory with allow_empty=True
+            nonexistent = temp_dir / "nonexistent"
+            out_dir_ne = temp_dir / "summary_ne"
+            res_ne = aggregate_results(nonexistent, out_dir_ne, allow_empty=True)
+            self.assertEqual(res_ne.get("status"), "no_records_found")
+            self.assertTrue((out_dir_ne / "statistical_comparison.json").exists())
+
+            # Without allow_empty, must raise FileNotFoundError on missing dir
+            with self.assertRaises(FileNotFoundError):
+                aggregate_results(nonexistent, out_dir_ne, allow_empty=False)
+
+            # Without allow_empty, must raise ValueError on empty dir
+            with self.assertRaises(ValueError):
+                aggregate_results(temp_dir, out_dir, allow_empty=False)
+        finally:
+            shutil.rmtree(temp_dir, ignore_errors=True)
+
     def test_df_to_markdown_formatting(self):
         """Feature 14.5: df_to_markdown outputs compliant markdown tables without external deps."""
         df = pd.DataFrame({"A": [1, 2], "B": ["x", "y"]})
