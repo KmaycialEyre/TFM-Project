@@ -1,0 +1,20 @@
+{
+  "adapted_checkpoint": "models/baselines/oped/targets/MDA-MB-231/seed_45/fine_tune/best.pt",
+  "batch_size": 16,
+  "cell": "MDA-MB-231",
+  "epochs_ran": 10,
+  "history": "models/baselines/oped/targets/MDA-MB-231/seed_45/fine_tune/history.json",
+  "model": "oped",
+  "parameters": {
+    "learning_rate": 3e-06,
+    "max_epochs": 200,
+    "patience": 25,
+    "train_scope": "head",
+    "weight_decay": 0.0
+  },
+  "resumed_from_epoch": 0,
+  "seed": 45,
+  "selected_epochs": 10,
+  "shots": 64,
+  "source_checkpoint": "models/baselines/oped/pretrain/best.pt"
+}

@@ -1,0 +1,28 @@
+{
+  "batch_size": 4096,
+  "best_epoch": 81,
+  "checkpoint": "models/baselines/deepprime/pretrain/best.pt",
+  "checkpoint_sha256": "17d2f44c65ebca5f69a2b50e62d9e435e4838f650ad27b767d4313974984ab57",
+  "elapsed_seconds": 2129.4164776039543,
+  "epochs": 93,
+  "epochs_ran": 93,
+  "format": "xudongran.deepprime_f1_pretrain.v2",
+  "history": "models/baselines/deepprime/pretrain/history.json",
+  "max_epochs": 100,
+  "parameters": {
+    "learning_rate": 0.001,
+    "weight_decay": 1e-05
+  },
+  "patience": 12,
+  "peak_memory_bytes": 2247879168,
+  "protocol": "source_group_validation_early_stopping_v1",
+  "search_validation_spearman": 0.48812772343410826,
+  "signature": "7ad42e1b229913d653378c1d52443eeaec7842fca6d49c43969d234edf43baa9",
+  "source_rows": 360809,
+  "source_train_rows": 325009,
+  "source_validation_rows": 35800,
+  "source_validation_spearman": 0.7090894358386308,
+  "stop_reason": "patience",
+  "stopped_early": true,
+  "transformer": "models/baselines/deepprime/pretrain/transformer.npz"
+}

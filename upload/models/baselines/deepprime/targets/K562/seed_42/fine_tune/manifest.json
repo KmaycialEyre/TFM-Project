@@ -1,0 +1,20 @@
+{
+  "adapted_checkpoint": "models/baselines/deepprime/targets/K562/seed_42/fine_tune/best.pt",
+  "batch_size": 16,
+  "cell": "K562",
+  "epochs_ran": 4,
+  "history": "models/baselines/deepprime/targets/K562/seed_42/fine_tune/history.json",
+  "model": "deepprime",
+  "parameters": {
+    "learning_rate": 1e-05,
+    "max_epochs": 200,
+    "patience": 25,
+    "train_scope": "all",
+    "weight_decay": 1e-05
+  },
+  "resumed_from_epoch": 0,
+  "seed": 42,
+  "selected_epochs": 4,
+  "shots": 64,
+  "source_checkpoint": "models/baselines/deepprime/pretrain/best.pt"
+}

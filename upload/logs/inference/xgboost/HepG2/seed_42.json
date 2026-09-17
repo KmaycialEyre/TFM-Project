@@ -1,0 +1,23 @@
+{
+  "cell": "HepG2",
+  "elapsed_seconds": 0.48425378603860736,
+  "fine_tune_manifest": {
+    "adapted_checkpoint": "models/baselines/xgboost/targets/HepG2/seed_42/fine_tune/model.joblib",
+    "cell": "HepG2",
+    "final_rounds": 810,
+    "model": "xgboost",
+    "parameters": {
+      "additional_trees": 10,
+      "learning_rate": 0.01,
+      "max_depth": 3
+    },
+    "seed": 42,
+    "shots": 12,
+    "source_checkpoint": "models/baselines/xgboost/pretrain/model.joblib",
+    "source_rounds": 800
+  },
+  "model": "xgboost",
+  "prediction_path": "results/main/predictions/xgboost/HepG2/seed_42.parquet",
+  "rows": 63,
+  "seed": 42
+}

@@ -1,0 +1,23 @@
+{
+  "cell": "K562-MLH1dn",
+  "elapsed_seconds": 0.6461818789830431,
+  "fine_tune_manifest": {
+    "adapted_checkpoint": "models/baselines/xgboost/targets/K562-MLH1dn/seed_43/fine_tune/model.joblib",
+    "cell": "K562-MLH1dn",
+    "final_rounds": 810,
+    "model": "xgboost",
+    "parameters": {
+      "additional_trees": 10,
+      "learning_rate": 0.01,
+      "max_depth": 3
+    },
+    "seed": 43,
+    "shots": 64,
+    "source_checkpoint": "models/baselines/xgboost/pretrain/model.joblib",
+    "source_rounds": 800
+  },
+  "model": "xgboost",
+  "prediction_path": "results/main/predictions/xgboost/K562-MLH1dn/seed_43.parquet",
+  "rows": 3000,
+  "seed": 43
+}

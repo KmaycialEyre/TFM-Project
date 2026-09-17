@@ -1,0 +1,20 @@
+{
+  "adapted_checkpoint": "models/baselines/oped/targets/HCT116/seed_42/fine_tune/best.pt",
+  "batch_size": 16,
+  "cell": "HCT116",
+  "epochs_ran": 14,
+  "history": "models/baselines/oped/targets/HCT116/seed_42/fine_tune/history.json",
+  "model": "oped",
+  "parameters": {
+    "learning_rate": 3e-06,
+    "max_epochs": 200,
+    "patience": 25,
+    "train_scope": "head",
+    "weight_decay": 0.0
+  },
+  "resumed_from_epoch": 0,
+  "seed": 42,
+  "selected_epochs": 14,
+  "shots": 64,
+  "source_checkpoint": "models/baselines/oped/pretrain/best.pt"
+}

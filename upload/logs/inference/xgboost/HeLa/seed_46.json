@@ -1,0 +1,23 @@
+{
+  "cell": "HeLa",
+  "elapsed_seconds": 0.6917399649973959,
+  "fine_tune_manifest": {
+    "adapted_checkpoint": "models/baselines/xgboost/targets/HeLa/seed_46/fine_tune/model.joblib",
+    "cell": "HeLa",
+    "final_rounds": 810,
+    "model": "xgboost",
+    "parameters": {
+      "additional_trees": 10,
+      "learning_rate": 0.01,
+      "max_depth": 3
+    },
+    "seed": 46,
+    "shots": 64,
+    "source_checkpoint": "models/baselines/xgboost/pretrain/model.joblib",
+    "source_rounds": 800
+  },
+  "model": "xgboost",
+  "prediction_path": "results/main/predictions/xgboost/HeLa/seed_46.parquet",
+  "rows": 3000,
+  "seed": 46
+}

@@ -1,0 +1,27 @@
+{
+  "cell": "HepG2",
+  "elapsed_seconds": 0.3858383420156315,
+  "fine_tune_manifest": {
+    "adapted_checkpoint": "models/baselines/mlp/targets/HepG2/seed_42/fine_tune/best.pt",
+    "batch_size": 6,
+    "cell": "HepG2",
+    "epochs_ran": 3,
+    "history": "models/baselines/mlp/targets/HepG2/seed_42/fine_tune/history.json",
+    "parameters": {
+      "learning_rate": 1e-05,
+      "max_epochs": 200,
+      "patience": 25,
+      "train_scope": "all",
+      "weight_decay": 1e-05
+    },
+    "resumed_from_epoch": 0,
+    "seed": 42,
+    "selected_epochs": 3,
+    "shots": 12,
+    "source_checkpoint": "models/baselines/mlp/pretrain/best.pt"
+  },
+  "model": "mlp",
+  "prediction_path": "results/main/predictions/mlp/HepG2/seed_42.parquet",
+  "rows": 63,
+  "seed": 42
+}

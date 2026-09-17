@@ -1,0 +1,28 @@
+{
+  "cell": "MDA-MB-231",
+  "elapsed_seconds": 0.8324475820409134,
+  "fine_tune_manifest": {
+    "adapted_checkpoint": "models/baselines/pridict2_74bp/targets/MDA-MB-231/seed_43/fine_tune/best.pt",
+    "batch_size": 16,
+    "cell": "MDA-MB-231",
+    "epochs_ran": 8,
+    "history": "models/baselines/pridict2_74bp/targets/MDA-MB-231/seed_43/fine_tune/history.json",
+    "model": "pridict2_74bp",
+    "parameters": {
+      "learning_rate": 1e-05,
+      "max_epochs": 200,
+      "patience": 25,
+      "train_scope": "head",
+      "weight_decay": 0.0
+    },
+    "resumed_from_epoch": 0,
+    "seed": 43,
+    "selected_epochs": 8,
+    "shots": 64,
+    "source_checkpoint": "models/baselines/pridict2_74bp/pretrain/best.pt"
+  },
+  "model": "pridict2_74bp",
+  "prediction_path": "results/main/predictions/pridict2_74bp/MDA-MB-231/seed_43.parquet",
+  "rows": 3000,
+  "seed": 43
+}

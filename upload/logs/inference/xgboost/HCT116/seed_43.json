@@ -1,0 +1,23 @@
+{
+  "cell": "HCT116",
+  "elapsed_seconds": 0.6158543520141393,
+  "fine_tune_manifest": {
+    "adapted_checkpoint": "models/baselines/xgboost/targets/HCT116/seed_43/fine_tune/model.joblib",
+    "cell": "HCT116",
+    "final_rounds": 810,
+    "model": "xgboost",
+    "parameters": {
+      "additional_trees": 10,
+      "learning_rate": 0.01,
+      "max_depth": 3
+    },
+    "seed": 43,
+    "shots": 64,
+    "source_checkpoint": "models/baselines/xgboost/pretrain/model.joblib",
+    "source_rounds": 800
+  },
+  "model": "xgboost",
+  "prediction_path": "results/main/predictions/xgboost/HCT116/seed_43.parquet",
+  "rows": 3000,
+  "seed": 43
+}

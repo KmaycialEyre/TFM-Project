@@ -1,0 +1,27 @@
+{
+  "cell": "K562-MLH1dn",
+  "elapsed_seconds": 0.5634074360132217,
+  "fine_tune_manifest": {
+    "adapted_checkpoint": "models/baselines/mlp/targets/K562-MLH1dn/seed_43/fine_tune/best.pt",
+    "batch_size": 16,
+    "cell": "K562-MLH1dn",
+    "epochs_ran": 4,
+    "history": "models/baselines/mlp/targets/K562-MLH1dn/seed_43/fine_tune/history.json",
+    "parameters": {
+      "learning_rate": 1e-05,
+      "max_epochs": 200,
+      "patience": 25,
+      "train_scope": "all",
+      "weight_decay": 1e-05
+    },
+    "resumed_from_epoch": 0,
+    "seed": 43,
+    "selected_epochs": 4,
+    "shots": 64,
+    "source_checkpoint": "models/baselines/mlp/pretrain/best.pt"
+  },
+  "model": "mlp",
+  "prediction_path": "results/main/predictions/mlp/K562-MLH1dn/seed_43.parquet",
+  "rows": 3000,
+  "seed": 43
+}

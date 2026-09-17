@@ -1,0 +1,7 @@
+version: 1
+workers: 8
+inputs:
+  deepprime: data/raw/1-s2.0-S0092867423003318-mmc2.xlsx
+  pridict2: data/raw/41587_2024_2268_MOESM3_ESM.xlsx
+output_root: outputs/rebuilt_data
+wide_table: outputs/rebuilt_training_wide.parquet

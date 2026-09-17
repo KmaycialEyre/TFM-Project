@@ -1,0 +1,80 @@
+{
+  "best": {
+    "candidate": 0,
+    "metrics": {
+      "mae": 0.03166231139152842,
+      "n": 64,
+      "pearson": 0.8652992861767959,
+      "rmse": 0.05526689649888782,
+      "spearman": 0.7786314996063689
+    },
+    "parameters": {
+      "additional_trees": 10,
+      "learning_rate": 0.01,
+      "max_depth": 3
+    }
+  },
+  "candidates": [
+    {
+      "candidate": 0,
+      "metrics": {
+        "mae": 0.03166231139152842,
+        "n": 64,
+        "pearson": 0.8652992861767959,
+        "rmse": 0.05526689649888782,
+        "spearman": 0.7786314996063689
+      },
+      "parameters": {
+        "additional_trees": 10,
+        "learning_rate": 0.01,
+        "max_depth": 3
+      }
+    },
+    {
+      "candidate": 1,
+      "metrics": {
+        "mae": 0.03134695814537736,
+        "n": 64,
+        "pearson": 0.8668620236181517,
+        "rmse": 0.05387999835558269,
+        "spearman": 0.7743744609685973
+      },
+      "parameters": {
+        "additional_trees": 25,
+        "learning_rate": 0.01,
+        "max_depth": 3
+      }
+    },
+    {
+      "candidate": 2,
+      "metrics": {
+        "mae": 0.030712130039319163,
+        "n": 64,
+        "pearson": 0.8659154508433301,
+        "rmse": 0.05109235467132599,
+        "spearman": 0.7532805953589643
+      },
+      "parameters": {
+        "additional_trees": 25,
+        "learning_rate": 0.03,
+        "max_depth": 2
+      }
+    },
+    {
+      "candidate": 3,
+      "metrics": {
+        "mae": 0.03063630156339059,
+        "n": 64,
+        "pearson": 0.8668413228706372,
+        "rmse": 0.05221207267003044,
+        "spearman": 0.7662430388515052
+      },
+      "parameters": {
+        "additional_trees": 50,
+        "learning_rate": 0.01,
+        "max_depth": 2
+      }
+    }
+  ],
+  "signature": "652457a054b52957d1afcc149c9b882910da27b694b1fd2de3149fb1261afeb6"
+}

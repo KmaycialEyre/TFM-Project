@@ -1,0 +1,28 @@
+{
+  "batch_size": 4096,
+  "best_epoch": 27,
+  "checkpoint": "models/baselines/pridict2_74bp/pretrain/best.pt",
+  "checkpoint_sha256": "32f9e1bc4c215d3c0275c86f4aa8e1986a105c8968cc5a19e134186e97366714",
+  "elapsed_seconds": 2384.3947997859214,
+  "epochs": 39,
+  "epochs_ran": 39,
+  "format": "xudongran.pridict2_74bp_f1_pretrain.v2",
+  "history": "models/baselines/pridict2_74bp/pretrain/history.json",
+  "max_epochs": 100,
+  "parameters": {
+    "learning_rate": 0.0003,
+    "weight_decay": 0.0001
+  },
+  "patience": 12,
+  "peak_memory_bytes": 10652856320,
+  "protocol": "source_group_validation_early_stopping_v1",
+  "search_validation_spearman": 0.6555621403433054,
+  "signature": "b7e54f656d1e331819809846e4265673621206a6a8623a9f4bc88095a4ba9764",
+  "source_rows": 360809,
+  "source_train_rows": 325009,
+  "source_validation_rows": 35800,
+  "source_validation_spearman": 0.7260107432746101,
+  "stop_reason": "patience",
+  "stopped_early": true,
+  "transformer": "models/baselines/pridict2_74bp/pretrain/transformer.npz"
+}

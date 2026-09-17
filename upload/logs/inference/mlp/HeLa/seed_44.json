@@ -1,0 +1,27 @@
+{
+  "cell": "HeLa",
+  "elapsed_seconds": 0.49986075109336525,
+  "fine_tune_manifest": {
+    "adapted_checkpoint": "models/baselines/mlp/targets/HeLa/seed_44/fine_tune/best.pt",
+    "batch_size": 16,
+    "cell": "HeLa",
+    "epochs_ran": 29,
+    "history": "models/baselines/mlp/targets/HeLa/seed_44/fine_tune/history.json",
+    "parameters": {
+      "learning_rate": 1e-05,
+      "max_epochs": 200,
+      "patience": 25,
+      "train_scope": "all",
+      "weight_decay": 1e-05
+    },
+    "resumed_from_epoch": 0,
+    "seed": 44,
+    "selected_epochs": 29,
+    "shots": 64,
+    "source_checkpoint": "models/baselines/mlp/pretrain/best.pt"
+  },
+  "model": "mlp",
+  "prediction_path": "results/main/predictions/mlp/HeLa/seed_44.parquet",
+  "rows": 3000,
+  "seed": 44
+}

@@ -1,0 +1,28 @@
+{
+  "cell": "A549",
+  "elapsed_seconds": 2.493765791063197,
+  "fine_tune_manifest": {
+    "adapted_checkpoint": "models/baselines/oped/targets/A549/seed_44/fine_tune/best.pt",
+    "batch_size": 16,
+    "cell": "A549",
+    "epochs_ran": 1,
+    "history": "models/baselines/oped/targets/A549/seed_44/fine_tune/history.json",
+    "model": "oped",
+    "parameters": {
+      "learning_rate": 3e-06,
+      "max_epochs": 200,
+      "patience": 25,
+      "train_scope": "head",
+      "weight_decay": 0.0
+    },
+    "resumed_from_epoch": 0,
+    "seed": 44,
+    "selected_epochs": 1,
+    "shots": 64,
+    "source_checkpoint": "models/baselines/oped/pretrain/best.pt"
+  },
+  "model": "oped",
+  "prediction_path": "results/main/predictions/oped/A549/seed_44.parquet",
+  "rows": 3000,
+  "seed": 44
+}

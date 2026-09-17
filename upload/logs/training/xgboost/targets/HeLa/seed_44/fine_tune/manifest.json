@@ -1,0 +1,15 @@
+{
+  "adapted_checkpoint": "models/baselines/xgboost/targets/HeLa/seed_44/fine_tune/model.joblib",
+  "cell": "HeLa",
+  "final_rounds": 850,
+  "model": "xgboost",
+  "parameters": {
+    "additional_trees": 50,
+    "learning_rate": 0.01,
+    "max_depth": 2
+  },
+  "seed": 44,
+  "shots": 64,
+  "source_checkpoint": "models/baselines/xgboost/pretrain/model.joblib",
+  "source_rounds": 800
+}

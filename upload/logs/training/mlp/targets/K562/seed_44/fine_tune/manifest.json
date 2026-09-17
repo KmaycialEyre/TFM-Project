@@ -1,0 +1,19 @@
+{
+  "adapted_checkpoint": "models/baselines/mlp/targets/K562/seed_44/fine_tune/best.pt",
+  "batch_size": 16,
+  "cell": "K562",
+  "epochs_ran": 11,
+  "history": "models/baselines/mlp/targets/K562/seed_44/fine_tune/history.json",
+  "parameters": {
+    "learning_rate": 1e-05,
+    "max_epochs": 200,
+    "patience": 25,
+    "train_scope": "all",
+    "weight_decay": 1e-05
+  },
+  "resumed_from_epoch": 0,
+  "seed": 44,
+  "selected_epochs": 11,
+  "shots": 64,
+  "source_checkpoint": "models/baselines/mlp/pretrain/best.pt"
+}

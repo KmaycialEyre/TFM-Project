@@ -1,0 +1,28 @@
+{
+  "cell": "HepG2",
+  "elapsed_seconds": 0.9916228899965063,
+  "fine_tune_manifest": {
+    "adapted_checkpoint": "models/baselines/oped/targets/HepG2/seed_43/fine_tune/best.pt",
+    "batch_size": 6,
+    "cell": "HepG2",
+    "epochs_ran": 7,
+    "history": "models/baselines/oped/targets/HepG2/seed_43/fine_tune/history.json",
+    "model": "oped",
+    "parameters": {
+      "learning_rate": 3e-06,
+      "max_epochs": 200,
+      "patience": 25,
+      "train_scope": "all",
+      "weight_decay": 1e-05
+    },
+    "resumed_from_epoch": 0,
+    "seed": 43,
+    "selected_epochs": 7,
+    "shots": 12,
+    "source_checkpoint": "models/baselines/oped/pretrain/best.pt"
+  },
+  "model": "oped",
+  "prediction_path": "results/main/predictions/oped/HepG2/seed_43.parquet",
+  "rows": 64,
+  "seed": 43
+}
