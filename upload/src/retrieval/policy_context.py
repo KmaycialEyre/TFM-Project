@@ -1,4 +1,4 @@
-"""PolicyContext regression adaptation using unlabeled queries and labeled shots."""
+"""prism regression adaptation using unlabeled queries and labeled shots."""
 
 from __future__ import annotations
 
@@ -28,7 +28,7 @@ class PolicyConfig:
 
     def validate(self) -> None:
         if self.context_budget < 1:
-            raise ValueError("PolicyContext context budget must be positive")
+            raise ValueError("prism context budget must be positive")
         if not 0 <= self.floor_fraction < 1:
             raise ValueError("floor_fraction must lie in [0, 1)")
         if not 0 < self.query_fraction < 1:
@@ -55,10 +55,10 @@ def select_policy_context(
     source_y = _labels(source_y, len(source_x), "source_y")
     shot_y = _labels(shot_y, len(shot_x), "shot_y")
     if source_x.shape[1] != query_x.shape[1] or source_x.shape[1] != shot_x.shape[1]:
-        raise ValueError("PolicyContext feature widths differ")
+        raise ValueError("prism feature widths differ")
     retrieve_budget = config.context_budget - len(shot_x)
     if retrieve_budget < 1 or retrieve_budget > len(source_x):
-        raise ValueError("PolicyContext retrieval budget is invalid")
+        raise ValueError("prism retrieval budget is invalid")
     floor_budget = round(config.floor_fraction * retrieve_budget)
     floor = balanced_quantile_floor(
         source_y,
@@ -175,7 +175,7 @@ def select_policy_context(
     )
     selected = np.concatenate([floor, query_selected, shot_selected])
     if len(selected) != retrieve_budget or len(np.unique(selected)) != retrieve_budget:
-        raise RuntimeError("PolicyContext did not create an exact unique source selection")
+        raise RuntimeError("prism did not create an exact unique source selection")
     selected = np.sort(selected.astype(np.int64, copy=False))
     if cache_path is not None:
         atomic_npz(

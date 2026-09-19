@@ -1,4 +1,4 @@
-"""Seed-wise, nested-shot PolicyContext sweep on frozen test queries."""
+"""Seed-wise, nested-shot prism sweep on frozen test queries."""
 
 from __future__ import annotations
 
@@ -78,7 +78,7 @@ def run(
     notify(
         config.run_root,
         "experiment_started",
-        "PolicyContext shot梯度实验启动",
+        "prism shot梯度实验启动",
         f"seeds={selected_seeds}; devices={selected_devices}; "
         f"levels={levels}; resumed={runtime['launch_count'] > 1}",
     )
@@ -130,7 +130,7 @@ def run(
         notify(
             config.run_root,
             "model_test_completed",
-            f"PolicyContext shot梯度完成到种子{seed}",
+            f"prism shot梯度完成到种子{seed}",
             f"seeds={completed_seeds}; tasks={latest_summary['available_runs']}/"
             f"{latest_summary['expected_runs']}; macro={macro}; "
             f"report={latest_summary['path']}",

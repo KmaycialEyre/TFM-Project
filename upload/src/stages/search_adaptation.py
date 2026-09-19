@@ -1,4 +1,4 @@
-"""Shot-only global PolicyContext hyperparameter search."""
+"""Shot-only global prism hyperparameter search."""
 
 from __future__ import annotations
 

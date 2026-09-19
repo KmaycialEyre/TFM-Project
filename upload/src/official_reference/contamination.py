@@ -193,7 +193,7 @@ def oped_observation_input_digest(frame: pd.DataFrame) -> pd.Series:
 
 
 def load_policy_predictions(config: OfficialReferenceConfig) -> pd.DataFrame:
-    """Load the completed seed-specific PolicyContext baseline with strict path checks."""
+    """Load the completed seed-specific prism baseline with strict path checks."""
 
     root = config.path(config.data["policy_prediction_root"])
     frames: list[pd.DataFrame] = []
@@ -209,9 +209,9 @@ def load_policy_predictions(config: OfficialReferenceConfig) -> pd.DataFrame:
     result = pd.concat(frames, ignore_index=True)
     expected = len(config.data["target_cells"]) * len(config.data["split_seeds"])
     if len(frames) != expected:
-        raise FileNotFoundError(f"expected {expected} PolicyContext files under {root}, found {len(frames)}")
+        raise FileNotFoundError(f"expected {expected} prism files under {root}, found {len(frames)}")
     if result.duplicated(["cell", "seed", ROW_ID]).any():
-        raise ValueError("PolicyContext predictions contain duplicate observation IDs")
+        raise ValueError("prism predictions contain duplicate observation IDs")
     return result
 
 
@@ -219,7 +219,7 @@ def paired_metrics(
     config: OfficialReferenceConfig,
     predictions: pd.DataFrame,
 ) -> tuple[pd.DataFrame, pd.DataFrame, pd.DataFrame]:
-    """Compare every clean checkpoint with PolicyContext on identical rows."""
+    """Compare every clean checkpoint with prism on identical rows."""
 
     required = {
         ROW_ID,
@@ -247,7 +247,7 @@ def paired_metrics(
         validate="many_to_many",
     ).merge(policy, on=[ROW_ID, "cell", "seed"], how="left", validate="many_to_one")
     if joined["policy_prediction"].isna().any():
-        raise ValueError("PolicyContext lacks predictions for clean paired rows")
+        raise ValueError("prism lacks predictions for clean paired rows")
 
     rows: list[dict[str, object]] = []
     grouping = ["reference", "checkpoint_id", "cell", "seed"]

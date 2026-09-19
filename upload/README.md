@@ -1,6 +1,6 @@
-# BioTFM 精确基因编辑效率预测
+# PRISM：PegRNA Retrieval-Informed Sample Modeling
 
-本项目评估基于表格基础模型的跨细胞编辑效率预测方法。主方法为 TabPFN v3 配合逐查询 PolicyContext 检索：针对每条待预测设计，从 HEK293T 来源样本中选择相关记录，并结合少量目标细胞实测记录形成预测上下文。提交包提供两个实验组的完整计算代码、数据、模型权重、逐条预测和汇总结果。
+prism 用于跨细胞的精确基因编辑效率预测。针对每条待预测设计，prism 从 HEK293T 来源样本中检索相关记录，并结合少量目标细胞实测记录构建预测输入，再由可替换的表格基础模型计算编辑效率。当前正式实验使用 TabPFNv3。提交包提供两个实验组的完整计算代码、数据、模型权重、逐条预测和汇总结果。
 
 第一组比较五个自训练基线与两条 TabPFN 路线，共315次运行。第二组使用 DeepPrime、PRIDICT2、OPED 的公开权重，在符合作者留出折及公开训练集重叠检查条件的子集上逐权重评测，共186个权重或输出头、1,270个配对条件。
 
@@ -64,7 +64,7 @@ bash run.sh
 .venv/bin/python main.py predict --device cuda:0 --output outputs/main_replay
 ```
 
-可通过 `--models xgboost mlp`、`--cells HeLa K562`、`--seeds 42 43` 缩小范围。`--limit 0`表示使用全部冻结测试行；正整数表示每个条件取前N条。单GPU完整逐查询TabPFN运行预计需要数小时，候选批量由`--pair-batch-size`控制，默认56。显存较小时可设为8或16。五个自训练基线支持`--device cpu`。
+使用 `--models prism` 可单独运行主方法。可通过 `--models xgboost mlp`、`--cells HeLa K562`、`--seeds 42 43` 缩小范围。`--limit 0`表示使用全部冻结测试行；正整数表示每个条件取前N条。单GPU完整逐查询TabPFN运行预计需要数小时，候选批量由`--pair-batch-size`控制，默认56。显存较小时可设为8或16。五个自训练基线支持`--device cpu`。
 
 重新运行第二组的公开权重及测试子集评测：
 
@@ -72,7 +72,7 @@ bash run.sh
 .venv/bin/python main.py official --device cuda:0 --output outputs/official_replay
 ```
 
-程序先验证随包提供的第三方源代码和权重，再计算OPED预测、DeepPrime各个权重与PRIDICT2各折各输出头，应用数据重叠检查，输出 `results.csv`、符合条件的 `predictions.parquet` 和 `contamination_audit/`。历史PolicyContext预测用于同样本配对。预计耗时为数分钟至数十分钟，具体时间取决于设备。
+程序先验证随包提供的第三方源代码和权重，再计算OPED预测、DeepPrime各个权重与PRIDICT2各折各输出头，应用数据重叠检查，输出 `results.csv`、符合条件的 `predictions.parquet` 和 `contamination_audit/`。已有 prism 预测用于同样本配对。预计耗时为数分钟至数十分钟，具体时间取决于设备。
 
 ## 从头训练基线
 

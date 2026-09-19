@@ -1,4 +1,4 @@
-"""PolicyContext selection with one independent context per query row."""
+"""prism selection with one independent context per query row."""
 
 from __future__ import annotations
 
@@ -80,11 +80,11 @@ class PolicyContextPerQueryIndex:
         shot_values = _matrix(shot_x, "shot_x")
         shot_targets = _labels(shot_y, len(shot_values), "shot_y")
         if source_values.shape[1] != shot_values.shape[1]:
-            raise ValueError("PolicyContext source and shot feature widths differ")
+            raise ValueError("prism source and shot feature widths differ")
 
         retrieve_budget = int(config.context_budget) - len(shot_values)
         if retrieve_budget < 1 or retrieve_budget > len(source_values):
-            raise ValueError("PolicyContext per-query retrieval budget is invalid")
+            raise ValueError("prism per-query retrieval budget is invalid")
         floor_budget = round(float(config.floor_fraction) * retrieve_budget)
         floor = balanced_quantile_floor(
             source_targets,
@@ -210,7 +210,7 @@ class PolicyContextPerQueryIndex:
     ) -> PerQueryContextBatch:
         queries = _matrix(query_x, "query_x")
         if queries.shape[1] != self.source_x.shape[1]:
-            raise ValueError("PolicyContext source and query feature widths differ")
+            raise ValueError("prism source and query feature widths differ")
         query_depth = min(
             len(self.source_x),
             max(
@@ -233,7 +233,7 @@ class PolicyContextPerQueryIndex:
                 or neighbor_index.features != self.source_x.shape[1]
                 or str(neighbor_index.device) != str(self.config.device)
             ):
-                raise ValueError("resident kNN index does not match this PolicyContext index")
+                raise ValueError("resident kNN index does not match this prism index")
             query_neighbors, _query_distances = neighbor_index.query(
                 queries,
                 neighbors=query_depth,
@@ -267,7 +267,7 @@ class PolicyContextPerQueryIndex:
                 or len(np.unique(selected)) != self.retrieve_budget
             ):
                 raise RuntimeError(
-                    f"PolicyContext query {position} did not create an exact unique selection"
+                    f"prism query {position} did not create an exact unique selection"
                 )
             selected_rows[position] = np.sort(selected).astype(np.int32, copy=False)
             query_ranks[position] = int(query_rank)

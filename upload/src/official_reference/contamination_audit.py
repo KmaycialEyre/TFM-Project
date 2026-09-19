@@ -1,4 +1,4 @@
-"""Run per-checkpoint decontamination and paired PolicyContext comparisons."""
+"""Run per-checkpoint decontamination and paired prism comparisons."""
 
 from __future__ import annotations
 

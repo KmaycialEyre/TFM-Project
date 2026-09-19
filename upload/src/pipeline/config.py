@@ -128,7 +128,7 @@ class ExperimentConfig:
             )
             if not maximum_shots < per_query_budget <= budget:
                 raise ValueError(
-                    "per-query PolicyContext budget must exceed the largest shot set "
+                    "per-query prism budget must exceed the largest shot set "
                     f"and not exceed {budget}, found {per_query_budget}"
                 )
             for device in map(

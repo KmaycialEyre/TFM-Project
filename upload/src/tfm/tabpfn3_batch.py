@@ -6,8 +6,7 @@ batch dimension.  This module keeps each context statistically independent
 while stacking shape-compatible datasets for GPU preprocessing and one model
 forward.
 
-Nothing from the neighboring PolicyContext or IMGPFM repositories is imported
-at runtime.  Their task-batching implementations were used only as references.
+Task batching is implemented locally using the bundled TabPFN adapter.
 """
 
 from __future__ import annotations

@@ -46,7 +46,12 @@
       "weights_bundled": false,
       "historical_check": {
         "record_date": "2026-09-16",
-        "record_sources": ["download.json", "setup.json", "smoke.json", "gpu_check_status.json"],
+        "record_sources": [
+          "download.json",
+          "setup.json",
+          "smoke.json",
+          "gpu_check_status.json"
+        ],
         "scope": "synthetic_regression_with_official_interface",
         "status": "passed",
         "device": "cpu",
@@ -60,10 +65,17 @@
         "features": 8,
         "seed": 42,
         "config_selection": "First pipeline of official reg_default_noretrieval_v2.json",
-        "predictions": [0.10315781315874609, -0.8156142807242283, 0.7540403270113262, -0.2791517142117509],
+        "predictions": [
+          0.10315781315874609,
+          -0.8156142807242283,
+          0.7540403270113262,
+          -0.2791517142117509
+        ],
         "gpu_check_started": false
       },
       "formal_project_evaluation_completed": false
     }
-  }
+  },
+  "method_name": "prism",
+  "formal_method_run_identifier": "tabpfn3_policy_per_query_ctx1000"
 }

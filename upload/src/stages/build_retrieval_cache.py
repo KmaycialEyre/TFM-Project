@@ -1,4 +1,4 @@
-"""Build exact random/PolicyContext selections with persistent neighbor caches."""
+"""Build exact random/prism selections with persistent neighbor caches."""
 
 from __future__ import annotations
 

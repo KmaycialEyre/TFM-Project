@@ -1,4 +1,4 @@
-"""Exact chunked GPU kNN used by PolicyContext."""
+"""Exact chunked GPU kNN used by prism."""
 
 from __future__ import annotations
 
@@ -22,7 +22,7 @@ class ExactGpuKnnIndex:
         selected_device = torch.device(device)
         if selected_device.type != "cuda" or selected_device.index is None or selected_device.index < 0:
             raise ValueError(
-                f"PolicyContext kNN requires an explicit visible CUDA device, found {device}"
+                f"prism kNN requires an explicit visible CUDA device, found {device}"
             )
         self.device = selected_device
         self.rows = int(source_values.shape[0])

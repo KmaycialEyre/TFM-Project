@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Reproduce the two BioTFM evaluation groups from a self-contained submission."""
+"""Reproduce the two prism evaluation groups from a self-contained submission."""
 from __future__ import annotations
 
 import argparse
@@ -317,7 +317,7 @@ def main():
     sub=p.add_subparsers(dest='command',required=True)
     for command in ['predict','demo']:
         a=sub.add_parser(command,help='Load trained models and run fresh main-group predictions')
-        a.add_argument('--device',default='cuda:0');a.add_argument('--models',nargs='+',default=['all'])
+        a.add_argument('--device',default='cuda:0');a.add_argument('--models',nargs='+',default=['all'],help='Model names; prism runs the main retrieval method')
         a.add_argument('--cells',nargs='+',default=['A549'] if command=='demo' else None)
         a.add_argument('--seeds',nargs='+',type=int,default=[42] if command=='demo' else None)
         a.add_argument('--limit',type=int,default=16 if command=='demo' else 0,help='First N test rows per run; zero uses all')
@@ -335,6 +335,9 @@ def main():
     a=sub.add_parser('rebuild-data',help='Download frozen workbooks and rebuild the feature table')
     a.add_argument('--workers',type=int,default=8);a.set_defaults(func=rebuild_data)
     args=p.parse_args()
+    if args.command in {'predict','demo'}:
+        args.models=['tabpfn3_policy_per_query_ctx1000' if name.lower()=='prism' else name
+                     for name in args.models]
     if hasattr(args,'limit') and args.limit<0:p.error('--limit must be nonnegative')
     if hasattr(args,'pair_batch_size') and args.pair_batch_size<1:p.error('--pair-batch-size must be positive')
     args.func(args)

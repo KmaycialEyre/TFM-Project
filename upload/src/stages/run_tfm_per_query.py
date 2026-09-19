@@ -1,4 +1,4 @@
-"""Resumable per-query PolicyContext retrieval and batched TabPFN inference."""
+"""Resumable per-query prism retrieval and batched TabPFN inference."""
 
 from __future__ import annotations
 
@@ -421,7 +421,7 @@ def run_one(
             notify(
                 config.run_root,
                 "task_failed",
-                "逐查询PolicyContext任务失败",
+                "逐查询prism任务失败",
                 f"method={method_name} cell={cell} seed={seed} "
                 f"{type(error).__name__}: {error}; state={state.path}",
             )
@@ -538,7 +538,7 @@ def run(
     notify(
         config.run_root,
         "model_test_completed",
-        f"PolicyContext种子{','.join(map(str, selected_seeds))}完成",
+        f"prism种子{','.join(map(str, selected_seeds))}完成",
         f"tasks={len(tasks)}/{len(tasks)}; devices={','.join(selected_devices)}; "
         f"macro Spearman={macro['spearman']:.4f}, Pearson={macro['pearson']:.4f}, "
         f"MAE={macro['mae']:.4f}, RMSE={macro['rmse']:.4f}; {cell_scores}; "
