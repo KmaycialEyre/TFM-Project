@@ -276,7 +276,7 @@ def source_pretrain(
                 },
             )
             manifest = {
-                "format": f"xudongran.{name}_f1_pretrain.v2",
+                "format": f"team.{name}_f1_pretrain.v2",
                 "signature": signature,
                 "protocol": protocol,
                 "source_rows": source_rows,

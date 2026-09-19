@@ -1,0 +1,90 @@
+{
+  "status": "PASS",
+  "method": "unified_pool_baselines_and_original_reference",
+  "context_budget": 8023,
+  "query_rows": 3238,
+  "hela_calibration_rows": 812,
+  "hela_split_grouped_by": "target_locus_id",
+  "base_training_rows": 8023,
+  "candidate_source_rows": 20000,
+  "candidate_source_sheets": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    13,
+    14,
+    15,
+    16,
+    17,
+    19
+  ],
+  "sealed_test_opened": false,
+  "results": {
+    "tabpfn3_original_zero_shot": {
+      "spearman": 0.7340360985771056,
+      "mse": 12.865974200558304,
+      "mae": 1.999862068888014,
+      "context_rows": 8023,
+      "hela_calibration_rows": 0,
+      "fit_predict_seconds": 8.54763662093319
+    },
+    "tabpfn3_hela_only": {
+      "spearman": 0.520600183846594,
+      "mse": 11.55284844718189,
+      "mae": 1.8929333623803613,
+      "context_rows": 812,
+      "hela_calibration_rows": 812,
+      "candidate_source_rows": 0,
+      "fit_predict_seconds": 2.5909306060057133
+    },
+    "tabpfn3_unified_pool_calibrated": {
+      "spearman": 0.7112605166442507,
+      "mse": 31.023070601655554,
+      "mae": 2.726427880046053,
+      "context_rows": 8023,
+      "hela_calibration_rows": 812,
+      "candidate_source_rows": 20000,
+      "fit_predict_seconds": 3.7298176140757278
+    },
+    "ElasticNet": {
+      "spearman": 0.3877935072921687,
+      "mse": 39.84614495616109,
+      "mae": 5.13961789490528,
+      "context_rows": 8023,
+      "hela_calibration_rows": 812,
+      "candidate_source_rows": 20000,
+      "fit_predict_seconds": 0.060156972031109035
+    },
+    "RandomForest": {
+      "spearman": 0.6077359078339841,
+      "mse": 57.73542280555025,
+      "mae": 3.8735789015993265,
+      "context_rows": 8023,
+      "hela_calibration_rows": 812,
+      "candidate_source_rows": 20000,
+      "fit_predict_seconds": 0.9093597390456125
+    },
+    "XGBoost": {
+      "spearman": 0.5837923398814191,
+      "mse": 50.24694149091316,
+      "mae": 3.8562668319076088,
+      "context_rows": 8023,
+      "hela_calibration_rows": 812,
+      "candidate_source_rows": 20000,
+      "fit_predict_seconds": 0.6062159470748156
+    },
+    "SmallMLP": {
+      "spearman": 0.45063296905145456,
+      "mse": 51.064515589810355,
+      "mae": 4.636986266430467,
+      "context_rows": 8023,
+      "hela_calibration_rows": 812,
+      "candidate_source_rows": 20000,
+      "fit_predict_seconds": 3.1835042539751157
+    }
+  }
+}

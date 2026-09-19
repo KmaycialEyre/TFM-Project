@@ -1,0 +1,56 @@
+{
+  "format": "team.tfm_optiprime_inputs.v1",
+  "inputs": [
+    {
+      "cell": "A549",
+      "input_csv": "research/team/experiments/tfm_next_step_validation/10_interpretable_signal_discovery/runs/same_locus_v1/optiprime_inputs/A549/input.csv",
+      "mapping_status_counts": {
+        "released_group_exact": 774
+      },
+      "optiprime_group_counts": {
+        "Kim_A549": 774
+      },
+      "rows": 774,
+      "sha256": "16855fad4616dcc23179c9678a0621b071c00af07452cb6a3461a59fdb5dffff"
+    },
+    {
+      "cell": "HeLa",
+      "input_csv": "research/team/experiments/tfm_next_step_validation/10_interpretable_signal_discovery/runs/same_locus_v1/optiprime_inputs/HeLa/input.csv",
+      "mapping_status_counts": {
+        "released_group_exact": 944
+      },
+      "optiprime_group_counts": {
+        "Kim_HeLa": 944
+      },
+      "rows": 944,
+      "sha256": "6f080da44797cfd033a284e6364afe4bfb8495573a44f006e522201bd30e71d6"
+    },
+    {
+      "cell": "K562",
+      "input_csv": "research/team/experiments/tfm_next_step_validation/10_interpretable_signal_discovery/runs/same_locus_v1/optiprime_inputs/K562/input.csv",
+      "mapping_status_counts": {
+        "released_group_exact": 536
+      },
+      "optiprime_group_counts": {
+        "Schwank_K562": 536
+      },
+      "rows": 536,
+      "sha256": "398ecf11a0a46c74ed8caf709b74654be7b44d5e0b34e20dcefdb0f2c7bfacbe"
+    },
+    {
+      "cell": "mouse_hepatocyte_in_vivo",
+      "input_csv": "research/team/experiments/tfm_next_step_validation/10_interpretable_signal_discovery/runs/same_locus_v1/optiprime_inputs/mouse_hepatocyte_in_vivo/input.csv",
+      "mapping_status_counts": {
+        "prospective_hela_default_pe2deltarnh_unrepresented": 630
+      },
+      "optiprime_group_counts": {
+        "Liu_HeLa": 630
+      },
+      "rows": 630,
+      "sha256": "6e9b750756defcebf6d35f8017118ba63f5a9427bfd8e3e757e4f600091e3d3d"
+    }
+  ],
+  "pairs_path": "research/team/experiments/tfm_next_step_validation/10_interpretable_signal_discovery/runs/same_locus_v1/same_locus_pairs.parquet",
+  "sequence_contract": "Each OptiPrime row is reconstructed from spacer, PBS, RTT, and the oriented 74-nt genomic window. No 73-feature TFM vector is used.",
+  "unique_sequence_rows": 2884
+}

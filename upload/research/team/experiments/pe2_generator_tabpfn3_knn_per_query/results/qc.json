@@ -1,0 +1,129 @@
+{
+  "status": "passed",
+  "baseline": "tabpfn3_knn_per_query_ctx1000",
+  "source_task_count": 4,
+  "ranked_candidate_rows": 2844,
+  "context_rows_per_query": 1000,
+  "source_pool_rows": 360809,
+  "pair_batch_size": 56,
+  "batch_fallback_triggered": false,
+  "primer_rows": 4,
+  "error_rows": 0,
+  "code_commit": "38b4a580ca16e150984060bfc1061147819e2e4d",
+  "shared_checksums": {
+    "source_manifest_sha256": "a61cbd3c5e3763f901abc601db1d3636df0a753a9487fdc07d9a9211d23556fb",
+    "transformer_sha256": "ea72699af2ffb4e92425f33b3e9a17371c1a47915627ed87a56b8801e2ba4d1e",
+    "model_sha256": "311ce18d97e9533d8585eaadafe040fbdd8070533209ed8696641dadc97a7301"
+  },
+  "tasks": [
+    {
+      "source_task_row": 1,
+      "device": "cuda:0",
+      "candidate_rows": 612,
+      "knn_seconds": 1.5798396430909634,
+      "tabpfn_seconds": 185.8065664630849,
+      "actual_batch_sizes": [
+        56,
+        56,
+        56,
+        56,
+        56,
+        56,
+        56,
+        56,
+        56,
+        56,
+        52
+      ],
+      "score_range": {
+        "minimum": 0.0004749150830321014,
+        "maximum": 0.6996221542358398
+      },
+      "manifest_sha256": "f38534d085ab6ec77d41cd34d35f2604355f9e59e138e84e2332ed34afef94a0"
+    },
+    {
+      "source_task_row": 2,
+      "device": "cuda:1",
+      "candidate_rows": 459,
+      "knn_seconds": 1.5677852369844913,
+      "tabpfn_seconds": 138.55079087405466,
+      "actual_batch_sizes": [
+        56,
+        56,
+        56,
+        56,
+        56,
+        56,
+        56,
+        56,
+        11
+      ],
+      "score_range": {
+        "minimum": 0.0004201913543511182,
+        "maximum": 0.5745008587837219
+      },
+      "manifest_sha256": "b1c21274972d844db2653451bebeff1152872218f46799c88c9750b955db9c97"
+    },
+    {
+      "source_task_row": 3,
+      "device": "cuda:2",
+      "candidate_rows": 918,
+      "knn_seconds": 1.66161276306957,
+      "tabpfn_seconds": 273.8765366729349,
+      "actual_batch_sizes": [
+        56,
+        56,
+        56,
+        56,
+        56,
+        56,
+        56,
+        56,
+        56,
+        56,
+        56,
+        56,
+        56,
+        56,
+        56,
+        56,
+        22
+      ],
+      "score_range": {
+        "minimum": 0.000907624198589474,
+        "maximum": 0.6819104552268982
+      },
+      "manifest_sha256": "696164b2cf8db92831b73692aa4661baaeafe274f6624a3a019ba321dfae1296"
+    },
+    {
+      "source_task_row": 4,
+      "device": "cuda:3",
+      "candidate_rows": 855,
+      "knn_seconds": 1.5979811321012676,
+      "tabpfn_seconds": 265.1533020781353,
+      "actual_batch_sizes": [
+        56,
+        56,
+        56,
+        56,
+        56,
+        56,
+        56,
+        56,
+        56,
+        56,
+        56,
+        56,
+        56,
+        56,
+        56,
+        15
+      ],
+      "score_range": {
+        "minimum": 0.0030643949285149574,
+        "maximum": 0.675868809223175
+      },
+      "manifest_sha256": "c13dcc52bf3b86c9c4cbebcdf7e847e509937881c5e539a7d629d1bb400a8eb9"
+    }
+  ]
+}

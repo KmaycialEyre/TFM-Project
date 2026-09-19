@@ -24,7 +24,7 @@ from retrieval.neighbor_cache import ExactGpuKnnIndex, atomic_npz
 from retrieval.policy_context import PolicyConfig
 from retrieval.policy_context_per_query import (
     ALGORITHM_VERSION,
-    PolicyContextPerQueryIndex,
+    prismPerQueryIndex,
 )
 from tfm.tabpfn3_batch import (
     PAIR_BATCH_ALGORITHM_VERSION,
@@ -90,7 +90,7 @@ def run_one(
         device=selected_device,
     )
     context_root = config.run_root / "contexts" / method_name / cell / f"seed_{seed}"
-    index = PolicyContextPerQueryIndex.build(
+    index = prismPerQueryIndex.build(
         np.asarray(source_x),
         source_y,
         shot_x,
@@ -327,7 +327,7 @@ def run_one(
                 )
             atomic_parquet(predictions, final_path)
             context_manifest = {
-                "format": "xudongran.policy_context_per_query.v1",
+                "format": "team.policy_context_per_query.v1",
                 "signature": context_run_signature,
                 "algorithm": ALGORITHM_VERSION,
                 "cell": cell,
@@ -682,7 +682,7 @@ def _write_scope_summary(
     per_run_path = root / f"{method_name}__seeds_{seed_label}.parquet"
     atomic_parquet(frame.sort_values(["cell", "seed"]), per_run_path)
     summary = {
-        "format": "xudongran.policy_context_per_query_scope.v1",
+        "format": "team.policy_context_per_query_scope.v1",
         "method": method_name,
         "seeds": selected_seeds,
         "tasks": len(tasks),
@@ -795,7 +795,7 @@ def _chunk_specs(
 def _prepare_chunk(
     spec: dict[str, Any],
     *,
-    index: PolicyContextPerQueryIndex,
+    index: prismPerQueryIndex,
     query_x: np.ndarray,
     source_x: np.ndarray,
     source_y: np.ndarray,
@@ -896,7 +896,7 @@ def _assemble_context_arrays(
 def _load_or_build_context_chunk(
     spec: dict[str, Any],
     *,
-    index: PolicyContextPerQueryIndex,
+    index: prismPerQueryIndex,
     query_x: np.ndarray,
     knn_query_batch_size: int,
     neighbor_index: ExactGpuKnnIndex | None,

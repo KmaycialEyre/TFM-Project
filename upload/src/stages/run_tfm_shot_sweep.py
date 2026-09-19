@@ -65,7 +65,7 @@ def run(
     runtime_path = config.run_root / "runtime" / "tfm_shot_sweep.json"
     previous = read_json(runtime_path) if runtime_path.is_file() else {}
     runtime = {
-        "format": "xudongran.policy_context_shot_sweep_runtime.v1",
+        "format": "team.policy_context_shot_sweep_runtime.v1",
         "started_at_unix": float(previous.get("started_at_unix", time.time())),
         "last_launch_at_unix": time.time(),
         "launch_count": int(previous.get("launch_count", 0)) + 1,
@@ -417,7 +417,7 @@ def _write_sweep_summary(
     atomic_parquet(per_cell, per_cell_path)
     atomic_parquet(macro, macro_path)
     summary = {
-        "format": "xudongran.policy_context_shot_sweep.v1",
+        "format": "team.policy_context_shot_sweep.v1",
         "seeds": list(map(int, seeds)),
         "levels_by_cell": levels,
         "reuse_max_shot_predictions": bool(reuse_maximum),

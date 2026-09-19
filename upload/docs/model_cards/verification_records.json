@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "reviewed_on": "2026-09-19",
-  "review_scope": "Existing code, configuration, artifact metadata and historical validation records; documentation update",
+  "review_scope": "Existing code, configuration, artifact metadata, historical validation records and bundled adapters; no new model inference",
   "new_model_inference_executed": false,
   "models": {
     "tabpfn3": {
@@ -21,15 +21,16 @@
       "source_url": "https://github.com/google-research/tabfm",
       "source_revision": "b15593e4c1111ddb5f4f30dd2957df2edbaa04ca",
       "weights_revision": "77cb9cc1b4fd3a9c77fbb9552c218200bb4dab83",
-      "integration_status": "adapter_present_in_development_repository",
-      "adapter_bundled": false,
+      "integration_status": "adapter_bundled_formal_evaluation_pending",
+      "adapter_bundled": true,
       "weights_bundled": false,
       "configuration_reviewed": {
         "task": "regression",
         "dtype": "float32",
         "use_amp": false
       },
-      "formal_project_evaluation_completed": false
+      "formal_project_evaluation_completed": false,
+      "adapter_path": "../../research/team/tfm_interfaces/tabfm.py"
     },
     "limix2_400m": {
       "model_id": "stable-ai/LimiX-2",

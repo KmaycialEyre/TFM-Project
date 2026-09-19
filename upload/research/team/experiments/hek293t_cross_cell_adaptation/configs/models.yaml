@@ -1,0 +1,75 @@
+version: 1
+models:
+  xgboost:
+    enabled: true
+    device: cpu
+    n_jobs: 20
+    pretrain_batch_size: null
+    fine_tune_batch_size: null
+    predict_batch_size: 65536
+  mlp:
+    enabled: true
+    device: cuda:4
+    hidden_dims: [256, 128, 64]
+    dropout: 0.10
+    pretrain_batch_size: 2048
+    pretrain_batch_candidates: [1024, 2048, 4096, 8192, 16384]
+    fine_tune_batch_size: 16
+    fine_tune_batch_candidates: [4, 8, 16]
+    fine_tune_batch_size_hepg2: 4
+    fine_tune_batch_candidates_hepg2: [2, 4, 6]
+    predict_batch_size: 4096
+    predict_batch_candidates: [2048, 4096, 8192, 16384]
+  oped:
+    enabled: true
+    device: cuda:5
+    pretrain_batch_size: 64
+    pretrain_batch_candidates: [32, 64, 128, 256, 512, 1024, 2048]
+    fine_tune_batch_size: 8
+    fine_tune_batch_candidates: [4, 8, 16]
+    fine_tune_batch_size_hepg2: 4
+    fine_tune_batch_candidates_hepg2: [2, 4, 6]
+    predict_batch_size: 256
+    predict_batch_candidates: [128, 256, 512, 1024, 2048, 3000]
+    architecture:
+      ntokens: [4, 16, 64]
+      embedding_size: 64
+      hidden_size: [2048, 2048, 2048]
+      hidden_size_fully: [1024, 2048, 2048, 1024, 1024, 256]
+      output_size: 1
+      nhead: 64
+      num_encoder_layers: [1, 1, 1]
+      dropout: 0.10
+      softmax_bool: false
+      other_size: 0
+  pridict2_74bp:
+    enabled: true
+    device: cuda:4
+    pretrain_batch_size: 256
+    pretrain_batch_candidates: [128, 256, 512, 1024, 2048, 4096]
+    fine_tune_batch_size: 16
+    fine_tune_batch_candidates: [4, 8, 16]
+    fine_tune_batch_size_hepg2: 4
+    fine_tune_batch_candidates_hepg2: [2, 4, 6]
+    predict_batch_size: 1024
+    predict_batch_candidates: [512, 1024, 2048, 3000]
+    architecture:
+      embedding_dim: 32
+      hidden_dim: 96
+      num_layers: 2
+      numeric_dim: 128
+      dropout: 0.15
+  deepprime:
+    enabled: true
+    device: cuda:4
+    adapted_input: F1_sequence_v1_73_raw_to_107_encoded_features_plus_two_74bp_channels
+    hidden_size: 128
+    dropout: 0.10
+    pretrain_batch_size: 256
+    pretrain_batch_candidates: [128, 256, 512, 1024, 2048, 4096]
+    fine_tune_batch_size: 16
+    fine_tune_batch_candidates: [4, 8, 16]
+    fine_tune_batch_size_hepg2: 4
+    fine_tune_batch_candidates_hepg2: [2, 4, 6]
+    predict_batch_size: 1024
+    predict_batch_candidates: [512, 1024, 2048, 3000]

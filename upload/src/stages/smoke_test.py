@@ -106,7 +106,7 @@ def run(config: ExperimentConfig, *, force: bool = False) -> dict[str, Any]:
                 state.heartbeat(model=adapter.name, status="passed")
             reports["tabpfn3_policy"] = _smoke_tfm(selected, data, shots, query)
             manifest = {
-                "format": "xudongran.hek293t_cross_cell_smoke.v1",
+                "format": "team.hek293t_cross_cell_smoke.v1",
                 "signature": signature,
                 "passed": all(report["passed"] for report in reports.values()),
                 "reports": reports,

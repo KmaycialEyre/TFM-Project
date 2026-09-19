@@ -48,7 +48,7 @@ class PerQueryContextBatch:
 
 
 @dataclass
-class PolicyContextPerQueryIndex:
+class prismPerQueryIndex:
     """Static floor and shot-label index reused by all target query rows."""
 
     source_x: np.ndarray
@@ -73,7 +73,7 @@ class PolicyContextPerQueryIndex:
         *,
         cache_path: str | Path | None = None,
         force_cache: bool = False,
-    ) -> PolicyContextPerQueryIndex:
+    ) -> prismPerQueryIndex:
         config.validate()
         source_values = _matrix(source_x, "source_x")
         source_targets = _labels(source_y, len(source_values), "source_y")

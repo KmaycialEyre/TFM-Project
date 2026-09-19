@@ -202,7 +202,7 @@ def fit_torch_regressor(
             stale_epochs = 0
             atomic_torch_save(
                 {
-                    "format": "xudongran.adapted_torch_regressor.v1",
+                    "format": "team.adapted_torch_regressor.v1",
                     "metadata": checkpoint_metadata,
                     "model_state": best_state,
                     "epoch": epoch,
@@ -217,7 +217,7 @@ def fit_torch_regressor(
         history.append(record)
         atomic_torch_save(
             {
-                "format": "xudongran.adapted_torch_training_state.v1",
+                "format": "team.adapted_torch_training_state.v1",
                 "metadata": checkpoint_metadata,
                 "model_state": model.state_dict(),
                 "optimizer_state": optimizer.state_dict(),

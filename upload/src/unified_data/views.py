@@ -150,7 +150,7 @@ def _training_table_audit(
 ) -> dict[str, Any]:
     sealed = sorted(set(frame["cell_line"].dropna()) & {"DLD1"})
     return {
-        "format": "xudongran.unified_training_table.v1",
+        "format": "team.unified_training_table.v1",
         "source_package": repository_relative(package),
         "table": repository_relative(destination),
         "rows": len(frame),

@@ -1,0 +1,35 @@
+version: 1
+experiment_id: interpretable_signal_discovery_same_locus_v1
+
+paths:
+  wide_table: research/team/data/prime_editing_training_wide_v1.1.parquet
+  feature_groups: research/team/experiments/tabpfn_feature_mechanism/configs/feature_groups.yaml
+  tfm_prediction_root: research/team/experiments/hek293t_cross_cell_adaptation/runs/formal_v1/predictions/tabpfn3_policy_per_query_ctx1000
+  optiprime_adapter: research/team/experiments/optiprime_eval
+  optiprime_repo: research/team/external/optiprime
+  optiprime_python: .venv-optiprime/bin/python
+  legacy_alignment_experiment: research/team/experiments/tfm_next_step_validation/01_tfm_optiprime_pseudorate_alignment
+  legacy_alignment_run: research/team/experiments/tfm_next_step_validation/01_tfm_optiprime_pseudorate_alignment/runs/alignment_v1
+  run_root: research/team/experiments/tfm_next_step_validation/10_interpretable_signal_discovery/runs/same_locus_v1
+  report_root: research/team/experiments/tfm_next_step_validation/10_interpretable_signal_discovery/reports/same_locus_v1
+
+sampling:
+  cells: [A549, HeLa, K562, mouse_hepatocyte_in_vivo]
+  exact_context_cells: [A549, HeLa, K562]
+  seeds: [42, 43, 44, 45, 46]
+  minimum_common_seeds: 1
+  split_salt: same_locus_signal_v1
+  groups: [design_geometry, spacer_and_local_sequence, extension_composition, thermodynamics, termination_risk, rna_structure]
+
+optiprime:
+  batch_size: 256
+  prediction_boundary_tolerance: 1.0e-5
+  weights: [model_1, model_2, model_3, model_4, model_5]
+  allowed_gpus: [4, 5]
+  maximum_gpus: 2
+
+analysis:
+  bootstrap_iterations: 1000
+  lasso_alphas: [0.0003, 0.001, 0.003, 0.01, 0.03, 0.1]
+  cross_validation_folds: 5
+  top_fractions: [1.0, 0.5, 0.25]

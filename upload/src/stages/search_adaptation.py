@@ -19,7 +19,7 @@ from retrieval.neighbor_cache import atomic_npz
 from retrieval.policy_context import PolicyConfig, select_policy_context
 from retrieval.policy_context_per_query import (
     ALGORITHM_VERSION,
-    PolicyContextPerQueryIndex,
+    prismPerQueryIndex,
 )
 from sklearn.model_selection import GroupKFold
 from tfm.tabpfn3 import TabPFN3Regressor
@@ -288,7 +288,7 @@ def _predict_per_query_validation_fold(
 ) -> tuple[np.ndarray, dict[str, Any], dict[str, Any]]:
     shot_x = transformer.transform(train_shots)
     query_x = transformer.transform(validation)
-    index = PolicyContextPerQueryIndex.build(
+    index = prismPerQueryIndex.build(
         source_x,
         source_y,
         shot_x,

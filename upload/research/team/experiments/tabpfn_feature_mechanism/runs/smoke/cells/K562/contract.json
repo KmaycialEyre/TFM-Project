@@ -1,0 +1,427 @@
+{
+  "context_retrieval_frozen": true,
+  "encoded_feature_width": 107,
+  "feature_contract": "F1_sequence_v1",
+  "groups": [
+    {
+      "description": "Editing type and geometric design lengths or positions.",
+      "encoded_features": [
+        "pbs_length",
+        "rtt_length",
+        "extension_length",
+        "edit_position",
+        "edit_length",
+        "right_homology_arm_length",
+        "edit_type_substitution",
+        "edit_type_insertion",
+        "edit_type_deletion"
+      ],
+      "encoded_width": 9,
+      "name": "design_geometry",
+      "raw_features": [
+        "pbs_length",
+        "rtt_length",
+        "extension_length",
+        "edit_position",
+        "edit_length",
+        "right_homology_arm_length",
+        "edit_type_substitution",
+        "edit_type_insertion",
+        "edit_type_deletion"
+      ],
+      "raw_width": 9
+    },
+    {
+      "description": "Spacer composition, PAM identity, and bases adjacent to editing or nicking sites.",
+      "encoded_features": [
+        "gc_count_spacer",
+        "gc_fraction_spacer",
+        "base_fraction_a_spacer",
+        "base_fraction_c_spacer",
+        "base_fraction_g_spacer",
+        "base_fraction_t_spacer",
+        "max_run_a_spacer",
+        "max_run_c_spacer",
+        "max_run_g_spacer",
+        "max_run_t_spacer",
+        "pam_before__position_0__A",
+        "pam_before__position_0__C",
+        "pam_before__position_0__G",
+        "pam_before__position_0__T",
+        "pam_before__position_1__A",
+        "pam_before__position_1__C",
+        "pam_before__position_1__G",
+        "pam_before__position_1__T",
+        "pam_before__position_2__A",
+        "pam_before__position_2__C",
+        "pam_before__position_2__G",
+        "pam_before__position_2__T",
+        "pam_after__position_0__A",
+        "pam_after__position_0__C",
+        "pam_after__position_0__G",
+        "pam_after__position_0__T",
+        "pam_after__position_1__A",
+        "pam_after__position_1__C",
+        "pam_after__position_1__G",
+        "pam_after__position_1__T",
+        "pam_after__position_2__A",
+        "pam_after__position_2__C",
+        "pam_after__position_2__G",
+        "pam_after__position_2__T",
+        "pam_length",
+        "pam_disrupted",
+        "base_before_edit__position_0__A",
+        "base_before_edit__position_0__C",
+        "base_before_edit__position_0__G",
+        "base_before_edit__position_0__T",
+        "base_after_edit__position_0__A",
+        "base_after_edit__position_0__C",
+        "base_after_edit__position_0__G",
+        "base_after_edit__position_0__T",
+        "base_before_nick__position_0__A",
+        "base_before_nick__position_0__C",
+        "base_before_nick__position_0__G",
+        "base_before_nick__position_0__T",
+        "base_after_nick__position_0__A",
+        "base_after_nick__position_0__C",
+        "base_after_nick__position_0__G",
+        "base_after_nick__position_0__T"
+      ],
+      "encoded_width": 52,
+      "name": "spacer_and_local_sequence",
+      "raw_features": [
+        "gc_count_spacer",
+        "gc_fraction_spacer",
+        "base_fraction_a_spacer",
+        "base_fraction_c_spacer",
+        "base_fraction_g_spacer",
+        "base_fraction_t_spacer",
+        "max_run_a_spacer",
+        "max_run_c_spacer",
+        "max_run_g_spacer",
+        "max_run_t_spacer",
+        "pam_before",
+        "pam_after",
+        "pam_length",
+        "pam_disrupted",
+        "base_before_edit",
+        "base_after_edit",
+        "base_before_nick",
+        "base_after_nick"
+      ],
+      "raw_width": 18
+    },
+    {
+      "description": "Base composition and homopolymer summaries of PBS, RTT, and the full extension.",
+      "encoded_features": [
+        "gc_count_pbs",
+        "gc_count_rtt",
+        "gc_count_extension",
+        "gc_fraction_pbs",
+        "gc_fraction_rtt",
+        "gc_fraction_extension",
+        "base_fraction_a_pbs",
+        "base_fraction_c_pbs",
+        "base_fraction_g_pbs",
+        "base_fraction_t_pbs",
+        "base_fraction_a_rtt",
+        "base_fraction_c_rtt",
+        "base_fraction_g_rtt",
+        "base_fraction_t_rtt",
+        "base_fraction_a_extension",
+        "base_fraction_c_extension",
+        "base_fraction_g_extension",
+        "base_fraction_t_extension",
+        "max_run_a_pbs",
+        "max_run_c_pbs",
+        "max_run_g_pbs",
+        "max_run_t_pbs",
+        "max_run_a_rtt",
+        "max_run_c_rtt",
+        "max_run_g_rtt",
+        "max_run_t_rtt",
+        "max_run_a_extension",
+        "max_run_c_extension",
+        "max_run_g_extension",
+        "max_run_t_extension"
+      ],
+      "encoded_width": 30,
+      "name": "extension_composition",
+      "raw_features": [
+        "gc_count_pbs",
+        "gc_count_rtt",
+        "gc_count_extension",
+        "gc_fraction_pbs",
+        "gc_fraction_rtt",
+        "gc_fraction_extension",
+        "base_fraction_a_pbs",
+        "base_fraction_c_pbs",
+        "base_fraction_g_pbs",
+        "base_fraction_t_pbs",
+        "base_fraction_a_rtt",
+        "base_fraction_c_rtt",
+        "base_fraction_g_rtt",
+        "base_fraction_t_rtt",
+        "base_fraction_a_extension",
+        "base_fraction_c_extension",
+        "base_fraction_g_extension",
+        "base_fraction_t_extension",
+        "max_run_a_pbs",
+        "max_run_c_pbs",
+        "max_run_g_pbs",
+        "max_run_t_pbs",
+        "max_run_a_rtt",
+        "max_run_c_rtt",
+        "max_run_g_rtt",
+        "max_run_t_rtt",
+        "max_run_a_extension",
+        "max_run_c_extension",
+        "max_run_g_extension",
+        "max_run_t_extension"
+      ],
+      "raw_width": 30
+    },
+    {
+      "description": "Poly-T summaries associated with premature transcription termination.",
+      "encoded_features": [
+        "poly_t_max_run_spacer_extension",
+        "poly_t_risk_ge4",
+        "poly_t_risk_ge5",
+        "poly_t_risk_ge6"
+      ],
+      "encoded_width": 4,
+      "name": "termination_risk",
+      "raw_features": [
+        "poly_t_max_run_spacer_extension",
+        "poly_t_risk_ge4",
+        "poly_t_risk_ge5",
+        "poly_t_risk_ge6"
+      ],
+      "raw_width": 4
+    },
+    {
+      "description": "PBS and RTT melting temperatures and edited-versus-original temperature shifts.",
+      "encoded_features": [
+        "tm_pbs_rna_dna",
+        "tm_rtt_dna_dna_original",
+        "tm_rtt_dna_dna_edited",
+        "tm_rtt_dna_dna_mismatch",
+        "tm_rtt_rna_dna",
+        "delta_tm_edited_original"
+      ],
+      "encoded_width": 6,
+      "name": "thermodynamics",
+      "raw_features": [
+        "tm_pbs_rna_dna",
+        "tm_rtt_dna_dna_original",
+        "tm_rtt_dna_dna_edited",
+        "tm_rtt_dna_dna_mismatch",
+        "tm_rtt_rna_dna",
+        "delta_tm_edited_original"
+      ],
+      "raw_width": 6
+    },
+    {
+      "description": "Minimum-free-energy summaries for extension, spacer, RTT, and PBS structures.",
+      "encoded_features": [
+        "mfe_extension_plain",
+        "mfe_extension_deepprime_poly_u6",
+        "mfe_spacer_canonical",
+        "mfe_spacer_u6",
+        "mfe_rtt",
+        "mfe_pbs"
+      ],
+      "encoded_width": 6,
+      "name": "rna_structure",
+      "raw_features": [
+        "mfe_extension_plain",
+        "mfe_extension_deepprime_poly_u6",
+        "mfe_spacer_canonical",
+        "mfe_spacer_u6",
+        "mfe_rtt",
+        "mfe_pbs"
+      ],
+      "raw_width": 6
+    }
+  ],
+  "raw_feature_width": 73,
+  "test_labels_used_for_donor_matching": false,
+  "variants": [
+    {
+      "group_a": "",
+      "group_b": "",
+      "kind": "baseline",
+      "position": 0,
+      "repeat": -1,
+      "state": "baseline"
+    },
+    {
+      "group_a": "design_geometry",
+      "group_b": "",
+      "kind": "single",
+      "position": 1,
+      "repeat": 0,
+      "state": "single:design_geometry"
+    },
+    {
+      "group_a": "spacer_and_local_sequence",
+      "group_b": "",
+      "kind": "single",
+      "position": 2,
+      "repeat": 0,
+      "state": "single:spacer_and_local_sequence"
+    },
+    {
+      "group_a": "extension_composition",
+      "group_b": "",
+      "kind": "single",
+      "position": 3,
+      "repeat": 0,
+      "state": "single:extension_composition"
+    },
+    {
+      "group_a": "termination_risk",
+      "group_b": "",
+      "kind": "single",
+      "position": 4,
+      "repeat": 0,
+      "state": "single:termination_risk"
+    },
+    {
+      "group_a": "thermodynamics",
+      "group_b": "",
+      "kind": "single",
+      "position": 5,
+      "repeat": 0,
+      "state": "single:thermodynamics"
+    },
+    {
+      "group_a": "rna_structure",
+      "group_b": "",
+      "kind": "single",
+      "position": 6,
+      "repeat": 0,
+      "state": "single:rna_structure"
+    },
+    {
+      "group_a": "design_geometry",
+      "group_b": "spacer_and_local_sequence",
+      "kind": "pair",
+      "position": 7,
+      "repeat": 0,
+      "state": "pair:design_geometry+spacer_and_local_sequence"
+    },
+    {
+      "group_a": "design_geometry",
+      "group_b": "extension_composition",
+      "kind": "pair",
+      "position": 8,
+      "repeat": 0,
+      "state": "pair:design_geometry+extension_composition"
+    },
+    {
+      "group_a": "design_geometry",
+      "group_b": "termination_risk",
+      "kind": "pair",
+      "position": 9,
+      "repeat": 0,
+      "state": "pair:design_geometry+termination_risk"
+    },
+    {
+      "group_a": "design_geometry",
+      "group_b": "thermodynamics",
+      "kind": "pair",
+      "position": 10,
+      "repeat": 0,
+      "state": "pair:design_geometry+thermodynamics"
+    },
+    {
+      "group_a": "design_geometry",
+      "group_b": "rna_structure",
+      "kind": "pair",
+      "position": 11,
+      "repeat": 0,
+      "state": "pair:design_geometry+rna_structure"
+    },
+    {
+      "group_a": "spacer_and_local_sequence",
+      "group_b": "extension_composition",
+      "kind": "pair",
+      "position": 12,
+      "repeat": 0,
+      "state": "pair:spacer_and_local_sequence+extension_composition"
+    },
+    {
+      "group_a": "spacer_and_local_sequence",
+      "group_b": "termination_risk",
+      "kind": "pair",
+      "position": 13,
+      "repeat": 0,
+      "state": "pair:spacer_and_local_sequence+termination_risk"
+    },
+    {
+      "group_a": "spacer_and_local_sequence",
+      "group_b": "thermodynamics",
+      "kind": "pair",
+      "position": 14,
+      "repeat": 0,
+      "state": "pair:spacer_and_local_sequence+thermodynamics"
+    },
+    {
+      "group_a": "spacer_and_local_sequence",
+      "group_b": "rna_structure",
+      "kind": "pair",
+      "position": 15,
+      "repeat": 0,
+      "state": "pair:spacer_and_local_sequence+rna_structure"
+    },
+    {
+      "group_a": "extension_composition",
+      "group_b": "termination_risk",
+      "kind": "pair",
+      "position": 16,
+      "repeat": 0,
+      "state": "pair:extension_composition+termination_risk"
+    },
+    {
+      "group_a": "extension_composition",
+      "group_b": "thermodynamics",
+      "kind": "pair",
+      "position": 17,
+      "repeat": 0,
+      "state": "pair:extension_composition+thermodynamics"
+    },
+    {
+      "group_a": "extension_composition",
+      "group_b": "rna_structure",
+      "kind": "pair",
+      "position": 18,
+      "repeat": 0,
+      "state": "pair:extension_composition+rna_structure"
+    },
+    {
+      "group_a": "termination_risk",
+      "group_b": "thermodynamics",
+      "kind": "pair",
+      "position": 19,
+      "repeat": 0,
+      "state": "pair:termination_risk+thermodynamics"
+    },
+    {
+      "group_a": "termination_risk",
+      "group_b": "rna_structure",
+      "kind": "pair",
+      "position": 20,
+      "repeat": 0,
+      "state": "pair:termination_risk+rna_structure"
+    },
+    {
+      "group_a": "thermodynamics",
+      "group_b": "rna_structure",
+      "kind": "pair",
+      "position": 21,
+      "repeat": 0,
+      "state": "pair:thermodynamics+rna_structure"
+    }
+  ]
+}

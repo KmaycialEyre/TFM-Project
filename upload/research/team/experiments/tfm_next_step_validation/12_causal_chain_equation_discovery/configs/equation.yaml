@@ -1,0 +1,84 @@
+version: 1
+experiment_id: candidate_causal_chain_equation_v1
+frozen_at: "2026-08-15T18:20:00+08:00"
+
+paths:
+  input_pairs: research/team/experiments/tfm_next_step_validation/11_mechanism_signal_dissection/runs/mechanism_v1/pair_feature_deltas.parquet
+  run_root: research/team/experiments/tfm_next_step_validation/12_causal_chain_equation_discovery/runs/equation_v1
+  report_root: research/team/experiments/tfm_next_step_validation/12_causal_chain_equation_discovery/reports/equation_v1
+
+analysis:
+  discovery_split: discovery
+  validation_split: validation
+  unit_columns: [cell, target_locus_id, condition_id, source_dataset_id, edit_type]
+  bootstrap_iterations: 500
+  bootstrap_seed: 20260815
+  ci_level: 0.95
+  cross_validation_folds: 5
+  lasso_alphas: [0.0001, 0.0003, 0.001, 0.003, 0.01, 0.03, 0.1]
+  ridge_alphas: [0.001, 0.01, 0.1, 1.0, 10.0, 100.0]
+  coefficient_zero_tolerance: 0.000001
+
+raw_drivers:
+  A_pbs_thermal:
+    label_cn: A：PBS热稳定性
+    column: delta__tm_pbs_rna_dna
+    orientation: 1
+    nuisance: [delta__pbs_length, delta__gc_fraction_pbs]
+    mediator: E_entry
+  B_rtt_structure:
+    label_cn: B：RTT结构
+    column: delta__mfe_rtt
+    orientation: -1
+    nuisance: [delta__rtt_length, delta__gc_fraction_rtt, delta__tm_rtt_rna_dna]
+    mediator: S_synthesis
+  C_extension_availability:
+    label_cn: C：延伸区RNA可用性
+    column: delta__mfe_extension_plain
+    orientation: -1
+    nuisance: [delta__extension_length, delta__gc_fraction_extension, delta__poly_t_max_run_spacer_extension]
+    mediator: direct
+  D_edit_geometry:
+    label_cn: D：编辑位置
+    column: delta__edit_position
+    orientation: 1
+    nuisance: [delta__edit_length, delta__right_homology_arm_length, delta__delta_tm_edited_original]
+    mediator: R_repair
+
+mechanism_nodes:
+  E_entry:
+    label_cn: E：步骤特异的进入/PBS结合
+    column: entry_binding
+    remove_shared_with: [reverse_transcription, repair_choice, mmr_escape]
+  S_synthesis:
+    label_cn: S：步骤特异的逆转录合成
+    column: reverse_transcription
+    remove_shared_with: [entry_binding, repair_choice, mmr_escape]
+  R_repair:
+    label_cn: R：步骤特异的有效修复
+    column: productive_repair
+    derived_from: [repair_choice, mmr_escape]
+    remove_shared_with: [entry_binding, reverse_transcription]
+
+equation_family:
+  teacher_target: tfm
+  terminal_target: observed_delta
+  terms: [E_entry, S_synthesis, C_extension_availability, R_repair]
+  constraints:
+    fit_intercept: false
+    nonnegative_coefficients: true
+    odd_under_pair_reversal: true
+  terminal_equation: measured_delta_equals_nonnegative_scale_times_Q
+
+predeclared_comparators:
+  - tfm_direct
+  - equal_weight_optiprime_nodes
+  - sparse_tfm_distillation
+  - raw_driver_equation
+
+interpretation_rules:
+  - TFM equation coefficients describe model reliance, not biological causality.
+  - A driver-to-mediator link must reproduce in the expected direction on validation loci.
+  - Q must associate with measured efficiency on validation loci before the full chain is considered biologically plausible.
+  - A future orthogonal intervention must change the proposed mediator and downstream outcome in temporal order to support causality.
+

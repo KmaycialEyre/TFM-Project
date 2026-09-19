@@ -1,0 +1,41 @@
+{
+  "exact_context_pairs": 1388,
+  "format": "team.interpretable_signal_discovery.v1",
+  "heldout_validation": {
+    "coverage": 1.0,
+    "direction_accuracy": 0.7990867579908676,
+    "direction_accuracy_ci": [
+      0.7579822723609991,
+      0.8358556798602179
+    ],
+    "spearman": 0.7059474342433295,
+    "spearman_ci": [
+      0.6361251104769747,
+      0.7571806211937704
+    ]
+  },
+  "interpretation_boundary": "Retrospective same-locus validation. TFM pair differences use common held-out seeds, but OptiPrime training overlap may remain; prospective wet-lab data are required.",
+  "pairs": 1707,
+  "selected_on_discovery": {
+    "discovery_coverage": 1.0,
+    "discovery_spearman": 0.7032509819924849,
+    "label": "发现集稀疏正权重组合",
+    "selection_score": 0.7032509819924849,
+    "signal": "learned_sparse_stack"
+  },
+  "sparse_stack": {
+    "coefficients": {
+      "rank_entry_binding": 0.0,
+      "rank_mmr_escape": 0.0,
+      "rank_optiprime_efficiency": 0.0828884102641355,
+      "rank_repair_choice": 0.0,
+      "rank_reverse_transcription": 0.0,
+      "rank_tfm": 0.5626572910144749
+    },
+    "selected_alpha": 0.03,
+    "training_loci": 332,
+    "training_pairs": 499
+  },
+  "unique_loci": 968,
+  "validation_screening_pairs": 538
+}

@@ -1,10 +1,10 @@
-# PRISM：PegRNA Retrieval-Informed Sample Modeling
+# PrimeTab
 
-prism 用于跨细胞的精确基因编辑效率预测。针对每条待预测设计，prism 从 HEK293T 来源样本中检索相关记录，并结合少量目标细胞实测记录构建预测输入，再由可替换的表格基础模型计算编辑效率。当前正式实验使用 TabPFNv3。提交包提供两个实验组的完整计算代码、数据、模型权重、逐条预测和汇总结果。
+PrimeTab 是面向跨数据集与跨细胞适配的 pegRNA 自动设计系统。PRISM：PegRNA Retrieval-Informed Sample Modeling（后文简称 prism）是系统中的参考样本检索方法。prism 为待预测候选选择历史记录，并结合少量目标细胞实测数据，由表格基础模型计算编辑效率。
 
-第一组比较五个自训练基线与两条 TabPFN 路线，共315次运行。第二组使用 DeepPrime、PRIDICT2、OPED 的公开权重，在符合作者留出折及公开训练集重叠检查条件的子集上逐权重评测，共186个权重或输出头、1,270个配对条件。
+本包收录自训练基线、官方公开权重及OptiPrime对照，以及跨文献迁移、少样本适配、特征扰动、跨模型响应分析、自动设计和HeLa实验候选材料。[实验与评审材料索引](docs/EVIDENCE_INDEX.md)说明每项结果的实验范围和对应文件。[设计入口](docs/DESIGN.md)接收新的编辑任务，输出候选和评分排名。
 
-模型采用统一的参考样本与候选特征输入约定，便于扩展预测模型。[模型接口与模型卡目录](docs/model_cards/README.md) 介绍 [TabPFNv3](docs/model_cards/TabPFNv3.md)、[TabFM](docs/model_cards/TabFM.md) 和 [LimiX-2 400M](docs/model_cards/LimiX2_400M.md) 的版本、输入输出、接入方式及验证状态。当前正式入口及实验结果使用 TabPFNv3；其余两张模型卡记录扩展接入资料与已完成的准备工作。
+[模型卡目录](docs/model_cards/README.md)记录TabPFNv3、TabFM及LimiX-2 400M的版本、接口和验证状态。正式实验使用TabPFNv3，模型替换资料与适配器按各自验证状态提供。
 
 ## 获取完整文件
 
@@ -12,7 +12,7 @@ prism 用于跨细胞的精确基因编辑效率预测。针对每条待预测�
 
 ```bash
 git lfs install
-git clone --branch upload https://github.com/KmaycialEyre/TFM-Project.git
+git clone --branch upload <代码仓库地址>
 cd TFM-Project
 git lfs pull --include="upload/**"
 cd upload
@@ -32,7 +32,7 @@ python3.11 -m venv .venv
 
 也可使用 `bash install.sh` 完成以上安装。离线环境应提前按 `requirements.txt` 下载对应 Linux x86_64、Python 3.11 的安装包。
 
-复核环境为 Ubuntu 22.04.5、Python 3.11.15；模型运行记录使用 PyTorch 2.8.0、CUDA运行库12.8和32 GB Tesla V100。打包时服务器驱动为580.178.04。GPU运行建议至少32 GB显存、32 GB系统内存；CPU复算建议16 GB内存。包体约3.8 GiB，环境和完整重训练另外预留至少20 GB磁盘空间。GPU编号为当前进程可见编号，默认`cuda:0`；可通过`CUDA_VISIBLE_DEVICES`选择物理显卡。
+复核环境为 Ubuntu 22.04.5、Python 3.11.15；模型运行记录使用 PyTorch 2.8.0、CUDA运行库12.8和32 GB Tesla V100。打包时服务器驱动为580.178.04。GPU运行建议至少32 GB显存、32 GB系统内存；CPU复算建议16 GB内存。包体约4.4 GiB，环境和完整重训练另外预留至少20 GB磁盘空间。GPU编号为当前进程可见编号，默认`cuda:0`；可通过`CUDA_VISIBLE_DEVICES`选择物理显卡。
 
 ## 一键复算提交结果
 
@@ -46,7 +46,7 @@ bash run.sh
 .venv/bin/python main.py verify --output outputs/verification
 ```
 
-该入口读取已保存的逐条预测、真实测量值和冻结的数据划分，计算两组实验的全部指标，并生成 `outputs/verification/results.csv`、逐细胞汇总、主榜和 `verification.json`。执行过程不加载模型权重。通常耗时数十秒至数分钟，取决于磁盘和CPU。
+该入口读取已保存的逐条预测、真实测量值和冻结的数据划分，计算原两组模型比较及扩展实验的指标，并生成 `outputs/verification/results.csv`、逐细胞汇总、主榜和 `verification.json`。执行过程不加载模型权重。通常耗时数十秒至数分钟，取决于磁盘和CPU。
 
 ## 重新运行模型
 
@@ -103,7 +103,14 @@ bash run.sh
 ## 目录
 
 ```text
-main.py                  两组实验的统一运行入口
+main.py                  预测、训练、设计和结果复核入口
+design.py                新编辑任务的候选生成与HeLa评分
+verify_extended.py       扩展实验的CPU复算
+research_run.py          扩展实验运行入口
+research/                扩展实验代码、数据和结果
+projects/unify_tfm/       少样本适配实现
+reports/                 OptiPrime配对数据实验
+requirements-optiprime.txt OptiPrime独立环境版本
 run.sh                   一键复算已有预测结果
 install.sh               安装固定版本的依赖
 requirements.txt         完整依赖版本
@@ -121,3 +128,7 @@ SHA256SUMS.json           提交文件完整性校验值
 ```
 
 实验结论见 [实验结果](docs/RESULTS.md)，系统模型及适用范围见 [系统模型说明](docs/MODEL_CARD.md)，可替换模型的详细资料见 [模型卡目录](docs/model_cards/README.md)，第三方来源见 [来源说明](third_party/NOTICE.md)。本包各项验证的实际执行范围记录在 [验证记录](docs/VALIDATION.md)。
+
+评审对应关系见[材料索引](docs/EVIDENCE_INDEX.md)，扩展实验的运行方法见[复现说明](docs/RESEARCH_REPRODUCTION.md)，细胞实验材料见[进度记录](docs/WET_LAB_STATUS.md)。
+
+[修订后的项目评审表](docs/review_form_revised.docx)与本包证据对应；[候选汇总清单](results/design/results.csv)包含两批共5751条设计。

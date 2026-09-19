@@ -1,0 +1,32 @@
+{
+  "pid": 3459259,
+  "started_at": "2026-09-15T00:40:14.674413+00:00",
+  "command": [
+    "./.venv/bin/python",
+    "./projects/unify_tfm/run_real_benchmark.py",
+    "--output",
+    "./results/nextgen_optiprime_20260915",
+    "--gpus",
+    "0",
+    "1",
+    "2",
+    "--seeds",
+    "42",
+    "123",
+    "456",
+    "--shots",
+    "1",
+    "2",
+    "4",
+    "8",
+    "16",
+    "--context-budget",
+    "512",
+    "--n-estimators",
+    "8",
+    "--gate-folds",
+    "4"
+  ],
+  "log": "./results/nextgen_optiprime_20260915/benchmark.log",
+  "git_commit": "01c8230b8582448d328e7e4cf7ded369db95155f"
+}

@@ -3,7 +3,7 @@ from __future__ import annotations
 import numpy as np
 import retrieval.policy_context_per_query as per_query_module
 from retrieval.policy_context import PolicyConfig
-from retrieval.policy_context_per_query import PolicyContextPerQueryIndex
+from retrieval.policy_context_per_query import prismPerQueryIndex
 
 
 def cpu_knn(source, queries, *, neighbors, device, query_batch_size=64):
@@ -33,7 +33,7 @@ def _inputs():
 def test_each_query_gets_an_exact_independent_context(monkeypatch) -> None:
     monkeypatch.setattr(per_query_module, "exact_gpu_knn", cpu_knn)
     source_x, source_y, shot_x, shot_y, query_x = _inputs()
-    index = PolicyContextPerQueryIndex.build(
+    index = prismPerQueryIndex.build(
         source_x,
         source_y,
         shot_x,
@@ -69,7 +69,7 @@ def test_each_query_gets_an_exact_independent_context(monkeypatch) -> None:
 def test_query_batching_does_not_change_selected_rows(monkeypatch) -> None:
     monkeypatch.setattr(per_query_module, "exact_gpu_knn", cpu_knn)
     source_x, source_y, shot_x, shot_y, query_x = _inputs()
-    index = PolicyContextPerQueryIndex.build(
+    index = prismPerQueryIndex.build(
         source_x,
         source_y,
         shot_x,
@@ -115,7 +115,7 @@ def test_static_shot_index_cache_is_reused(monkeypatch, tmp_path) -> None:
         random_state=9,
         device="cuda:4",
     )
-    first = PolicyContextPerQueryIndex.build(
+    first = prismPerQueryIndex.build(
         source_x,
         source_y,
         shot_x,
@@ -124,7 +124,7 @@ def test_static_shot_index_cache_is_reused(monkeypatch, tmp_path) -> None:
         cache_path=tmp_path / "static.npz",
     )
     assert calls == 1
-    second = PolicyContextPerQueryIndex.build(
+    second = prismPerQueryIndex.build(
         source_x,
         source_y,
         shot_x,
@@ -140,7 +140,7 @@ def test_static_shot_index_cache_is_reused(monkeypatch, tmp_path) -> None:
 def test_query_selection_can_reuse_a_resident_neighbor_index(monkeypatch) -> None:
     monkeypatch.setattr(per_query_module, "exact_gpu_knn", cpu_knn)
     source_x, source_y, shot_x, shot_y, query_x = _inputs()
-    index = PolicyContextPerQueryIndex.build(
+    index = prismPerQueryIndex.build(
         source_x,
         source_y,
         shot_x,

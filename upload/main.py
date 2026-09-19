@@ -67,7 +67,7 @@ def predict_main(args):
     from pipeline.metrics import regression_metrics
     from pipeline.schema import ROW_ID
     from retrieval.policy_context import PolicyConfig
-    from retrieval.policy_context_per_query import PolicyContextPerQueryIndex
+    from retrieval.policy_context_per_query import prismPerQueryIndex
     from stages.run_tfm_per_query import _assemble_context_arrays
     from tfm.tabpfn3 import TabPFN3Regressor
     from tfm.tabpfn3_batch import TabPFN3ContextBatchRegressor
@@ -129,7 +129,7 @@ def predict_main(args):
                         source_y=data.labels(source)
                         source_ids=source[ROW_ID].astype(str).to_numpy();shot_ids=shots[ROW_ID].astype(str).to_numpy()
                         policy=PolicyConfig(context_budget=1000,floor_fraction=.25,query_fraction=.75,label_weight=.5,query_representatives=192,neighbor_oversample=3.0,source_label_bins=8,random_state=seed,device=args.device)
-                        index=PolicyContextPerQueryIndex.build(np.asarray(source_x),source_y,sx,sy,policy)
+                        index=prismPerQueryIndex.build(np.asarray(source_x),source_y,sx,sy,policy)
                         model=TabPFN3ContextBatchRegressor(**kwargs,context_budget=1000)
                         pieces=[]
                         try:
@@ -274,7 +274,9 @@ def verify_results(args):
         frame.to_csv(output/('official_'+name),index=False)
     combined=pd.concat([main_runs.assign(experiment_group='self_trained'),runs.assign(experiment_group='official_weights')],ignore_index=True)
     combined.to_csv(output/'results.csv',index=False,encoding='utf-8')
-    report={'passed':True,'main_runs':315,'main_metric_max_absolute_difference':max_diff,'official_paired_runs':len(runs),'official_checkpoints_or_heads':len(weights),'official_per_cell_rows':len(cells),'main_test_predictions':sum(r['n'] for r in records),'scope':'File integrity, frozen split identity and label joins, and metric recomputation from all published predictions. Fresh model inference is performed by predict and official commands.'}
+    from verify_extended import verify as verify_extended
+    extended = verify_extended(ROOT, output/'extended')
+    report={'extended':extended,'passed':True,'main_runs':315,'main_metric_max_absolute_difference':max_diff,'official_paired_runs':len(runs),'official_checkpoints_or_heads':len(weights),'official_per_cell_rows':len(cells),'main_test_predictions':sum(r['n'] for r in records),'scope':'File integrity, frozen split identity and label joins, and metric recomputation from all published predictions. Fresh model inference is performed by predict and official commands.'}
     (output/'verification.json').write_text(json.dumps(report,indent=2)+'\n')
     print(json.dumps(report),flush=True)
 
@@ -313,8 +315,13 @@ def rebuild_data(args):
 
 
 def main():
+    if len(sys.argv) > 1 and sys.argv[1] == 'design':
+        from design import build_parser, run
+        run(build_parser().parse_args(sys.argv[2:]))
+        return
     p=argparse.ArgumentParser(description=__doc__)
     sub=p.add_subparsers(dest='command',required=True)
+    sub.add_parser('design', help='Generate and rank candidates from an edit-task CSV')
     for command in ['predict','demo']:
         a=sub.add_parser(command,help='Load trained models and run fresh main-group predictions')
         a.add_argument('--device',default='cuda:0');a.add_argument('--models',nargs='+',default=['all'],help='Model names; prism runs the main retrieval method')

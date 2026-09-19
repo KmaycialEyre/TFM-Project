@@ -1,0 +1,57 @@
+{
+  "completed_cells": [
+    "A549",
+    "HeLa",
+    "K562",
+    "mouse_hepatocyte_in_vivo"
+  ],
+  "elapsed_seconds": 133.240707629011,
+  "gpu_bins": [
+    {
+      "entries": [
+        {
+          "cell": "A549",
+          "input_csv": "research/team/experiments/tfm_next_step_validation/01_tfm_optiprime_pseudorate_alignment/runs/alignment_v1/optiprime_inputs/A549/input.csv",
+          "mapping_status_counts": {
+            "released_group_exact": 1062
+          },
+          "optiprime_group_counts": {
+            "Kim_A549": 1062
+          },
+          "rows": 1062,
+          "sha256": "6a9e40104a16790e30809cc88886905da332fa0cc247d32c66c559ea78ac7643"
+        }
+      ],
+      "gpu": 4,
+      "rows": 1062
+    },
+    {
+      "entries": [
+        {
+          "cell": "HeLa",
+          "input_csv": "research/team/experiments/tfm_next_step_validation/01_tfm_optiprime_pseudorate_alignment/runs/alignment_v1/optiprime_inputs/HeLa/input.csv",
+          "mapping_status_counts": {
+            "released_group_exact": 1039
+          },
+          "optiprime_group_counts": {
+            "Kim_HeLa": 1039
+          },
+          "rows": 1039,
+          "sha256": "e53bae9445105a2452f598570fe8f2f6e91f8e78cdf44f9b088cec19a63c7ab9"
+        }
+      ],
+      "gpu": 5,
+      "rows": 1039
+    }
+  ],
+  "input_manifest": "./research/team/experiments/tfm_next_step_validation/01_tfm_optiprime_pseudorate_alignment/runs/alignment_v1/optiprime_input_manifest.json",
+  "mode": "full",
+  "result": "./research/team/experiments/tfm_next_step_validation/01_tfm_optiprime_pseudorate_alignment/reports/alignment_v1/RESULTS.md",
+  "selected_gpus": [
+    4,
+    5
+  ],
+  "started_at_utc": "2026-08-15T04:46:03.176593+00:00",
+  "state": "complete",
+  "updated_at_utc": "2026-08-15T05:05:04.970715+00:00"
+}

@@ -761,7 +761,7 @@ def _independent_batch_svd_step(
 
 
 def _ensure_model_on_primary_device(model: Any) -> None:
-    if getattr(model, "_xudongran_models_on_primary_device", False):
+    if getattr(model, "_team_models_on_primary_device", False):
         return
     if not hasattr(model, "models_"):
         model._initialize_model_variables()
@@ -769,4 +769,4 @@ def _ensure_model_on_primary_device(model: Any) -> None:
     for architecture in model.models_:
         architecture.to(device)
         architecture.eval()
-    model._xudongran_models_on_primary_device = True
+    model._team_models_on_primary_device = True

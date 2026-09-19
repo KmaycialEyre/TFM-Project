@@ -1,0 +1,35 @@
+{
+  "checksums": {
+    "source_manifest": "a61cbd3c5e3763f901abc601db1d3636df0a753a9487fdc07d9a9211d23556fb",
+    "source_scaled": "8e39bbd85d8728977eb8f92efb30f906817b0f24f9a6ed261ddebbf4720270e9",
+    "transformer": "ea72699af2ffb4e92425f33b3e9a17371c1a47915627ed87a56b8801e2ba4d1e",
+    "wide_table": "5ae2beb2f547fdc92977f19ce7f3911265244b50d11550f5005b591a0b3e162e"
+  },
+  "feature_width": 107,
+  "format": "team.pe2_hela_localshot_assets.v1",
+  "hela_loci": 3503,
+  "hela_loci_present_in_source": 3503,
+  "hela_rows": 4050,
+  "label_mean": 0.043165165930986404,
+  "label_scale": 0.11634925752878189,
+  "policy": {
+    "context_budget": 1000,
+    "floor_fraction": 0.25,
+    "hela_neighbor_depth": 512,
+    "label_weight": 0.5,
+    "query_fraction": 0.75,
+    "random_state": 42,
+    "source_label_bins": 8,
+    "source_neighbor_depth": 1024
+  },
+  "policy_signature": "0545f9efccbcbc44d08cba6e7b79fc174bbf83c9c1fde01123e3552215f4ebb8",
+  "source_files": {
+    "source_manifest": "./research/team/experiments/hek293t_cross_cell_adaptation/runs/formal_v1/splits/source.parquet",
+    "source_scaled": "./research/team/experiments/hek293t_cross_cell_adaptation/runs/formal_v1/tfm/features/source_scaled.npy",
+    "transformer": "./research/team/experiments/hek293t_cross_cell_adaptation/runs/formal_v1/tfm/features/transformer.npz",
+    "wide_table": "./research/team/data/prime_editing_training_wide_v1.1.parquet"
+  },
+  "source_loci": 102136,
+  "source_rows": 360809,
+  "source_rows_on_hela_loci": 34455
+}

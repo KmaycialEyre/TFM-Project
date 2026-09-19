@@ -1,0 +1,93 @@
+{
+  "equation": {
+    "direct_node_coefficients": {
+      "C_extension_availability": 0.0,
+      "E_entry": 0.009090272927969307,
+      "R_repair": 0.0,
+      "S_synthesis": 0.010706030832292624
+    },
+    "equal_weight_scale": 0.025622130059932014,
+    "raw_driver_coefficients": {
+      "A_pbs_thermal": 0.0,
+      "B_rtt_structure": 0.0,
+      "C_extension_availability": 0.0,
+      "D_edit_geometry": 0.0
+    },
+    "teacher": {
+      "alpha": 0.003,
+      "metrics": {
+        "discovery": {
+          "direction_accuracy": 0.6975308641975309,
+          "loci": 332,
+          "n": 499,
+          "r2_zero": 0.07661451621080906,
+          "rmse": 0.13848705741638098,
+          "spearman": 0.445101649259958
+        },
+        "validation": {
+          "ci_high": 0.5213471602336227,
+          "ci_low": 0.37108747386796903,
+          "direction_accuracy": 0.678030303030303,
+          "loci": 353,
+          "n": 538,
+          "r2_zero": 0.08142860016543696,
+          "rmse": 0.13965556248673056,
+          "spearman": 0.44835670279314455
+        }
+      },
+      "terms": {
+        "C_extension_availability": 0.0014702542060681043,
+        "E_entry": 0.033856483642825196,
+        "R_repair": 0.0,
+        "S_synthesis": 0.018969224015508622
+      }
+    },
+    "terminal_scale": 0.40134944898754393,
+    "tfm_direct_scale": 0.3875614051502422
+  },
+  "figures": [
+    "./research/team/experiments/tfm_next_step_validation/12_causal_chain_equation_discovery/reports/equation_v1/equation_validation.png",
+    "./research/team/experiments/tfm_next_step_validation/12_causal_chain_equation_discovery/reports/equation_v1/coefficient_stability.png",
+    "./research/team/experiments/tfm_next_step_validation/12_causal_chain_equation_discovery/reports/equation_v1/candidate_causal_chain.png"
+  ],
+  "format": "team.candidate_causal_chain_equation.v1",
+  "loci": 685,
+  "path_links": [
+    {
+      "discovery_slope": 0.42433003024549165,
+      "driver": "A_pbs_thermal",
+      "mediator": "E_entry",
+      "validation_ci_high": 0.19642871061261427,
+      "validation_ci_low": -0.07709491268849449,
+      "validation_loci": 353,
+      "validation_n": 538,
+      "validation_rho": 0.060364348247910385
+    },
+    {
+      "discovery_slope": 0.2728825867644313,
+      "driver": "B_rtt_structure",
+      "mediator": "S_synthesis",
+      "validation_ci_high": 0.2934116790125894,
+      "validation_ci_low": 0.057480979720328375,
+      "validation_loci": 353,
+      "validation_n": 538,
+      "validation_rho": 0.17492584290246502
+    },
+    {
+      "discovery_slope": 0.7953255156173207,
+      "driver": "D_edit_geometry",
+      "mediator": "R_repair",
+      "validation_ci_high": 0.4988786492450737,
+      "validation_ci_low": 0.304527957978777,
+      "validation_loci": 353,
+      "validation_n": 538,
+      "validation_rho": 0.4003692764420329
+    }
+  ],
+  "report": "./research/team/experiments/tfm_next_step_validation/12_causal_chain_equation_discovery/reports/equation_v1/RESULTS.md",
+  "selected_pairs": 1037,
+  "split_counts": {
+    "discovery": 499,
+    "validation": 538
+  }
+}

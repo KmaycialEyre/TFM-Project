@@ -16,7 +16,7 @@ from retrieval.neighbor_cache import ExactGpuKnnIndex
 from retrieval.policy_context import PolicyConfig
 from retrieval.policy_context_per_query import (
     ALGORITHM_VERSION,
-    PolicyContextPerQueryIndex,
+    prismPerQueryIndex,
 )
 from scipy.stats import spearmanr
 from tfm.tabpfn3_batch import (
@@ -100,7 +100,7 @@ def profile(config: ExperimentConfig, *, force: bool = False) -> dict[str, Any]:
                 device=str(tfm["device"]),
             )
             index_started = time.perf_counter()
-            index = PolicyContextPerQueryIndex.build(
+            index = prismPerQueryIndex.build(
                 np.asarray(source_x),
                 source_y,
                 shot_x,

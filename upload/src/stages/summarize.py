@@ -152,7 +152,7 @@ def summarize(
                 else None
             )
             summary = {
-                "format": "xudongran.hek293t_cross_cell_results.v1",
+                "format": "team.hek293t_cross_cell_results.v1",
                 "complete": not missing,
                 "available_runs": len(per_run),
                 "expected_runs": len(existing),

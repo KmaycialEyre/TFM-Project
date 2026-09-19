@@ -1,0 +1,377 @@
+{
+  "analysis": {
+    "cells": [
+      "A549",
+      "HeLa",
+      "K562"
+    ],
+    "chain_metrics": [
+      {
+        "ci_high": 0.9255774567701696,
+        "ci_low": 0.8306696217579624,
+        "intervention": "A_pbs_thermal",
+        "link": "driver_to_mediator",
+        "loci": 162,
+        "n": 179,
+        "rho": 0.8887176638390303
+      },
+      {
+        "ci_high": 0.6856770401463476,
+        "ci_low": 0.5030146368988043,
+        "intervention": "A_pbs_thermal",
+        "link": "mediator_to_tfm",
+        "loci": 162,
+        "n": 179,
+        "rho": 0.5990228694578704
+      },
+      {
+        "ci_high": 0.8438616465621616,
+        "ci_low": 0.6790428620309731,
+        "intervention": "A_pbs_thermal",
+        "link": "tfm_to_observed",
+        "loci": 162,
+        "n": 179,
+        "rho": 0.7673149910834645
+      },
+      {
+        "ci_high": 0.5782609175205299,
+        "ci_low": 0.3754470860736364,
+        "intervention": "A_pbs_thermal",
+        "link": "driver_to_observed",
+        "loci": 162,
+        "n": 179,
+        "rho": 0.4813731818676562
+      },
+      {
+        "ci_high": 0.75049282030444,
+        "ci_low": 0.5043156894912095,
+        "intervention": "B_rtt_structure",
+        "link": "driver_to_mediator",
+        "loci": 120,
+        "n": 132,
+        "rho": 0.6477924431747505
+      },
+      {
+        "ci_high": 0.47624272958237,
+        "ci_low": 0.16828103457175778,
+        "intervention": "B_rtt_structure",
+        "link": "mediator_to_tfm",
+        "loci": 120,
+        "n": 132,
+        "rho": 0.3356221921910953
+      },
+      {
+        "ci_high": 0.78686282305348,
+        "ci_low": 0.5686865293035116,
+        "intervention": "B_rtt_structure",
+        "link": "tfm_to_observed",
+        "loci": 120,
+        "n": 132,
+        "rho": 0.6861444832321149
+      },
+      {
+        "ci_high": 0.32285383691239966,
+        "ci_low": -0.013684756597716405,
+        "intervention": "B_rtt_structure",
+        "link": "driver_to_observed",
+        "loci": 120,
+        "n": 132,
+        "rho": 0.16181624978406156
+      },
+      {
+        "ci_high": NaN,
+        "ci_low": NaN,
+        "intervention": "C_extension_availability",
+        "link": "driver_to_mediator",
+        "loci": 0,
+        "n": 0,
+        "rho": NaN
+      },
+      {
+        "ci_high": NaN,
+        "ci_low": NaN,
+        "intervention": "C_extension_availability",
+        "link": "mediator_to_tfm",
+        "loci": 0,
+        "n": 0,
+        "rho": NaN
+      },
+      {
+        "ci_high": 0.8109766534088271,
+        "ci_low": 0.6256590017315121,
+        "intervention": "C_extension_availability",
+        "link": "tfm_to_observed",
+        "loci": 173,
+        "n": 195,
+        "rho": 0.7277331076164032
+      },
+      {
+        "ci_high": 0.5041155564820712,
+        "ci_low": 0.25345135449633044,
+        "intervention": "C_extension_availability",
+        "link": "driver_to_observed",
+        "loci": 173,
+        "n": 195,
+        "rho": 0.38094479638561773
+      },
+      {
+        "ci_high": 0.9713792685527154,
+        "ci_low": 0.7177970421333804,
+        "intervention": "D_edit_geometry",
+        "link": "driver_to_mediator",
+        "loci": 21,
+        "n": 23,
+        "rho": 0.9090014337840902
+      },
+      {
+        "ci_high": 0.573054300879492,
+        "ci_low": -0.20031001037229929,
+        "intervention": "D_edit_geometry",
+        "link": "mediator_to_tfm",
+        "loci": 21,
+        "n": 23,
+        "rho": 0.2223320158102767
+      },
+      {
+        "ci_high": 0.7471467178597561,
+        "ci_low": -0.09348126302184433,
+        "intervention": "D_edit_geometry",
+        "link": "tfm_to_observed",
+        "loci": 21,
+        "n": 23,
+        "rho": 0.3987193763467331
+      },
+      {
+        "ci_high": 0.2863842745278243,
+        "ci_low": -0.42537343249135184,
+        "intervention": "D_edit_geometry",
+        "link": "driver_to_observed",
+        "loci": 21,
+        "n": 23,
+        "rho": -0.09104787047525133
+      }
+    ],
+    "continuous_slopes": [
+      {
+        "ci_high": 0.02236421668081335,
+        "ci_low": 0.013733744252271045,
+        "intervention": "A_pbs_thermal",
+        "loci": 232,
+        "mean_slope": 0.018211413006689506,
+        "median_slope": 0.007549602538347244,
+        "n": 255,
+        "positive_slope_fraction": 0.8549019607843137,
+        "scope": "pooled",
+        "strict_monotonic_fraction": 0.24705882352941178
+      },
+      {
+        "ci_high": 0.00332012073752724,
+        "ci_low": -0.0007291313623008932,
+        "intervention": "B_rtt_structure",
+        "loci": 232,
+        "mean_slope": 0.0013616313234190618,
+        "median_slope": 1.6751943983260723e-05,
+        "n": 255,
+        "positive_slope_fraction": 0.5529411764705883,
+        "scope": "pooled",
+        "strict_monotonic_fraction": 0.21176470588235294
+      },
+      {
+        "ci_high": 0.002894385610780928,
+        "ci_low": 0.00012356822707904739,
+        "intervention": "C_extension_availability",
+        "loci": 232,
+        "mean_slope": 0.0013213094390117667,
+        "median_slope": 2.8468848904594778e-05,
+        "n": 255,
+        "positive_slope_fraction": 0.5882352941176471,
+        "scope": "pooled",
+        "strict_monotonic_fraction": 0.2627450980392157
+      },
+      {
+        "ci_high": -0.006433640805233636,
+        "ci_low": -0.012366901983581948,
+        "intervention": "D_edit_geometry",
+        "loci": 232,
+        "mean_slope": -0.00932419107553718,
+        "median_slope": -0.0014625582844018936,
+        "n": 255,
+        "positive_slope_fraction": 0.2901960784313726,
+        "scope": "pooled",
+        "strict_monotonic_fraction": 0.054901960784313725
+      }
+    ],
+    "figures": [
+      "./research/team/experiments/tfm_next_step_validation/13_tfm_intervention_experiment/reports/intervention_v1/continuous_dose_response.png",
+      "./research/team/experiments/tfm_next_step_validation/13_tfm_intervention_experiment/reports/intervention_v1/intervention_level_comparison.png",
+      "./research/team/experiments/tfm_next_step_validation/13_tfm_intervention_experiment/reports/intervention_v1/rtt_chain_intervention.png"
+    ],
+    "format": "team.tfm_intervention.v1",
+    "logical_predictions": 8670,
+    "queries": 255,
+    "replacement_metrics": [
+      {
+        "ci_high": 0.341331197816896,
+        "ci_low": 0.22148428256170674,
+        "driver_effect_rho": 0.27627035708030323,
+        "expected_sign_fraction": 0.6354581673306773,
+        "intervention": "A_pbs_thermal",
+        "kind": "module_donor",
+        "loci": 232,
+        "mean_absolute_effect": 0.04285140708088875,
+        "n": 502,
+        "scope": "pooled",
+        "slope": 0.00978197604681531
+      },
+      {
+        "ci_high": 0.14624821819095915,
+        "ci_low": -0.025423100505817798,
+        "driver_effect_rho": 0.06632792239498249,
+        "expected_sign_fraction": 0.47692307692307695,
+        "intervention": "B_rtt_structure",
+        "kind": "module_donor",
+        "loci": 232,
+        "mean_absolute_effect": 0.025084789842367172,
+        "n": 390,
+        "scope": "pooled",
+        "slope": 0.0001835664783314916
+      },
+      {
+        "ci_high": 0.10308743626776792,
+        "ci_low": -0.04178717007333462,
+        "driver_effect_rho": 0.028494906707642372,
+        "expected_sign_fraction": 0.5098039215686274,
+        "intervention": "C_extension_availability",
+        "kind": "module_donor",
+        "loci": 232,
+        "mean_absolute_effect": 0.024644386023283005,
+        "n": 459,
+        "scope": "pooled",
+        "slope": -0.0010796342278384388
+      },
+      {
+        "ci_high": -0.14678128996689746,
+        "ci_low": -0.2667270072597527,
+        "driver_effect_rho": -0.2043180107175028,
+        "expected_sign_fraction": 0.4455852156057495,
+        "intervention": "D_edit_geometry",
+        "kind": "module_donor",
+        "loci": 232,
+        "mean_absolute_effect": 0.05474919080734253,
+        "n": 487,
+        "scope": "pooled",
+        "slope": -0.02363977688589259
+      },
+      {
+        "ci_high": 0.7000995802940986,
+        "ci_low": 0.5057340484253704,
+        "driver_effect_rho": 0.6080585275860956,
+        "expected_sign_fraction": 0.776536312849162,
+        "intervention": "A_pbs_thermal",
+        "kind": "real_same_locus_swap",
+        "loci": 162,
+        "mean_absolute_effect": 0.06861251592636108,
+        "n": 179,
+        "scope": "pooled",
+        "slope": 0.028364089234756622
+      },
+      {
+        "ci_high": 0.4077465012168896,
+        "ci_low": 0.05817675558600039,
+        "driver_effect_rho": 0.23113751600360863,
+        "expected_sign_fraction": 0.6060606060606061,
+        "intervention": "B_rtt_structure",
+        "kind": "real_same_locus_swap",
+        "loci": 120,
+        "mean_absolute_effect": 0.07045044749975204,
+        "n": 132,
+        "scope": "pooled",
+        "slope": 0.016350927497686782
+      },
+      {
+        "ci_high": 0.5359386837044505,
+        "ci_low": 0.3037506450715781,
+        "driver_effect_rho": 0.4321666150035539,
+        "expected_sign_fraction": 0.676923076923077,
+        "intervention": "C_extension_availability",
+        "kind": "real_same_locus_swap",
+        "loci": 173,
+        "mean_absolute_effect": 0.09042274206876755,
+        "n": 195,
+        "scope": "pooled",
+        "slope": 0.04237684915221152
+      },
+      {
+        "ci_high": 0.6162025915844176,
+        "ci_low": -0.18078339566608,
+        "driver_effect_rho": 0.2393670804959193,
+        "expected_sign_fraction": 0.7391304347826086,
+        "intervention": "D_edit_geometry",
+        "kind": "real_same_locus_swap",
+        "loci": 21,
+        "mean_absolute_effect": 0.08606193214654922,
+        "n": 23,
+        "scope": "pooled",
+        "slope": 0.004645112149205927
+      }
+    ],
+    "report": "./research/team/experiments/tfm_next_step_validation/13_tfm_intervention_experiment/reports/intervention_v1/RESULTS.md"
+  },
+  "assignments": {
+    "cuda:4": [
+      "A549",
+      "K562"
+    ],
+    "cuda:5": [
+      "HeLa"
+    ]
+  },
+  "cell_results": [
+    {
+      "available_module_donors": 565,
+      "available_real_swaps": 176,
+      "baseline_sham_maximum_drift": 0.0,
+      "cell": "A549",
+      "device": "cuda:4",
+      "elapsed_seconds": 55.00147373997606,
+      "format": "team.tfm_intervention.cell.v1",
+      "logical_predictions": 2652,
+      "maximum_scalar_drift": 0.001121819019317627,
+      "prediction_path": "./research/team/experiments/tfm_next_step_validation/13_tfm_intervention_experiment/runs/intervention_v1/cells/A549/predictions.parquet",
+      "queries": 78,
+      "signature": "bd36f09878fd6da38b8e2b52a877500138e1ddcad99abf7148a1f2b84a7079c3",
+      "variants_per_query": 34
+    },
+    {
+      "available_module_donors": 941,
+      "available_real_swaps": 291,
+      "baseline_sham_maximum_drift": 0.0,
+      "cell": "HeLa",
+      "device": "cuda:5",
+      "elapsed_seconds": 79.95486120693386,
+      "format": "team.tfm_intervention.cell.v1",
+      "logical_predictions": 4352,
+      "maximum_scalar_drift": 0.0001475028693675995,
+      "prediction_path": "./research/team/experiments/tfm_next_step_validation/13_tfm_intervention_experiment/runs/intervention_v1/cells/HeLa/predictions.parquet",
+      "queries": 128,
+      "signature": "b9e62a4638b5202b3f80bacee6ae3c06ebfa4190496b6c1b7d39220dcece6a51",
+      "variants_per_query": 34
+    },
+    {
+      "available_module_donors": 332,
+      "available_real_swaps": 62,
+      "baseline_sham_maximum_drift": 0.0,
+      "cell": "K562",
+      "device": "cuda:4",
+      "elapsed_seconds": 39.53225289704278,
+      "format": "team.tfm_intervention.cell.v1",
+      "logical_predictions": 1666,
+      "maximum_scalar_drift": 0.00023412704467773438,
+      "prediction_path": "./research/team/experiments/tfm_next_step_validation/13_tfm_intervention_experiment/runs/intervention_v1/cells/K562/predictions.parquet",
+      "queries": 49,
+      "signature": "057394cef61b2f2eca8542dc1b4a07c1d01aecac186cc556ac2a0639852a3f94",
+      "variants_per_query": 34
+    }
+  ],
+  "format": "team.tfm_intervention.run.v1"
+}

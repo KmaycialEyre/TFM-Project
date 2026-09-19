@@ -43,7 +43,7 @@ def pretrain(config: ExperimentConfig, data: ExperimentData, *, force: bool = Fa
             model.fit(transformer.impute(source), data.labels(source), verbose=False)
             atomic_joblib_dump(model, checkpoint)
             manifest = {
-                "format": "xudongran.xgboost_f1_pretrain.v1",
+                "format": "team.xgboost_f1_pretrain.v1",
                 "signature": signature,
                 "source_rows": len(source),
                 "parameters": best["parameters"],

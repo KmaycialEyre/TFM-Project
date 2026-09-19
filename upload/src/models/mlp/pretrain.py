@@ -115,7 +115,7 @@ def pretrain(
                 },
             )
             manifest = {
-                "format": "xudongran.mlp_f1_pretrain.v2",
+                "format": "team.mlp_f1_pretrain.v2",
                 "signature": signature,
                 "protocol": protocol,
                 "source_rows": source_rows,

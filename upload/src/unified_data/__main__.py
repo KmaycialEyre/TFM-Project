@@ -1,4 +1,4 @@
-"""Command-line interface for xudongran's self-contained unified-data pipeline."""
+"""Command-line interface for team's self-contained unified-data pipeline."""
 
 from __future__ import annotations
 
@@ -14,7 +14,7 @@ from .common import REPOSITORY_ROOT
 from .pipeline import audit_sources, build_package, load_contract, verify_package
 from .views import materialize_training_table, verify_training_table
 
-CONFIG_ENV = "XUDONGRAN_UNIFIED_DATA_CONFIG"
+CONFIG_ENV = "TEAM_UNIFIED_DATA_CONFIG"
 DEFAULT_CONFIG = Path(__file__).resolve().parent / "configs" / "runtime.yaml"
 
 
@@ -39,7 +39,7 @@ def _add_sources(parser: argparse.ArgumentParser) -> None:
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="python -m pipelines.unified_data",
-        description="Build an audited DeepPrime + PRIDICT2 table inside xudongran's workspace.",
+        description="Build an audited DeepPrime + PRIDICT2 table inside team's workspace.",
     )
     parser.add_argument(
         "--config",

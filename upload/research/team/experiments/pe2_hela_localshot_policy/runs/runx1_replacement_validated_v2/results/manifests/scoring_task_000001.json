@@ -1,0 +1,111 @@
+{
+  "baseline": "tabpfn3_hela_localshot_policy_per_query_ctx1000",
+  "candidate_rows": 765,
+  "checksums": {
+    "generation_candidates": "d538de6a6069577b12e8d88f8cec5e49a9b85d69cd15aeff9c6addc641e8685e",
+    "generation_features": "53fab6edff92e5c896835cc07cc90731d3410794abebf7e3eef39f7438fbac41",
+    "model": "311ce18d97e9533d8585eaadafe040fbdd8070533209ed8696641dadc97a7301",
+    "selected_k": "fc66504a1d94315719df8b158b77914c69aade603f1452ca989d719b6edc1524",
+    "transformer": "ea72699af2ffb4e92425f33b3e9a17371c1a47915627ed87a56b8801e2ba4d1e"
+  },
+  "device": "cuda:0",
+  "elapsed_seconds": 294.37920398800634,
+  "format": "team.pe2_hela_localshot_task_scores.v1",
+  "policy": {
+    "context_budget": 1000,
+    "floor_fraction": 0.25,
+    "hela_neighbor_depth": 512,
+    "label_weight": 0.5,
+    "query_fraction": 0.75,
+    "random_state": 42,
+    "source_label_bins": 8,
+    "source_neighbor_depth": 1024
+  },
+  "policy_signature": "0545f9efccbcbc44d08cba6e7b79fc174bbf83c9c1fde01123e3552215f4ebb8",
+  "quotas": {
+    "context": 1000,
+    "hela_shots": 16,
+    "source_floor": 246,
+    "source_query": 554,
+    "source_shot_xy": 184,
+    "source_total": 984
+  },
+  "retrieval": {
+    "hela_knn": {
+      "elapsed_seconds": 1.311196353053674,
+      "neighbors": 512,
+      "peak_memory_allocated_bytes": 28540928,
+      "peak_memory_reserved_bytes": 46137344,
+      "rows": 765
+    },
+    "hela_shots": "per-query feature kNN after target-locus exclusion",
+    "query_labels_used": false,
+    "shot_labels_used": true,
+    "source_floor": "label-stratified deterministic floor",
+    "source_knn": {
+      "elapsed_seconds": 0.20225026714615524,
+      "neighbors": 1024,
+      "peak_memory_allocated_bytes": 1647261696,
+      "peak_memory_reserved_bytes": 1820327936,
+      "rows": 765
+    },
+    "source_query": "per-query feature kNN",
+    "source_shot_xy": "depthwise allocation over labeled HeLa shots in feature+label space"
+  },
+  "score_range": {
+    "maximum": 0.4758148193359375,
+    "minimum": 7.720490248175338e-05
+  },
+  "selected_k": 16,
+  "source_files": {
+    "assets_dir": "./research/team/logs/generator_ranker/pe2_runx1_replacement_validated_v2_20260822_tabpfn3_hela_localshot_policy_gpu0_2/assets",
+    "generation_dir": "./research/team/logs/generator_ranker/pe2_runx1_replacement_validated_v2_20260822_tabpfn3_hela_localshot_policy_gpu0_2/generation/task_000001",
+    "neighbor_cache": "./research/team/logs/generator_ranker/pe2_runx1_replacement_validated_v2_20260822_tabpfn3_hela_localshot_policy_gpu0_2/cache/hela_source_neighbors.npz",
+    "selected_k": "./research/team/logs/generator_ranker/pe2_runx1_replacement_validated_v2_20260822_tabpfn3_hela_localshot_policy_gpu0_2/validation/selected_k.json",
+    "source_scaled": "./research/team/experiments/hek293t_cross_cell_adaptation/runs/formal_v1/tfm/features/source_scaled.npy",
+    "transformer": "./research/team/experiments/hek293t_cross_cell_adaptation/runs/formal_v1/tfm/features/transformer.npz"
+  },
+  "source_task_row": 1,
+  "tabpfn": {
+    "actual_batch_sizes": [
+      56,
+      56,
+      56,
+      56,
+      56,
+      56,
+      56,
+      56,
+      56,
+      56,
+      56,
+      56,
+      56,
+      37
+    ],
+    "elapsed_seconds": 286.1943001691252,
+    "final_batch_limit": 56,
+    "forward_seconds": 46.8398104198277,
+    "model_forward_count": 14,
+    "model_path": "models/tabpfn-v3-regressor-v3_default.ckpt",
+    "model_seed": 42,
+    "n_estimators": 1,
+    "peak_memory_allocated_bytes": 27991155712,
+    "peak_memory_reserved_bytes": 32539410432,
+    "preprocessing_seconds": 230.14543607272208,
+    "requested_pair_batch_size": 56,
+    "tabpfn_version": "8.2.0"
+  },
+  "target_exclusion": {
+    "applied_to_every_candidate": true,
+    "excluded_hek293t_rows": 0,
+    "excluded_hela_rows": 0,
+    "task_canonical_target_locus_ids": [
+      "target_48c7ec12039d6a477db8c4e4fa133f97cf2df820a9a9e8290fcd6771057fe547",
+      "target_977477a61521d5d3a413ac5a66dd1ef12494b25443c26f356b7b9dc91e46e739",
+      "target_a9bb9e9149b7f23541a5910ab7837a997284d6bc03b90a8406bd248cd1c9527e",
+      "target_dabf092748a6fe9fcc0b1effe2466af38fefb2751bbe2f5ab5fac98f75d8b362",
+      "target_dfdb0831300e02862441c9360ea8f6609267291c49bcf43331b71435ca094d34"
+    ]
+  }
+}

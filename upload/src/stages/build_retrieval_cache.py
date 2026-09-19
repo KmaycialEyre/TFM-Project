@@ -134,7 +134,7 @@ def build_context(
                 raise RuntimeError("serialized context violates size or uniqueness")
             atomic_parquet(context, context_path)
             audit = {
-                "format": "xudongran.tfm_context.v1",
+                "format": "team.tfm_context.v1",
                 "signature": signature,
                 "method": method,
                 "cell": cell,

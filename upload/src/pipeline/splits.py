@@ -90,7 +90,7 @@ def prepare_splits(config: ExperimentConfig, *, force: bool = False) -> dict[str
                         "split_sha256": sha256_file(destination),
                     }
             manifest = {
-                "format": "xudongran.hek293t_cross_cell_splits.v1",
+                "format": "team.hek293t_cross_cell_splits.v1",
                 "created_at_unix": time.time(),
                 "signature": signature,
                 "data_path": str(config.data_path),

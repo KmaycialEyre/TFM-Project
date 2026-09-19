@@ -1,0 +1,118 @@
+{
+  "leakage_free_macro": {
+    "optiprime_spearman": 0.43732628215383046,
+    "policy_spearman": 0.6562963392339095,
+    "optiprime_mae": 0.1284765787131462,
+    "policy_mae": 0.26081363046130795,
+    "cells": [
+      "HepG2",
+      "K562-MLH1dn",
+      "mouse_hepatocyte_in_vivo"
+    ]
+  },
+  "in_training_macro": {
+    "optiprime_spearman": 0.5923728922407012,
+    "policy_spearman": 0.7453127489904426,
+    "optiprime_mae": 0.044608550375926474,
+    "policy_mae": 0.06651961280930126,
+    "cells": [
+      "A549",
+      "HCT116",
+      "HeLa",
+      "K562",
+      "MDA-MB-231",
+      "NIH3T3"
+    ]
+  },
+  "all_cells_macro": {
+    "optiprime_spearman": 0.540690688878411,
+    "policy_spearman": 0.7156406124049316,
+    "optiprime_mae": 0.07256455982166637,
+    "policy_mae": 0.13128428535997017,
+    "cells": [
+      "A549",
+      "HCT116",
+      "HeLa",
+      "HepG2",
+      "K562",
+      "K562-MLH1dn",
+      "MDA-MB-231",
+      "NIH3T3",
+      "mouse_hepatocyte_in_vivo"
+    ]
+  },
+  "per_cell": [
+    {
+      "cell": "A549",
+      "group": "in_training",
+      "optiprime_spearman": 0.5708964397521963,
+      "policy_spearman": 0.6441804448286271,
+      "optiprime_mae": 0.03204680041094543,
+      "policy_mae": 0.043572568730998185
+    },
+    {
+      "cell": "HCT116",
+      "group": "in_training",
+      "optiprime_spearman": 0.6352112778316389,
+      "policy_spearman": 0.7857023227012142,
+      "optiprime_mae": 0.022438834542331594,
+      "policy_mae": 0.0327484109378412
+    },
+    {
+      "cell": "HeLa",
+      "group": "in_training",
+      "optiprime_spearman": 0.5856998208128388,
+      "policy_spearman": 0.825488331392488,
+      "optiprime_mae": 0.016481204641933596,
+      "policy_mae": 0.03469289620759843
+    },
+    {
+      "cell": "HepG2",
+      "group": "leakage_free",
+      "optiprime_spearman": 0.1546053677062617,
+      "policy_spearman": 0.3884091000918482,
+      "optiprime_mae": 0.1604763119825899,
+      "policy_mae": 0.38662154352218125
+    },
+    {
+      "cell": "K562",
+      "group": "in_training",
+      "optiprime_spearman": 0.5924034155632081,
+      "policy_spearman": 0.7399203445654619,
+      "optiprime_mae": 0.11198955496799137,
+      "policy_mae": 0.20949314566342264
+    },
+    {
+      "cell": "K562-MLH1dn",
+      "group": "leakage_free",
+      "optiprime_spearman": 0.6714677403875009,
+      "policy_spearman": 0.9367845974606155,
+      "optiprime_mae": 0.10359070631270532,
+      "policy_mae": 0.12628985836786852
+    },
+    {
+      "cell": "MDA-MB-231",
+      "group": "in_training",
+      "optiprime_spearman": 0.515338025814137,
+      "policy_spearman": 0.7106406616260714,
+      "optiprime_mae": 0.04013648244134525,
+      "policy_mae": 0.04172947215040419
+    },
+    {
+      "cell": "NIH3T3",
+      "group": "in_training",
+      "optiprime_spearman": 0.6546883736701882,
+      "policy_spearman": 0.765944388828793,
+      "optiprime_mae": 0.04455842525101156,
+      "policy_mae": 0.03688118316554291
+    },
+    {
+      "cell": "mouse_hepatocyte_in_vivo",
+      "group": "leakage_free",
+      "optiprime_spearman": 0.4859057383677287,
+      "policy_spearman": 0.6436953201492648,
+      "optiprime_mae": 0.12136271784414336,
+      "policy_mae": 0.26952948949387406
+    }
+  ]
+}

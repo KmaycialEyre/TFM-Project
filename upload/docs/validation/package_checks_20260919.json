@@ -1,0 +1,22 @@
+{
+  "date": "2026-09-19",
+  "unit_checks_passed": 68,
+  "unit_scope": "Includes synthetic model architecture and checkpoint round-trip tests; no archived trained model weights loaded",
+  "relocated_independent_environment_verification": "passed",
+  "fresh_formal_training_or_inference": "not_run",
+  "new_candidate_generation": {
+    "tasks": 4,
+    "candidates": 2844,
+    "errors": 0,
+    "archived_candidate_ids_match": true
+  },
+  "document_qa": {
+    "pages": 13,
+    "all_pages_visually_checked": true
+  },
+  "cuda_library_discovery_updated": [
+    "research/team/experiments/tfm_next_step_validation/01_tfm_optiprime_pseudorate_alignment/run.py",
+    "research/team/experiments/tfm_next_step_validation/10_interpretable_signal_discovery/run.py",
+    "research/team/experiments/optiprime_eval/run_all.py"
+  ]
+}
