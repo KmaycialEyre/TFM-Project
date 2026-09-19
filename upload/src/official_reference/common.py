@@ -30,7 +30,7 @@ class OfficialReferenceConfig:
     config_path: Path
 
     @classmethod
-    def load(cls, path: str | Path | None = None) -> OfficialReferenceConfig:
+    def load(cls, path: str | Path | None = None, *, require_input_data: bool = True) -> OfficialReferenceConfig:
         selected = (
             Path(path).resolve()
             if path is not None
@@ -43,7 +43,7 @@ class OfficialReferenceConfig:
         root_value = Path(str(values["repo_root"]))
         root = root_value.resolve() if root_value.is_absolute() else (selected.parent / root_value).resolve()
         config = cls(root=root, values=values, config_path=selected)
-        config.validate()
+        config.validate(require_input_data=require_input_data)
         return config
 
     def path(self, value: str | Path) -> Path:
@@ -66,10 +66,10 @@ class OfficialReferenceConfig:
     def output_root(self) -> Path:
         return self.path(self.runtime["output_root"])
 
-    def validate(self) -> None:
+    def validate(self, *, require_input_data: bool = True) -> None:
         if not self.root.is_dir():
             raise FileNotFoundError(f"repository root does not exist: {self.root}")
-        for key in ("wide_table", "raw_mirror", "split_root"):
+        for key in (("wide_table", "raw_mirror", "split_root") if require_input_data else ()):
             if not self.path(self.data[key]).exists():
                 raise FileNotFoundError(f"configured data path does not exist: {key}")
         physical = {

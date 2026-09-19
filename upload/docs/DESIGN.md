@@ -1,6 +1,6 @@
 # 从编辑任务生成候选
 
-统一入口接受CSV编辑任务，生成pegRNA、设计特征和测序引物。默认评分复用已归档的HeLa prism方案：对每条候选选择16条HeLa实测记录，并从HEK293T选择984条参考记录，共1000条；检索排除相同靶位点。当前评分模型为TabPFNv3。
+统一入口接受CSV编辑任务，生成pegRNA、设计特征和测序引物。CPU生成需安装`requirements.txt`中的生成器依赖；`requirements-verify.txt`仅用于保存结果复算。默认评分复用已归档的HeLa prism方案：对每条候选选择16条HeLa实测记录，并从HEK293T选择984条参考记录，共1000条；检索排除相同靶位点。当前评分模型为TabPFNv3。
 
 ## 输入与运行
 
@@ -14,7 +14,7 @@ python main.py design \
   --generate-only --output outputs/design_generation
 ```
 
-生成候选并重新评分：
+准备[外部模型与输入资源](EXTERNAL_RESOURCES.md)后，生成候选并重新评分：
 
 ```bash
 python main.py design \
@@ -22,7 +22,7 @@ python main.py design \
   --device cuda:0 --pair-batch-size 16 --output outputs/design_scored
 ```
 
-使用空输出目录。显存不足时可降低`--pair-batch-size`。参考样本、检索缓存和特征转换器均随包提供。首批4个任务的CPU重建生成2844条候选、0条错误，候选编号与归档记录一致；[验证范围](validation/design_generation.json)记录本次实际检查。评分端保留原实验实现和已保存的逐条预测，本次整理未重新加载模型执行评分。
+使用空输出目录。显存不足时可降低`--pair-batch-size`。重新评分所需的参考样本、检索缓存和特征转换器按外部资源说明准备。首批4个任务的CPU重建生成2844条候选、0条错误，候选编号与归档记录一致；[验证范围](validation/design_generation.json)记录本次实际检查。评分端保留原实验实现和已保存的逐条预测，本次整理未重新加载模型执行评分。
 
 ## 输出
 

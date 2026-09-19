@@ -2,20 +2,15 @@
 
 实验宽表由DeepPrime论文补充表与PRIDICT2论文补充表构建，保留原始来源标识、序列、设计特征、细胞条件与效率标签。`sources.json`记录原始工作簿地址、论文链接、获取记录与SHA-256。两份原始工作簿在2026-08-11获得并核对，分别为84,548,442字节和63,547,345字节。
 
-## 文件与用途
+## 随包文件与用途
 
-- `training_wide.parquet`：统一的特征与标签表。HEK293T作为来源，其余配置指定细胞用于目标适配和测试。
-- `raw_mirror/`：从补充工作簿提取的来源表，保留作者折号和原生特征，用于公开权重输入重建及重叠检查。
-- `splits/source.parquet`：HEK293T的325,009条训练记录与35,800条验证记录，靶位点互斥。
-- `splits/targets/`：每个细胞、种子的adaptation、test及排除记录，包含选择顺序；目标适配与测试位点互斥。
+- `evaluation_labels.parquet`：59672条冻结测试记录的实测标签、细胞与来源标识。六个字段及提取来源记录在`evaluation_labels.json`。
+- `splits/source.parquet`：来源训练与验证的记录编号及靶位点划分，用于检查位点隔离。
+- `splits/targets/`：各细胞与种子的适配、测试和排除记录及选择顺序。
 - `feature_registry.yaml`：原始特征定义与序列编码约定。
-- `tfm_features/`：HEK293T拟合的特征变换参数和按来源记录排序的标准化矩阵。
-- `random_contexts/`：随机上下文的固定样本标识，便于准确复现。
-- `official_training/library1.zip`：PRIDICT预训练Library 1公开表；用于PRIDICT2权重重叠检查。
-- `official_training/lib1.csv`、`lib2.csv`：公开DeepPE相关数据中的OPED训练集合，用于完整输入重叠检查。
-- `official_oped_predictions.parquet`：历史官方OPED输出，可供核验；重新推理入口会生成新的预测。
+- `optiprime/`：少样本结果复核所需的原始配对工作簿，验证程序核对其指纹。
 
-宽表中的DLD1数据保持来源完整性，不参与提交报告的两组实验。模型预处理只在来源训练数据拟合；TabPFN的来源参考变换使用HEK293T全体来源记录。目标测试测量值仅在预测后用于评价。
+完整特征宽表、原始来源镜像和推理缓存按[外部资源说明](../docs/EXTERNAL_RESOURCES.md)准备。保存结果的复算直接连接上述标签与逐条预测。
 
 ## 清洗和划分
 

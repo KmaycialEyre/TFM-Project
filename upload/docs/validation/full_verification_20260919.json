@@ -62,5 +62,11 @@
   "official_checkpoints_or_heads": 186,
   "official_per_cell_rows": 254,
   "main_test_predictions": 842380,
-  "scope": "File integrity, frozen split identity and label joins, and metric recomputation from all published predictions. Fresh model inference is performed by predict and official commands."
+  "scope": "File integrity, frozen split identity and label joins, and metric recomputation from all published predictions. Fresh model inference is performed by predict and official commands.",
+  "verification_environment": {
+    "python": "3.11.15",
+    "torch_installed": false,
+    "model_weights_bundled": false,
+    "requirements": "requirements-verify.txt"
+  }
 }

@@ -1,12 +1,12 @@
 # PrimeTab 实验与评审材料索引
 
-PrimeTab 是 pegRNA 自动设计系统，prism 是其中的参考样本检索方法。系统把目标编辑任务转换为候选序列，并利用表格基础模型预测编辑效率、生成任务内排名。本提交包覆盖性能评测、跨来源适配、模型响应分析和实验候选设计。下表把各项结果连接到随包保存的代码、输入与输出。
+PrimeTab 是 pegRNA 自动设计系统，prism 是其中的参考样本检索方法。系统把目标编辑任务转换为候选序列，并利用表格基础模型预测编辑效率、生成任务内排名。本提交包覆盖性能评测、跨来源适配、模型响应分析和实验候选设计。下表把各项结果连接到随包保存的代码、标签、划分与输出。重新运行模型所需资源见[外部资源说明](EXTERNAL_RESOURCES.md)。
 
 | 研究内容 | 结果与统计范围 | 包内材料 |
 |---|---|---|
-| 自训练基线对照 | 9种目标细胞、5个种子、7条路线，共315次运行；主要8种细胞的prism宏平均Spearman为0.7565 | [主表](../results/main/ranking.csv)、[方法与范围](RESULTS.md)、`src/`、`configs/`、`models/baselines/` |
+| 自训练基线对照 | 9种目标细胞、5个种子、7条路线，共315次运行；主要8种细胞的prism宏平均Spearman为0.7565 | [主表](../results/main/ranking.csv)、[方法与范围](RESULTS.md)、`src/`、`configs/` |
 | 官方权重配对子集对照 | DeepPrime、PRIDICT2、OPED；186个权重或输出头，1270个配对条件；每个条件在同一测试子集上比较 | [汇总](../results/official/group_summary.csv)、`results/official/`、`third_party/` |
-| OptiPrime官方权重对照 | 种子42、43阶段版：prism 0.7646、OptiPrime 0.6468；种子42–46完整版：0.7595、0.6412。均为严格留出子集的逐细胞宏平均 | [实验目录](../research/team/experiments/optiprime_eval/README.md)、`runs/corrected_v2_seedwise/results/through_seed_43/`和`through_seed_46/`、`third_party/OptiPrime/` |
+| OptiPrime官方权重对照 | 种子42、43阶段版：prism 0.7646、OptiPrime 0.6468；种子42–46完整版：0.7595、0.6412。均为严格留出子集的逐细胞宏平均 | [实验目录](../research/team/experiments/optiprime_eval/README.md)、`runs/corrected_v2_seedwise/results/through_seed_43/`和`through_seed_46/`、`third_party/OptiPrime/`源码 |
 | 早期HeLa共享上下文对照 | 24项特征、812条HeLa校准记录、3238条测试记录、8023条共享参考样本；均衡抽样0.7265，普通分层抽样0.7113 | [报告](../research/team/reports/cross_cell_context/RESULT.md)、[代码](../research/team/experiments/cross_cell_context/README.md)、`research/team/logs/experiments/cross_cell_context/` |
 | 跨文献迁移 | DeepPrime HEK293T PE2 → PRIDICT2 HEK293T PE2；64条目标记录：仅目标MAE 0.1586、Spearman 0.7407；源与目标混合MAE 0.1975、Spearman 0.6785，均为5种子的均值 | [64条目标记录报告](../research/team/experiments/cross_literature_calibration/results/real_batched_64shot_7gpu_20260910/RESULTS.md)、[实验代码](../research/team/experiments/cross_literature_calibration/README.md)；同时保留0–32条目标记录的实验 |
 | OptiPrime配对数据少样本适配 | 8672条配对实测记录；1、2、4、8、16条目标样本，3个种子，9种方法，135项评估；直接拼接在16条目标样本时MAE为11.328个百分点 | [结果及局限](../reports/optiprime_nextgen_20260915/README.md)、[协议](../reports/optiprime_nextgen_20260915/protocol.md)、`projects/unify_tfm/`、`data/optiprime/` |

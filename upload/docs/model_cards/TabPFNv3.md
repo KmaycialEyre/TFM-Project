@@ -9,10 +9,10 @@ TabPFNv3 是 Prior Labs 发布的表格基础模型。本项目使用其预训�
 | 项目 | 固定版本或设置 |
 |---|---|
 | Python 包 | `tabpfn==8.2.0` |
-| 权重 | `tabpfn-v3-regressor-v3_default.ckpt`，随包保存在 `models/` |
+| 权重 | `tabpfn-v3-regressor-v3_default.ckpt`，由官方固定版本获取 |
 | 权重大小 | 233,289,807 字节 |
 | 权重 SHA-256 | `311ce18d97e9533d8585eaadafe040fbdd8070533209ed8696641dadc97a7301` |
-| 已核对的上游权重版本 | `e923ba9be85784206c9e2f43b0035c84d5fd5747`，该版本文件校验值与包内权重一致 |
+| 已核对的上游权重版本 | `e923ba9be85784206c9e2f43b0035c84d5fd5747`，该版本文件校验值与历史实验使用的权重一致 |
 | 项目使用方式 | 固定预训练参数，通过参考样本进行预测 |
 | 每次预测的集成成员数 | 1；随机种子及其他设置见实验配置 |
 
@@ -30,7 +30,7 @@ prism 为每条候选从 HEK293T 来源记录中选择至多 1,000 条参考样�
 
 包内 [基本接口](../../src/tfm/tabpfn3.py) 提供 `fit`、`predict` 和资源释放方法；[独立上下文批量接口](../../src/tfm/tabpfn3_batch.py) 支持在同一批次处理多个候选各自的参考样本。模型权重路径可通过 `TABPFN3_REGRESSOR_WEIGHT` 覆盖。
 
-在提交包根目录完成 [环境安装](../../README.md) 后，可运行以下小规模推理命令：
+按[外部资源说明](../EXTERNAL_RESOURCES.md)准备权重和完整输入，并安装`requirements.txt`后，可运行以下小规模推理命令：
 
 ```bash
 .venv/bin/python main.py predict \

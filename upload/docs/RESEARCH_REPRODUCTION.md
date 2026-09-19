@@ -1,6 +1,6 @@
 # 扩展实验复现
 
-从提交包根目录运行。主环境见根目录`requirements.txt`。实验代码保留历史算法标识和冻结结果，通过相对路径访问包内资源。
+从提交包根目录运行。保存结果复算使用`requirements-verify.txt`；重新执行模型实验需按[外部资源说明](EXTERNAL_RESOURCES.md)准备权重与输入，主环境见根目录`requirements.txt`。实验代码保留历史算法标识和冻结结果，通过相对路径访问包内资源。
 
 ```bash
 # 自动设计
@@ -28,8 +28,8 @@ python3.10 -m venv .venv-optiprime
 python research_run.py optiprime --run-dir outputs/optiprime_replay --seeds 42 43 44 45 46
 ```
 
-公开代码与五组发布权重位于`third_party/OptiPrime/`。反应图、网络定义和输入映射随源码提供。OptiPrime扩展环境的干净安装与重新推理未在本次整理中重跑；保存结果的CPU复核已经通过。
+公开代码位于`third_party/OptiPrime/`，五组发布权重按固定上游版本获取。反应图、网络定义和输入映射随源码提供。OptiPrime扩展环境的干净安装与重新推理未在本次整理中重跑；保存结果的CPU复核已经通过。
 
 少样本配对实验使用`projects/unify_tfm/run_real_benchmark.py`，原始工作簿位于`data/optiprime/`。完整结果保存在`reports/optiprime_nextgen_20260915/`，并包含原始划分、逐条预测与不使用模型的独立验证脚本。
 
-本包内部符号链接复用同一份冻结宽表、特征矩阵和主实验预测。完整复制或解压时应保留目录结构及符号链接。资源完整性由根目录`SHA256SUMS.json`核对。
+本包内部符号链接复用同一份冻结划分与主实验预测。完整复制或解压时应保留目录结构及符号链接。资源完整性由根目录`SHA256SUMS.json`核对。

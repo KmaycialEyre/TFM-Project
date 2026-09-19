@@ -157,5 +157,7 @@
     }
   ],
   "unchanged_scientific_outputs": "Stored numeric predictions, measured outcomes and split identifiers were preserved. Textual paths and local author identifiers were anonymized.",
-  "model_inference_during_packaging": false
+  "model_inference_during_packaging": false,
+  "current_package_scope": "Code, saved results, and data required for metric recomputation; model weights, full training inputs and inference caches are external.",
+  "imported_groups_scope": "Historical collection provenance; current files are enumerated by SHA256SUMS.json."
 }

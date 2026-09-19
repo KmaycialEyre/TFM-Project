@@ -1,6 +1,6 @@
 # OptiPrime公开权重对照
 
-提交包同时归档两个种子的阶段结果和五个种子的完成结果。完整版本见`runs/corrected_v2_seedwise/results/through_seed_46/`，评审表原引用版本见`through_seed_43/`。输入、逐条预测、统计结果和公开权重已随包提供。以下为实验原始方法说明及阶段记录。
+提交包同时归档两个种子的阶段结果和五个种子的完成结果。完整版本见`runs/corrected_v2_seedwise/results/through_seed_46/`，评审表原引用版本见`through_seed_43/`。输入、逐条预测与统计结果已随包提供，公开权重按固定上游版本准备。以下为实验原始方法说明及阶段记录。
 
 # OptiPrime 官方权重评测
 

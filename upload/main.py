@@ -202,8 +202,8 @@ def run_official(args):
 def verify_results(args):
     import numpy as np
     import pandas as pd
-    from official_reference.common import OfficialReferenceConfig,verify_sources
-    from official_reference.contamination import paired_metrics
+    from official_reference.common import OfficialReferenceConfig
+    from official_reference.saved_results import paired_metrics
     from pipeline.metrics import regression_metrics
     from pipeline.io import sha256_file
     output=output_directory(args.output)
@@ -214,10 +214,11 @@ def verify_results(args):
             if not path.is_file() or sha256_file(path)!=expected:raise ValueError(f'Package integrity failure: {relative}')
         print(f'Package files verified: {len(hashes)}',flush=True)
     from dataclasses import replace
-    official=OfficialReferenceConfig.load(ROOT/'configs/official_weights.yaml')
-    values=copy.deepcopy(official.values);values['runtime']['output_root']=str(output/'source_check')
-    verify_sources(replace(official,values=values))
-    wide=pd.read_parquet(ROOT/'data/training_wide.parquet',columns=['observation_id','editing_efficiency_fraction','target_locus_id','cell_line']).set_index('observation_id')
+    official=OfficialReferenceConfig.load(ROOT/'configs/official_weights.yaml',require_input_data=False)
+    values=copy.deepcopy(official.values)
+    values['data']['wide_table']='data/evaluation_labels.parquet'
+    official=replace(official,values=values)
+    wide=pd.read_parquet(ROOT/'data/evaluation_labels.parquet',columns=['observation_id','editing_efficiency_fraction','target_locus_id','cell_line']).set_index('observation_id')
     source=pd.read_parquet(ROOT/'data/splits/source.parquet')
     if set(source.loc[source.role.eq('source_train'),'target_locus_id']) & set(source.loc[source.role.eq('source_validation'),'target_locus_id']):raise ValueError('Source train/validation loci overlap')
     original=pd.read_csv(ROOT/'results/main/per_run_metrics.csv')
