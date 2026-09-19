@@ -9,7 +9,15 @@ Built with PriorLabs-TabPFN
 | DeepPrime | `99272383d1420576551d271d865b9972a63466c0`，https://github.com/hkimlab/DeepPrime | 该版本未附独立LICENSE文件；使用范围应以作者发布条款为准 |
 | PRIDICT2 | `c133c35e205062e766bf515d1766169167e993b9`，https://github.com/uzh-dqbm-cmi/PRIDICT2 | MIT，见`PRIDICT2/LICENSE` |
 | OPED | `511b5c6dd2a18928c72ea7d938f5271676edbfb7`，https://github.com/wenjiegroup/OPED | GPL-3.0，见`OPED/LICENSE` |
-| TabPFN | Python包8.2.0，v3默认回归权重，https://github.com/PriorLabs/TabPFN | 已附Python发行版中的Prior Labs License 1.2（带附加署名要求），见`TabPFN/LICENSE`；具体权重适用条款以发布者版本说明为准。权重文件SHA-256位于`models/source_version.json` |
+| TabPFN | Python包8.2.0，v3默认回归权重，[官方代码](https://github.com/PriorLabs/TabPFN) | Python发行版的 Prior Labs License 1.2 见 [TabPFN/LICENSE](TabPFN/LICENSE)；v3 权重的 TABPFN-3 License v1.0 见 [TabPFN/WEIGHTS_LICENSE](TabPFN/WEIGHTS_LICENSE)。权重 SHA-256 位于 `models/source_version.json` |
+
+TabPFNv3 权重许可于2026-09-19从 [官方固定版本](https://huggingface.co/Prior-Labs/tabpfn_3/blob/e923ba9be85784206c9e2f43b0035c84d5fd5747/LICENSE) 保存；该版本公开的权重 SHA-256 与包内文件一致。模型使用权按所附许可由 Prior Labs 直接授予接收者。权重所要求的署名如下：
+
+> The TABPFN-3 Model is licensed by Prior Labs GmbH under the TABPFN-3 Non-Commercial License.
+> Copyright © Prior Labs GmbH 2026.
+> THE SERVICES ARE PROVIDED FREE OF CHARGE: COMPANY SHALL NOT BE LIABLE FOR DAMAGES RESULTING FROM SLIGHT NEGLIGENCE. LIABILITY FOR GROSS NEGLIGENCE AND INTENTIONAL MISCONDUCT REMAINS UNAFFECTED.
+
+TabFM 与 LimiX-2 400M 的来源和许可记录在 [模型卡目录](../docs/model_cards/README.md)。当前提交包提供这两个模型的说明及接入资料，其源码与权重需按模型卡指引准备。
 
 公开权重的历史评测日期为2026-08-12，第三方调用在本地完成。输入为相应论文定义的序列与特征，批量和其他调用参数位于`configs/official_weights.yaml`。OPED的旧版完整对象权重通过兼容层加载，模型结构和全部参数严格匹配；PRIDICT2通过作者预测接口加载。DeepPrime评测使用与公开权重一致的24特征模型及归一化参数。
 

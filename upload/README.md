@@ -6,6 +6,8 @@ Built with PriorLabs-TabPFN
 
 第一组比较五个自训练基线与两条 TabPFN 路线，共315次运行。第二组使用 DeepPrime、PRIDICT2、OPED 的公开权重，在符合作者留出折及公开训练集重叠检查条件的子集上逐权重评测，共186个权重或输出头、1,270个配对条件。
 
+模型采用统一的参考样本与候选特征输入约定，便于扩展预测模型。[模型接口与模型卡目录](docs/model_cards/README.md) 介绍 [TabPFNv3](docs/model_cards/TabPFNv3.md)、[TabFM](docs/model_cards/TabFM.md) 和 [LimiX-2 400M](docs/model_cards/LimiX2_400M.md) 的版本、输入输出、接入方式及验证状态。当前正式入口及实验结果使用 TabPFNv3；其余两张模型卡记录扩展接入资料与已完成的准备工作。
+
 ## 获取完整文件
 
 模型和较大的数据文件通过Git LFS保存。请安装Git LFS后获取分支：
@@ -120,4 +122,4 @@ tests/                   计算逻辑及数据边界测试
 SHA256SUMS.json           提交文件完整性校验值
 ```
 
-实验结论见`docs/RESULTS.md`，模型与适用范围见`docs/MODEL_CARD.md`，第三方来源见`third_party/NOTICE.md`。本包各项验证的实际执行范围记录在`docs/VALIDATION.md`。
+实验结论见 [实验结果](docs/RESULTS.md)，系统模型及适用范围见 [系统模型说明](docs/MODEL_CARD.md)，可替换模型的详细资料见 [模型卡目录](docs/model_cards/README.md)，第三方来源见 [来源说明](third_party/NOTICE.md)。本包各项验证的实际执行范围记录在 [验证记录](docs/VALIDATION.md)。

@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "reviewed_on": "2026-09-19",
+  "review_scope": "Existing code, configuration, artifact metadata and historical validation records; documentation update",
+  "new_model_inference_executed": false,
+  "models": {
+    "tabpfn3": {
+      "package_version": "8.2.0",
+      "checkpoint_filename": "tabpfn-v3-regressor-v3_default.ckpt",
+      "checkpoint_size_bytes": 233289807,
+      "checkpoint_sha256": "311ce18d97e9533d8585eaadafe040fbdd8070533209ed8696641dadc97a7301",
+      "upstream_repo": "Prior-Labs/tabpfn_3",
+      "upstream_revision_with_matching_weight": "e923ba9be85784206c9e2f43b0035c84d5fd5747",
+      "integration_status": "bundled_formal_experiment_backend",
+      "project_finetuning": false,
+      "validation_record": "../VALIDATION.md",
+      "results": "../../results/main/ranking.csv"
+    },
+    "tabfm": {
+      "model_id": "google/tabfm-1.0.0-pytorch",
+      "source_url": "https://github.com/google-research/tabfm",
+      "source_revision": "b15593e4c1111ddb5f4f30dd2957df2edbaa04ca",
+      "weights_revision": "77cb9cc1b4fd3a9c77fbb9552c218200bb4dab83",
+      "integration_status": "adapter_present_in_development_repository",
+      "adapter_bundled": false,
+      "weights_bundled": false,
+      "configuration_reviewed": {
+        "task": "regression",
+        "dtype": "float32",
+        "use_amp": false
+      },
+      "formal_project_evaluation_completed": false
+    },
+    "limix2_400m": {
+      "model_id": "stable-ai/LimiX-2",
+      "source_url": "https://github.com/limix-ldm-ai/LimiX",
+      "source_revision": "b1af387096585c360f774499cda4d4422cc5df79",
+      "weights_revision": "20c07a07801973a0aec57c31062bdb2ea1cda2b2",
+      "checkpoint_filename": "LimiX-2.ckpt",
+      "checkpoint_size_bytes": 1625774719,
+      "checkpoint_sha256": "ed01f7a0a18d25451bc9d1058b479ba6b68048aa1ebde06156c8fcfaf8b8fe81",
+      "official_weight_hash_verified_in_download_record": true,
+      "parameter_count_from_existing_smoke_record": 406222100,
+      "integration_status": "official_interface_functionality_verified",
+      "adapter_bundled": false,
+      "weights_bundled": false,
+      "historical_check": {
+        "record_date": "2026-09-16",
+        "record_sources": ["download.json", "setup.json", "smoke.json", "gpu_check_status.json"],
+        "scope": "synthetic_regression_with_official_interface",
+        "status": "passed",
+        "device": "cpu",
+        "python": "3.12.13",
+        "limix": "2.0.0",
+        "torch": "2.9.1",
+        "pytorch_cuda_build": "12.8",
+        "dependency_check": "passed",
+        "train_rows": 64,
+        "query_rows": 4,
+        "features": 8,
+        "seed": 42,
+        "config_selection": "First pipeline of official reg_default_noretrieval_v2.json",
+        "predictions": [0.10315781315874609, -0.8156142807242283, 0.7540403270113262, -0.2791517142117509],
+        "gpu_check_started": false
+      },
+      "formal_project_evaluation_completed": false
+    }
+  }
+}

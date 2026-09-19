@@ -2,6 +2,8 @@
 
 Built with PriorLabs-TabPFN
 
+详细的表格基础模型卡见 [模型目录与统一接口](model_cards/README.md)：[TabPFNv3](model_cards/TabPFNv3.md)、[TabFM](model_cards/TabFM.md)、[LimiX-2 400M](model_cards/LimiX2_400M.md)。各卡记录固定来源、输入输出、环境、接入方式与实际验证状态。当前正式实验使用 TabPFNv3，TabFM 与 LimiX-2 的模型卡提供扩展接入资料。
+
 ## 用途与输入输出
 
 模型用于基于序列和设计特征预测精确基因编辑效率，并对同一目标条件下的设计排序。公共特征注册表包含73个原始序列特征；其中6个DNA字符串字段展开为40个固定位置的碱基指示通道，最终得到107个数值输入。缺失值填充和标准化仅使用配置指定的来源数据拟合。序列模型另外接收目标序列、PBS和RTT等输入。
