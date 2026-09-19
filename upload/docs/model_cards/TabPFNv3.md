@@ -1,7 +1,5 @@
 # TabPFNv3 模型卡
 
-Built with PriorLabs-TabPFN
-
 核对日期：2026-09-19。状态：已接入本提交包，已完成正式实验与保存结果复算。
 
 ## 模型与用途

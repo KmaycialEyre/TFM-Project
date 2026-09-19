@@ -1,7 +1,5 @@
 # BioTFM 模型说明
 
-Built with PriorLabs-TabPFN
-
 详细的表格基础模型卡见 [模型目录与统一接口](model_cards/README.md)：[TabPFNv3](model_cards/TabPFNv3.md)、[TabFM](model_cards/TabFM.md)、[LimiX-2 400M](model_cards/LimiX2_400M.md)。各卡记录固定来源、输入输出、环境、接入方式与实际验证状态。当前正式实验使用 TabPFNv3，TabFM 与 LimiX-2 的模型卡提供扩展接入资料。
 
 ## 用途与输入输出
