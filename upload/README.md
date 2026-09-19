@@ -4,7 +4,19 @@ PrimeTab 是面向跨数据集与跨细胞适配的 pegRNA 自动设计系统。
 
 当前包体约626 MiB。
 
-本提交包提供完整实验代码、配置、训练日志、逐条预测、统计结果、候选清单和评审材料。结果复算使用随包保存的实测标签与冻结划分，在CPU上完成。模型权重由运行新训练或新推理的使用者另行准备。
+本提交包提供完整实验代码、配置、训练日志、逐条预测、统计结果和候选清单。结果复算使用随包保存的实测标签与冻结划分，在CPU上完成。模型权重由运行新训练或新推理的使用者另行准备。
+
+## 本地 WebUI
+
+在本机安装完整依赖并准备[外部运行资源](docs/EXTERNAL_RESOURCES.md)，即可启动：
+
+```bash
+python webui/server.py --resources ./external_resources --device cuda:0
+```
+
+浏览器打开 <http://127.0.0.1:8765>。上传 CSV 后可查看真实评分进度、已完成条目、顶部结果图与下载结果。
+
+[WebUI 使用说明](webui/README.md) · [评分操作录屏](../demo/primetab-webui.mp4)
 
 ## 实验内容
 
@@ -13,7 +25,6 @@ PrimeTab 是面向跨数据集与跨细胞适配的 pegRNA 自动设计系统。
 - [主实验结果](results/main/ranking.csv)
 - [官方权重配对结果](results/official/group_summary.csv)
 - [5751条自动设计候选](results/design/results.csv)
-- [修订后的项目评审表](docs/review_form_revised.docx)
 - [模型卡与接口说明](docs/model_cards/README.md)
 - [细胞实验材料及进度](docs/WET_LAB_STATUS.md)
 

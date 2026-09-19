@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#fcfcfd">
+  <title>PrimeTab · RNA 评分</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="header">
+    <a class="brand" href="/" aria-label="PrimeTab 首页"><span class="brand-symbol" aria-hidden="true">p</span>PrimeTab</a>
+    <div class="header-end"><span class="model-name">prism</span><span class="cell-label">HeLa</span><span id="service-state" class="service-state" aria-live="polite">连接中</span></div>
+  </header>
+  <main>
+    <div class="title-row"><h1 id="main-title">RNA 评分</h1><div class="title-actions"><a id="example-link" class="button text-button" href="/api/example" download="primetab-example.csv"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-4-4 4 4 4-4M5 16v4h14v-4"/></svg>示例 CSV</a><button id="new-task" class="button text-button" hidden>新任务</button><a id="download-results" class="button primary" download hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-4-4 4 4 4-4M5 16v4h14v-4"/></svg>下载 CSV</a></div></div>
+    <div id="error" class="error" role="alert" hidden></div>
+    <section id="upload-area" class="upload-area" aria-label="上传 CSV">
+      <div id="dropzone" class="dropzone">
+        <svg class="upload-icon" viewBox="0 0 48 48" aria-hidden="true"><rect x="9" y="6" width="30" height="36" rx="6"/><path d="M24 32V16m-6 6 6-6 6 6M17 37h14"/></svg>
+        <span class="drop-label">拖入 CSV</span>
+        <button class="button primary" id="choose-file">选择文件<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-5-5 5 5-5 5"/></svg></button>
+      </div>
+      <input type="file" id="file-input" accept=".csv,text/csv" hidden>
+    </section>
+    <section id="results" class="results" hidden aria-label="评分结果">
+      <div class="metrics"><div><span>已评分</span><strong id="metric-count"></strong></div><div><span>平均编辑效率</span><strong id="metric-mean" class="blue-text"></strong></div><div><span>最高编辑效率</span><strong id="metric-best" class="cyan-text"></strong></div><div><span>用时</span><strong id="metric-time"></strong></div></div>
+      <div class="charts"><div class="chart-block"><h3>Top 10</h3><div id="ranking-chart" class="chart" aria-label="预测编辑效率前十名"></div></div><div class="chart-block"><h3>评分分布</h3><div id="distribution-chart" class="chart" aria-label="预测编辑效率分布"></div></div></div>
+    </section>
+    <section id="workspace" hidden aria-label="评分任务">
+      <div class="file-row">
+        <div class="file-info"><span class="file-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H6v18h12V7l-4-4Zm0 0v5h5M9 12h6m-6 4h6"/></svg></span><span id="file-name" class="file-name"></span><span id="file-count" class="muted"></span></div>
+        <div class="file-actions"><button class="button text-button" id="replace-file">更换文件</button><button class="button primary" id="start-button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 5 11 7-11 7V5Z"/></svg>开始评分</button><button class="button stop-button" id="cancel-button" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/></svg>停止</button></div>
+      </div>
+      <div id="progress-region" class="progress-region" hidden>
+        <div class="progress-labels"><span id="phase-label" aria-live="polite"></span><span class="progress-numbers"><span id="progress-count"></span><span id="elapsed-time"></span></span></div>
+        <div class="progress-track" id="progress-track" role="progressbar" aria-label="评分进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="progress-bar" class="progress-bar"></div></div>
+      </div>
+      <div id="live-line" class="live-line" hidden><span class="live-spinner" aria-hidden="true"></span><span id="live-label"></span></div>
+      <div class="table-wrap"><table><thead><tr><th>RNA</th><th>spacer</th><th>PBS</th><th>RTT</th><th>状态</th><th class="number">预测编辑效率</th></tr></thead><tbody id="rows"></tbody></table></div>
+      <div class="table-bottom"><span id="table-summary"></span><div class="pagination"><button id="previous-page" class="icon-button" aria-label="上一页"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 6-6 6 6 6"/></svg></button><span id="page-label"></span><button id="next-page" class="icon-button" aria-label="下一页"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m10 6 6 6-6 6"/></svg></button></div></div>
+    </section>
+    <footer><span>PrimeTab</span><span id="footer-count">CSV → prism → 结果</span></footer>
+  </main>
+  <script src="/app.js" defer></script>
+</body>
+</html>

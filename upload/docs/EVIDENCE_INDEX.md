@@ -34,5 +34,3 @@ python verify_extended.py --output outputs/extended_verification
 ```
 
 扩展复核从逐条预测重算OptiPrime两个版本、HeLa独立对照、131组跨文献指标、6个特征组及15个交互效应、跨模型相关性、5档HeLa验证和候选排名，并执行OptiPrime少样本实验的135条件完整检查。打包复核结果见[机器可读记录](validation/extended_results.json)。
-
-修订后的[项目评审表](review_form_revised.docx)已按本索引说明实验范围、归档结果和细胞实验进度。
