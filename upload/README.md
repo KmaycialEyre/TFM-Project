@@ -14,7 +14,7 @@ PrimeTab 是面向跨数据集与跨细胞适配的 pegRNA 自动设计系统。
 python webui/server.py --resources ./external_resources --device cuda:0
 ```
 
-浏览器打开 <http://127.0.0.1:8765>。输入目标编辑序列与长度参数，生成 pegRNA 候选后开始评分；页面展示真实进度、顶部结果图，并支持导出候选与评分结果。
+浏览器打开 <http://127.0.0.1:8765>。在中央输入框填写目标编辑序列，点击发送即可自动生成候选并评分；同一个圆角面板连续展示真实序列、评分进度与最终结果，支持导出候选和评分结果。
 
 [WebUI 使用说明](webui/README.md) · [此前版本评分录屏](../demo/primetab-webui.mp4)
 

@@ -1,29 +1,31 @@
 {
   "date": "2026-09-21",
   "unit_tests": {
-    "passed": 18,
-    "duration_seconds": 7.97,
+    "passed": 19,
+    "duration_seconds": 12.56,
     "command": "python -m pytest -q webui/test_webui.py"
   },
   "browser": {
-    "workflow": "design form → generated candidates → PRISM scoring → export",
-    "generated_candidates": 4,
-    "scored_candidates": 4,
-    "scoring_duration_seconds": 15.340832233428955,
-    "mean_prediction": 0.4522632583975792,
-    "maximum_prediction": 0.7104679942131042,
-    "exported_candidates": 4,
-    "exported_results": 4,
-    "browser_download_event": true,
-    "automatic_results_at_top": true,
+    "automatic_real_runs": 2,
+    "rows_per_run": 4,
+    "generation_seconds": [
+      3.77681303024292,
+      3.79833722114563
+    ],
+    "scoring_seconds": [
+      15.280112028121948,
+      15.274522304534912
+    ],
+    "repeated_prediction_max_difference": 0.0,
+    "browser_export_download": true,
+    "expanded_parameters_preserve_values": true,
     "refresh_restores_result": true,
-    "edit_preserves_sequence_and_parameters": true,
-    "invalid_sequence_message": true,
-    "new_task_empty_generator": true,
+    "invalid_sequence_returns_to_input": true,
+    "cancel_during_generation": true,
     "responsive_css_widths": [
-      300,
-      390,
-      977
+      333,
+      433,
+      1085
     ],
     "no_page_horizontal_overflow": true,
     "final_console_errors": 0
@@ -33,7 +35,8 @@
     "cross_origin_write": 403,
     "scoring_without_resources": 400,
     "generate_without_scoring_resources": true,
-    "generated_candidates_are_valid_scoring_input": true
+    "generated_candidates_are_valid_scoring_input": true,
+    "auto_scoring_without_resources_preserves_candidates": true
   },
   "model_weights_included": false,
   "training_data_included": false,
@@ -47,5 +50,6 @@
       "local_resource_files": true
     }
   },
-  "prior_version_recording": "../../demo/primetab-webui.mp4"
+  "prior_version_recording": "../../demo/primetab-webui.mp4",
+  "interface": "continuous composer / computation panel / result morph"
 }

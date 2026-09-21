@@ -97,12 +97,18 @@ class Jobs:
         return self.snapshot(identity)
 
     def design(self, payload):
+        if not isinstance(payload, dict):
+            raise ValueError("请填写一项编辑任务。")
+        payload = dict(payload)
+        auto_score = payload.pop("auto_score", False)
+        if not isinstance(auto_score, bool):
+            raise ValueError("自动评分参数需为布尔值。")
         design, data = design_input(payload)
         job = self.upload(data, design["name"])
         identity = job["id"]
         with self.lock:
             job = self.jobs[identity]
-            job.update(design=design, rows=[], status="queued", phase="generating", operation="generate",
+            job.update(design=design, auto_score=auto_score, rows=[], status="queued", phase="generating", operation="generate",
                        started=time.time())
             self.save(job)
             self.queue.put(identity)
@@ -202,6 +208,8 @@ class Jobs:
             if generating:
                 job["generation_elapsed"] = job["elapsed"]
             self.save(job)
+            if generating and job["status"] == "generated" and job.get("auto_score") and self.ready():
+                self.start(identity)
 
 
 class Handler(BaseHTTPRequestHandler):

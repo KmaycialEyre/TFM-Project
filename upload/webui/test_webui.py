@@ -109,7 +109,8 @@ def test_reject_excessive_length_combinations():
         design_input({**example_design(), "pbs_lengths": "1-100", "rt_overhang_lengths": "1-100"})
 
 
-def test_design_http_can_generate_and_download_without_scoring_resources(tmp_path):
+@pytest.mark.parametrize("auto_score", [False, True])
+def test_design_http_can_generate_and_download_without_scoring_resources(tmp_path, auto_score):
     from http.server import ThreadingHTTPServer
     from server import Handler, Jobs
     args = SimpleNamespace(work_dir=tmp_path / "jobs", resources=tmp_path / "absent", device="cuda:0", pair_batch_size=4)
@@ -141,7 +142,7 @@ def test_design_http_can_generate_and_download_without_scoring_resources(tmp_pat
         with pytest.raises(HTTPError) as foreign:
             post("/api/designs", example, "https://example.invalid")
         assert foreign.value.code == 403
-        job = post("/api/designs", example)
+        job = post("/api/designs", {**example, "auto_score": auto_score})
         identity = job["id"]
         deadline = time.monotonic() + 30
         while job["status"] in {"queued", "preparing", "running"} and time.monotonic() < deadline:
