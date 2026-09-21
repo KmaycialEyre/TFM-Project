@@ -1,10 +1,14 @@
 const $ = id => document.getElementById(id);
-const state = {job:null, page:0, size:6, ready:false, polling:null, follow:true, selected:null};
+const state = {job:null, page:0, size:6, ready:false, polling:null, follow:true, selected:null, submitting:false};
 const svgNS='http://www.w3.org/2000/svg';
 const formatScore = x => Number.isFinite(x) ? `${(x*100).toFixed(1)}%` : '—';
 const formatTime = s => s < 60 ? `${s.toFixed(1)} s` : `${Math.floor(s/60)}m ${Math.round(s%60)}s`;
 const running = () => ['queued','preparing','running'].includes(state.job?.status);
-function error(message=''){ $('error').textContent=message; $('error').hidden=!message; }
+function error(message=''){
+  const changed=$('error').textContent!==message;
+  $('error').textContent=message;$('error').hidden=!message;
+  if(message&&changed)$('error').scrollIntoView({behavior:'smooth',block:'nearest'});
+}
 async function request(url, options={}) {
   const response=await fetch(url,options);
   const data=await response.json();
@@ -19,26 +23,46 @@ function svgElement(tag, attrs={}, text) {
 }
 function phaseLabel(job){
   if(job.status==='complete')return '评分完成';
+  if(job.status==='generated')return '候选已生成';
   if(job.status==='cancelled')return '已停止';
-  if(job.status==='failed')return '评分未完成';
-  return {queued:'等待处理',validating:'校验 CSV',generating:'生成候选',features:'计算特征',retrieval:'检索参考样本',model:'准备模型',scoring:'正在评分',exporting:'整理结果'}[job.phase] || '准备评分';
+  if(job.status==='failed')return '任务未完成';
+  return {queued:'等待处理',validating:'校验候选',generating:'正在生成候选',features:'计算特征',retrieval:'检索参考样本',model:'准备模型',scoring:'正在评分',exporting:'整理结果'}[job.phase] || '准备评分';
+}
+function setStep(index,complete=false){
+  ['step-input','step-generate','step-score'].forEach((id,i)=>{
+    const item=$(id);item.classList.toggle('active',i===index&&!complete);item.classList.toggle('done',i<index||complete);
+    if(i===index&&!complete)item.setAttribute('aria-current','step');else item.removeAttribute('aria-current');
+  });
+}
+function displayLengths(value){
+  const a=String(value).split(';').map(Number);
+  return a.length>2&&a.every((n,i)=>!i||n===a[i-1]+1)?`${a[0]}-${a.at(-1)}`:String(value).replaceAll(';',', ');
+}
+function summarizeDesign(design){
+  return `PBS ${displayLengths(design.pbs_lengths)} nt · RTT 延伸 ${displayLengths(design.rt_overhang_lengths)} nt`;
 }
 function update(job){
   const previous=state.job;
   state.job=job;
   if(state.follow && running() && job.current?.length)state.page=Math.floor(job.current[0]/state.size);
   if(previous?.status!=='complete' && job.status==='complete'){state.page=0;state.follow=false;}
-  $('upload-area').hidden=true;$('workspace').hidden=false;
-  $('file-name').textContent=job.filename;
-  $('file-count').textContent=job.mode==='tasks' && !job.prepared ? `${job.input_count} 项任务` : `${job.total} 条 RNA`;
-  $('start-button').hidden=job.status!=='ready';
+  $('generator-area').hidden=true;$('workspace').hidden=false;
+  $('file-name').textContent=job.design?.name || job.filename;
+  $('file-count').textContent=job.prepared ? `${job.total} 条候选` : '候选生成中';
+  $('start-button').hidden=!['ready','generated'].includes(job.status);
   $('start-button').disabled=!state.ready;
   $('cancel-button').hidden=!running();
   $('cancel-button').disabled=job.cancel_requested===true;
-  $('replace-file').disabled=running();
-  $('progress-region').hidden=job.status==='ready';
+  $('edit-design').disabled=running();
+  $('download-candidates').hidden=!job.design || !job.prepared;
+  $('download-candidates').href=`/api/jobs/${job.id}/candidates`;
+  $('design-summary').hidden=!job.design;
+  $('design-summary').textContent=job.design?summarizeDesign(job.design):'';
+  $('score-unavailable').hidden=state.ready || job.status!=='generated';
+  $('candidate-table').hidden=!job.prepared;$('table-bottom').hidden=!job.prepared;
+  $('progress-region').hidden=['ready','generated'].includes(job.status);
   $('phase-label').textContent=phaseLabel(job);
-  $('progress-count').textContent=`${job.done || 0} / ${job.total || 0}`;
+  $('progress-count').textContent=job.prepared?`${job.done || 0} / ${job.total}`:'';
   $('elapsed-time').textContent=formatTime(job.elapsed || 0);
   const progress=job.total ? Math.min(100,(job.done || 0)/job.total*100) : 0;
   $('progress-bar').style.width=`${progress}%`;
@@ -51,11 +75,11 @@ function update(job){
   renderTable();
   const complete=job.status==='complete';
   $('results').hidden=!complete;
-  $('main-title').textContent=complete?'评分结果':'RNA 评分';
-  $('example-link').hidden=complete;$('new-task').hidden=!complete;$('download-results').hidden=!complete;
+  $('main-title').textContent=complete?'评分结果':job.status==='generated'?'候选序列':job.operation==='generate'?'生成候选':'预测评分';
+  $('new-task').hidden=running() || job.status==='generated';$('download-results').hidden=!complete;
+  setStep(job.operation==='generate' || job.status==='generated'?1:2,complete);
   $('workspace').classList.toggle('complete-details',complete);
   if(complete){renderResults();if(previous?.id!==job.id || previous?.status!=='complete')revealResults();}
-  $('footer-count').textContent=job.status==='complete' ? `${job.total} 条 RNA · HeLa · prism` : 'CSV → prism → 结果';
 }
 function displayRows(){
   const rows=state.job?.rows || [];
@@ -77,7 +101,7 @@ function renderTable(){
     const status=document.createElement('td'), pill=document.createElement('span');
     pill.className=`status-pill ${done?'done':active?'active':'pending'}`;
     if(done){const icon=svgElement('svg',{viewBox:'0 0 24 24','aria-hidden':'true'});icon.append(svgElement('path',{d:'m5 12 4 4L19 6'}));pill.append(icon);}
-    pill.append(document.createTextNode(done?'已完成':active?'处理中':state.job.status==='cancelled'?'已停止':'待处理'));
+    pill.append(document.createTextNode(done?'已完成':active?'处理中':state.job.status==='cancelled'?'已停止':'待评分'));
     status.append(pill);tr.append(status);
     const score=document.createElement('td');score.className='number score';score.textContent=formatScore(row.score);tr.append(score);
     fragment.append(tr);
@@ -105,7 +129,7 @@ function renderRanking(rows){
   const minimum=Math.min(...rows.map(x=>x.score))<0 ? -niceUpper(-Math.min(...rows.map(x=>x.score))) : 0;
   const x=value=>left+(value-minimum)/(maximum-minimum)*span;
   const svg=svgElement('svg',{viewBox:`0 0 ${width} ${height}`,role:'img','aria-label':'预测编辑效率前十名条形图'});
-  const rowHeight=(height-top-bottom)/Math.max(10,rows.length);
+  const rowHeight=Math.min(42,(height-top-bottom)/rows.length);
   for(let i=0;i<=4;i++){
     const v=minimum+(maximum-minimum)*i/4,px=x(v);
     svg.append(svgElement('line',{x1:px,y1:0,x2:px,y2:height-bottom,class:'axis'}));
@@ -113,7 +137,7 @@ function renderRanking(rows){
   }
   rows.forEach((row,i)=>{
     const y=top+i*rowHeight,zero=x(0),end=x(row.score);
-    const rect=svgElement('rect',{x:Math.min(zero,end),y,width:Math.max(1,Math.abs(end-zero)),height:17,rx:4,class:`bar ${i===0?'top-bar':''}`,tabindex:0,role:'button','aria-label':`${row.name}，预测编辑效率 ${formatScore(row.score)}`});
+    const rect=svgElement('rect',{x:Math.min(zero,end),y,width:Math.max(1,Math.abs(end-zero)),height:20,rx:2,class:`bar ${i===0?'top-bar':''}`,tabindex:0,role:'button','aria-label':`${row.name}，预测编辑效率 ${formatScore(row.score)}`});
     rect.append(svgElement('title',{},`${row.name} · ${formatScore(row.score)}`));
     const select=()=>{state.selected=row.index;state.page=Math.floor(displayRows().findIndex(r=>r.index===row.index)/state.size);renderTable();$('workspace').scrollIntoView({behavior:'smooth',block:'start'});};
     rect.addEventListener('click',select);rect.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();select();}});
@@ -138,7 +162,7 @@ function renderDistribution(rows){
   }
   bins.forEach((count,i)=>{
     const bw=w/10,bh=count/scale*h;
-    const rect=svgElement('rect',{x:left+i*bw+4,y:top+h-bh,width:bw-8,height:bh,rx:4,class:'bin'});
+    const rect=svgElement('rect',{x:left+i*bw+4,y:top+h-bh,width:bw-8,height:bh,rx:2,class:'bin'});
     rect.append(svgElement('title',{},`${Math.round((low+i*(high-low)/10)*100)}–${Math.round((low+(i+1)*(high-low)/10)*100)}%：${count} 条 RNA`));
     svg.append(rect);
     if(count)svg.append(svgElement('text',{x:left+(i+.5)*bw,y:top+h-bh-9,'text-anchor':'middle',class:'score-label'},String(count)));
@@ -146,23 +170,33 @@ function renderDistribution(rows){
   for(let i=0;i<=4;i++)svg.append(svgElement('text',{x:left+w*i/4,y:height-9,'text-anchor':'middle'},axisPercent(low+(high-low)*i/4)));
   $('distribution-chart').replaceChildren(svg);
 }
-async function upload(file){
-  if(running())return;
-  error();
-  if(!file || !file.name.toLowerCase().endsWith('.csv'))return error('请选择 CSV 文件。');
-  if(file.size>10*1024*1024)return error('CSV 文件需小于 10 MB。');
-  $('choose-file').disabled=true;$('replace-file').disabled=true;
-  try{
-    const job=await request(`/api/uploads?filename=${encodeURIComponent(file.name)}`,{method:'POST',headers:{'Content-Type':'text/csv'},body:file});
-    stopPolling();state.page=0;state.follow=true;state.selected=null;update(job);
-    localStorage.setItem('primetab-job',job.id);
-  }catch(e){error(e.message);}finally{$('choose-file').disabled=false;$('replace-file').disabled=running();$('file-input').value='';}
+function updateSequenceCount(){
+  const sequence=$('editseq').value.replace(/\s/g,'').toUpperCase();
+  const match=sequence.match(/^([ACGT]+)\(([^()]+)\)([ACGT]+)$/);
+  $('sequence-count').textContent=match?`左侧 ${match[1].length} · 右侧 ${match[3].length} 个碱基`:`${(sequence.match(/[ACGT]/g)||[]).length} 个碱基`;
 }
-function resetTask(e){
-  e?.preventDefault();if(running())return;stopPolling();state.job=null;state.page=0;state.follow=true;
-  localStorage.removeItem('primetab-job');$('workspace').hidden=true;$('results').hidden=true;$('upload-area').hidden=false;
-  $('main-title').textContent='RNA 评分';$('example-link').hidden=false;$('new-task').hidden=true;$('download-results').hidden=true;
-  $('footer-count').textContent='CSV → prism → 结果';error();window.scrollTo({top:0,behavior:'smooth'});
+function fillDesign(design){
+  $('design-form').reset();document.querySelector('.advanced').open=false;
+  if(design)Object.entries(design).forEach(([key,value])=>{const field=$('design-form').elements.namedItem(key);if(field)field.value=['pbs_lengths','rt_overhang_lengths'].includes(key)?displayLengths(value):value;});
+  updateSequenceCount();
+}
+async function generateCandidates(event){
+  event.preventDefault();
+  if(running()||state.submitting)return;
+  const payload=Object.fromEntries(new FormData($('design-form')));
+  error();state.submitting=true;$('design-fields').disabled=true;
+  $('generate-button').textContent='正在提交…';
+  try{
+    const job=await request('/api/designs',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});
+    stopPolling();state.page=0;state.follow=true;state.selected=null;update(job);
+    localStorage.setItem('primetab-design-job',job.id);poll();
+  }catch(e){error(e.message);}finally{state.submitting=false;$('design-fields').disabled=false;$('generate-button').textContent='生成候选';}
+}
+function resetTask(e,design=null){
+  e?.preventDefault();if(running()||state.submitting)return;stopPolling();state.job=null;state.page=0;state.follow=true;state.selected=null;
+  localStorage.removeItem('primetab-design-job');$('workspace').hidden=true;$('results').hidden=true;$('generator-area').hidden=false;
+  $('main-title').textContent='设计 pegRNA';$('new-task').hidden=true;$('download-results').hidden=true;
+  setStep(0);fillDesign(design);error();window.scrollTo({top:0,behavior:'smooth'});
 }
 document.querySelector('.brand').onclick=resetTask;$('new-task').onclick=resetTask;
 function revealResults(){
@@ -170,10 +204,10 @@ function revealResults(){
   window.scrollTo({top:0,behavior:reduced?'instant':'smooth'});
   if(reduced)return;
   const ease='cubic-bezier(.16,1,.3,1)';
-  $('results').animate([{opacity:0,transform:'translateY(24px) scale(.985)'},{opacity:1,transform:'translateY(0) scale(1)'}],{duration:850,easing:ease,fill:'both'});
+  $('results').animate([{opacity:0,transform:'translateY(24px) scale(.985)'},{opacity:1,transform:'translateY(0) scale(1)'}],{duration:550,easing:ease,fill:'both'});
   document.querySelectorAll('.metrics>div').forEach((el,i)=>el.animate([{opacity:0,transform:'translateY(14px)'},{opacity:1,transform:'translateY(0)'}],{duration:650,delay:100+i*65,easing:ease,fill:'both'}));
-  document.querySelectorAll('#ranking-chart .bar').forEach((el,i)=>el.animate([{transform:'scaleX(0)'},{transform:'scaleX(1)'}],{duration:900,delay:260+i*38,easing:ease,fill:'both'}));
-  document.querySelectorAll('#distribution-chart .bin').forEach((el,i)=>el.animate([{transform:'scaleY(0)'},{transform:'scaleY(1)'}],{duration:950,delay:330+i*42,easing:ease,fill:'both'}));
+  document.querySelectorAll('#ranking-chart .bar').forEach((el,i)=>el.animate([{transform:'scaleX(0)'},{transform:'scaleX(1)'}],{duration:650,delay:260+i*38,easing:ease,fill:'both'}));
+  document.querySelectorAll('#distribution-chart .bin').forEach((el,i)=>el.animate([{transform:'scaleY(0)'},{transform:'scaleY(1)'}],{duration:700,delay:330+i*42,easing:ease,fill:'both'}));
   document.querySelectorAll('.chart .score-label').forEach((el,i)=>el.animate([{opacity:0},{opacity:1}],{duration:450,delay:600+i*18,easing:ease,fill:'both'}));
 }
 
@@ -183,12 +217,15 @@ async function poll(){
   try{const job=await request(`/api/jobs/${state.job.id}`);error();update(job);if(running())state.polling=setTimeout(poll,600);}
   catch(e){error('连接暂时中断，正在重新连接…');state.polling=setTimeout(poll,2000);}
 }
-$('choose-file').onclick=()=>{$('file-input').click();};
-$('replace-file').onclick=()=>{$('file-input').click();};
-$('file-input').onchange=e=>upload(e.target.files[0]);
-['dragenter','dragover'].forEach(event=>$('dropzone').addEventListener(event,e=>{e.preventDefault();$('dropzone').classList.add('drag-over');}));
-['dragleave','drop'].forEach(event=>$('dropzone').addEventListener(event,e=>{e.preventDefault();$('dropzone').classList.remove('drag-over');}));
-$('dropzone').addEventListener('drop',e=>upload(e.dataTransfer.files[0]));
+$('design-form').onsubmit=generateCandidates;
+$('editseq').oninput=updateSequenceCount;
+$('design-form').addEventListener('invalid',event=>{const detail=event.target.closest('details');if(detail)detail.open=true;},true);
+$('edit-design').onclick=e=>resetTask(e,state.job?.design);
+$('fill-example').onclick=async()=>{
+  error();$('fill-example').disabled=true;
+  try{fillDesign(await request('/api/design-example'));$('editseq').focus();}catch(e){error(e.message);}
+  finally{$('fill-example').disabled=false;}
+};
 $('start-button').onclick=async()=>{
   if(!state.job||running())return;error();$('start-button').disabled=true;
   try{update(await request(`/api/jobs/${state.job.id}/start`,{method:'POST'}));poll();}
@@ -200,10 +237,10 @@ $('next-page').onclick=()=>{state.page++;state.follow=false;renderTable();};
 async function init(){
   try{
     const health=await request('/api/health');state.ready=health.ready;
-    $('service-state').textContent=health.ready?'就绪':'资源未配置';$('service-state').classList.toggle('ready',health.ready);
-    if(!health.ready)error('评分资源尚未配置。可先上传 CSV 查看输入。');
-    const previous=localStorage.getItem('primetab-job');
-    if(previous){try{update(await request(`/api/jobs/${previous}`));if(running())poll();}catch{localStorage.removeItem('primetab-job');}}
+    $('service-state').textContent=health.ready?'就绪':'评分未配置';$('service-state').classList.toggle('ready',health.ready);
+    const previous=localStorage.getItem('primetab-design-job');
+    if(previous){try{const job=await request(`/api/jobs/${previous}`);if(!job.design)throw new Error();update(job);if(running())poll();}catch{localStorage.removeItem('primetab-design-job');}}
   }catch(e){$('service-state').textContent='未连接';error('无法连接评分服务，请检查服务是否已启动。');}
+  finally{$('main-content').hidden=false;}
 }
 init();

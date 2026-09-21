@@ -1,41 +1,51 @@
 {
-  "date": "2026-09-19",
+  "date": "2026-09-21",
   "unit_tests": {
-    "passed": 7,
+    "passed": 18,
+    "duration_seconds": 7.97,
     "command": "python -m pytest -q webui/test_webui.py"
   },
   "browser": {
-    "real_scoring_runs": 2,
-    "rows_per_run": 24,
-    "duration_seconds": [
-      23.8917,
-      23.8
-    ],
-    "rerun_max_prediction_difference": 0.0,
+    "workflow": "design form → generated candidates → PRISM scoring → export",
+    "generated_candidates": 4,
+    "scored_candidates": 4,
+    "scoring_duration_seconds": 15.340832233428955,
+    "mean_prediction": 0.4522632583975792,
+    "maximum_prediction": 0.7104679942131042,
+    "exported_candidates": 4,
+    "exported_results": 4,
+    "browser_download_event": true,
     "automatic_results_at_top": true,
-    "results_chart_bottom_px": 657.1875,
-    "viewport_height_px": 808
+    "refresh_restores_result": true,
+    "edit_preserves_sequence_and_parameters": true,
+    "invalid_sequence_message": true,
+    "new_task_empty_generator": true,
+    "responsive_css_widths": [
+      300,
+      390,
+      977
+    ],
+    "no_page_horizontal_overflow": true,
+    "final_console_errors": 0
   },
   "http_checks": {
-    "invalid_csv": 400,
-    "invalid_extension": 400,
+    "invalid_design": 400,
     "cross_origin_write": 403,
-    "path_traversal": 404,
-    "unknown_job": 404
-  },
-  "local_startup": {
-    "host": "127.0.0.1",
-    "resource_missing_ready": false,
-    "html_ok": true
+    "scoring_without_resources": 400,
+    "generate_without_scoring_resources": true,
+    "generated_candidates_are_valid_scoring_input": true
   },
   "model_weights_included": false,
   "training_data_included": false,
-  "recording": "../../demo/primetab-webui.mp4",
-  "offline_inference": {
-    "completed": true,
-    "rows": 24,
-    "outbound_network_attempts": 0,
-    "prediction_max_abs_diff": 0.0,
-    "local_resource_files": true
-  }
+  "prior_scoring_validation": {
+    "date": "2026-09-19",
+    "offline_inference": {
+      "completed": true,
+      "rows": 24,
+      "outbound_network_attempts": 0,
+      "prediction_max_abs_diff": 0.0,
+      "local_resource_files": true
+    }
+  },
+  "prior_version_recording": "../../demo/primetab-webui.mp4"
 }

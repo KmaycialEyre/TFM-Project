@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import argparse
 import copy
+import csv
 import json
 import mimetypes
 import os
@@ -18,7 +19,7 @@ import uuid
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import parse_qs, urlsplit
 
-from schema import MAX_BYTES, ROOT, preview, read_input
+from schema import MAX_BYTES, ROOT, DESIGN_DEFAULTS, design_input, preview, read_input
 
 HERE = Path(__file__).resolve().parent
 RESOURCE_FILES = ["models/tabpfn-v3-regressor-v3_default.ckpt", "data/tfm_features/source_scaled.npy",
@@ -40,7 +41,7 @@ class Jobs:
             try:
                 job = json.loads(saved.read_text())
                 if job["status"] in {"queued", "preparing", "running"}:
-                    job.update(status="failed", error="服务已重启，请重新上传运行。", current=[])
+                    job.update(status="failed", error="服务已重启，请重新生成候选。", current=[])
                 self.jobs[job["id"]] = job
             except (ValueError, KeyError):
                 continue
@@ -86,11 +87,23 @@ class Jobs:
     def start(self, identity):
         with self.lock:
             job = self.jobs[identity]
-            if job["status"] != "ready":
-                raise ValueError("这个任务已开始，请等待结果或重新上传。")
+            if job["status"] not in {"ready", "generated"}:
+                raise ValueError("这个任务已开始，请等待结果或创建新任务。")
             if not self.ready():
                 raise ValueError("评分资源尚未配置。")
-            job.update(status="queued", phase="queued", started=time.time())
+            job.update(status="queued", phase="queued", operation="score", started=time.time(), elapsed=0)
+            self.save(job)
+            self.queue.put(identity)
+        return self.snapshot(identity)
+
+    def design(self, payload):
+        design, data = design_input(payload)
+        job = self.upload(data, design["name"])
+        identity = job["id"]
+        with self.lock:
+            job = self.jobs[identity]
+            job.update(design=design, rows=[], status="queued", phase="generating", operation="generate",
+                       started=time.time())
             self.save(job)
             self.queue.put(identity)
         return self.snapshot(identity)
@@ -144,17 +157,22 @@ class Jobs:
             job = self.jobs[identity]
             if job["status"] == "cancelled":
                 return
-            job.update(status="preparing", phase="validating")
+            generating = job.get("operation") == "generate"
+            job.update(status="preparing", phase="generating" if generating else "validating")
             env = os.environ.copy()
             env.update(PYTHONUNBUFFERED="1", OMP_NUM_THREADS="4", OPENBLAS_NUM_THREADS="4", MKL_NUM_THREADS="4",
                        TABPFN_DISABLE_TELEMETRY="1", HF_HUB_OFFLINE="1", DO_NOT_TRACK="1", TABPFN_MODEL_CACHE_DIR=str(self.args.resources / "models"))
-            command = [sys.executable, str(HERE / "worker.py"), "--input", str(folder / "input.csv"),
+            input_path = folder / ("candidates.csv" if job.get("design") and not generating else "input.csv")
+            command = [sys.executable, str(HERE / "worker.py"), "--input", str(input_path),
                        "--output", str(folder), "--resources", str(self.args.resources),
                        "--device", self.args.device, "--pair-batch-size", str(self.args.pair_batch_size)]
+            if generating:
+                command.append("--generate-only")
             process = subprocess.Popen(command, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True,
                                        encoding="utf-8", errors="replace", env=env, cwd=ROOT, start_new_session=True)
             self.processes[identity] = process
-        with (folder / "worker.log").open("w") as log:
+        terminal_event = None
+        with (folder / ("generation.log" if generating else "worker.log")).open("w") as log:
             for line in process.stdout:
                 log.write(line)
                 log.flush()
@@ -164,6 +182,9 @@ class Jobs:
                 with self.lock:
                     if job["status"] == "cancelled":
                         continue
+                    if event.get("status") in {"generated", "complete"}:
+                        terminal_event = event
+                        continue
                     for score in event.pop("scores", []):
                         job["rows"][score["index"]]["score"] = score["score"]
                     job.update(event)
@@ -172,9 +193,14 @@ class Jobs:
         code = process.wait()
         with self.lock:
             self.processes.pop(identity, None)
-            if job["status"] != "cancelled" and (code != 0 or job["status"] != "complete"):
-                job.update(status="failed", current=[], error=job.get("error", "评分执行中断，请重新上传运行。"))
+            if job["status"] != "cancelled":
+                if code == 0 and terminal_event and terminal_event["status"] == ("generated" if generating else "complete"):
+                    job.update(terminal_event)
+                else:
+                    job.update(status="failed", current=[], error=job.get("error", "任务执行中断，请重新生成候选。"))
             job["elapsed"] = time.time() - job["started"]
+            if generating:
+                job["generation_elapsed"] = job["elapsed"]
             self.save(job)
 
 
@@ -212,11 +238,19 @@ class Handler(BaseHTTPRequestHandler):
                 return self.send({"ready": self.server.jobs.ready(), "model": "prism", "cell_line": "HeLa"})
             if path == "/api/example":
                 return self.file(HERE / "examples/primetab-example.csv", "primetab-example.csv")
-            match = re.fullmatch(r"/api/jobs/([a-f0-9-]{36})(/download)?", path)
+            if path == "/api/design-example":
+                with (HERE / "examples/edit-task-example.csv").open() as handle:
+                    row = next(csv.DictReader(handle))
+                return self.send({"name": "示例编辑", **{key: row[key] for key in ("editseq", *DESIGN_DEFAULTS)}})
+            match = re.fullmatch(r"/api/jobs/([a-f0-9-]{36})(/download|/candidates)?", path)
             if match:
                 identity, download = match.groups()
                 job = self.server.jobs.snapshot(identity)
-                if download:
+                if download == "/candidates":
+                    if not job.get("design") or not job.get("prepared"):
+                        raise ValueError("候选生成后即可下载。")
+                    return self.file(self.server.jobs.args.work_dir / identity / "candidates.csv", "primetab-candidates.csv")
+                if download == "/download":
                     if job["status"] != "complete":
                         raise ValueError("评分完成后即可下载结果。")
                     return self.file(self.server.jobs.args.work_dir / identity / "results.csv", "primetab-results.csv")
@@ -226,7 +260,7 @@ class Handler(BaseHTTPRequestHandler):
                 return self.file(HERE / "static" / static[path])
             self.send({"error": "未找到这个页面。"}, 404)
         except (KeyError, FileNotFoundError):
-            self.send({"error": "未找到这个任务，请重新上传。"}, 404)
+            self.send({"error": "未找到这个任务，请新建编辑任务。"}, 404)
         except ValueError as exc:
             self.send({"error": str(exc)}, 400)
 
@@ -244,7 +278,17 @@ class Handler(BaseHTTPRequestHandler):
                 raise ValueError("不支持分块上传。")
             length = int(self.headers.get("Content-Length", 0))
             if length < 0 or length > MAX_BYTES:
-                return self.send({"error": "CSV 文件需小于 10 MB。"}, 413)
+                return self.send({"error": "输入内容需小于 10 MB。"}, 413)
+            if target.path == "/api/designs":
+                if self.headers.get("Content-Type", "").split(";")[0].strip().lower() != "application/json":
+                    raise ValueError("请以 JSON 提交设计参数。")
+                if not 0 < length <= 32 * 1024:
+                    raise ValueError("设计参数不能为空，且需小于 32 KB。")
+                self.connection.settimeout(30)
+                data = self.rfile.read(length)
+                if len(data) != length:
+                    raise ValueError("设计参数提交不完整，请重试。")
+                return self.send(self.server.jobs.design(json.loads(data)), 201)
             if target.path == "/api/uploads":
                 name = Path(parse_qs(target.query).get("filename", ["input.csv"])[0]).name
                 if not name.lower().endswith(".csv") or len(name) > 180:
@@ -268,7 +312,7 @@ class Handler(BaseHTTPRequestHandler):
         except Exception:
             import traceback
             traceback.print_exc()
-            self.send({"error": "CSV 读取失败，请检查文件内容。"}, 400)
+            self.send({"error": "输入读取失败，请检查序列和设计参数。"}, 400)
 
 
 def main():

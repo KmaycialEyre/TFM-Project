@@ -45,6 +45,12 @@ def prepare(path):
 
 
 def run(args):
+    if getattr(args, "generate_only", False):
+        frame = prepare(args.input).reset_index(drop=True)
+        frame.to_csv(args.output / "candidates.csv", index=False, encoding="utf-8-sig")
+        emit(status="generated", phase="generated", prepared=True, total=len(frame),
+             rows=preview(frame, "features"), current=[])
+        return
     import numpy as np
     import pandas as pd
     from pipeline.features import SourceFeatureTransformer
@@ -150,6 +156,7 @@ if __name__ == "__main__":
     parser.add_argument("--resources", type=Path, required=True)
     parser.add_argument("--device", default="cuda:0")
     parser.add_argument("--pair-batch-size", type=int, default=4)
+    parser.add_argument("--generate-only", action="store_true")
     args = parser.parse_args()
     try:
         run(args)

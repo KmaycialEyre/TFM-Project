@@ -4,6 +4,7 @@ from __future__ import annotations
 import csv
 import io
 import math
+import re
 import sys
 from pathlib import Path
 
@@ -13,6 +14,74 @@ for source in (ROOT / "src", ROOT / "research/team"):
 
 MAX_BYTES = 10 * 1024 * 1024
 MAX_ROWS = 5000
+DESIGN_DEFAULTS = {"pbs_lengths": "7-15", "rt_overhang_lengths": "3-19",
+                   "max_edit_distance": 25, "max_edit_length": 40}
+
+
+def design_input(payload):
+    """Validate one browser design and serialize the existing generator contract."""
+    from pipelines.generator_ranker.generator.core import parse_editseq, GenerationError
+
+    if not isinstance(payload, dict):
+        raise ValueError("请填写一项编辑任务。")
+    if set(payload) - {"name", "editseq", *DESIGN_DEFAULTS}:
+        raise ValueError("设计参数包含不支持的字段。")
+    if not isinstance(payload.get("editseq"), str):
+        raise ValueError("请输入带编辑标记的 DNA 序列。")
+    sequence = "".join(payload["editseq"].split()).upper()
+    if not sequence or len(sequence) > 10000:
+        raise ValueError("编辑序列不能为空，且最长 10,000 个字符。")
+    name = payload.get("name", "")
+    if not isinstance(name, str) or len(name.strip()) > 80:
+        raise ValueError("任务名称最长 80 个字符。")
+    design = {"name": name.strip() or "编辑任务", "editseq": sequence}
+    counts = []
+    for field, label in (("pbs_lengths", "PBS 长度"), ("rt_overhang_lengths", "RTT 编辑后延伸长度")):
+        value = payload.get(field, DESIGN_DEFAULTS[field])
+        if not isinstance(value, str) or len(value) > 200:
+            raise ValueError(f"{label}请填写一个长度、范围或长度列表。")
+        value = re.sub(r"\s+", "", value).replace("，", ";").replace(",", ";").replace("；", ";")
+        if re.fullmatch(r"\d{1,3}-\d{1,3}", value):
+            start, stop = map(int, value.split("-"))
+            if not 1 <= start <= stop <= 100:
+                raise ValueError(f"{label}需在 1～100 之间，范围从小到大。")
+            values = list(range(start, stop + 1))
+        elif re.fullmatch(r"\d{1,3}(;\d{1,3})*", value):
+            values = list(dict.fromkeys(map(int, value.split(";"))))
+            if not all(1 <= v <= 100 for v in values):
+                raise ValueError(f"{label}需在 1～100 之间。")
+        else:
+            raise ValueError(f"{label}格式有误，例如 13、7-15 或 7;9;11。")
+        design[field] = ";".join(map(str, values))
+        counts.append(len(values))
+    if math.prod(counts) > 256:
+        raise ValueError("PBS 与 RTT 的长度组合最多 256 种，请缩小长度范围。")
+    for field, label in (("max_edit_distance", "最大编辑距离"), ("max_edit_length", "最大编辑长度")):
+        value = payload.get(field, DESIGN_DEFAULTS[field])
+        if isinstance(value, bool) or not isinstance(value, (int, str)) or not re.fullmatch(r"\d{1,3}", str(value)) or not 1 <= int(value) <= 100:
+            raise ValueError(f"{label}需为 1～100 的整数。")
+        design[field] = int(value)
+    try:
+        parsed = parse_editseq(sequence, max_edit_length=design["max_edit_length"])
+    except GenerationError as exc:
+        messages = {
+            "invalid_edit_brackets": "请用一组圆括号标出编辑位置，例如 (A/G)、(+AT) 或 (-AT)。",
+            "invalid_dna": "DNA 序列请使用 A、C、G、T，编辑标记放在圆括号内。",
+            "unequal_replacement_lengths": "替换前后的碱基数需相同；插入用 (+AT)，删除用 (-AT)。",
+            "declared_edit_absent": "替换前后的序列相同，请填写实际修改。",
+            "unchanged_edit_flank_inside_brackets": "请将两端未发生变化的碱基移到括号外。",
+            "invalid_edit_token": "编辑标记格式有误：替换 (A/G)、插入 (+AT)、删除 (-AT)。",
+            "edit_too_long": "本次编辑超过设定的最大编辑长度，请调整参数。",
+            "insufficient_flanking_sequence": "请在编辑标记左右各保留至少 99 个碱基，建议各 100 个以上。",
+        }
+        raise ValueError(messages.get(exc.code, "编辑序列格式有误，请检查编辑标记。")) from exc
+    design["editseq"] = parsed.normalized_editseq
+    buffer = io.StringIO()
+    fields = ["editseq", *DESIGN_DEFAULTS]
+    writer = csv.DictWriter(buffer, fieldnames=fields)
+    writer.writeheader()
+    writer.writerow({key: design[key] for key in fields})
+    return design, buffer.getvalue().encode("utf-8")
 
 
 def read_input(path: Path):
