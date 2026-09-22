@@ -45,10 +45,10 @@ def test_reject_ambiguous_or_invalid_features(tmp_path, change):
 
 def test_generator_tasks_make_scoreable_candidates():
     table = prepare(EXAMPLES / "edit-task-example.csv")
-    assert len(table) == 4
+    assert len(table) == 612
     assert table.rna_id.is_unique
     assert table.canonical_target_74.str.len().eq(74).all()
-    assert table.pbs.str.len().eq(13).all()
+    assert set(table.pbs.str.len()) == set(range(7, 16))
 
 
 def test_reject_duplicate_headers_and_unbounded_task_expansion(tmp_path):
@@ -142,7 +142,8 @@ def test_design_http_can_generate_and_download_without_scoring_resources(tmp_pat
         with pytest.raises(HTTPError) as foreign:
             post("/api/designs", example, "https://example.invalid")
         assert foreign.value.code == 403
-        job = post("/api/designs", {**example, "auto_score": auto_score})
+        job = post("/api/designs", {**example, "pbs_lengths": "13",
+                                      "rt_overhang_lengths": "10", "auto_score": auto_score})
         identity = job["id"]
         deadline = time.monotonic() + 30
         while job["status"] in {"queued", "preparing", "running"} and time.monotonic() < deadline:

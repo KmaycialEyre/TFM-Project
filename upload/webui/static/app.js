@@ -223,8 +223,10 @@ function renderDistribution(rows){
   $('distribution-chart').replaceChildren(svg);
 }
 function updateSequenceCount(){
-  const sequence=$('editseq').value.replace(/\s/g,'').toUpperCase(),count=(sequence.match(/[ACGT]/g)||[]).length;
-  $('sequence-count').textContent=`${count} nt`;$('sequence-count').hidden=!count;
+  const sequence=$('editseq').value.replace(/\s/g,'').toUpperCase();
+  const reference=sequence.replace(/\(([^()]*)\)/g,(_,edit)=>edit.includes('/')?edit.split('/')[0].replace(/-/g,''):edit.startsWith('+')?'':edit.replace(/^-/,''));
+  const count=(reference.match(/[ACGT]/g)||[]).length;
+  $('sequence-count').textContent=`${count} nt`;$('sequence-count').title='编辑前的序列长度';$('sequence-count').hidden=!count;
   $('generate-button').disabled=!sequence||state.submitting;
 }
 function fillDesign(design){
