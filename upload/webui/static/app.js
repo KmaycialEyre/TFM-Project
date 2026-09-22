@@ -59,7 +59,7 @@ function showLive(animate=false){
 async function returnToComposer(){
   $('blue-surface').setAttribute('aria-hidden','true');
   const before=$('experience').getBoundingClientRect();
-  document.body.dataset.view='compose';$('workspace').hidden=true;$('main-title').textContent='从一段序列开始';
+  document.body.dataset.view='compose';$('workspace').hidden=true;$('main-title').textContent='pegRNA 序列设计';
   $('new-task').hidden=true;$('download-results').hidden=true;
   $('composer-content').inert=false;$('composer-content').removeAttribute('aria-hidden');
   const after=$('experience').getBoundingClientRect(),g=circleGeometry();
