@@ -52,7 +52,7 @@
   },
   "prior_version_recording": "../../demo/primetab-webui.mp4",
   "interface": "continuous composer / computation panel / result morph",
-  "long_example_validation": {
+  "prior_long_example_validation": {
     "date": "2026-09-22",
     "reference_bases": 601,
     "flanking_bases_per_side": 300,
@@ -68,5 +68,26 @@
     "unit_test_seconds": 15.82,
     "browser_example_fill_verified": true,
     "displayed_reference_length_nt": 601
+  },
+  "default_example_validation": {
+    "date": "2026-09-28",
+    "target": "HEK4 G>T",
+    "reference_bases": 401,
+    "flanking_bases_per_side": 200,
+    "rows": 1377,
+    "unique_spacers": 9,
+    "min_percent": 0.12688484275713,
+    "median_percent": 5.38764558732509,
+    "max_percent": 40.46169221401214,
+    "generation_seconds": 8.015341997146606,
+    "scoring_seconds": 613.2171535750385,
+    "complete": true,
+    "scores_clipped": false,
+    "pair_batch_size": 4,
+    "model_seed": 42,
+    "pbs_lengths": "7-15",
+    "rt_overhang_lengths": "3-19",
+    "unit_tests_passed": 19,
+    "unit_test_seconds": 15.51
   }
 }

@@ -1,0 +1,271 @@
+{
+  "audit_date": "2026-09-21",
+  "repository": "TFM-Project",
+  "branch": "upload",
+  "commit": "b745e2a29fb5d393f792ea1c0cb106ad1ffcd5d2",
+  "previous_audit_commit": "48797be7dbaf6728c10625daeb0c60e54f243ced",
+  "scope": "upload/ only",
+  "environment": {
+    "python": "3.11.15",
+    "platform": "macOS-15.3.1-arm64-arm-64bit",
+    "inference_models_loaded": false,
+    "gpu_inference_run": false,
+    "dependencies": "requirements-verify.txt plus CPU generation and test dependencies; not the full CUDA requirements environment"
+  },
+  "static_checks": {
+    "sha": "b745e2a29fb5d393f792ea1c0cb106ad1ffcd5d2",
+    "manifest_entries": 4231,
+    "manifest_errors": [],
+    "python_files_parsed": 461,
+    "syntax_errors": [],
+    "archive_candidates": 5751,
+    "candidate_id_unique": true,
+    "blank_required": {
+      "candidate_id": 0,
+      "track": 0,
+      "pegrna": 0,
+      "predicted_efficiency": 0,
+      "model": 0,
+      "run_version": 0,
+      "notes": 0
+    },
+    "candidate_predictions_finite": true,
+    "candidate_columns": [
+      "source_task_row",
+      "baseline",
+      "task_row",
+      "request_id",
+      "sequence_name",
+      "design_id",
+      "target_strand",
+      "editor_system",
+      "mutation_type",
+      "edit_type",
+      "edit_length",
+      "edit_position",
+      "pam_relative_to_edit",
+      "nick_to_edit_distance",
+      "right_homology_arm_length",
+      "pbs_length",
+      "rt_overhang_length",
+      "rtt_length",
+      "original_allele",
+      "edited_allele",
+      "spacer",
+      "spacer_u6",
+      "pbs",
+      "rtt",
+      "rtt_original",
+      "rtt_overhang",
+      "extension",
+      "pam_before",
+      "pam_after",
+      "pam_disrupted",
+      "scaffold",
+      "pegrna",
+      "spacer_oligo_forward",
+      "spacer_oligo_reverse",
+      "extension_oligo_forward",
+      "extension_oligo_reverse",
+      "pcr_gg_oligo1",
+      "pcr_gg_oligo2",
+      "original_sequence_oriented",
+      "edited_sequence_oriented",
+      "wide_initial_target",
+      "wide_mutated_target",
+      "canonical_target_74",
+      "base_before_edit",
+      "base_after_edit",
+      "base_before_nick",
+      "base_after_nick",
+      "rt_overhang_matches",
+      "outside_validated_range",
+      "predicted_efficiency",
+      "nearest_hela_squared_distance",
+      "nearest_hek293t_squared_distance",
+      "rank",
+      "candidate_count",
+      "candidate_id",
+      "design_batch",
+      "track",
+      "model",
+      "run_version",
+      "prediction_scale",
+      "uncertainty_status",
+      "notes"
+    ]
+  },
+  "saved_result_recomputation": {
+    "extended": {
+      "passed": true,
+      "models_loaded": false,
+      "experiments": {
+        "optiprime_through_43": {
+          "rows": 48127,
+          "strict_rows": 5004,
+          "optiprime_spearman": 0.6468182928706853,
+          "policy_spearman": 0.7645613275573065
+        },
+        "optiprime_through_46": {
+          "rows": 120340,
+          "strict_rows": 12380,
+          "optiprime_spearman": 0.6411900104524345,
+          "policy_spearman": 0.7594943743958716
+        },
+        "hela_context_comparison": {
+          "test_rows": 3238,
+          "calibration_rows": 812,
+          "prism_spearman": 0.7264946834800732,
+          "stratified_spearman": 0.7112605166442507
+        },
+        "cross_literature": {
+          "recomputed_method_seed_shot_conditions": 131
+        },
+        "feature_perturbations": {
+          "queries": 1536,
+          "groups": 6,
+          "interactions": 15,
+          "design_geometry_effect": 0.10123118758201599,
+          "geometry_sequence_interaction": 0.042600493878126144
+        },
+        "cross_model_alignment": {
+          "all_pairs": 4097,
+          "exact_context_pairs": 3027,
+          "spearman": {
+            "design_geometry": 0.22151158718714592,
+            "extension_composition": 0.2832874261541289,
+            "spacer_and_local_sequence": 0.4613604534436974
+          }
+        },
+        "hela_design": {
+          "validation_rows": 20250,
+          "selected_shots": 16,
+          "candidate_counts": [
+            2844,
+            2907
+          ]
+        },
+        "optiprime_few_shot": {
+          "evaluations": 135,
+          "predictions": 293805,
+          "details": "PASS: 135 evaluations; 293,805 predictions; 18 held-out gates; 130,580 exact baseline matches; all file hashes valid."
+        }
+      }
+    },
+    "passed": true,
+    "main_runs": 315,
+    "main_metric_max_absolute_difference": 4.989342272665453e-13,
+    "official_paired_runs": 1270,
+    "official_checkpoints_or_heads": 186,
+    "official_per_cell_rows": 254,
+    "main_test_predictions": 842380,
+    "scope": "File integrity, frozen split identity and label joins, and metric recomputation from all published predictions. Fresh model inference is performed by predict and official commands."
+  },
+  "candidate_generation": {
+    "input_sha256": "7d9f31f4a9eea33f17953f03ed0e00a9b066f12c03bfcad6edda79bce75e5f34",
+    "task_count": 4,
+    "candidate_count": 2844,
+    "generation_errors": 0,
+    "mode": "generate_only",
+    "model_loaded": false,
+    "context": null,
+    "outputs": [
+      "results.csv",
+      "results.parquet",
+      "errors.csv",
+      "generation/"
+    ]
+  },
+  "candidate_generation_comparison": {
+    "exact_candidate_key_match": true,
+    "rows": 2844,
+    "sequence_checks": {
+      "spacer": true,
+      "pbs": true,
+      "rtt": true,
+      "pegrna": true,
+      "original_allele": true,
+      "edited_allele": true
+    }
+  },
+  "archived_candidate_ranks": [
+    {
+      "batch_task": [
+        "four_tasks",
+        "1"
+      ],
+      "rows": 612,
+      "ranks_contiguous": true,
+      "scores_descending": true
+    },
+    {
+      "batch_task": [
+        "four_tasks",
+        "2"
+      ],
+      "rows": 459,
+      "ranks_contiguous": true,
+      "scores_descending": true
+    },
+    {
+      "batch_task": [
+        "four_tasks",
+        "3"
+      ],
+      "rows": 918,
+      "ranks_contiguous": true,
+      "scores_descending": true
+    },
+    {
+      "batch_task": [
+        "four_tasks",
+        "4"
+      ],
+      "rows": 855,
+      "ranks_contiguous": true,
+      "scores_descending": true
+    },
+    {
+      "batch_task": [
+        "replacement_tasks",
+        "1"
+      ],
+      "rows": 765,
+      "ranks_contiguous": true,
+      "scores_descending": true
+    },
+    {
+      "batch_task": [
+        "replacement_tasks",
+        "2"
+      ],
+      "rows": 765,
+      "ranks_contiguous": true,
+      "scores_descending": true
+    },
+    {
+      "batch_task": [
+        "replacement_tasks",
+        "3"
+      ],
+      "rows": 1377,
+      "ranks_contiguous": true,
+      "scores_descending": true
+    }
+  ],
+  "webui_tests": {
+    "passed": 19,
+    "scope": "Provided WebUI tests; no real model scoring"
+  },
+  "data_rebuild_bug": {
+    "command": "PYTHONPATH=src python -m unified_data all --workers 8",
+    "exit_code": 2,
+    "stderr": "usage: python -m pipelines.unified_data [-h] [--config CONFIG]\n                                        {audit,build,verify,materialize,build-all}\n                                        ...\npython -m pipelines.unified_data: error: argument command: invalid choice: 'all' (choose from 'audit', 'build', 'verify', 'materialize', 'build-all')"
+  },
+  "limitations": [
+    "No fresh GPU inference",
+    "No baseline retraining",
+    "No full raw-data reconstruction",
+    "No complete third-party permission audit"
+  ]
+}

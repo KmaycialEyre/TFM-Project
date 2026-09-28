@@ -11,11 +11,11 @@ from pathlib import Path
 import pandas as pd
 
 from tfm_pe.data.split_policy import SplitPolicy
-from tfm_pe.paths import DATA_ROOT, WANGHEYI_WORKSPACE, repository_relative
+from tfm_pe.paths import DATA_ROOT, TEAM_WORKSPACE, repository_relative
 
 DEFAULT_INPUT = DATA_ROOT / "deepprime/raw/1-s2.0-S0092867423003318-mmc2.xlsx"
 DEFAULT_OUTPUT = DATA_ROOT / "deepprime/processed/pe2max"
-POLICY_PATH = WANGHEYI_WORKSPACE / "configs/splits.yaml"
+POLICY_PATH = TEAM_WORKSPACE / "configs/splits.yaml"
 
 CELL_ORDER = ("HEK293T", "A549", "HeLa", "DLD1")
 

@@ -45,7 +45,7 @@ def test_reject_ambiguous_or_invalid_features(tmp_path, change):
 
 def test_generator_tasks_make_scoreable_candidates():
     table = prepare(EXAMPLES / "edit-task-example.csv")
-    assert len(table) == 612
+    assert len(table) == 1377
     assert table.rna_id.is_unique
     assert table.canonical_target_74.str.len().eq(74).all()
     assert set(table.pbs.str.len()) == set(range(7, 16))
@@ -79,12 +79,12 @@ def test_form_design_uses_existing_generator_and_produces_scoreable_input(tmp_pa
     path = tmp_path / "input.csv"
     path.write_bytes(data)
     table = prepare(path)
-    assert len(table) == 4
+    assert len(table) == 9
     assert table.pbs.str.len().eq(13).all()
     candidate_path = tmp_path / "candidates.csv"
     table.to_csv(candidate_path, index=False)
     kind, scoreable = read_input(candidate_path)
-    assert kind == "features" and len(scoreable) == 4
+    assert kind == "features" and len(scoreable) == 9
     assert scoreable.spacer.tolist() == table.spacer.tolist()
 
 
@@ -150,7 +150,7 @@ def test_design_http_can_generate_and_download_without_scoring_resources(tmp_pat
             time.sleep(.1)
             job = json.loads(get(f"/api/jobs/{identity}"))
         assert job["status"] == "generated", job
-        assert job["prepared"] and job["total"] == 4
+        assert job["prepared"] and job["total"] == 9
         assert all(row["score"] is None for row in job["rows"])
         assert identity not in jobs.processes
         assert (args.work_dir / identity / "candidates.csv").read_bytes() == get(f"/api/jobs/{identity}/candidates")

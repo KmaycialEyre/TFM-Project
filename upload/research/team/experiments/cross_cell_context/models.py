@@ -70,7 +70,7 @@ def release_accelerator_memory() -> None:
 
 
 def conventional_models() -> dict[str, Any]:
-    """Wangheyi's fixed smoke baselines, kept local to this experiment."""
+    """Fixed smoke-test baselines, kept local to this experiment."""
 
     return {
         "ElasticNet": make_pipeline(

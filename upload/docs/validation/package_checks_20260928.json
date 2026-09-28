@@ -1,0 +1,66 @@
+{
+  "extended": {
+    "passed": true,
+    "models_loaded": false,
+    "experiments": {
+      "optiprime_through_43": {
+        "rows": 48127,
+        "strict_rows": 5004,
+        "optiprime_spearman": 0.6468182928706853,
+        "policy_spearman": 0.7645613275573065
+      },
+      "optiprime_through_46": {
+        "rows": 120340,
+        "strict_rows": 12380,
+        "optiprime_spearman": 0.6411900104524345,
+        "policy_spearman": 0.7594943743958716
+      },
+      "hela_context_comparison": {
+        "test_rows": 3238,
+        "calibration_rows": 812,
+        "prism_spearman": 0.7264946834800732,
+        "stratified_spearman": 0.7112605166442507
+      },
+      "cross_literature": {
+        "recomputed_method_seed_shot_conditions": 131
+      },
+      "feature_perturbations": {
+        "queries": 1536,
+        "groups": 6,
+        "interactions": 15,
+        "design_geometry_effect": 0.10123118758201599,
+        "geometry_sequence_interaction": 0.042600493878126144
+      },
+      "cross_model_alignment": {
+        "all_pairs": 4097,
+        "exact_context_pairs": 3027,
+        "spearman": {
+          "design_geometry": 0.22151158718714592,
+          "extension_composition": 0.2832874261541289,
+          "spacer_and_local_sequence": 0.4613604534436974
+        }
+      },
+      "hela_design": {
+        "validation_rows": 20250,
+        "selected_shots": 16,
+        "candidate_counts": [
+          2844,
+          2907
+        ]
+      },
+      "optiprime_few_shot": {
+        "evaluations": 135,
+        "predictions": 293805,
+        "details": "PASS: 135 evaluations; 293,805 predictions; 18 held-out gates; 130,580 exact baseline matches; all file hashes valid."
+      }
+    }
+  },
+  "passed": true,
+  "main_runs": 315,
+  "main_metric_max_absolute_difference": 4.989342272665453e-13,
+  "official_paired_runs": 1270,
+  "official_checkpoints_or_heads": 186,
+  "official_per_cell_rows": 254,
+  "main_test_predictions": 842380,
+  "scope": "File integrity, frozen split identity and label joins, and metric recomputation from all published predictions. Fresh model inference is performed by predict and official commands."
+}

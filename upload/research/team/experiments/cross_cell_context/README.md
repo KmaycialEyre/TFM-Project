@@ -1,6 +1,6 @@
 # Cross-cell context retrieval
 
-This experiment reproduces Wangheyi's HEK293T+A549 to HeLa split with the same
+This experiment reproduces the archived HEK293T+A549 to HeLa split with the same
 24 numeric features. HeLa target loci are split into a labeled 20% calibration
 partition and a held-out 80% query partition. The experiment compares three
 TabPFN v3 routes under an identical maximum 8,023-row context budget:

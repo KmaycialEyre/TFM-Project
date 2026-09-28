@@ -22,7 +22,7 @@ python main.py design \
   --device cuda:0 --pair-batch-size 16 --output outputs/design_scored
 ```
 
-使用空输出目录。显存不足时可降低`--pair-batch-size`。重新评分所需的参考样本、检索缓存和特征转换器按外部资源说明准备。首批4个任务的CPU重建生成2844条候选、0条错误，候选编号与归档记录一致；[验证范围](validation/design_generation.json)记录本次实际检查。评分端保留原实验实现和已保存的逐条预测，本次整理未重新加载模型执行评分。
+使用空输出目录。显存不足时可降低`--pair-batch-size`。重新评分所需的参考样本、检索缓存和特征转换器按外部资源说明准备。首批4个任务的CPU重建生成2844条候选、0条错误，候选编号与归档记录一致；[验证范围](validation/design_generation.json)记录本次实际检查。评分端保留原实验实现和已保存的逐条预测，2026-09-19 的 CPU 重建未重新加载模型评分。2026-09-28 已通过当前 WebUI 对 HEK4 G>T 示例的 1,377 条候选执行完整评分，最高预测 40.46%，中位数 5.39%；[运行记录与逐条输出](../results/demo_hek4_20260928/README.md)已归档。
 
 ## 输出
 

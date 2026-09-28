@@ -15,8 +15,8 @@ REPOSITORY_ROOT = _configured_path(
     "TFM_REPOSITORY_ROOT", Path(__file__).resolve().parents[2]
 )
 DATA_ROOT = _configured_path("TFM_DATA_ROOT", REPOSITORY_ROOT / "data")
-WANGHEYI_WORKSPACE = _configured_path(
-    "TFM_WANGHEYI_WORKSPACE", REPOSITORY_ROOT / "workspace" / "team"
+TEAM_WORKSPACE = _configured_path(
+    "TFM_TEAM_WORKSPACE", REPOSITORY_ROOT / "workspace" / "team"
 )
 
 
