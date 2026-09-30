@@ -1,0 +1,2290 @@
+{
+  "status": "PASS_COMPUTATIONAL_ONLY",
+  "architecture": "8nt inline barcode-genomic core",
+  "supplier_bridge_present": false,
+  "seed": 20270831,
+  "primer3_version": "2.3.0",
+  "vienna_version": "2.7.2",
+  "DNA_parameter_set": "DNA - Mathews 2004",
+  "limits": {
+    "max_60nt_window_hairpin_Tm_C": 48.0,
+    "max_60nt_window_full_partner_dimer_Tm_C": 45.0,
+    "max_3prime_end_Tm_C": 35.0,
+    "max_exact_3prime_complement_bases": 5,
+    "max_Tm_if_terminal_complement_is_5nt_C": 25.0,
+    "min_DNA_full_hairpin_MFE_at_60C_kcal_mol": -3.0,
+    "min_barcode_Levenshtein_distance_each_end": 4,
+    "max_barcode_homopolymer": 2
+  },
+  "primer3_conditions": {
+    "mv_conc": 50,
+    "dv_conc": 1.5,
+    "dntp_conc": 0.6,
+    "dna_conc": 50,
+    "temp_c": 37
+  },
+  "codebook": [
+    {
+      "locus": "FANCF",
+      "barcode_id": "BC1",
+      "codebook_id": "FANCF_BC1",
+      "F_tag_5to3": "GCTACGTA",
+      "R_tag_5to3": "TACAGGCT"
+    },
+    {
+      "locus": "FANCF",
+      "barcode_id": "BC2",
+      "codebook_id": "FANCF_BC2",
+      "F_tag_5to3": "CAGTGTCA",
+      "R_tag_5to3": "ATCGCTGA"
+    },
+    {
+      "locus": "FANCF",
+      "barcode_id": "BC3",
+      "codebook_id": "FANCF_BC3",
+      "F_tag_5to3": "CGGAATTC",
+      "R_tag_5to3": "CGTAGACT"
+    },
+    {
+      "locus": "FANCF",
+      "barcode_id": "BC4",
+      "codebook_id": "FANCF_BC4",
+      "F_tag_5to3": "TACTCGAG",
+      "R_tag_5to3": "ACTTAGGC"
+    },
+    {
+      "locus": "FANCF",
+      "barcode_id": "BC5",
+      "codebook_id": "FANCF_BC5",
+      "F_tag_5to3": "GGACTCAT",
+      "R_tag_5to3": "GTGCTCAA"
+    },
+    {
+      "locus": "DNMT1",
+      "barcode_id": "BC1",
+      "codebook_id": "DNMT1_BC1",
+      "F_tag_5to3": "GTCTGCAA",
+      "R_tag_5to3": "AGTCCTGA"
+    },
+    {
+      "locus": "DNMT1",
+      "barcode_id": "BC2",
+      "codebook_id": "DNMT1_BC2",
+      "F_tag_5to3": "AGCTCTGA",
+      "R_tag_5to3": "ATGTGCAC"
+    },
+    {
+      "locus": "DNMT1",
+      "barcode_id": "BC3",
+      "codebook_id": "DNMT1_BC3",
+      "F_tag_5to3": "CGTATGAC",
+      "R_tag_5to3": "GATTAGCC"
+    },
+    {
+      "locus": "DNMT1",
+      "barcode_id": "BC4",
+      "codebook_id": "DNMT1_BC4",
+      "F_tag_5to3": "TCTACAGG",
+      "R_tag_5to3": "CGACGTAT"
+    },
+    {
+      "locus": "DNMT1",
+      "barcode_id": "BC5",
+      "codebook_id": "DNMT1_BC5",
+      "F_tag_5to3": "ATACGCTG",
+      "R_tag_5to3": "TCCGTAGA"
+    },
+    {
+      "locus": "HEK3",
+      "barcode_id": "BC1",
+      "codebook_id": "HEK3_BC1",
+      "F_tag_5to3": "CAGTAGCT",
+      "R_tag_5to3": "AATCGGTC"
+    },
+    {
+      "locus": "HEK3",
+      "barcode_id": "BC2",
+      "codebook_id": "HEK3_BC2",
+      "F_tag_5to3": "GCCGTAAT",
+      "R_tag_5to3": "AGTAGTCC"
+    },
+    {
+      "locus": "HEK3",
+      "barcode_id": "BC3",
+      "codebook_id": "HEK3_BC3",
+      "F_tag_5to3": "ATGTCACG",
+      "R_tag_5to3": "CCGGTAAT"
+    },
+    {
+      "locus": "HEK3",
+      "barcode_id": "BC4",
+      "codebook_id": "HEK3_BC4",
+      "F_tag_5to3": "TACGAGTC",
+      "R_tag_5to3": "CGGACTTA"
+    },
+    {
+      "locus": "HEK3",
+      "barcode_id": "BC5",
+      "codebook_id": "HEK3_BC5",
+      "F_tag_5to3": "GCTATCGA",
+      "R_tag_5to3": "GTCGAACT"
+    },
+    {
+      "locus": "EMX1",
+      "barcode_id": "BC1",
+      "codebook_id": "EMX1_BC1",
+      "F_tag_5to3": "GTCACGAT",
+      "R_tag_5to3": "ATACGCTG"
+    },
+    {
+      "locus": "EMX1",
+      "barcode_id": "BC2",
+      "codebook_id": "EMX1_BC2",
+      "F_tag_5to3": "CGACGATT",
+      "R_tag_5to3": "GATATGCC"
+    },
+    {
+      "locus": "EMX1",
+      "barcode_id": "BC3",
+      "codebook_id": "EMX1_BC3",
+      "F_tag_5to3": "TAGCACTG",
+      "R_tag_5to3": "CACGATGT"
+    },
+    {
+      "locus": "EMX1",
+      "barcode_id": "BC4",
+      "codebook_id": "EMX1_BC4",
+      "F_tag_5to3": "CGTGATAC",
+      "R_tag_5to3": "GGATCTCA"
+    },
+    {
+      "locus": "EMX1",
+      "barcode_id": "BC5",
+      "codebook_id": "EMX1_BC5",
+      "F_tag_5to3": "ATGTGCCA",
+      "R_tag_5to3": "TCTACGGA"
+    }
+  ],
+  "oligos": [
+    {
+      "oligo_id": "FANCF_BC1_F",
+      "locus": "FANCF",
+      "barcode_id": "BC1",
+      "direction": "F",
+      "barcode": "GCTACGTA",
+      "genomic_core": "ATGGATGTGGCGCAGGTAG",
+      "length_nt": 27,
+      "sequence": "GCTACGTAATGGATGTGGCGCAGGTAG",
+      "primer3_hairpin_window60_max_Tm_C": 41.126963561781,
+      "primer3_self_dimer_window60_full_partner_max_Tm_C": 10.831736447932826,
+      "primer3_3prime_anchor60_vs_full_self_Tm_C": 10.706485868496372,
+      "self_exact_terminal_complement_nt": 4,
+      "DNA_full_hairpin_60C_MFE_kcal_mol": 0.0,
+      "DNA_full_hairpin_structure": "...........................",
+      "DNA_full_hairpin_terminal3_paired_bases": 0,
+      "DNA_full_homodimer_60C_MFE_kcal_mol": -5.989999771118164,
+      "DNA_full_homodimer_structure": "(((((((.((..(((((((........))))))).))..)))))))........",
+      "DNA_full_homodimer_interstrand_pairs": 16,
+      "DNA_full_homodimer_terminal3_interstrand_pairs": 0
+    },
+    {
+      "oligo_id": "FANCF_BC1_R",
+      "locus": "FANCF",
+      "barcode_id": "BC1",
+      "direction": "R",
+      "barcode": "TACAGGCT",
+      "genomic_core": "CGTATCATTTCGCGGATGTTCC",
+      "length_nt": 30,
+      "sequence": "TACAGGCTCGTATCATTTCGCGGATGTTCC",
+      "primer3_hairpin_window60_max_Tm_C": 0.0,
+      "primer3_self_dimer_window60_full_partner_max_Tm_C": 18.360694226148553,
+      "primer3_3prime_anchor60_vs_full_self_Tm_C": 10.185248346576032,
+      "self_exact_terminal_complement_nt": 3,
+      "DNA_full_hairpin_60C_MFE_kcal_mol": 0.0,
+      "DNA_full_hairpin_structure": "..............................",
+      "DNA_full_hairpin_terminal3_paired_bases": 0,
+      "DNA_full_homodimer_60C_MFE_kcal_mol": -7.090000152587891,
+      "DNA_full_homodimer_structure": ".............(((..((((.(((.................)))..)))).)))....",
+      "DNA_full_homodimer_interstrand_pairs": 10,
+      "DNA_full_homodimer_terminal3_interstrand_pairs": 0
+    },
+    {
+      "oligo_id": "FANCF_BC2_F",
+      "locus": "FANCF",
+      "barcode_id": "BC2",
+      "direction": "F",
+      "barcode": "CAGTGTCA",
+      "genomic_core": "ATGGATGTGGCGCAGGTAG",
+      "length_nt": 27,
+      "sequence": "CAGTGTCAATGGATGTGGCGCAGGTAG",
+      "primer3_hairpin_window60_max_Tm_C": 0.0,
+      "primer3_self_dimer_window60_full_partner_max_Tm_C": 10.831736447932826,
+      "primer3_3prime_anchor60_vs_full_self_Tm_C": -6.054868190019192,
+      "self_exact_terminal_complement_nt": 1,
+      "DNA_full_hairpin_60C_MFE_kcal_mol": 0.0,
+      "DNA_full_hairpin_structure": "...........................",
+      "DNA_full_hairpin_terminal3_paired_bases": 0,
+      "DNA_full_homodimer_60C_MFE_kcal_mol": -5.489999771118164,
+      "DNA_full_homodimer_structure": ".............((((.((((..................)))).)))).....",
+      "DNA_full_homodimer_interstrand_pairs": 8,
+      "DNA_full_homodimer_terminal3_interstrand_pairs": 0
+    },
+    {
+      "oligo_id": "FANCF_BC2_R",
+      "locus": "FANCF",
+      "barcode_id": "BC2",
+      "direction": "R",
+      "barcode": "ATCGCTGA",
+      "genomic_core": "CGTATCATTTCGCGGATGTTCC",
+      "length_nt": 30,
+      "sequence": "ATCGCTGACGTATCATTTCGCGGATGTTCC",
+      "primer3_hairpin_window60_max_Tm_C": 42.75329673741663,
+      "primer3_self_dimer_window60_full_partner_max_Tm_C": 18.360694226148553,
+      "primer3_3prime_anchor60_vs_full_self_Tm_C": 9.482861185247543,
+      "self_exact_terminal_complement_nt": 3,
+      "DNA_full_hairpin_60C_MFE_kcal_mol": 0.0,
+      "DNA_full_hairpin_structure": "..............................",
+      "DNA_full_hairpin_terminal3_paired_bases": 0,
+      "DNA_full_homodimer_60C_MFE_kcal_mol": -7.090000152587891,
+      "DNA_full_homodimer_structure": ".............(((..((((.(((.................)))..)))).)))....",
+      "DNA_full_homodimer_interstrand_pairs": 10,
+      "DNA_full_homodimer_terminal3_interstrand_pairs": 0
+    },
+    {
+      "oligo_id": "FANCF_BC3_F",
+      "locus": "FANCF",
+      "barcode_id": "BC3",
+      "direction": "F",
+      "barcode": "CGGAATTC",
+      "genomic_core": "ATGGATGTGGCGCAGGTAG",
+      "length_nt": 27,
+      "sequence": "CGGAATTCATGGATGTGGCGCAGGTAG",
+      "primer3_hairpin_window60_max_Tm_C": 0.0,
+      "primer3_self_dimer_window60_full_partner_max_Tm_C": 10.831736447932826,
+      "primer3_3prime_anchor60_vs_full_self_Tm_C": -4.926257163609421,
+      "self_exact_terminal_complement_nt": 1,
+      "DNA_full_hairpin_60C_MFE_kcal_mol": 0.0,
+      "DNA_full_hairpin_structure": "...........................",
+      "DNA_full_hairpin_terminal3_paired_bases": 0,
+      "DNA_full_homodimer_60C_MFE_kcal_mol": -5.489999771118164,
+      "DNA_full_homodimer_structure": ".............((((.((((..................)))).)))).....",
+      "DNA_full_homodimer_interstrand_pairs": 8,
+      "DNA_full_homodimer_terminal3_interstrand_pairs": 0
+    },
+    {
+      "oligo_id": "FANCF_BC3_R",
+      "locus": "FANCF",
+      "barcode_id": "BC3",
+      "direction": "R",
+      "barcode": "CGTAGACT",
+      "genomic_core": "CGTATCATTTCGCGGATGTTCC",
+      "length_nt": 30,
+      "sequence": "CGTAGACTCGTATCATTTCGCGGATGTTCC",
+      "primer3_hairpin_window60_max_Tm_C": 0.0,
+      "primer3_self_dimer_window60_full_partner_max_Tm_C": 18.360694226148553,
+      "primer3_3prime_anchor60_vs_full_self_Tm_C": 9.482861185247543,
+      "self_exact_terminal_complement_nt": 3,
+      "DNA_full_hairpin_60C_MFE_kcal_mol": 0.0,
+      "DNA_full_hairpin_structure": "..............................",
+      "DNA_full_hairpin_terminal3_paired_bases": 0,
+      "DNA_full_homodimer_60C_MFE_kcal_mol": -7.090000152587891,
+      "DNA_full_homodimer_structure": ".............(((..((((.(((.................)))..)))).)))....",
+      "DNA_full_homodimer_interstrand_pairs": 10,
+      "DNA_full_homodimer_terminal3_interstrand_pairs": 0
+    },
+    {
+      "oligo_id": "FANCF_BC4_F",
+      "locus": "FANCF",
+      "barcode_id": "BC4",
+      "direction": "F",
+      "barcode": "TACTCGAG",
+      "genomic_core": "ATGGATGTGGCGCAGGTAG",
+      "length_nt": 27,
+      "sequence": "TACTCGAGATGGATGTGGCGCAGGTAG",
+      "primer3_hairpin_window60_max_Tm_C": 0.0,
+      "primer3_self_dimer_window60_full_partner_max_Tm_C": 21.684761455744308,
+      "primer3_3prime_anchor60_vs_full_self_Tm_C": -3.188950235519542,
+      "self_exact_terminal_complement_nt": 2,
+      "DNA_full_hairpin_60C_MFE_kcal_mol": 0.0,
+      "DNA_full_hairpin_structure": "...........................",
+      "DNA_full_hairpin_terminal3_paired_bases": 0,
+      "DNA_full_homodimer_60C_MFE_kcal_mol": -5.489999771118164,
+      "DNA_full_homodimer_structure": ".............((((.((((..................)))).)))).....",
+      "DNA_full_homodimer_interstrand_pairs": 8,
+      "DNA_full_homodimer_terminal3_interstrand_pairs": 0
+    },
+    {
+      "oligo_id": "FANCF_BC4_R",
+      "locus": "FANCF",
+      "barcode_id": "BC4",
+      "direction": "R",
+      "barcode": "ACTTAGGC",
+      "genomic_core": "CGTATCATTTCGCGGATGTTCC",
+      "length_nt": 30,
+      "sequence": "ACTTAGGCCGTATCATTTCGCGGATGTTCC",
+      "primer3_hairpin_window60_max_Tm_C": 46.32609522183958,
+      "primer3_self_dimer_window60_full_partner_max_Tm_C": 18.360694226148553,
+      "primer3_3prime_anchor60_vs_full_self_Tm_C": 10.441193866297965,
+      "self_exact_terminal_complement_nt": 3,
+      "DNA_full_hairpin_60C_MFE_kcal_mol": 0.0,
+      "DNA_full_hairpin_structure": "..............................",
+      "DNA_full_hairpin_terminal3_paired_bases": 0,
+      "DNA_full_homodimer_60C_MFE_kcal_mol": -7.090000152587891,
+      "DNA_full_homodimer_structure": ".............(((..((((.(((.................)))..)))).)))....",
+      "DNA_full_homodimer_interstrand_pairs": 10,
+      "DNA_full_homodimer_terminal3_interstrand_pairs": 0
+    },
+    {
+      "oligo_id": "FANCF_BC5_F",
+      "locus": "FANCF",
+      "barcode_id": "BC5",
+      "direction": "F",
+      "barcode": "GGACTCAT",
+      "genomic_core": "ATGGATGTGGCGCAGGTAG",
+      "length_nt": 27,
+      "sequence": "GGACTCATATGGATGTGGCGCAGGTAG",
+      "primer3_hairpin_window60_max_Tm_C": 35.7215924443164,
+      "primer3_self_dimer_window60_full_partner_max_Tm_C": 10.831736447932826,
+      "primer3_3prime_anchor60_vs_full_self_Tm_C": -1.6459862947722854,
+      "self_exact_terminal_complement_nt": 2,
+      "DNA_full_hairpin_60C_MFE_kcal_mol": 0.0,
+      "DNA_full_hairpin_structure": "...........................",
+      "DNA_full_hairpin_terminal3_paired_bases": 0,
+      "DNA_full_homodimer_60C_MFE_kcal_mol": -5.489999771118164,
+      "DNA_full_homodimer_structure": ".............((((.((((..................)))).)))).....",
+      "DNA_full_homodimer_interstrand_pairs": 8,
+      "DNA_full_homodimer_terminal3_interstrand_pairs": 0
+    },
+    {
+      "oligo_id": "FANCF_BC5_R",
+      "locus": "FANCF",
+      "barcode_id": "BC5",
+      "direction": "R",
+      "barcode": "GTGCTCAA",
+      "genomic_core": "CGTATCATTTCGCGGATGTTCC",
+      "length_nt": 30,
+      "sequence": "GTGCTCAACGTATCATTTCGCGGATGTTCC",
+      "primer3_hairpin_window60_max_Tm_C": 0.0,
+      "primer3_self_dimer_window60_full_partner_max_Tm_C": 18.360694226148553,
+      "primer3_3prime_anchor60_vs_full_self_Tm_C": 9.482861185247543,
+      "self_exact_terminal_complement_nt": 3,
+      "DNA_full_hairpin_60C_MFE_kcal_mol": 0.0,
+      "DNA_full_hairpin_structure": "..............................",
+      "DNA_full_hairpin_terminal3_paired_bases": 0,
+      "DNA_full_homodimer_60C_MFE_kcal_mol": -7.090000152587891,
+      "DNA_full_homodimer_structure": ".............(((..((((.(((.................)))..)))).)))....",
+      "DNA_full_homodimer_interstrand_pairs": 10,
+      "DNA_full_homodimer_terminal3_interstrand_pairs": 0
+    },
+    {
+      "oligo_id": "DNMT1_BC1_F",
+      "locus": "DNMT1",
+      "barcode_id": "BC1",
+      "direction": "F",
+      "barcode": "GTCTGCAA",
+      "genomic_core": "CACATGTGAACGGACAGATTGAC",
+      "length_nt": 31,
+      "sequence": "GTCTGCAACACATGTGAACGGACAGATTGAC",
+      "primer3_hairpin_window60_max_Tm_C": 36.98325868367931,
+      "primer3_self_dimer_window60_full_partner_max_Tm_C": 31.433058483760533,
+      "primer3_3prime_anchor60_vs_full_self_Tm_C": 19.830020757820193,
+      "self_exact_terminal_complement_nt": 3,
+      "DNA_full_hairpin_60C_MFE_kcal_mol": 0.0,
+      "DNA_full_hairpin_structure": "...............................",
+      "DNA_full_hairpin_terminal3_paired_bases": 0,
+      "DNA_full_homodimer_60C_MFE_kcal_mol": -5.510000228881836,
+      "DNA_full_homodimer_structure": "........((((((((.......................))))))))...............",
+      "DNA_full_homodimer_interstrand_pairs": 8,
+      "DNA_full_homodimer_terminal3_interstrand_pairs": 0
+    },
+    {
+      "oligo_id": "DNMT1_BC1_R",
+      "locus": "DNMT1",
+      "barcode_id": "BC1",
+      "direction": "R",
+      "barcode": "AGTCCTGA",
+      "genomic_core": "TGTTACTCGCCTGTCAAGTGG",
+      "length_nt": 29,
+      "sequence": "AGTCCTGATGTTACTCGCCTGTCAAGTGG",
+      "primer3_hairpin_window60_max_Tm_C": 0.0,
+      "primer3_self_dimer_window60_full_partner_max_Tm_C": -52.633154341436295,
+      "primer3_3prime_anchor60_vs_full_self_Tm_C": -54.57658892267247,
+      "self_exact_terminal_complement_nt": 2,
+      "DNA_full_hairpin_60C_MFE_kcal_mol": 0.0,
+      "DNA_full_hairpin_structure": ".............................",
+      "DNA_full_hairpin_terminal3_paired_bases": 0,
+      "DNA_full_homodimer_60C_MFE_kcal_mol": -1.600000023841858,
+      "DNA_full_homodimer_structure": ".....................(((..........))).....................",
+      "DNA_full_homodimer_interstrand_pairs": 3,
+      "DNA_full_homodimer_terminal3_interstrand_pairs": 0
+    },
+    {
+      "oligo_id": "DNMT1_BC2_F",
+      "locus": "DNMT1",
+      "barcode_id": "BC2",
+      "direction": "F",
+      "barcode": "AGCTCTGA",
+      "genomic_core": "CACATGTGAACGGACAGATTGAC",
+      "length_nt": 31,
+      "sequence": "AGCTCTGACACATGTGAACGGACAGATTGAC",
+      "primer3_hairpin_window60_max_Tm_C": 32.76091167233528,
+      "primer3_self_dimer_window60_full_partner_max_Tm_C": 31.93533418519388,
+      "primer3_3prime_anchor60_vs_full_self_Tm_C": 19.077924124396816,
+      "self_exact_terminal_complement_nt": 2,
+      "DNA_full_hairpin_60C_MFE_kcal_mol": 0.0,
+      "DNA_full_hairpin_structure": "...............................",
+      "DNA_full_hairpin_terminal3_paired_bases": 0,
+      "DNA_full_homodimer_60C_MFE_kcal_mol": -8.930000305175781,
+      "DNA_full_homodimer_structure": "...((((.((((((((..((((............)))).))))))))..)))).........",
+      "DNA_full_homodimer_interstrand_pairs": 16,
+      "DNA_full_homodimer_terminal3_interstrand_pairs": 0
+    },
+    {
+      "oligo_id": "DNMT1_BC2_R",
+      "locus": "DNMT1",
+      "barcode_id": "BC2",
+      "direction": "R",
+      "barcode": "ATGTGCAC",
+      "genomic_core": "TGTTACTCGCCTGTCAAGTGG",
+      "length_nt": 29,
+      "sequence": "ATGTGCACTGTTACTCGCCTGTCAAGTGG",
+      "primer3_hairpin_window60_max_Tm_C": 0.0,
+      "primer3_self_dimer_window60_full_partner_max_Tm_C": 19.41116997868488,
+      "primer3_3prime_anchor60_vs_full_self_Tm_C": -54.57658892267247,
+      "self_exact_terminal_complement_nt": 2,
+      "DNA_full_hairpin_60C_MFE_kcal_mol": 0.0,
+      "DNA_full_hairpin_structure": ".............................",
+      "DNA_full_hairpin_terminal3_paired_bases": 0,
+      "DNA_full_homodimer_60C_MFE_kcal_mol": -4.929999828338623,
+      "DNA_full_homodimer_structure": "..((((((.......................)))))).....................",
+      "DNA_full_homodimer_interstrand_pairs": 6,
+      "DNA_full_homodimer_terminal3_interstrand_pairs": 0
+    },
+    {
+      "oligo_id": "DNMT1_BC3_F",
+      "locus": "DNMT1",
+      "barcode_id": "BC3",
+      "direction": "F",
+      "barcode": "CGTATGAC",
+      "genomic_core": "CACATGTGAACGGACAGATTGAC",
+      "length_nt": 31,
+      "sequence": "CGTATGACCACATGTGAACGGACAGATTGAC",
+      "primer3_hairpin_window60_max_Tm_C": 37.87388356299539,
+      "primer3_self_dimer_window60_full_partner_max_Tm_C": 27.459178630096858,
+      "primer3_3prime_anchor60_vs_full_self_Tm_C": 6.436738940427972,
+      "self_exact_terminal_complement_nt": 2,
+      "DNA_full_hairpin_60C_MFE_kcal_mol": 0.0,
+      "DNA_full_hairpin_structure": "...............................",
+      "DNA_full_hairpin_terminal3_paired_bases": 0,
+      "DNA_full_homodimer_60C_MFE_kcal_mol": -5.289999961853027,
+      "DNA_full_homodimer_structure": "........((((((((.......................))))))))...............",
+      "DNA_full_homodimer_interstrand_pairs": 8,
+      "DNA_full_homodimer_terminal3_interstrand_pairs": 0
+    },
+    {
+      "oligo_id": "DNMT1_BC3_R",
+      "locus": "DNMT1",
+      "barcode_id": "BC3",
+      "direction": "R",
+      "barcode": "GATTAGCC",
+      "genomic_core": "TGTTACTCGCCTGTCAAGTGG",
+      "length_nt": 29,
+      "sequence": "GATTAGCCTGTTACTCGCCTGTCAAGTGG",
+      "primer3_hairpin_window60_max_Tm_C": 0.0,
+      "primer3_self_dimer_window60_full_partner_max_Tm_C": -52.633154341436295,
+      "primer3_3prime_anchor60_vs_full_self_Tm_C": -54.57658892267247,
+      "self_exact_terminal_complement_nt": 2,
+      "DNA_full_hairpin_60C_MFE_kcal_mol": 0.0,
+      "DNA_full_hairpin_structure": ".............................",
+      "DNA_full_hairpin_terminal3_paired_bases": 0,
+      "DNA_full_homodimer_60C_MFE_kcal_mol": -1.3899999856948853,
+      "DNA_full_homodimer_structure": "...............((...........................))............",
+      "DNA_full_homodimer_interstrand_pairs": 2,
+      "DNA_full_homodimer_terminal3_interstrand_pairs": 0
+    },
+    {
+      "oligo_id": "DNMT1_BC4_F",
+      "locus": "DNMT1",
+      "barcode_id": "BC4",
+      "direction": "F",
+      "barcode": "TCTACAGG",
+      "genomic_core": "CACATGTGAACGGACAGATTGAC",
+      "length_nt": 31,
+      "sequence": "TCTACAGGCACATGTGAACGGACAGATTGAC",
+      "primer3_hairpin_window60_max_Tm_C": 34.55678207622725,
+      "primer3_self_dimer_window60_full_partner_max_Tm_C": 29.801786043854975,
+      "primer3_3prime_anchor60_vs_full_self_Tm_C": 5.281752919098153,
+      "self_exact_terminal_complement_nt": 2,
+      "DNA_full_hairpin_60C_MFE_kcal_mol": -0.1599999964237213,
+      "DNA_full_hairpin_structure": "(((.(.(.((....))..).)..))).....",
+      "DNA_full_hairpin_terminal3_paired_bases": 0,
+      "DNA_full_homodimer_60C_MFE_kcal_mol": -9.829999923706055,
+      "DNA_full_homodimer_structure": "(((.(.(.((((((((..(.(..(((.....))).).).))))))))..).)..))).....",
+      "DNA_full_homodimer_interstrand_pairs": 18,
+      "DNA_full_homodimer_terminal3_interstrand_pairs": 0
+    },
+    {
+      "oligo_id": "DNMT1_BC4_R",
+      "locus": "DNMT1",
+      "barcode_id": "BC4",
+      "direction": "R",
+      "barcode": "CGACGTAT",
+      "genomic_core": "TGTTACTCGCCTGTCAAGTGG",
+      "length_nt": 29,
+      "sequence": "CGACGTATTGTTACTCGCCTGTCAAGTGG",
+      "primer3_hairpin_window60_max_Tm_C": 0.0,
+      "primer3_self_dimer_window60_full_partner_max_Tm_C": -32.703097531676406,
+      "primer3_3prime_anchor60_vs_full_self_Tm_C": -54.57658892267247,
+      "self_exact_terminal_complement_nt": 2,
+      "DNA_full_hairpin_60C_MFE_kcal_mol": 0.0,
+      "DNA_full_hairpin_structure": ".............................",
+      "DNA_full_hairpin_terminal3_paired_bases": 0,
+      "DNA_full_homodimer_60C_MFE_kcal_mol": -3.0299999713897705,
+      "DNA_full_homodimer_structure": "..((((.........................)))).......................",
+      "DNA_full_homodimer_interstrand_pairs": 4,
+      "DNA_full_homodimer_terminal3_interstrand_pairs": 0
+    },
+    {
+      "oligo_id": "DNMT1_BC5_F",
+      "locus": "DNMT1",
+      "barcode_id": "BC5",
+      "direction": "F",
+      "barcode": "ATACGCTG",
+      "genomic_core": "CACATGTGAACGGACAGATTGAC",
+      "length_nt": 31,
+      "sequence": "ATACGCTGCACATGTGAACGGACAGATTGAC",
+      "primer3_hairpin_window60_max_Tm_C": 0.0,
+      "primer3_self_dimer_window60_full_partner_max_Tm_C": 29.801786043854975,
+      "primer3_3prime_anchor60_vs_full_self_Tm_C": 10.611665317856875,
+      "self_exact_terminal_complement_nt": 2,
+      "DNA_full_hairpin_60C_MFE_kcal_mol": -0.07000000029802322,
+      "DNA_full_hairpin_structure": ".(.((.(.((....)).))).).........",
+      "DNA_full_hairpin_terminal3_paired_bases": 0,
+      "DNA_full_homodimer_60C_MFE_kcal_mol": -9.649999618530273,
+      "DNA_full_homodimer_structure": ".(.((.(.((((((((.(((.(..........).)).).)))))))).))).).........",
+      "DNA_full_homodimer_interstrand_pairs": 16,
+      "DNA_full_homodimer_terminal3_interstrand_pairs": 0
+    },
+    {
+      "oligo_id": "DNMT1_BC5_R",
+      "locus": "DNMT1",
+      "barcode_id": "BC5",
+      "direction": "R",
+      "barcode": "TCCGTAGA",
+      "genomic_core": "TGTTACTCGCCTGTCAAGTGG",
+      "length_nt": 29,
+      "sequence": "TCCGTAGATGTTACTCGCCTGTCAAGTGG",
+      "primer3_hairpin_window60_max_Tm_C": 0.0,
+      "primer3_self_dimer_window60_full_partner_max_Tm_C": -52.633154341436295,
+      "primer3_3prime_anchor60_vs_full_self_Tm_C": -54.57658892267247,
+      "self_exact_terminal_complement_nt": 2,
+      "DNA_full_hairpin_60C_MFE_kcal_mol": 0.0,
+      "DNA_full_hairpin_structure": ".............................",
+      "DNA_full_hairpin_terminal3_paired_bases": 0,
+      "DNA_full_homodimer_60C_MFE_kcal_mol": -1.3899999856948853,
+      "DNA_full_homodimer_structure": "...............((...........................))............",
+      "DNA_full_homodimer_interstrand_pairs": 2,
+      "DNA_full_homodimer_terminal3_interstrand_pairs": 0
+    },
+    {
+      "oligo_id": "HEK3_BC1_F",
+      "locus": "HEK3",
+      "barcode_id": "BC1",
+      "direction": "F",
+      "barcode": "CAGTAGCT",
+      "genomic_core": "CGCCCATGCAATTAGTCTATTTCTG",
+      "length_nt": 33,
+      "sequence": "CAGTAGCTCGCCCATGCAATTAGTCTATTTCTG",
+      "primer3_hairpin_window60_max_Tm_C": 37.32458981798965,
+      "primer3_self_dimer_window60_full_partner_max_Tm_C": -31.257884663009747,
+      "primer3_3prime_anchor60_vs_full_self_Tm_C": -52.21722668505657,
+      "self_exact_terminal_complement_nt": 3,
+      "DNA_full_hairpin_60C_MFE_kcal_mol": 0.0,
+      "DNA_full_hairpin_structure": ".................................",
+      "DNA_full_hairpin_terminal3_paired_bases": 0,
+      "DNA_full_homodimer_60C_MFE_kcal_mol": -3.990000009536743,
+      "DNA_full_homodimer_structure": "..............((((.............................))))...............",
+      "DNA_full_homodimer_interstrand_pairs": 4,
+      "DNA_full_homodimer_terminal3_interstrand_pairs": 0
+    },
+    {
+      "oligo_id": "HEK3_BC1_R",
+      "locus": "HEK3",
+      "barcode_id": "BC1",
+      "direction": "R",
+      "barcode": "AATCGGTC",
+      "genomic_core": "CAGGAGCTGCACATACTAGCC",
+      "length_nt": 29,
+      "sequence": "AATCGGTCCAGGAGCTGCACATACTAGCC",
+      "primer3_hairpin_window60_max_Tm_C": 38.17883580260366,
+      "primer3_self_dimer_window60_full_partner_max_Tm_C": 16.762501957356676,
+      "primer3_3prime_anchor60_vs_full_self_Tm_C": -5.8893156022044195,
+      "self_exact_terminal_complement_nt": 2,
+      "DNA_full_hairpin_60C_MFE_kcal_mol": 0.0,
+      "DNA_full_hairpin_structure": ".............................",
+      "DNA_full_hairpin_terminal3_paired_bases": 0,
+      "DNA_full_homodimer_60C_MFE_kcal_mol": -5.550000190734863,
+      "DNA_full_homodimer_structure": "..........(.((((.(.....................).)))).)...........",
+      "DNA_full_homodimer_interstrand_pairs": 6,
+      "DNA_full_homodimer_terminal3_interstrand_pairs": 0
+    },
+    {
+      "oligo_id": "HEK3_BC2_F",
+      "locus": "HEK3",
+      "barcode_id": "BC2",
+      "direction": "F",
+      "barcode": "GCCGTAAT",
+      "genomic_core": "CGCCCATGCAATTAGTCTATTTCTG",
+      "length_nt": 33,
+      "sequence": "GCCGTAATCGCCCATGCAATTAGTCTATTTCTG",
+      "primer3_hairpin_window60_max_Tm_C": 37.32458981798965,
+      "primer3_self_dimer_window60_full_partner_max_Tm_C": -25.834480658757684,
+      "primer3_3prime_anchor60_vs_full_self_Tm_C": -36.174566390116325,
+      "self_exact_terminal_complement_nt": 2,
+      "DNA_full_hairpin_60C_MFE_kcal_mol": 0.0,
+      "DNA_full_hairpin_structure": ".................................",
+      "DNA_full_hairpin_terminal3_paired_bases": 0,
+      "DNA_full_homodimer_60C_MFE_kcal_mol": -3.990000009536743,
+      "DNA_full_homodimer_structure": "..............((((.............................))))...............",
+      "DNA_full_homodimer_interstrand_pairs": 4,
+      "DNA_full_homodimer_terminal3_interstrand_pairs": 0
+    },
+    {
+      "oligo_id": "HEK3_BC2_R",
+      "locus": "HEK3",
+      "barcode_id": "BC2",
+      "direction": "R",
+      "barcode": "AGTAGTCC",
+      "genomic_core": "CAGGAGCTGCACATACTAGCC",
+      "length_nt": 29,
+      "sequence": "AGTAGTCCCAGGAGCTGCACATACTAGCC",
+      "primer3_hairpin_window60_max_Tm_C": 38.17883580260366,
+      "primer3_self_dimer_window60_full_partner_max_Tm_C": 8.345727577730656,
+      "primer3_3prime_anchor60_vs_full_self_Tm_C": 0.23203899742998146,
+      "self_exact_terminal_complement_nt": 2,
+      "DNA_full_hairpin_60C_MFE_kcal_mol": -1.059999942779541,
+      "DNA_full_hairpin_structure": "(((.((..(((...))).))..)))....",
+      "DNA_full_hairpin_terminal3_paired_bases": 0,
+      "DNA_full_homodimer_60C_MFE_kcal_mol": -5.550000190734863,
+      "DNA_full_homodimer_structure": "..........(.((((.(.....................).)))).)...........",
+      "DNA_full_homodimer_interstrand_pairs": 6,
+      "DNA_full_homodimer_terminal3_interstrand_pairs": 0
+    },
+    {
+      "oligo_id": "HEK3_BC3_F",
+      "locus": "HEK3",
+      "barcode_id": "BC3",
+      "direction": "F",
+      "barcode": "ATGTCACG",
+      "genomic_core": "CGCCCATGCAATTAGTCTATTTCTG",
+      "length_nt": 33,
+      "sequence": "ATGTCACGCGCCCATGCAATTAGTCTATTTCTG",
+      "primer3_hairpin_window60_max_Tm_C": 37.32458981798965,
+      "primer3_self_dimer_window60_full_partner_max_Tm_C": 5.725879227888299,
+      "primer3_3prime_anchor60_vs_full_self_Tm_C": -16.145042341561748,
+      "self_exact_terminal_complement_nt": 2,
+      "DNA_full_hairpin_60C_MFE_kcal_mol": 0.0,
+      "DNA_full_hairpin_structure": ".................................",
+      "DNA_full_hairpin_terminal3_paired_bases": 0,
+      "DNA_full_homodimer_60C_MFE_kcal_mol": -4.909999847412109,
+      "DNA_full_homodimer_structure": ".((.((.(((.(..((((................)).)).))).)..))))...............",
+      "DNA_full_homodimer_interstrand_pairs": 12,
+      "DNA_full_homodimer_terminal3_interstrand_pairs": 0
+    },
+    {
+      "oligo_id": "HEK3_BC3_R",
+      "locus": "HEK3",
+      "barcode_id": "BC3",
+      "direction": "R",
+      "barcode": "CCGGTAAT",
+      "genomic_core": "CAGGAGCTGCACATACTAGCC",
+      "length_nt": 29,
+      "sequence": "CCGGTAATCAGGAGCTGCACATACTAGCC",
+      "primer3_hairpin_window60_max_Tm_C": 38.17883580260366,
+      "primer3_self_dimer_window60_full_partner_max_Tm_C": 8.345727577730656,
+      "primer3_3prime_anchor60_vs_full_self_Tm_C": -2.4389289199720565,
+      "self_exact_terminal_complement_nt": 2,
+      "DNA_full_hairpin_60C_MFE_kcal_mol": 0.0,
+      "DNA_full_hairpin_structure": ".............................",
+      "DNA_full_hairpin_terminal3_paired_bases": 0,
+      "DNA_full_homodimer_60C_MFE_kcal_mol": -5.550000190734863,
+      "DNA_full_homodimer_structure": "..........(.((((.(.....................).)))).)...........",
+      "DNA_full_homodimer_interstrand_pairs": 6,
+      "DNA_full_homodimer_terminal3_interstrand_pairs": 0
+    },
+    {
+      "oligo_id": "HEK3_BC4_F",
+      "locus": "HEK3",
+      "barcode_id": "BC4",
+      "direction": "F",
+      "barcode": "TACGAGTC",
+      "genomic_core": "CGCCCATGCAATTAGTCTATTTCTG",
+      "length_nt": 33,
+      "sequence": "TACGAGTCCGCCCATGCAATTAGTCTATTTCTG",
+      "primer3_hairpin_window60_max_Tm_C": 39.94507938395594,
+      "primer3_self_dimer_window60_full_partner_max_Tm_C": -25.834480658757684,
+      "primer3_3prime_anchor60_vs_full_self_Tm_C": -36.174566390116325,
+      "self_exact_terminal_complement_nt": 2,
+      "DNA_full_hairpin_60C_MFE_kcal_mol": 0.0,
+      "DNA_full_hairpin_structure": ".................................",
+      "DNA_full_hairpin_terminal3_paired_bases": 0,
+      "DNA_full_homodimer_60C_MFE_kcal_mol": -3.990000009536743,
+      "DNA_full_homodimer_structure": "..............((((.............................))))...............",
+      "DNA_full_homodimer_interstrand_pairs": 4,
+      "DNA_full_homodimer_terminal3_interstrand_pairs": 0
+    },
+    {
+      "oligo_id": "HEK3_BC4_R",
+      "locus": "HEK3",
+      "barcode_id": "BC4",
+      "direction": "R",
+      "barcode": "CGGACTTA",
+      "genomic_core": "CAGGAGCTGCACATACTAGCC",
+      "length_nt": 29,
+      "sequence": "CGGACTTACAGGAGCTGCACATACTAGCC",
+      "primer3_hairpin_window60_max_Tm_C": 38.17883580260366,
+      "primer3_self_dimer_window60_full_partner_max_Tm_C": 8.345727577730656,
+      "primer3_3prime_anchor60_vs_full_self_Tm_C": -2.727519929020673,
+      "self_exact_terminal_complement_nt": 2,
+      "DNA_full_hairpin_60C_MFE_kcal_mol": 0.0,
+      "DNA_full_hairpin_structure": ".............................",
+      "DNA_full_hairpin_terminal3_paired_bases": 0,
+      "DNA_full_homodimer_60C_MFE_kcal_mol": -5.550000190734863,
+      "DNA_full_homodimer_structure": "..........(.((((.(.....................).)))).)...........",
+      "DNA_full_homodimer_interstrand_pairs": 6,
+      "DNA_full_homodimer_terminal3_interstrand_pairs": 0
+    },
+    {
+      "oligo_id": "HEK3_BC5_F",
+      "locus": "HEK3",
+      "barcode_id": "BC5",
+      "direction": "F",
+      "barcode": "GCTATCGA",
+      "genomic_core": "CGCCCATGCAATTAGTCTATTTCTG",
+      "length_nt": 33,
+      "sequence": "GCTATCGACGCCCATGCAATTAGTCTATTTCTG",
+      "primer3_hairpin_window60_max_Tm_C": 37.32458981798965,
+      "primer3_self_dimer_window60_full_partner_max_Tm_C": -25.834480658757684,
+      "primer3_3prime_anchor60_vs_full_self_Tm_C": -36.174566390116325,
+      "self_exact_terminal_complement_nt": 2,
+      "DNA_full_hairpin_60C_MFE_kcal_mol": 0.0,
+      "DNA_full_hairpin_structure": ".................................",
+      "DNA_full_hairpin_terminal3_paired_bases": 0,
+      "DNA_full_homodimer_60C_MFE_kcal_mol": -3.990000009536743,
+      "DNA_full_homodimer_structure": "..............((((.............................))))...............",
+      "DNA_full_homodimer_interstrand_pairs": 4,
+      "DNA_full_homodimer_terminal3_interstrand_pairs": 0
+    },
+    {
+      "oligo_id": "HEK3_BC5_R",
+      "locus": "HEK3",
+      "barcode_id": "BC5",
+      "direction": "R",
+      "barcode": "GTCGAACT",
+      "genomic_core": "CAGGAGCTGCACATACTAGCC",
+      "length_nt": 29,
+      "sequence": "GTCGAACTCAGGAGCTGCACATACTAGCC",
+      "primer3_hairpin_window60_max_Tm_C": 38.17883580260366,
+      "primer3_self_dimer_window60_full_partner_max_Tm_C": 8.345727577730656,
+      "primer3_3prime_anchor60_vs_full_self_Tm_C": -14.4873133190913,
+      "self_exact_terminal_complement_nt": 2,
+      "DNA_full_hairpin_60C_MFE_kcal_mol": 0.0,
+      "DNA_full_hairpin_structure": ".............................",
+      "DNA_full_hairpin_terminal3_paired_bases": 0,
+      "DNA_full_homodimer_60C_MFE_kcal_mol": -5.550000190734863,
+      "DNA_full_homodimer_structure": "..........(.((((.(.....................).)))).)...........",
+      "DNA_full_homodimer_interstrand_pairs": 6,
+      "DNA_full_homodimer_terminal3_interstrand_pairs": 0
+    },
+    {
+      "oligo_id": "EMX1_BC1_F",
+      "locus": "EMX1",
+      "barcode_id": "BC1",
+      "direction": "F",
+      "barcode": "GTCACGAT",
+      "genomic_core": "GCCTCCTGAGTTTCTCATCTGTG",
+      "length_nt": 31,
+      "sequence": "GTCACGATGCCTCCTGAGTTTCTCATCTGTG",
+      "primer3_hairpin_window60_max_Tm_C": 39.918815483969865,
+      "primer3_self_dimer_window60_full_partner_max_Tm_C": -0.8915004760408465,
+      "primer3_3prime_anchor60_vs_full_self_Tm_C": -0.8915004760408465,
+      "self_exact_terminal_complement_nt": 3,
+      "DNA_full_hairpin_60C_MFE_kcal_mol": 0.0,
+      "DNA_full_hairpin_structure": "...............................",
+      "DNA_full_hairpin_terminal3_paired_bases": 0,
+      "DNA_full_homodimer_60C_MFE_kcal_mol": -3.559999942779541,
+      "DNA_full_homodimer_structure": ".......................((((.(((..)))))))......................",
+      "DNA_full_homodimer_interstrand_pairs": 7,
+      "DNA_full_homodimer_terminal3_interstrand_pairs": 3
+    },
+    {
+      "oligo_id": "EMX1_BC1_R",
+      "locus": "EMX1",
+      "barcode_id": "BC1",
+      "direction": "R",
+      "barcode": "ATACGCTG",
+      "genomic_core": "TGCCCACCCTAGTCATTGGAG",
+      "length_nt": 29,
+      "sequence": "ATACGCTGTGCCCACCCTAGTCATTGGAG",
+      "primer3_hairpin_window60_max_Tm_C": 0.0,
+      "primer3_self_dimer_window60_full_partner_max_Tm_C": -5.331568430271716,
+      "primer3_3prime_anchor60_vs_full_self_Tm_C": -99.07137248036818,
+      "self_exact_terminal_complement_nt": 2,
+      "DNA_full_hairpin_60C_MFE_kcal_mol": 0.0,
+      "DNA_full_hairpin_structure": ".............................",
+      "DNA_full_hairpin_terminal3_paired_bases": 0,
+      "DNA_full_homodimer_60C_MFE_kcal_mol": -2.309999942779541,
+      "DNA_full_homodimer_structure": "..((((.((......................)))).))....................",
+      "DNA_full_homodimer_interstrand_pairs": 6,
+      "DNA_full_homodimer_terminal3_interstrand_pairs": 0
+    },
+    {
+      "oligo_id": "EMX1_BC2_F",
+      "locus": "EMX1",
+      "barcode_id": "BC2",
+      "direction": "F",
+      "barcode": "CGACGATT",
+      "genomic_core": "GCCTCCTGAGTTTCTCATCTGTG",
+      "length_nt": 31,
+      "sequence": "CGACGATTGCCTCCTGAGTTTCTCATCTGTG",
+      "primer3_hairpin_window60_max_Tm_C": 39.918815483969865,
+      "primer3_self_dimer_window60_full_partner_max_Tm_C": -0.15247287911017793,
+      "primer3_3prime_anchor60_vs_full_self_Tm_C": -10.921359732048927,
+      "self_exact_terminal_complement_nt": 2,
+      "DNA_full_hairpin_60C_MFE_kcal_mol": 0.0,
+      "DNA_full_hairpin_structure": "...............................",
+      "DNA_full_hairpin_terminal3_paired_bases": 0,
+      "DNA_full_homodimer_60C_MFE_kcal_mol": -2.5999999046325684,
+      "DNA_full_homodimer_structure": "..............((((...((((....................))))...))))......",
+      "DNA_full_homodimer_interstrand_pairs": 8,
+      "DNA_full_homodimer_terminal3_interstrand_pairs": 0
+    },
+    {
+      "oligo_id": "EMX1_BC2_R",
+      "locus": "EMX1",
+      "barcode_id": "BC2",
+      "direction": "R",
+      "barcode": "GATATGCC",
+      "genomic_core": "TGCCCACCCTAGTCATTGGAG",
+      "length_nt": 29,
+      "sequence": "GATATGCCTGCCCACCCTAGTCATTGGAG",
+      "primer3_hairpin_window60_max_Tm_C": 0.0,
+      "primer3_self_dimer_window60_full_partner_max_Tm_C": -51.71387382308171,
+      "primer3_3prime_anchor60_vs_full_self_Tm_C": -56.25872835371507,
+      "self_exact_terminal_complement_nt": 2,
+      "DNA_full_hairpin_60C_MFE_kcal_mol": 0.0,
+      "DNA_full_hairpin_structure": ".............................",
+      "DNA_full_hairpin_terminal3_paired_bases": 0,
+      "DNA_full_homodimer_60C_MFE_kcal_mol": -1.7699999809265137,
+      "DNA_full_homodimer_structure": "........................(((.............)))...............",
+      "DNA_full_homodimer_interstrand_pairs": 3,
+      "DNA_full_homodimer_terminal3_interstrand_pairs": 1
+    },
+    {
+      "oligo_id": "EMX1_BC3_F",
+      "locus": "EMX1",
+      "barcode_id": "BC3",
+      "direction": "F",
+      "barcode": "TAGCACTG",
+      "genomic_core": "GCCTCCTGAGTTTCTCATCTGTG",
+      "length_nt": 31,
+      "sequence": "TAGCACTGGCCTCCTGAGTTTCTCATCTGTG",
+      "primer3_hairpin_window60_max_Tm_C": 39.37789628040014,
+      "primer3_self_dimer_window60_full_partner_max_Tm_C": 3.3213477845341117,
+      "primer3_3prime_anchor60_vs_full_self_Tm_C": -19.733536507440874,
+      "self_exact_terminal_complement_nt": 3,
+      "DNA_full_hairpin_60C_MFE_kcal_mol": 0.0,
+      "DNA_full_hairpin_structure": "...............................",
+      "DNA_full_hairpin_terminal3_paired_bases": 0,
+      "DNA_full_homodimer_60C_MFE_kcal_mol": -4.090000152587891,
+      "DNA_full_homodimer_structure": ".......((((...........................))))....................",
+      "DNA_full_homodimer_interstrand_pairs": 4,
+      "DNA_full_homodimer_terminal3_interstrand_pairs": 0
+    },
+    {
+      "oligo_id": "EMX1_BC3_R",
+      "locus": "EMX1",
+      "barcode_id": "BC3",
+      "direction": "R",
+      "barcode": "CACGATGT",
+      "genomic_core": "TGCCCACCCTAGTCATTGGAG",
+      "length_nt": 29,
+      "sequence": "CACGATGTTGCCCACCCTAGTCATTGGAG",
+      "primer3_hairpin_window60_max_Tm_C": 0.0,
+      "primer3_self_dimer_window60_full_partner_max_Tm_C": -29.701197700646873,
+      "primer3_3prime_anchor60_vs_full_self_Tm_C": -61.234890901993026,
+      "self_exact_terminal_complement_nt": 2,
+      "DNA_full_hairpin_60C_MFE_kcal_mol": 0.0,
+      "DNA_full_hairpin_structure": ".............................",
+      "DNA_full_hairpin_terminal3_paired_bases": 0,
+      "DNA_full_homodimer_60C_MFE_kcal_mol": -3.2100000381469727,
+      "DNA_full_homodimer_structure": ".....((..((.((....................))..)).))...............",
+      "DNA_full_homodimer_interstrand_pairs": 6,
+      "DNA_full_homodimer_terminal3_interstrand_pairs": 0
+    },
+    {
+      "oligo_id": "EMX1_BC4_F",
+      "locus": "EMX1",
+      "barcode_id": "BC4",
+      "direction": "F",
+      "barcode": "CGTGATAC",
+      "genomic_core": "GCCTCCTGAGTTTCTCATCTGTG",
+      "length_nt": 31,
+      "sequence": "CGTGATACGCCTCCTGAGTTTCTCATCTGTG",
+      "primer3_hairpin_window60_max_Tm_C": 35.790071659740306,
+      "primer3_self_dimer_window60_full_partner_max_Tm_C": -0.15247287911017793,
+      "primer3_3prime_anchor60_vs_full_self_Tm_C": 0.6169291848216858,
+      "self_exact_terminal_complement_nt": 2,
+      "DNA_full_hairpin_60C_MFE_kcal_mol": 0.0,
+      "DNA_full_hairpin_structure": "...............................",
+      "DNA_full_hairpin_terminal3_paired_bases": 0,
+      "DNA_full_homodimer_60C_MFE_kcal_mol": -2.5999999046325684,
+      "DNA_full_homodimer_structure": "..............((((...((((....................))))...))))......",
+      "DNA_full_homodimer_interstrand_pairs": 8,
+      "DNA_full_homodimer_terminal3_interstrand_pairs": 0
+    },
+    {
+      "oligo_id": "EMX1_BC4_R",
+      "locus": "EMX1",
+      "barcode_id": "BC4",
+      "direction": "R",
+      "barcode": "GGATCTCA",
+      "genomic_core": "TGCCCACCCTAGTCATTGGAG",
+      "length_nt": 29,
+      "sequence": "GGATCTCATGCCCACCCTAGTCATTGGAG",
+      "primer3_hairpin_window60_max_Tm_C": 0.0,
+      "primer3_self_dimer_window60_full_partner_max_Tm_C": -13.893934230466414,
+      "primer3_3prime_anchor60_vs_full_self_Tm_C": -35.76786596508825,
+      "self_exact_terminal_complement_nt": 3,
+      "DNA_full_hairpin_60C_MFE_kcal_mol": 0.0,
+      "DNA_full_hairpin_structure": ".............................",
+      "DNA_full_hairpin_terminal3_paired_bases": 0,
+      "DNA_full_homodimer_60C_MFE_kcal_mol": -2.069999933242798,
+      "DNA_full_homodimer_structure": "......((((.........................))))...................",
+      "DNA_full_homodimer_interstrand_pairs": 4,
+      "DNA_full_homodimer_terminal3_interstrand_pairs": 0
+    },
+    {
+      "oligo_id": "EMX1_BC5_F",
+      "locus": "EMX1",
+      "barcode_id": "BC5",
+      "direction": "F",
+      "barcode": "ATGTGCCA",
+      "genomic_core": "GCCTCCTGAGTTTCTCATCTGTG",
+      "length_nt": 31,
+      "sequence": "ATGTGCCAGCCTCCTGAGTTTCTCATCTGTG",
+      "primer3_hairpin_window60_max_Tm_C": 39.918815483969865,
+      "primer3_self_dimer_window60_full_partner_max_Tm_C": -0.15247287911017793,
+      "primer3_3prime_anchor60_vs_full_self_Tm_C": -3.8419728031291243,
+      "self_exact_terminal_complement_nt": 2,
+      "DNA_full_hairpin_60C_MFE_kcal_mol": 0.0,
+      "DNA_full_hairpin_structure": "...............................",
+      "DNA_full_hairpin_terminal3_paired_bases": 0,
+      "DNA_full_homodimer_60C_MFE_kcal_mol": -3.0899999141693115,
+      "DNA_full_homodimer_structure": ".((.((((........................)).)))).......................",
+      "DNA_full_homodimer_interstrand_pairs": 6,
+      "DNA_full_homodimer_terminal3_interstrand_pairs": 0
+    },
+    {
+      "oligo_id": "EMX1_BC5_R",
+      "locus": "EMX1",
+      "barcode_id": "BC5",
+      "direction": "R",
+      "barcode": "TCTACGGA",
+      "genomic_core": "TGCCCACCCTAGTCATTGGAG",
+      "length_nt": 29,
+      "sequence": "TCTACGGATGCCCACCCTAGTCATTGGAG",
+      "primer3_hairpin_window60_max_Tm_C": 0.0,
+      "primer3_self_dimer_window60_full_partner_max_Tm_C": -29.339856134625563,
+      "primer3_3prime_anchor60_vs_full_self_Tm_C": -32.95139911289223,
+      "self_exact_terminal_complement_nt": 2,
+      "DNA_full_hairpin_60C_MFE_kcal_mol": 0.0,
+      "DNA_full_hairpin_structure": ".............................",
+      "DNA_full_hairpin_terminal3_paired_bases": 0,
+      "DNA_full_homodimer_60C_MFE_kcal_mol": -2.6500000953674316,
+      "DNA_full_homodimer_structure": "..(.((.(.......................).)).).....................",
+      "DNA_full_homodimer_interstrand_pairs": 4,
+      "DNA_full_homodimer_terminal3_interstrand_pairs": 0
+    }
+  ],
+  "pair_metrics": [
+    {
+      "locus": "FANCF",
+      "barcode_id": "BC1",
+      "full_pair_exact_terminal_complement_nt": 3,
+      "primer3_F_anchor60_vs_full_R_end_Tm_C": -28.561921951553273,
+      "primer3_R_anchor60_vs_full_F_end_Tm_C": -11.038580078361974,
+      "primer3_pair_dimer_window60_full_partner_max_Tm_C": -9.661301813065165,
+      "DNA_full_heterodimer_60C_MFE_kcal_mol": -4.579999923706055,
+      "DNA_full_heterodimer_structure": "..(.(((((((.(((..((.(..(((.))).))).)))..))))..))).)......",
+      "DNA_heterodimer_minus_monomers_MFE_60C": -4.579999923706055,
+      "DNA_full_heterodimer_interstrand_pairs": 17,
+      "DNA_full_heterodimer_terminal3_interstrand_pairs": 2
+    },
+    {
+      "locus": "FANCF",
+      "barcode_id": "BC2",
+      "full_pair_exact_terminal_complement_nt": 3,
+      "primer3_F_anchor60_vs_full_R_end_Tm_C": -71.51100122029322,
+      "primer3_R_anchor60_vs_full_F_end_Tm_C": -11.038580078361974,
+      "primer3_pair_dimer_window60_full_partner_max_Tm_C": -9.661301813065165,
+      "DNA_full_heterodimer_60C_MFE_kcal_mol": -4.489999771118164,
+      "DNA_full_heterodimer_structure": ".......((((.((((.(((.........)))..))))..)))).............",
+      "DNA_heterodimer_minus_monomers_MFE_60C": -4.489999771118164,
+      "DNA_full_heterodimer_interstrand_pairs": 11,
+      "DNA_full_heterodimer_terminal3_interstrand_pairs": 0
+    },
+    {
+      "locus": "FANCF",
+      "barcode_id": "BC3",
+      "full_pair_exact_terminal_complement_nt": 4,
+      "primer3_F_anchor60_vs_full_R_end_Tm_C": -93.01051457396943,
+      "primer3_R_anchor60_vs_full_F_end_Tm_C": -34.89763530918654,
+      "primer3_pair_dimer_window60_full_partner_max_Tm_C": -9.661301813065165,
+      "DNA_full_heterodimer_60C_MFE_kcal_mol": -3.4200000762939453,
+      "DNA_full_heterodimer_structure": "...............(..(((.(......................)))).)......",
+      "DNA_heterodimer_minus_monomers_MFE_60C": -3.4200000762939453,
+      "DNA_full_heterodimer_interstrand_pairs": 5,
+      "DNA_full_heterodimer_terminal3_interstrand_pairs": 0
+    },
+    {
+      "locus": "FANCF",
+      "barcode_id": "BC4",
+      "full_pair_exact_terminal_complement_nt": 3,
+      "primer3_F_anchor60_vs_full_R_end_Tm_C": 1.4792960537438375,
+      "primer3_R_anchor60_vs_full_F_end_Tm_C": -11.038580078361974,
+      "primer3_pair_dimer_window60_full_partner_max_Tm_C": -9.661301813065165,
+      "DNA_full_heterodimer_60C_MFE_kcal_mol": -4.329999923706055,
+      "DNA_full_heterodimer_structure": "....(((((((.(((.(.(..(........).).))))..)))))))..........",
+      "DNA_heterodimer_minus_monomers_MFE_60C": -4.329999923706055,
+      "DNA_full_heterodimer_interstrand_pairs": 13,
+      "DNA_full_heterodimer_terminal3_interstrand_pairs": 0
+    },
+    {
+      "locus": "FANCF",
+      "barcode_id": "BC5",
+      "full_pair_exact_terminal_complement_nt": 3,
+      "primer3_F_anchor60_vs_full_R_end_Tm_C": -28.561921951553273,
+      "primer3_R_anchor60_vs_full_F_end_Tm_C": -11.038580078361974,
+      "primer3_pair_dimer_window60_full_partner_max_Tm_C": -9.661301813065165,
+      "DNA_full_heterodimer_60C_MFE_kcal_mol": -3.559999942779541,
+      "DNA_full_heterodimer_structure": "......(((((..((..((((......)))).)).))))).................",
+      "DNA_heterodimer_minus_monomers_MFE_60C": -3.559999942779541,
+      "DNA_full_heterodimer_interstrand_pairs": 11,
+      "DNA_full_heterodimer_terminal3_interstrand_pairs": 0
+    },
+    {
+      "locus": "DNMT1",
+      "barcode_id": "BC1",
+      "full_pair_exact_terminal_complement_nt": 5,
+      "primer3_F_anchor60_vs_full_R_end_Tm_C": -10.195267778870175,
+      "primer3_R_anchor60_vs_full_F_end_Tm_C": -12.671532148353435,
+      "primer3_pair_dimer_window60_full_partner_max_Tm_C": 4.117289769792308,
+      "DNA_full_heterodimer_60C_MFE_kcal_mol": -5.079999923706055,
+      "DNA_full_heterodimer_structure": ".................((.(((((..(((...............))).)))))..))..",
+      "DNA_heterodimer_minus_monomers_MFE_60C": -5.079999923706055,
+      "DNA_full_heterodimer_interstrand_pairs": 10,
+      "DNA_full_heterodimer_terminal3_interstrand_pairs": 3
+    },
+    {
+      "locus": "DNMT1",
+      "barcode_id": "BC2",
+      "full_pair_exact_terminal_complement_nt": 5,
+      "primer3_F_anchor60_vs_full_R_end_Tm_C": -10.195267778870175,
+      "primer3_R_anchor60_vs_full_F_end_Tm_C": -12.671532148353435,
+      "primer3_pair_dimer_window60_full_partner_max_Tm_C": 4.117289769792308,
+      "DNA_full_heterodimer_60C_MFE_kcal_mol": -5.079999923706055,
+      "DNA_full_heterodimer_structure": ".................((.(((((..(((...............))).)))))..))..",
+      "DNA_heterodimer_minus_monomers_MFE_60C": -5.079999923706055,
+      "DNA_full_heterodimer_interstrand_pairs": 10,
+      "DNA_full_heterodimer_terminal3_interstrand_pairs": 3
+    },
+    {
+      "locus": "DNMT1",
+      "barcode_id": "BC3",
+      "full_pair_exact_terminal_complement_nt": 5,
+      "primer3_F_anchor60_vs_full_R_end_Tm_C": 3.0434400687242373,
+      "primer3_R_anchor60_vs_full_F_end_Tm_C": 7.770783582278796,
+      "primer3_pair_dimer_window60_full_partner_max_Tm_C": 4.117289769792308,
+      "DNA_full_heterodimer_60C_MFE_kcal_mol": -5.079999923706055,
+      "DNA_full_heterodimer_structure": ".................((.(((((..(((...............))).)))))..))..",
+      "DNA_heterodimer_minus_monomers_MFE_60C": -5.079999923706055,
+      "DNA_full_heterodimer_interstrand_pairs": 10,
+      "DNA_full_heterodimer_terminal3_interstrand_pairs": 3
+    },
+    {
+      "locus": "DNMT1",
+      "barcode_id": "BC4",
+      "full_pair_exact_terminal_complement_nt": 5,
+      "primer3_F_anchor60_vs_full_R_end_Tm_C": -10.195267778870175,
+      "primer3_R_anchor60_vs_full_F_end_Tm_C": -1.3186342873075887,
+      "primer3_pair_dimer_window60_full_partner_max_Tm_C": 15.01002336064181,
+      "DNA_full_heterodimer_60C_MFE_kcal_mol": -6.210000038146973,
+      "DNA_full_heterodimer_structure": "...((((((..(.(..((((.((.(..(....).)))..)))).)).)))))).......",
+      "DNA_heterodimer_minus_monomers_MFE_60C": -6.050000041723251,
+      "DNA_full_heterodimer_interstrand_pairs": 16,
+      "DNA_full_heterodimer_terminal3_interstrand_pairs": 0
+    },
+    {
+      "locus": "DNMT1",
+      "barcode_id": "BC5",
+      "full_pair_exact_terminal_complement_nt": 5,
+      "primer3_F_anchor60_vs_full_R_end_Tm_C": -10.195267778870175,
+      "primer3_R_anchor60_vs_full_F_end_Tm_C": 1.9685911451265383,
+      "primer3_pair_dimer_window60_full_partner_max_Tm_C": 4.117289769792308,
+      "DNA_full_heterodimer_60C_MFE_kcal_mol": -6.25,
+      "DNA_full_heterodimer_structure": "...((..(.(((..(..(((((.........))))).).)))..).))............",
+      "DNA_heterodimer_minus_monomers_MFE_60C": -6.179999999701977,
+      "DNA_full_heterodimer_interstrand_pairs": 12,
+      "DNA_full_heterodimer_terminal3_interstrand_pairs": 0
+    },
+    {
+      "locus": "HEK3",
+      "barcode_id": "BC1",
+      "full_pair_exact_terminal_complement_nt": 3,
+      "primer3_F_anchor60_vs_full_R_end_Tm_C": -0.2489266368795029,
+      "primer3_R_anchor60_vs_full_F_end_Tm_C": -19.35203737700766,
+      "primer3_pair_dimer_window60_full_partner_max_Tm_C": 6.004755218528999,
+      "DNA_full_heterodimer_60C_MFE_kcal_mol": -5.079999923706055,
+      "DNA_full_heterodimer_structure": "...(.((..((((.((..(....................).)))).)).))..)........",
+      "DNA_heterodimer_minus_monomers_MFE_60C": -5.079999923706055,
+      "DNA_full_heterodimer_interstrand_pairs": 10,
+      "DNA_full_heterodimer_terminal3_interstrand_pairs": 0
+    },
+    {
+      "locus": "HEK3",
+      "barcode_id": "BC2",
+      "full_pair_exact_terminal_complement_nt": 3,
+      "primer3_F_anchor60_vs_full_R_end_Tm_C": -39.58480956240649,
+      "primer3_R_anchor60_vs_full_F_end_Tm_C": -114.56748715409714,
+      "primer3_pair_dimer_window60_full_partner_max_Tm_C": -30.281335921881606,
+      "DNA_full_heterodimer_60C_MFE_kcal_mol": -4.010000228881836,
+      "DNA_full_heterodimer_structure": "((.(((.((((((.((.(....................)..)))).)).).)..)))..)).",
+      "DNA_heterodimer_minus_monomers_MFE_60C": -2.950000286102295,
+      "DNA_full_heterodimer_interstrand_pairs": 14,
+      "DNA_full_heterodimer_terminal3_interstrand_pairs": 2
+    },
+    {
+      "locus": "HEK3",
+      "barcode_id": "BC3",
+      "full_pair_exact_terminal_complement_nt": 3,
+      "primer3_F_anchor60_vs_full_R_end_Tm_C": -39.609324462705416,
+      "primer3_R_anchor60_vs_full_F_end_Tm_C": -107.225172807419,
+      "primer3_pair_dimer_window60_full_partner_max_Tm_C": -16.091317480854855,
+      "DNA_full_heterodimer_60C_MFE_kcal_mol": -5.440000057220459,
+      "DNA_full_heterodimer_structure": "((((..(((.((.((..(...................).))..)).)).).)))).......",
+      "DNA_heterodimer_minus_monomers_MFE_60C": -5.440000057220459,
+      "DNA_full_heterodimer_interstrand_pairs": 12,
+      "DNA_full_heterodimer_terminal3_interstrand_pairs": 0
+    },
+    {
+      "locus": "HEK3",
+      "barcode_id": "BC4",
+      "full_pair_exact_terminal_complement_nt": 3,
+      "primer3_F_anchor60_vs_full_R_end_Tm_C": -32.85205250523302,
+      "primer3_R_anchor60_vs_full_F_end_Tm_C": -25.91769500893517,
+      "primer3_pair_dimer_window60_full_partner_max_Tm_C": 2.8141988999834666,
+      "DNA_full_heterodimer_60C_MFE_kcal_mol": -4.920000076293945,
+      "DNA_full_heterodimer_structure": "....((((((.......................)))))).......................",
+      "DNA_heterodimer_minus_monomers_MFE_60C": -4.920000076293945,
+      "DNA_full_heterodimer_interstrand_pairs": 6,
+      "DNA_full_heterodimer_terminal3_interstrand_pairs": 0
+    },
+    {
+      "locus": "HEK3",
+      "barcode_id": "BC5",
+      "full_pair_exact_terminal_complement_nt": 3,
+      "primer3_F_anchor60_vs_full_R_end_Tm_C": -39.609324462705416,
+      "primer3_R_anchor60_vs_full_F_end_Tm_C": -126.55612833954555,
+      "primer3_pair_dimer_window60_full_partner_max_Tm_C": -13.751761605326465,
+      "DNA_full_heterodimer_60C_MFE_kcal_mol": -4.460000038146973,
+      "DNA_full_heterodimer_structure": "....(((((........................)))))........................",
+      "DNA_heterodimer_minus_monomers_MFE_60C": -4.460000038146973,
+      "DNA_full_heterodimer_interstrand_pairs": 5,
+      "DNA_full_heterodimer_terminal3_interstrand_pairs": 0
+    },
+    {
+      "locus": "EMX1",
+      "barcode_id": "BC1",
+      "full_pair_exact_terminal_complement_nt": 4,
+      "primer3_F_anchor60_vs_full_R_end_Tm_C": -38.90322183663329,
+      "primer3_R_anchor60_vs_full_F_end_Tm_C": -14.992630454202356,
+      "primer3_pair_dimer_window60_full_partner_max_Tm_C": -14.992630454202356,
+      "DNA_full_heterodimer_60C_MFE_kcal_mol": -2.369999885559082,
+      "DNA_full_heterodimer_structure": "..........((((..........................................))))",
+      "DNA_heterodimer_minus_monomers_MFE_60C": -2.369999885559082,
+      "DNA_full_heterodimer_interstrand_pairs": 4,
+      "DNA_full_heterodimer_terminal3_interstrand_pairs": 3
+    },
+    {
+      "locus": "EMX1",
+      "barcode_id": "BC2",
+      "full_pair_exact_terminal_complement_nt": 4,
+      "primer3_F_anchor60_vs_full_R_end_Tm_C": -38.90322183663329,
+      "primer3_R_anchor60_vs_full_F_end_Tm_C": -14.992630454202356,
+      "primer3_pair_dimer_window60_full_partner_max_Tm_C": -14.992630454202356,
+      "DNA_full_heterodimer_60C_MFE_kcal_mol": -2.369999885559082,
+      "DNA_full_heterodimer_structure": "..........((((..........................................))))",
+      "DNA_heterodimer_minus_monomers_MFE_60C": -2.369999885559082,
+      "DNA_full_heterodimer_interstrand_pairs": 4,
+      "DNA_full_heterodimer_terminal3_interstrand_pairs": 3
+    },
+    {
+      "locus": "EMX1",
+      "barcode_id": "BC3",
+      "full_pair_exact_terminal_complement_nt": 4,
+      "primer3_F_anchor60_vs_full_R_end_Tm_C": -2.6664200819682833,
+      "primer3_R_anchor60_vs_full_F_end_Tm_C": -14.992630454202356,
+      "primer3_pair_dimer_window60_full_partner_max_Tm_C": -14.992630454202356,
+      "DNA_full_heterodimer_60C_MFE_kcal_mol": -3.2100000381469727,
+      "DNA_full_heterodimer_structure": ".......................((((.((()))))))......................",
+      "DNA_heterodimer_minus_monomers_MFE_60C": -3.2100000381469727,
+      "DNA_full_heterodimer_interstrand_pairs": 7,
+      "DNA_full_heterodimer_terminal3_interstrand_pairs": 3
+    },
+    {
+      "locus": "EMX1",
+      "barcode_id": "BC4",
+      "full_pair_exact_terminal_complement_nt": 4,
+      "primer3_F_anchor60_vs_full_R_end_Tm_C": -38.90322183663329,
+      "primer3_R_anchor60_vs_full_F_end_Tm_C": -14.992630454202356,
+      "primer3_pair_dimer_window60_full_partner_max_Tm_C": -14.992630454202356,
+      "DNA_full_heterodimer_60C_MFE_kcal_mol": -2.7899999618530273,
+      "DNA_full_heterodimer_structure": "..............((((..((..........)).)))).....................",
+      "DNA_heterodimer_minus_monomers_MFE_60C": -2.7899999618530273,
+      "DNA_full_heterodimer_interstrand_pairs": 6,
+      "DNA_full_heterodimer_terminal3_interstrand_pairs": 0
+    },
+    {
+      "locus": "EMX1",
+      "barcode_id": "BC5",
+      "full_pair_exact_terminal_complement_nt": 4,
+      "primer3_F_anchor60_vs_full_R_end_Tm_C": -8.666842250618402,
+      "primer3_R_anchor60_vs_full_F_end_Tm_C": 11.813813678376619,
+      "primer3_pair_dimer_window60_full_partner_max_Tm_C": 1.4814379383066125,
+      "DNA_full_heterodimer_60C_MFE_kcal_mol": -3.490000009536743,
+      "DNA_full_heterodimer_structure": "..(((.((.((.........................)).))..)))..............",
+      "DNA_heterodimer_minus_monomers_MFE_60C": -3.490000009536743,
+      "DNA_full_heterodimer_interstrand_pairs": 7,
+      "DNA_full_heterodimer_terminal3_interstrand_pairs": 0
+    }
+  ],
+  "codebook_metrics": {
+    "FANCF": {
+      "passing_counts": {
+        "forward": 1543,
+        "reverse": 1203
+      },
+      "F_Hamming_matrix": [
+        [
+          0,
+          7,
+          6,
+          6,
+          7
+        ],
+        [
+          7,
+          0,
+          5,
+          6,
+          8
+        ],
+        [
+          6,
+          5,
+          0,
+          8,
+          7
+        ],
+        [
+          6,
+          6,
+          8,
+          0,
+          7
+        ],
+        [
+          7,
+          8,
+          7,
+          7,
+          0
+        ]
+      ],
+      "R_Hamming_matrix": [
+        [
+          0,
+          7,
+          4,
+          7,
+          8
+        ],
+        [
+          7,
+          0,
+          8,
+          6,
+          6
+        ],
+        [
+          4,
+          8,
+          0,
+          7,
+          8
+        ],
+        [
+          7,
+          6,
+          7,
+          0,
+          8
+        ],
+        [
+          8,
+          6,
+          8,
+          8,
+          0
+        ]
+      ],
+      "F_Levenshtein_matrix": [
+        [
+          0,
+          5,
+          6,
+          5,
+          5
+        ],
+        [
+          5,
+          0,
+          5,
+          6,
+          5
+        ],
+        [
+          6,
+          5,
+          0,
+          8,
+          5
+        ],
+        [
+          5,
+          6,
+          8,
+          0,
+          4
+        ],
+        [
+          5,
+          5,
+          5,
+          4,
+          0
+        ]
+      ],
+      "R_Levenshtein_matrix": [
+        [
+          0,
+          6,
+          4,
+          4,
+          7
+        ],
+        [
+          6,
+          0,
+          6,
+          6,
+          4
+        ],
+        [
+          4,
+          6,
+          0,
+          4,
+          6
+        ],
+        [
+          4,
+          6,
+          4,
+          0,
+          7
+        ],
+        [
+          7,
+          4,
+          6,
+          7,
+          0
+        ]
+      ],
+      "F_cycle_base_counts": [
+        {
+          "A": 0,
+          "C": 2,
+          "G": 2,
+          "T": 1
+        },
+        {
+          "A": 2,
+          "C": 1,
+          "G": 2,
+          "T": 0
+        },
+        {
+          "A": 1,
+          "C": 1,
+          "G": 2,
+          "T": 1
+        },
+        {
+          "A": 2,
+          "C": 1,
+          "G": 0,
+          "T": 2
+        },
+        {
+          "A": 1,
+          "C": 2,
+          "G": 1,
+          "T": 1
+        },
+        {
+          "A": 0,
+          "C": 1,
+          "G": 2,
+          "T": 2
+        },
+        {
+          "A": 2,
+          "C": 1,
+          "G": 0,
+          "T": 2
+        },
+        {
+          "A": 2,
+          "C": 1,
+          "G": 1,
+          "T": 1
+        }
+      ],
+      "R_cycle_base_counts": [
+        {
+          "A": 2,
+          "C": 1,
+          "G": 1,
+          "T": 1
+        },
+        {
+          "A": 1,
+          "C": 1,
+          "G": 1,
+          "T": 2
+        },
+        {
+          "A": 0,
+          "C": 2,
+          "G": 1,
+          "T": 2
+        },
+        {
+          "A": 2,
+          "C": 1,
+          "G": 1,
+          "T": 1
+        },
+        {
+          "A": 1,
+          "C": 1,
+          "G": 2,
+          "T": 1
+        },
+        {
+          "A": 1,
+          "C": 1,
+          "G": 2,
+          "T": 1
+        },
+        {
+          "A": 1,
+          "C": 2,
+          "G": 2,
+          "T": 0
+        },
+        {
+          "A": 2,
+          "C": 1,
+          "G": 0,
+          "T": 2
+        }
+      ]
+    },
+    "DNMT1": {
+      "passing_counts": {
+        "forward": 1518,
+        "reverse": 1753
+      },
+      "F_Hamming_matrix": [
+        [
+          0,
+          5,
+          7,
+          8,
+          5
+        ],
+        [
+          5,
+          0,
+          7,
+          6,
+          7
+        ],
+        [
+          7,
+          7,
+          0,
+          6,
+          8
+        ],
+        [
+          8,
+          6,
+          6,
+          0,
+          7
+        ],
+        [
+          5,
+          7,
+          8,
+          7,
+          0
+        ]
+      ],
+      "R_Hamming_matrix": [
+        [
+          0,
+          7,
+          7,
+          5,
+          6
+        ],
+        [
+          7,
+          0,
+          6,
+          6,
+          8
+        ],
+        [
+          7,
+          6,
+          0,
+          8,
+          8
+        ],
+        [
+          5,
+          6,
+          8,
+          0,
+          8
+        ],
+        [
+          6,
+          8,
+          8,
+          8,
+          0
+        ]
+      ],
+      "F_Levenshtein_matrix": [
+        [
+          0,
+          4,
+          4,
+          4,
+          5
+        ],
+        [
+          4,
+          0,
+          4,
+          5,
+          4
+        ],
+        [
+          4,
+          4,
+          0,
+          6,
+          6
+        ],
+        [
+          4,
+          5,
+          6,
+          0,
+          5
+        ],
+        [
+          5,
+          4,
+          6,
+          5,
+          0
+        ]
+      ],
+      "R_Levenshtein_matrix": [
+        [
+          0,
+          5,
+          7,
+          5,
+          4
+        ],
+        [
+          5,
+          0,
+          4,
+          6,
+          6
+        ],
+        [
+          7,
+          4,
+          0,
+          6,
+          6
+        ],
+        [
+          5,
+          6,
+          6,
+          0,
+          5
+        ],
+        [
+          4,
+          6,
+          6,
+          5,
+          0
+        ]
+      ],
+      "F_cycle_base_counts": [
+        {
+          "A": 2,
+          "C": 1,
+          "G": 1,
+          "T": 1
+        },
+        {
+          "A": 0,
+          "C": 1,
+          "G": 2,
+          "T": 2
+        },
+        {
+          "A": 1,
+          "C": 2,
+          "G": 0,
+          "T": 2
+        },
+        {
+          "A": 2,
+          "C": 1,
+          "G": 0,
+          "T": 2
+        },
+        {
+          "A": 0,
+          "C": 2,
+          "G": 2,
+          "T": 1
+        },
+        {
+          "A": 1,
+          "C": 2,
+          "G": 1,
+          "T": 1
+        },
+        {
+          "A": 2,
+          "C": 0,
+          "G": 2,
+          "T": 1
+        },
+        {
+          "A": 2,
+          "C": 1,
+          "G": 2,
+          "T": 0
+        }
+      ],
+      "R_cycle_base_counts": [
+        {
+          "A": 2,
+          "C": 1,
+          "G": 1,
+          "T": 1
+        },
+        {
+          "A": 1,
+          "C": 1,
+          "G": 2,
+          "T": 1
+        },
+        {
+          "A": 1,
+          "C": 1,
+          "G": 1,
+          "T": 2
+        },
+        {
+          "A": 0,
+          "C": 2,
+          "G": 1,
+          "T": 2
+        },
+        {
+          "A": 1,
+          "C": 1,
+          "G": 2,
+          "T": 1
+        },
+        {
+          "A": 1,
+          "C": 1,
+          "G": 1,
+          "T": 2
+        },
+        {
+          "A": 2,
+          "C": 1,
+          "G": 2,
+          "T": 0
+        },
+        {
+          "A": 2,
+          "C": 2,
+          "G": 0,
+          "T": 1
+        }
+      ]
+    },
+    "HEK3": {
+      "passing_counts": {
+        "forward": 1572,
+        "reverse": 1050
+      },
+      "F_Hamming_matrix": [
+        [
+          0,
+          7,
+          5,
+          5,
+          8
+        ],
+        [
+          7,
+          0,
+          7,
+          6,
+          5
+        ],
+        [
+          5,
+          7,
+          0,
+          8,
+          8
+        ],
+        [
+          5,
+          6,
+          8,
+          0,
+          8
+        ],
+        [
+          8,
+          5,
+          8,
+          8,
+          0
+        ]
+      ],
+      "R_Hamming_matrix": [
+        [
+          0,
+          4,
+          8,
+          7,
+          8
+        ],
+        [
+          4,
+          0,
+          8,
+          5,
+          7
+        ],
+        [
+          8,
+          8,
+          0,
+          6,
+          5
+        ],
+        [
+          7,
+          5,
+          6,
+          0,
+          8
+        ],
+        [
+          8,
+          7,
+          5,
+          8,
+          0
+        ]
+      ],
+      "F_Levenshtein_matrix": [
+        [
+          0,
+          4,
+          5,
+          5,
+          6
+        ],
+        [
+          4,
+          0,
+          6,
+          5,
+          5
+        ],
+        [
+          5,
+          6,
+          0,
+          6,
+          6
+        ],
+        [
+          5,
+          5,
+          6,
+          0,
+          6
+        ],
+        [
+          6,
+          5,
+          6,
+          6,
+          0
+        ]
+      ],
+      "R_Levenshtein_matrix": [
+        [
+          0,
+          4,
+          6,
+          7,
+          5
+        ],
+        [
+          4,
+          0,
+          6,
+          5,
+          5
+        ],
+        [
+          6,
+          6,
+          0,
+          5,
+          5
+        ],
+        [
+          7,
+          5,
+          5,
+          0,
+          5
+        ],
+        [
+          5,
+          5,
+          5,
+          5,
+          0
+        ]
+      ],
+      "F_cycle_base_counts": [
+        {
+          "A": 1,
+          "C": 1,
+          "G": 2,
+          "T": 1
+        },
+        {
+          "A": 2,
+          "C": 2,
+          "G": 0,
+          "T": 1
+        },
+        {
+          "A": 0,
+          "C": 2,
+          "G": 2,
+          "T": 1
+        },
+        {
+          "A": 1,
+          "C": 0,
+          "G": 2,
+          "T": 2
+        },
+        {
+          "A": 2,
+          "C": 1,
+          "G": 0,
+          "T": 2
+        },
+        {
+          "A": 2,
+          "C": 1,
+          "G": 2,
+          "T": 0
+        },
+        {
+          "A": 1,
+          "C": 2,
+          "G": 1,
+          "T": 1
+        },
+        {
+          "A": 1,
+          "C": 1,
+          "G": 1,
+          "T": 2
+        }
+      ],
+      "R_cycle_base_counts": [
+        {
+          "A": 2,
+          "C": 2,
+          "G": 1,
+          "T": 0
+        },
+        {
+          "A": 1,
+          "C": 1,
+          "G": 2,
+          "T": 1
+        },
+        {
+          "A": 0,
+          "C": 1,
+          "G": 2,
+          "T": 2
+        },
+        {
+          "A": 2,
+          "C": 1,
+          "G": 2,
+          "T": 0
+        },
+        {
+          "A": 1,
+          "C": 1,
+          "G": 2,
+          "T": 1
+        },
+        {
+          "A": 2,
+          "C": 0,
+          "G": 1,
+          "T": 2
+        },
+        {
+          "A": 1,
+          "C": 2,
+          "G": 0,
+          "T": 2
+        },
+        {
+          "A": 1,
+          "C": 2,
+          "G": 0,
+          "T": 2
+        }
+      ]
+    },
+    "EMX1": {
+      "passing_counts": {
+        "forward": 1726,
+        "reverse": 1769
+      },
+      "F_Hamming_matrix": [
+        [
+          0,
+          7,
+          8,
+          7,
+          7
+        ],
+        [
+          7,
+          0,
+          6,
+          6,
+          7
+        ],
+        [
+          8,
+          6,
+          0,
+          7,
+          6
+        ],
+        [
+          7,
+          6,
+          7,
+          0,
+          8
+        ],
+        [
+          7,
+          7,
+          6,
+          8,
+          0
+        ]
+      ],
+      "R_Hamming_matrix": [
+        [
+          0,
+          8,
+          8,
+          7,
+          8
+        ],
+        [
+          8,
+          0,
+          7,
+          6,
+          5
+        ],
+        [
+          8,
+          7,
+          0,
+          7,
+          7
+        ],
+        [
+          7,
+          6,
+          7,
+          0,
+          6
+        ],
+        [
+          8,
+          5,
+          7,
+          6,
+          0
+        ]
+      ],
+      "F_Levenshtein_matrix": [
+        [
+          0,
+          4,
+          6,
+          5,
+          6
+        ],
+        [
+          4,
+          0,
+          6,
+          4,
+          7
+        ],
+        [
+          6,
+          6,
+          0,
+          7,
+          6
+        ],
+        [
+          5,
+          4,
+          7,
+          0,
+          5
+        ],
+        [
+          6,
+          7,
+          6,
+          5,
+          0
+        ]
+      ],
+      "R_Levenshtein_matrix": [
+        [
+          0,
+          4,
+          4,
+          6,
+          5
+        ],
+        [
+          4,
+          0,
+          5,
+          4,
+          5
+        ],
+        [
+          4,
+          5,
+          0,
+          6,
+          5
+        ],
+        [
+          6,
+          4,
+          6,
+          0,
+          6
+        ],
+        [
+          5,
+          5,
+          5,
+          6,
+          0
+        ]
+      ],
+      "F_cycle_base_counts": [
+        {
+          "A": 1,
+          "C": 2,
+          "G": 1,
+          "T": 1
+        },
+        {
+          "A": 1,
+          "C": 0,
+          "G": 2,
+          "T": 2
+        },
+        {
+          "A": 1,
+          "C": 1,
+          "G": 2,
+          "T": 1
+        },
+        {
+          "A": 1,
+          "C": 2,
+          "G": 1,
+          "T": 1
+        },
+        {
+          "A": 2,
+          "C": 1,
+          "G": 2,
+          "T": 0
+        },
+        {
+          "A": 1,
+          "C": 2,
+          "G": 1,
+          "T": 1
+        },
+        {
+          "A": 2,
+          "C": 1,
+          "G": 0,
+          "T": 2
+        },
+        {
+          "A": 1,
+          "C": 1,
+          "G": 1,
+          "T": 2
+        }
+      ],
+      "R_cycle_base_counts": [
+        {
+          "A": 1,
+          "C": 1,
+          "G": 2,
+          "T": 1
+        },
+        {
+          "A": 2,
+          "C": 1,
+          "G": 1,
+          "T": 1
+        },
+        {
+          "A": 2,
+          "C": 1,
+          "G": 0,
+          "T": 2
+        },
+        {
+          "A": 2,
+          "C": 1,
+          "G": 1,
+          "T": 1
+        },
+        {
+          "A": 1,
+          "C": 2,
+          "G": 1,
+          "T": 1
+        },
+        {
+          "A": 0,
+          "C": 1,
+          "G": 2,
+          "T": 2
+        },
+        {
+          "A": 0,
+          "C": 2,
+          "G": 2,
+          "T": 1
+        },
+        {
+          "A": 2,
+          "C": 1,
+          "G": 1,
+          "T": 1
+        }
+      ]
+    }
+  }
+}

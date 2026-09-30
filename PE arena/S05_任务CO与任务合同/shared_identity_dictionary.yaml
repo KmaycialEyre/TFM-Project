@@ -1,0 +1,201 @@
+# S05 共享身份字典（正式交付，Agent C）。日期 2026-09-23。decision: 提案/未验证。
+# 科学语义听 A。资格留给 S06。不改写 drafts / S01–S04。未读 v1.0。未 git commit。
+# 合同已定稿 ≠ 来源已任务合格。普查计数不是已验收 N。
+meta:
+  document: shared_identity_dictionary
+  date: 2026-09-23
+  agent: C
+  integrator: Agent_C
+  source_agent: A
+  status: S05_formal_unverified
+  draft_source: _drafts/A/
+  decision: 提案
+  verification_status: 未验证
+  task_eligible: false
+  model_comparable: false
+  native_reproduction_claimed: false
+  draft_alt_name: shared_identity_dictionary.md
+  formal_md: 共享身份约定.md
+  observation_id_authority: A
+  construct_id_authority: A
+  decision_unit_group_key_authority: A
+  candidate_id_authority: B_layer3_and_A_semantics
+  request_id_composition_authority: B
+  census_counts_are_independent_observations_not_accepted_N: true
+  scientific_task_id_namespace: S01.ST.*
+  task_spec_id_namespace: S05.TS.*
+  co_type_version_namespace: CO.*.v1
+  benchmark_placeholder: BM.S05.draft
+  panel_placeholder: unassigned
+  do_not_invent_T01_T15_as_task_id: true
+  census_counts_are_not_accepted_N: true
+  companion_md: 共享身份约定.md
+  snapshot_refs:
+    - _drafts/A/snapshots/s05_a_independent_probe_2026-09-23.json
+    - _drafts/A/snapshots/tp53_b1_b2_shared_observations_2026-09-23.json
+    - _drafts/A/snapshots/diverse_b2_b3_shared_barcode_2026-09-23.json
+    - _drafts/A/snapshots/minsepie_ins_not_b2_2026-09-23.json
+    - _drafts/A/snapshots/contraction_examples_2026-09-23.json
+  s04_object_authority: S04_科学对象与测量含义/canonical_objects.md
+id_rules:
+  observation_id_invariant_across_tasks: true
+  changing_task_does_not_mint_new_experiment: true
+  empty_values_must_not_share_one_global_id: true
+  scoped_temp_id_pattern: "tmp.{source_family}.{asset}.{native_row_id}"
+  construct_id_excludes_pbs_rtt: true
+  candidate_id_is_unique_complete_design_inside_decision_unit: true
+  decision_unit_requires_product_construct_context_endpoint: true
+  backsub_is_derived_observation_same_measurement: true
+  hek_vs_k562_is_regime_not_new_study: true
+  request_does_not_mint_observation: true
+  six_axes_are_separate_fields:
+    - scientific_task_id
+    - benchmark_id
+    - regime
+    - information_budget
+    - track
+    - panel_id
+  index_is_not_instance_pk:
+    - B1-B7/R0
+    - Track A/B
+    - B-data/B-method/B-feature
+identity_fields:
+  - id: study_id
+    s04_represents: 研究
+    task_layer_reference: 来源族归属与暴露账本；不得当预测特征
+    empty_policy: 不得合成 STUDY.UNKNOWN
+  - id: source_asset_id
+    s04_represents: 不可变缓存文件
+    task_layer_reference: lineage 引用 S03 A.CACHE.*；禁止文件名捷径入特征
+    empty_policy: 缺资产则合同 unknown_missing_files，不编行
+  - id: source_family_id
+    s04_represents: 原生实验来源族
+    task_layer_reference: 分层汇总与资格审查键；默认 forbidden 作特征
+    empty_policy: 不得把四个审计族写成全领域后填一个全局族
+  - id: library_family_id
+    s04_represents: 原生文库族
+    task_layer_reference: 与 source_family 一起限定兼容合同族；复用文库不增加独立来源
+    empty_policy: ClinVar 在 PRIDICT2 侧为 derived（S03 R015），不得新开 family
+  - id: sequence_id
+    s04_represents: 确定序列
+    task_layer_reference: 白名单序列输入；短 hash 不得冒充位点
+    empty_policy: 空序列不得填参考基因组侧翼
+  - id: target_locus_id
+    s04_represents: 可核位点；不能定位则留空
+    task_layer_reference: 染色质/位置任务需要；sensor 来源坐标 ≠ 整合位置
+    empty_policy: 所有空值不得哈希成同一个 LOCUS.UNKNOWN；TRIP sheet12 保持 null
+  - id: construct_id
+    s04_represents: 被编辑靶标构建，不含 B1 可变 PBS/RTT
+    task_layer_reference: B1 决策组固定项
+    empty_policy: 未知侧翼不得用 hg38 补齐后合成 construct
+    tp53_rule: construct = (WT_sensor, CorrectEdit_sensor)；HGVSp 不足
+    diverse_rule: 完整 99 nt (wide_initial_target, wide_mutated_target)；Name 不是 construct
+  - id: target_edit_id
+    s04_represents: 期望最终等位
+    task_layer_reference: 设计目标，预测前可知；最终变异相同不能合并物理设计
+    empty_policy: 不得用 ClinVar ID 自动并池
+  - id: design_id
+    s04_represents: 角色化 guide / 联合组件
+    task_layer_reference: B1 candidate 的设计主键；Diverse 用 barcode；TP53 用 peg_id
+    empty_policy: 不得按字符串排序丢掉 spacer/PBS/RTT/ngRNA 角色
+  - id: context_id
+    s04_represents: 细胞/编辑器/递送/采样/选择
+    task_layer_reference: B1/B2 固定背景；B3 把它登记为情景轴，不新建 study
+    empty_policy: 同名细胞不等同；HAP1 ≠ 原代 T；MinsePIE cell_line=rc 不是细胞系
+    tp53_d16: ctx.A549.D16.no_nutlin
+  - id: biosample_id
+    s04_represents: 可追溯培养/转染单位
+    task_layer_reference: 重复结构；不得用行号制造生物学重复
+    empty_policy: unknown 保持 unknown
+  - id: replicate_id
+    s04_represents: 嵌套重复
+    task_layer_reference: TP53 D16 R1/R2/R3 是三次 observation，不是三个 candidate
+    empty_policy: Diverse 列名 average 的重复层级 unknown，不得填 1
+  - id: measurement_id
+    s04_represents: 一次测量事件
+    task_layer_reference: unfiltered 与 backsub 共享 measurement；重跑分析不是新实验
+    empty_policy: 缺 FASTQ 不得假装已复现作者定量
+  - id: observation_id
+    s04_represents: 设计 × 终点 × 处理版本（及必要的背景列）
+    task_layer_reference: 跨任务主键。B1 组引用基础编辑观测；B2 可引用相同观测；B3 引用同一批观测作情景，不铸造第二份数据
+    empty_policy: 不得为「换任务」新建 observation_id；缺键用 tmp.* 且 global_id 留空
+    composition_examples:
+      - obs.TP53.D16.R1.unfiltered.peg_2
+      - obs.TP53.D16.R1.backsub.peg_2
+      - obs.P2.diverse.HEK.barcode.ACGGGCAG
+      - obs.P2.diverse.K562.barcode.ACGGGCAG
+    derived_observation_shares_measurement: true
+  - id: candidate_id
+    s04_authority: 第三层定义；S05 定稿语义并给样例实例，不物化七表
+    task_layer_reference: 决策组内独特实际完整设计；同一设计多次测量不增加候选数
+    empty_policy: 不得按模型张量去重删候选；Easy-Prime 四组件行 ≠ 四个候选
+  - id: decision_unit_id
+    s04_authority: 第三层定义；S05 定稿语义
+    task_layer_reference: 目标产物 × 实际构建 × 完整背景 × 终点合同
+    tp53_b1: construct=(WT_sensor,CorrectEdit_sensor) × A549 × D16 未加 Nutlin × 同一 EC；pegRNA PBS/RTT 可变
+    diverse_b1_conservative_full_window: 无定义（独立观察 n_groups_ge2=0）；禁止放宽侧翼
+    empty_policy: 不得按 Name/HGVSp/时间点/ClinVar ID 合成组键
+  - id: request_id
+    task_layer_reference: 一次确定的预测或选择请求（科学任务 + 信息预算 + 合法输入配置）。请求引用已有 observation/decision_unit，不创建新实验。
+    empty_policy: 投影相同不得删候选；换任务换 request_id，不换 observation_id
+  - id: scientific_task_id
+    namespace: S01.ST.*
+    task_layer_reference: 科学问题主键；S05 不改写 S01 文件，合同覆盖语义
+  - id: task_spec_id
+    namespace: S05.TS.*
+    task_layer_reference: 本步定稿的任务合同版本；一对一挂 scientific_task_id
+  - id: co_type_version
+    namespace: CO.*.v1
+    task_layer_reference: 观测类型合同；任务引用类型，不复制独立身份
+  - id: endpoint_contract_id
+    namespace: EC.*
+    task_layer_reference: 只引用 S04 已提案合同；禁止跨不相容 EC 共同 MAE
+  - id: benchmark_id
+    placeholder: BM.S05.draft
+    freeze: S08
+    task_layer_reference: 数据/协议资产；本步只占位
+  - id: task_id
+    freeze: S08-S10
+    task_layer_reference: 正式任务实例入口；不是 B1–B7 索引，不是 T01–T15
+  - id: panel_id
+    placeholder: unassigned
+    freeze: S10
+    task_layer_reference: 共同面板；本步 unassigned
+  - id: track
+    task_layer_reference: 执行赛道 Track A/B 可作用于合格科学任务；不是任务族主键，也不是 B-data/B-method/B-feature
+request_observation_relation:
+  rule: request 引用观测；观测不因请求而复制
+  allowed:
+    - B2 request 绑定一个 candidate_id，评分读取该设计在声明 EC/背景下的 observation_id（R1/R2/R3 仍是多次观测、一个候选）
+    - B1 request 绑定一个 decision_unit_id，成员列表引用已有精准编辑 observation_id，不另造观测
+    - B3 request 引用底层任务已有的 HEK/K562 等 observation_id，只改 regime 字段
+    - B6 纯度若来自同一次测量，request 增加产物关系，observation_id 不变
+  forbidden:
+    - 为套进另一任务复制一份「新实验」或新 peg_id
+    - 把 HEK 与 K562 写成两个 source_family
+    - 把 unfiltered 与 backsub 写成两次湿实验
+    - 空 target_locus_id 合成 LOCUS.UNKNOWN
+    - 用模型窗口/Tm/列顺序当作所有 CO 的必填身份
+cross_task_reuse:
+  rule: 同一观测被两个任务使用时保持同一个 observation_id
+  worked_examples:
+    - snapshot: _drafts/A/snapshots/tp53_b1_b2_shared_observations_2026-09-23.json
+      observation_id: obs.TP53.D16.R1.unfiltered.peg_2
+      tasks: [S01.ST.B1.exact_edit_candidate_selection, S01.ST.B2.matched_endpoint_precise_edit_prediction]
+    - snapshot: _drafts/A/snapshots/diverse_b2_b3_shared_barcode_2026-09-23.json
+      design_id: des.P2.barcode.ACGGGCAG
+      observations: [obs.P2.diverse.HEK.barcode.ACGGGCAG, obs.P2.diverse.K562.barcode.ACGGGCAG]
+      tasks: [S01.ST.B2.matched_endpoint_precise_edit_prediction, S01.ST.B3.cross_cell_editor_source_regime]
+intentionally_not_done:
+  - S06 来源×任务资格表
+  - S08 冻结 k/划分/panel
+  - 七表物化
+  - 宣称 task_eligible 或模型可比较或原生已复现
+
+integrator_notes:
+  group_key_listens_to_A: construct=(WT_sensor, CorrectEdit_sensor)×A549×D16×同一EC；组数不是资格
+  request_id_listens_to_B: 一次合法信息配置下的预测/选择请求；请求不铸造观测
+  b_eval_cards_use_peg_2_shared_b1_b2: true
+  dual_filename_not_used:
+    - shared_identity_dictionary.md
+  snapshot_path_refs_only: true

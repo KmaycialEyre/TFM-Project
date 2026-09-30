@@ -1,0 +1,54 @@
+# S05 跨来源跨任务样例（正式交付，Agent C）。日期 2026-09-23。decision: 提案/未验证。
+# 科学语义听 A。资格留给 S06。不改写 drafts / S01–S04。未读 v1.0。未 git commit。
+# 合同已定稿 ≠ 来源已任务合格。普查计数不是已验收 N。
+meta:
+  document: cross_source_cross_task_examples
+  date: 2026-09-23
+  agent: C
+  integrator: Agent_C
+  source_agent: A
+  decision: 提案
+  verification_status: 未验证
+  task_eligible: false
+  companion_md: cross_source_cross_task_examples.md
+examples:
+  - example_id: EX.TP53.D16.one_obs_two_tasks
+    kind: one_subexperiment_two_task_views
+    source_family_id: SF.TP53.GOULD2024
+    native_ids: {peg_id: peg_2, files: [p53_design.csv, p53_D16_R1_unfiltered.csv]}
+    observation_id: obs.TP53.D16.R1.unfiltered.peg_2
+    construct_id_components: [WT_sensor, CorrectEdit_sensor]
+    endpoint_contract_id: EC.TP53.D16.unfiltered_counts.v0
+    cited_by:
+      - S01.ST.B2.matched_endpoint_precise_edit_prediction
+      - S01.ST.B1.exact_edit_candidate_selection
+    same_construct_other_candidates: [peg_4, peg_5]
+    independent_observation_groups_ge2_aligned_gt0: 3054
+    not_accepted_N: true
+  - example_id: EX.P2.ACGGGCAG.B2_plus_B3
+    kind: one_source_two_tasks_not_two_endpoints
+    source_family_id: SF.PRIDICT2.MATHIS2024
+    native_ids: {barcode: ACGGGCAG, file: pridict2_supplement.xlsx#2}
+    observation_ids:
+      - obs.P2.diverse.HEK.barcode.ACGGGCAG
+      - obs.P2.diverse.K562.barcode.ACGGGCAG
+    endpoint_contract_id: EC.PRIDICT2.DIVERSE.library_precise_edit.v0
+    cited_by:
+      - S01.ST.B2.matched_endpoint_precise_edit_prediction
+      - S01.ST.B3.cross_cell_editor_source_regime
+    not_B1: conservative_full_window_n_groups_ge2_eq_0
+  - example_id: EX.B2.multi_source_layered
+    kind: one_task_many_sources_no_joint_mae
+    scientific_task_id: S01.ST.B2.matched_endpoint_precise_edit_prediction
+    rows:
+      - {observation_id: obs.TP53.D16.R1.unfiltered.peg_2, endpoint_contract_id: EC.TP53.D16.unfiltered_counts.v0}
+      - {observation_id: obs.P2.diverse.HEK.barcode.ACGGGCAG, endpoint_contract_id: EC.PRIDICT2.DIVERSE.library_precise_edit.v0}
+      - {native_id: Feat8_No.1, endpoint_contract_id: EC.DEEPPRIME.CLINVAR.measured_pe_efficiency.v0, note: S04 first-row only; R015 derived for PRIDICT2}
+      - {native_id: Gly4_FANCF_293T_PE2_3, endpoint_contract_id: EC.MINSEPIE.RESULTS.percIns.v0, forbidden_for: B2}
+  - example_id: EX.MINSEPIE.product_change_not_B1
+    kind: candidate_pool_check
+    native_ids: {file: minsepie_results.tsv, experiment: FANCF_293T_PE2_3}
+    unique_insertions_independent_observation: 2529
+    gly4_insertions: [GGG, CCC]
+    allowed_task: S01.ST.INS.relative_insertion_abundance
+    forbidden_task: S01.ST.B1.exact_edit_candidate_selection

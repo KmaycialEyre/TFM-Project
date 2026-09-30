@@ -1,0 +1,16 @@
+# 2026-09-17 keys-only torch.load
+# wangheyi/external/PRIDICT2/trained_models/pridict1_1/exp_2023-08-25_20-55-53/train_val/run_0/model_statedict/decoder_HEK.pkl
+# map_location=cpu; OrderedDict; no load_state_dict; no dummy forward; not native reproduction
+n_keys=10
+We.weight	(72, 360)
+We.bias	(72,)
+encunit_pipeline.0.layernorm_1.weight	(72,)
+encunit_pipeline.0.layernorm_1.bias	(72,)
+encunit_pipeline.0.MLP.0.weight	(144, 72)
+encunit_pipeline.0.MLP.0.bias	(144,)
+encunit_pipeline.0.MLP.2.weight	(72, 144)
+encunit_pipeline.0.MLP.2.bias	(72,)
+W_mu.weight	(3, 72)
+W_mu.bias	(3,)
+# 同一 run 另有 decoder_K562 与 14 个 encoder/attn/embed pkl；单 pkl ≠ 完整方法
+# 默认部署 run_ids=[0]；--use_5folds 才平均 run_0..4

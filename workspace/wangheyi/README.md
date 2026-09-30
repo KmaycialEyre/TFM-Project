@@ -3,17 +3,20 @@
 本目录维护当前可运行的 pegRNA 编辑效率预测主流程。公共数据位于仓库根目录的
 `data/`，可复用 Python 代码位于 `src/tfm_pe/`。
 
-## 固定实验规则
+## 新实验设计声明（2026-08-12）
 
-主实验只比较 `PE2max`：
+- HEK293T 固定作为源训练/参考域；
+- v1.1 中其余 10 个细胞逐个作为目标细胞轮换评估，DLD1 是其中一个普通折；
+- 零样本模型和学习型预处理只使用 HEK293T；少样本实验只可加入当前目标细胞的
+  context，且 context/query 按 `target_locus_id` 严格互斥；
+- 路线选择使用逐细胞 Spearman 的宏平均，并报告每个细胞和最差细胞；
+- 新 HeLa、新 HepG2 和小鼠原代肝细胞 `ex vivo` 批次用于独立前瞻湿实验验证，
+  其结果不回流到模型或路线选择。
 
-- 训练：HEK293T + A549；
-- 跨细胞验证和路线选择：HeLa；
-- 最终密封测试：DLD1；
-- 内部验证：按 `target_locus_id` 做 5 折分组交叉验证。
-
-所有会学习参数的步骤只能使用训练数据。DLD1 在路线冻结前不得计算、查看或汇报
-模型指标。机器可读规则见 [`configs/splits.yaml`](configs/splits.yaml)。
+DLD1 在新设计中不再是永久密封测试集。完整声明见
+[`SPLIT_PROTOCOL_V1_1.md`](SPLIT_PROTOCOL_V1_1.md)。本次只修改项目说明，未修改
+[`configs/splits.yaml`](configs/splits.yaml)、训练脚本或既有实验；这些机器配置目前仍保留
+旧四细胞约定，后续迁移必须另行实现和验证，不能中途改变正在运行的实验。
 
 ## 目录职责
 
@@ -38,7 +41,8 @@ UV_CACHE_DIR=.uv-cache ~/.local/bin/uv run python \
   workspace/wangheyi/scripts/audit_assets.py
 ```
 
-准备主数据和分组折：
+以下旧四细胞 `PE2max` 准备命令仅用于复现历史结果。新轮换设计尚无可执行入口，需在
+后续配置迁移完成后再运行：
 
 ```bash
 UV_CACHE_DIR=.uv-cache ~/.local/bin/uv run python \

@@ -2,7 +2,7 @@
 
 本文档面向第一次接触本项目的合作者。它说明项目在做什么、如何在新机器上复现环境、哪些数据和模型权重是必需的、哪些资源不能直接放进 GitHub，以及接下来值得推进的研究方向。
 
-如果你只想尽快开始，请依次完成“快速开始”“获取数据与权重”“加入项目前必须理解的实验边界”三节。机器可读配置和清单始终优先于本文中的文字概述。
+如果你只想尽快开始，请依次完成“快速开始”“获取数据与权重”“加入项目前必须理解的实验边界”三节。2026-08-12 的目标细胞轮换是项目设计声明；训练配置尚未迁移。实际运行必须服从当前机器配置，不能用本文中尚未实施的设计中途改变既有实验。
 
 ## 1. 项目概览
 
@@ -14,20 +14,20 @@
 - 从模型中提取稳定、可验证的生物学解释；
 - 最终扩展到跨细胞、跨物种和跨反应条件的少样本迁移。
 
-当前主任务只比较 `PE2max`，固定路线是：
+新项目设计采用 HEK293T 锚定的目标细胞轮换（待配置迁移）：
 
 | 阶段 | 数据 | 用途 |
 | --- | --- | --- |
-| 训练 | HEK293T + A549 | 拟合预处理、特征工程、模型和超参数 |
-| 跨细胞验证 | HeLa | 选择技术路线；不能回流到主训练集 |
-| 最终密封测试 | DLD1 | 路线冻结后只评估一次 |
-| 训练集内部验证 | 按 `target_locus_id` 的 5 折 GroupKFold | 防止同一靶点跨训练折和验证折 |
+| 源训练/参考 | HEK293T | 拟合预处理和基础模型；所有目标折从同一 checkpoint 开始 |
+| 目标细胞轮换 | v1.1 中其余 10 个细胞，包括 DLD1 | 每次评估一个目标细胞，逐细胞和宏平均报告 |
+| 少样本适配 | 当前目标细胞的配置指定 context | 与 query 按 `target_locus_id` 互斥，不跨细胞传递状态 |
+| 前瞻湿实验 | 新 HeLa、新 HepG2、小鼠原代肝细胞 ex vivo | 只验证冻结路线，不参与调参或路线选择 |
 
-唯一的机器可读切分规则见 [`configs/splits.yaml`](configs/splits.yaml)。特征和模型配置分别见 [`configs/features.yaml`](configs/features.yaml) 与 [`configs/models.yaml`](configs/models.yaml)。
+新设计的完整文档见 [`SPLIT_PROTOCOL_V1_1.md`](SPLIT_PROTOCOL_V1_1.md)。当前可执行切分仍见 [`configs/splits.yaml`](configs/splits.yaml)，其中保留旧规则；这项差异是明确的实施待办，不代表训练配置已经更新。特征和模型配置分别见 [`configs/features.yaml`](configs/features.yaml) 与 [`configs/models.yaml`](configs/models.yaml)。
 
 ## 2. 当前进展与证据边界
 
-截至 2026-08-10，数据获取、严格四细胞切分、分组交叉验证清单、传统基线、TabICL 和多个外部领域模型的最小运行已经打通。准备报告见 [`reports/preparation_report.md`](reports/preparation_report.md)。
+截至 2026-08-12，v1.1 数据和现有 HEK293T 跨细胞少样本流水线已经就绪，但新的 10 细胞轮换尚未迁移到训练配置。此前的严格四细胞切分、分组交叉验证和 smoke test 是可复现的历史基线；其准备报告见 [`reports/preparation_report.md`](reports/preparation_report.md)，但不再代表项目拟采用的切分方向。
 
 DeepPrime Supplementary Table S2 中严格 `PE2max` 路线的当前规模为：
 
@@ -39,7 +39,7 @@ DeepPrime Supplementary Table S2 中严格 `PE2max` 路线的当前规模为：
 
 已有数值只用于验证流程可运行。当前一次分组交叉验证中，TabICL 的 Spearman 约为 0.433；现有 HeLa 数值也只是 smoke test。它们尚未经过完整重复实验、置信区间、消融和路线冻结，不能写成最终模型结论。
 
-特别注意：`models/metadata/route_status.yaml` 当前仍为 `route_frozen: false` 和 `sealed_test_evaluation_allowed: false`。在这两个状态被正式修改前，**不得计算、查看或汇报 DLD1 模型指标**。
+特别注意：DLD1 在新设计声明中将成为普通目标轮换折，但当前 `configs/splits.yaml` 和 `models/metadata/route_status.yaml` 尚未迁移。实施完成前，现有实验仍按旧规则运行；不得把文档声明误当成开放 DLD1 的代码授权。
 
 ## 3. 仓库里有什么、没有什么
 
@@ -126,7 +126,7 @@ UV_CACHE_DIR=.uv-cache ~/.local/bin/uv run python workspace/wangheyi/scripts/mak
 | PRIDICT2 Supplementary Tables | 扩充 HEK293T 数据；内源位点外部验证 | [论文页面](https://www.nature.com/articles/s41587-024-02268-2) / 清单直链 | Library Diverse 并非严格 `PE2max`，不要直接混入主路线 |
 | PRIDICT2 `data_23k_v1.csv` | 复现 PRIDICT2 或方法比较 | 随 [PRIDICT2 官方仓库](https://github.com/uzh-dqbm-cmi/PRIDICT2) 获取 | 使用前核对编辑系统、标签和切分 |
 | PRIDICT2 Diverse Ranking | 候选排序与外部比较 | 随 PRIDICT2 官方仓库获取 | 不能用验证/测试标签构造训练特征 |
-| PrimeNet 合并数据 | 未来条件扩展和外部参考 | 随 [PrimeNet 官方仓库](https://github.com/bm2-lab/PrimeNet) 获取 | 细胞与实验条件来源需逐项审计；不能把 HeLa/DLD1 加入主训练 |
+| PrimeNet 合并数据 | 未来条件扩展和外部参考 | 随 [PrimeNet 官方仓库](https://github.com/bm2-lab/PrimeNet) 获取 | 细胞与实验条件来源需逐项审计；新实验必须服从当前 HEK293T 锚定轮换协议 |
 | PRIDICT 数据与模型 | 历史方法比较 | [PRIDICT 官方仓库](https://github.com/uzh-dqbm-cmi/PRIDICT) | 作为冻结外部参考单独标记 |
 
 获取当前清单中的扩展资源：
@@ -228,10 +228,10 @@ PrimeNet 的精确状态和校验值见 [`workspace/wangheyi/configs/recent_mode
 
 以下规则适用于脚本、notebook、临时分析和正式实验：
 
-1. 所有会学习参数的步骤只能在 HEK293T+A549 训练数据上拟合，包括插补、编码、缩放、特征筛选、降维、超参数和模型。
+1. 所有源模型和学习型预处理只能在 HEK293T 上拟合；少样本适配只能读取当前目标折预先划定的 context。
 2. 内部验证必须按 `target_locus_id` 分组。随机按行切分会让相同靶点泄漏到两侧，结果不可用。
-3. HeLa 只用于路线选择。少样本迁移是单独实验轨道，必须记录 shot 数、采样种子和是否适配。
-4. DLD1 数据可以被下载、格式化和做无标签结构审计，但路线冻结前不能查看模型指标。
+3. A549、DLD1、HCT116、HeLa、HepG2、K562、K562-MLH1dn、MDA-MB-231、NIH3T3 和 `mouse_hepatocyte_in_vivo` 逐个作为目标折，不能静默省略失败细胞。
+4. DLD1 与其他目标细胞使用相同的拆分、适配、评价和报告规则，不再拥有密封测试特权。
 5. 零样本模型不能把字面细胞系名称作为特征，否则模型只会记忆域标签。
 6. 不能把作者模型的预测值、全数据统计量、验证/测试标签衍生量或源文件行号当作训练特征。
 7. 任何新数据都要记录来源 URL、访问日期、版本、许可证状态、字节数、SHA-256、字段映射和纳入/排除条件。
@@ -245,14 +245,14 @@ PrimeNet 的精确状态和校验值见 [`workspace/wangheyi/configs/recent_mode
 2. 运行测试和 Ruff。
 3. 下载主数据，运行资产审计，确认大小和 SHA-256。
 4. 生成 DeepPrime 严格切分和 GroupKFold 清单。
-5. 阅读 `configs/splits.yaml` 和本节的数据边界。
+5. 同时阅读 `SPLIT_PROTOCOL_V1_1.md`、`configs/splits.yaml` 和本节的数据边界，明确区分新设计与尚未迁移的执行配置。
 
 ### 第二天：复现最小实验
 
 1. 运行传统基线 smoke test。
 2. 如任务需要，安装 `tfm` extra 并运行 TabICL CPU smoke test。
 3. 比对生成的样本量、靶点数和 fold 审计报告。
-4. 不运行 DLD1 模型评估。
+4. 只复现旧 smoke test；在新轮换配置尚未单独实现和审核前，不运行 DLD1 评价。
 
 ### 提交改动前
 
@@ -262,7 +262,7 @@ UV_CACHE_DIR=.uv-cache ~/.local/bin/uv run ruff check .
 git status --short
 ```
 
-Pull Request 至少写清：研究问题、数据范围、是否接触 HeLa/DLD1、特征变化、切分方法、重复次数、随机种子、主指标、运行环境和新资产来源。生成结果优先提交小型摘要、配置和审计报告，不提交可重建的大文件。
+Pull Request 至少写清：研究问题、数据范围、目标细胞、是否使用目标 context/query 标签、特征变化、切分方法、重复次数、随机种子、主指标、运行环境和新资产来源。生成结果优先提交小型摘要、配置和审计报告，不提交可重建的大文件。
 
 ## 9. 后续研究方向
 
@@ -336,9 +336,9 @@ Pull Request 至少写清：研究问题、数据范围、是否接触 HeLa/DLD1
 | 2. 可解释性 | 分组扰动、消融、稳定性和生物学假设 | 结论跨 seed/fold/细胞一致 |
 | 3. 少样本迁移 | 0/16/32/64/128-shot 曲线和目标域校准 | 未见靶点上稳定超过零样本与从头训练 |
 | 4. 序列融合 | 序列编码器、表格融合和序列泄漏审计 | 重复实验显示超越 F1 的真实增益 |
-| 5. 冻结与最终验证 | 路线冻结记录、一次 DLD1 测试、外部/前瞻验证 | 所有选择在查看 DLD1 结果前完成 |
+| 5. 冻结与最终验证 | 路线冻结记录、10 细胞轮换总表、三种前瞻湿实验验证 | 湿实验结果不回流到路线选择 |
 
-“跨域迁移”“模型解释”和“序列模型”可以并行开发，但应共享同一数据清单、切分审计、指标定义和报告模板。任何一条路线都不能用更复杂的方法绕过密封测试规则。
+“跨域迁移”“模型解释”和“序列模型”可以并行开发，但应共享同一数据清单、切分审计、指标定义和报告模板。任何一条路线都不能用更复杂的方法读取目标 query 标签或省略表现不佳的目标细胞。
 
 ## 11. 协作与联系约定
 
@@ -347,6 +347,6 @@ Pull Request 至少写清：研究问题、数据范围、是否接触 HeLa/DLD1
 - 新增数据或权重时，先更新 manifest，再写下载/准备脚本和最小测试；
 - 如果来源许可不明确，记录链接和状态，但不要把原文件提交到仓库；
 - 如果结果不能复现，优先保留失败记录和环境信息，不要只保留最好的一次运行；
-- 对切分边界、许可证、密钥或 DLD1 是否可用有疑问时，先暂停实验并在 Issue 中确认。
+- 对切分边界、许可证、密钥或目标 query 标签是否可用有疑问时，先暂停实验并在 Issue 中确认。
 
 欢迎从文档、数据审计、基线复现、特征工程、迁移学习、可解释性、序列模型或实验验证中的任一模块开始贡献。所有贡献的共同目标是：让每个性能结论都能追溯到明确的数据、切分、配置、代码和证据。

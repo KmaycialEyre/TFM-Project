@@ -1,0 +1,39 @@
+{
+  "audit_sha256": "c1f4e982c30326f2fa65af66976659e14d8090e8f939d004db9e5d77d0b9b000",
+  "inputs": {
+    "deepprime_manifest": {
+      "path": "/Users/kmaycial/Downloads/agent/TFM Project/tmp/sra_metadata/deepprime_runs.tsv",
+      "sha256": "df3494334829daeefc044ef0d893a13047dff3007082a6482be1f69d8c7e5a4e"
+    },
+    "deepprime_table_s1": {
+      "path": "/Users/kmaycial/Downloads/agent/TFM Project/tmp/sra_metadata/deepprime_mmc1/Table S1.xlsx",
+      "sha256": "53e7d89bdccb02cef697a7741afb66d6c3210e3c0bc0a2e8e6e788e7aa8d605a"
+    },
+    "pridict2_manifest": {
+      "path": "/Users/kmaycial/Downloads/agent/TFM Project/tmp/sra_metadata/pridict2_runs.tsv",
+      "sha256": "e5464216a26924122a9e130d09c0cb2ab272faf224eee9d7ed6c407218b1d43c"
+    },
+    "unified_package_manifest": {
+      "path": "/Users/kmaycial/Downloads/agent/TFM Project/data/prime_editing_unified/v1.1/manifest.json",
+      "sha256": "964eebe33a1e14b4cce50e80035dbaddf75c8dcea5fbfa65fb3003c21f610515"
+    }
+  },
+  "outputs": {
+    "pilot_observation_links": {
+      "bytes": 858052,
+      "path": "deepprime_sheet3_observation_links.parquet",
+      "sha256": "a315542cf78eed98568778176cfa541a5eb76e523ca62eae66adbbcaf6b5ca1c"
+    },
+    "pilot_raw_design_registry": {
+      "bytes": 1242542,
+      "path": "deepprime_sheet3_raw_designs.parquet",
+      "sha256": "b5ab849a16f2b998ba880638e61bab3323a038000a39874949e77537a9ca237b"
+    },
+    "run_registry": {
+      "bytes": 282276,
+      "path": "run_registry.parquet",
+      "sha256": "4d40ff69883600cdb606352e8e5c0a518fa6b07d6f13ba69fa67c16d136f940b"
+    }
+  },
+  "registry_version": "raw_registry_v1"
+}

@@ -1,0 +1,547 @@
+# S10 步审计正式记录。step=S10。status=提案。
+# 静态匹配与空事先合格共同面板，不是已封基准，不是原生已复现，不是 S13 封存。
+# decision 仅为 提案 或 未验证。
+# 覆盖 C1（新信息消费路径；能力内评价入口；窄面板不收缩本体）
+# 与 C2（原生能力路径；数据∥平台归因；就绪任务是否有计划；未知项是否保留）。
+schema_version: S10_formal
+step: S10
+step_id: S10
+language: zh-CN
+status: 提案
+protocol_id: PROT.S08.draft
+protocol_status: 提案
+eligibility_version: ELIG.S10.model.v0
+this_step_is_not_s13_seal: true
+this_step_is_not_s11_native: true
+this_step_is_static_matching_not_native_reproduction: true
+this_step_is_not_common_comparison_open: true
+c_task_computed: false
+c_end_computed: false
+c_task: 未核定
+c_end: 未核定
+actual_evaluable_coverage_reported: false
+evidence_level_this_step: static_model_eligibility_and_empty_prequalified_panel
+integrator: Agent_C
+retrieval_date: '2026-09-30'
+recount_method: >
+  yaml.safe_load of formal model_eligibility.yaml plus pandas.read_parquet
+  of S09 packages in place with venv python; not oral copy; S09 files not written.
+decision_policy:
+  allowed:
+  - 提案
+  - 未验证
+  forbidden_at_S10:
+  - 支持
+  - 部分支持
+  - 不支持
+  note: >
+    S10 相关 claim 的 decision 只能是提案或未验证。
+    本步是静态匹配，不是已封基准，不是原生已复现。
+    空共同面板不得事后求交凑非空。不宣称任务合格已验收、模型可比较或主分析已开放。
+    fit_executed 必须保持 false。禁止 batch_corrected=true。
+    不报告已计算的 C_task／C_end。不报告可评覆盖百分比。
+c1_c2_questions_this_step:
+- 新信息是否有明确消费路径
+- 能力内任务是否都有评价入口
+- 窄面板是否限定结论并保留完整基准
+- 每项原生能力是否都有合法评价路径；遗漏是数据问题还是平台问题
+- 能力范围内的数据就绪任务是否都已有评价计划
+- 未知或未实现项是否保留，而不是靠改赛道和删分母使主张变强
+scientific_task_id_namespace: S01.ST.*
+task_spec_id_namespace: S05.TS.*
+do_not_use_T01_T15_as_task_id: true
+does_not_overwrite_s09_scope_data_rows: true
+layer1_panel_membership_group_size_blocked_authority: Agent_A
+layer2_capability_eligibility_keys_ledger_tfm_authority: Agent_B
+information_ledger_four_state_authority: Agent_B
+a_model_information_ledger_is_cross_reference_only: true
+feat8_copied: false
+feat8_sha256: 7d530875fc8242579e15f00f2658f06e7b759fb05d8fa73f45a3aa67d6b16263
+feat8_bytes: 100178352
+feat8_role: lineage_reference_only
+xlsx_source_tables_copied: false
+weights_or_pt_pkl_sav_copied: false
+fastq_copied: false
+s09_full_library_parquet_copied: false
+sra_downloaded: false
+read_or_cited_v1_0_archive: false
+git_commit_created: false
+datasail_or_models_run: false
+numerical_fit_executed: false
+native_reproduction_not_claimed: true
+model_comparable: false
+members_common_panel_materialized: false
+need_bridge_is_not_already_bridged: true
+direct_inclusion_is_not_accepted_baseline: true
+census_counts_are_independent_observations_not_accepted_N: true
+engineering_trial_is_not_formal_mother_set: true
+interface_match_is_not_scientific_compatibility: true
+personal_clone_not_pe_arena_frozen_warehouse: true
+in_R_is_not_weights_loaded_or_native_run_or_feat8_in_package: true
+missing_weights_are_not_intrinsic_capability_limit: true
+adapter_unwritten_is_not_data_ineligible: true
+f3_chromatin_still_closed: true
+hg38_or_source_coord_must_not_fill_chromatin: true
+k:
+- 1
+- 3
+- 5
+delta: null
+majority_numeric_threshold: unset
+tau: unset
+forbid_min_k_N_g: true
+fit_executed: false
+batch_corrected: false
+task_eligible: false
+common_panel:
+  panel_id: PAN.S10.common.prequalified.v0
+  status: empty_prequalified_intersection
+  n_prequalified_objects: 0
+  b_eligibility_header_panel_id: unassigned
+  b_members: []
+  juxtaposition_kept_in_readme_section_6: true
+tp53_b1_unfiltered:
+  grain: decision_unit_id
+  N_g_definition: nunique_candidate_id
+  n_decision_units: 3850
+  N_g_ge_2: 3740
+  N_g_ge_3: 3578
+  N_g_ge_5: 2599
+  N_g_lt_3: 272
+  N_g_lt_5: 1251
+  N_g_eq_1: 110
+  k1:
+    N_g_ge_k: 3850
+    N_g_lt_k_inapplicable: 0
+  k3:
+    N_g_ge_k: 3578
+    N_g_lt_k_inapplicable: 272
+  k5:
+    N_g_ge_k: 2599
+    N_g_lt_k_inapplicable: 1251
+  not_accepted_N: true
+  b1_match_state_still: 需确定性恢复
+  seeing_multicandidate_is_not_B1_established: true
+aligned_gt0_r1_unfiltered:
+  N_g_prime_ge_2: 3054
+  multi_candidate_became_single: 323
+  multi_candidate_became_zero: 363
+  not_accepted_N: true
+deepprime_wt74_input_intersection:
+  N_g_prime: 0
+  multi_candidate_groups_losing_B1_main_metric: 3740
+  input_reason: required_missing_wt74
+  not_reason: data_missing
+optiprime_pbs13_special_does_not_shrink_main_panel:
+  N_g_prime_ge_2: 2564
+  multi_candidate_became_single: 1074
+  multi_candidate_became_zero: 102
+diverse_conservative_full_window_B1:
+  n_groups_ge2: 0
+  metric_defined: false
+  primary_reason_for_capable_variants: endpoint_unidentifiable
+  not_an_engineering_gap: true
+minsepie:
+  results: 40436
+  screendata: 27362
+  sealed_truth_rows: 67798
+  do_not_add_views: true
+  not_B1: true
+  not_B2: true
+model_eligibility:
+  n_rows: 198
+  scope: model
+  n_variants: 33
+  eligibility_version: ELIG.S10.model.v0
+  in_U:
+    'true': 47
+    'false': 127
+    unknown: 24
+  in_R:
+    'true': 3
+    'false': 195
+  in_S:
+    'true': 0
+    'false': 198
+  task_eligible_true: 0
+  C_task_all: 未核定
+  C_end_all: 未核定
+  native_run_claimed_true: 0
+  verified_unseen_count_used: 0
+  fit_executed_any: false
+  batch_corrected_any: false
+  primary_reason_counts:
+    'null': 4
+    intrinsic_capability_limit: 108
+    endpoint_unidentifiable: 15
+    unknown: 55
+    asset_unavailable: 8
+    exposure_disqualified: 4
+    data_missing: 4
+  n_required_missing_wt74: 4
+  wt74_marked_data_missing: 0
+  wt74_marked_intrinsic: 0
+  wt74_kept_in_U: 4
+  in_R_true_rows:
+  - model_variant_id: DeepPrime.GuideRNA_existing
+    candidate_package_id: SRC.S06.ClinVar.Feat8
+    scientific_task_id: S01.ST.B2.matched_endpoint_precise_edit_prediction
+    package_materialized: false
+    primary_reason: asset_unavailable
+  - model_variant_id: DeepPrime.base_and_FT_family
+    candidate_package_id: SRC.S06.ClinVar.Feat8
+    scientific_task_id: S01.ST.B2.matched_endpoint_precise_edit_prediction
+    package_materialized: false
+    primary_reason: asset_unavailable
+  - model_variant_id: MinsePIE.relative_insertion
+    candidate_package_id: BM.S09.cand.INS.MinsePIE
+    scientific_task_id: S01.ST.INS.relative_insertion_abundance
+    package_materialized: true
+    primary_reason: asset_unavailable
+  tp53_deepprime:
+    in_U: true
+    in_R: false
+    input_reason: required_missing_wt74
+    primary_reason: null
+    not_data_missing: true
+    not_out_of_capability: true
+  data_missing_only_primenet_with_epigenetics: true
+  data_missing_rows: 4
+  data_missing_notes:
+  - DNase_methylation_at_physical_edit_locus_absent_sensor_coord_ignored
+  - Feat8_WT74_is_not_a_genome_locus_for_epigenetics
+  data_missing_does_not_authorize_hg38_or_source_coord_chromatin: true
+  F3_still_closed: true
+s09_eligibility_untouched:
+  TP53:
+    n: 341358
+    scope_model: 0
+    sha256: 0b8bcaf5142a170183127b21b9c0e5c0bf3b407b651866de788feab115edd233
+  INS:
+    n: 67800
+    scope_model: 0
+    sha256: 13ad07ae90b2009265b1b1eed20b557f77ed1e010a43f2d1d20f66cf465ddcab
+  Diverse:
+    n: 3
+    scope_model: 0
+    sha256: 16f633464b2803db0b579d65d617ba1ad4505883e0d1b676f0107a1745fd8968
+information_ledger_B:
+  n_entries: 26
+  vocabulary:
+  - encoded
+  - routing_only
+  - ignored_by_model
+  - required_missing
+  state_counts:
+    encoded: 5
+    routing_only: 2
+    ignored_by_model: 9
+    required_missing: 10
+planned_prediction_keys_rows_this_step: 0
+hard_limits:
+- common panel empty_prequalified_intersection; n_prequalified_objects=0; do not relax
+- TP53 B1 unfiltered groups 3850 / 3740 / 3578 / 2599 are independent observations not accepted N
+- forbid min(k,N_g); k=[1,3,5]; delta null; majority threshold unset
+- B1 still 需确定性恢复
+- Diverse conservative full-window B1 groups=0; endpoint_unidentifiable; not engineering
+- MinsePIE percIns ≠ B1/B2; results+screendata must not be added
+- ClinVar cannot be PRIDICT2 new supervision / joint unseen; exposure_disqualified
+- missing weights are asset_unavailable not intrinsic_capability_limit
+- TP53×DeepPrime required_missing_wt74 not data_missing; family stays in U
+- data_missing only PrimeNet.with_epigenetics 4 rows; sensor coord ≠ physical locus; Feat8 WT74 ≠ genome locus; F3 closed
+- heuristic 74 nt ≠ DeepPrime WT74; hg38 forbidden
+- public Tm must not replace native DeepPrime Tm
+- HEK↔K562 separately evaluated; forbid batch_corrected true
+- backsub is same-measurement label version, not new experiment
+- Feat8/D16/Diverse no joint MAE
+- TFM ordinary unpublished; U01–U12 unknown; unknown read is not ignored_by_model
+- in_R is contract-level data ready, not weights loaded, not native run, not Feat8 copied
+- engineering trial is not formal mother set
+- interface match is not scientific compatibility
+- do not report C_task/C_end or evaluable coverage percent
+forbidden_outcomes:
+- outcome: treated_census_or_group_counts_as_accepted_N
+  occurred: false
+  note: 未把 3850／3740／3578／2599／3054／12445 写成已验收 N
+- outcome: filled_empty_common_panel
+  occurred: false
+- outcome: set_task_eligible_true
+  occurred: false
+- outcome: wrote_scope_model_into_s09_parquet
+  occurred: false
+- outcome: fit_executed_true_or_wrote_fitted_b_or_multiplier_or_z
+  occurred: false
+- outcome: reported_computed_C_task_or_C_end_or_coverage_percent
+  occurred: false
+- outcome: rescued_diverse_b1_by_relaxing_flanks_or_bridging
+  occurred: false
+- outcome: treated_clinvar_as_pridict2_new_supervision_or_joint_unseen
+  occurred: false
+- outcome: wrote_decision_as_support_partial_or_not_support
+  occurred: false
+- outcome: wrote_tfm_unknown_read_as_ignored_by_model
+  occurred: false
+- outcome: copied_feat8_xlsx_fastq_weights_or_s09_full_parquet
+  occurred: false
+- outcome: filled_wt_sensor_none_rows_from_hg38_or_any_sequence
+  occurred: false
+- outcome: filled_chromatin_from_hg38_or_source_coord_or_opened_F3
+  occurred: false
+- outcome: added_minsepie_view_nrows_as_one_N
+  occurred: false
+- outcome: treated_missing_weights_as_intrinsic_capability_limit
+  occurred: false
+- outcome: treated_required_missing_wt74_as_data_missing
+  occurred: false
+- outcome: used_min_k_N_g
+  occurred: false
+- outcome: claimed_native_reproduction_or_model_comparable_or_main_analysis_open
+  occurred: false
+- outcome: treated_in_R_as_weights_loaded_or_native_run_or_feat8_in_package
+  occurred: false
+- outcome: ran_datasail_or_models_or_numerical_fit
+  occurred: false
+- outcome: git_commit_or_modified_drafts_or_s01_s09
+  occurred: false
+- outcome: read_or_cited_v1_0_archive
+  occurred: false
+- outcome: overwrote_B_four_state_ledger_with_A
+  occurred: false
+artifact_inventory:
+- README.md
+- 共同面板与专项面板.md
+- panel_definitions.yaml
+- object_panel_membership.yaml
+- group_size_audit.md
+- blocked_objects.md
+- eligibility_model_scope.yaml
+- model_information_ledger.yaml
+- capability_paths.yaml
+- 输出头到指标.md
+- model_eligibility.yaml
+- model_eligibility.parquet
+- planned_prediction_keys.yaml
+- task_access_plan.yaml
+- native_coverage.md
+- information_ledger.yaml
+- TFM普通模型登记.md
+- TFM登记_S10.md
+- tfm_registry.yaml
+- 创新审计_S10.md
+- audits/S10_step_audit.yaml
+- audits/group_size_counts.yaml
+- snapshots/README.md
+- snapshots/eligibility_summary.yaml
+- scripts/recount_s10_formal.py
+draft_path_refs:
+- _drafts/A/
+- _drafts/B/
+- _drafts/A/snapshots/
+- _drafts/B/snapshots/
+self_check:
+  delivery_complete: true
+  modified_any_preexisting_file_outside_s10_formal_new_files: false
+  modified_drafts_A_or_B: false
+  modified_s01_through_s09: false
+  modified_four_guides: false
+  modified_architecture_figures: false
+  modified_feasibility_cache: false
+  modified_baselines: false
+  modified_other_member_workspace: false
+  read_or_cited_v1_0_archive: false
+  copied_feat8_or_xlsx_or_pt_pkl_sav_or_fastq_or_s09_full_parquet_into_S10: false
+  downloaded_sra: false
+  numerical_fit_executed: false
+  ran_model_or_datasail: false
+  treated_census_counts_as_accepted_N: false
+  treated_direct_inclusion_as_accepted_baseline: false
+  treated_heuristic_74nt_as_deepprime_wt74: false
+  filled_tp53_none_sensors_from_hg38: false
+  filled_chromatin_from_hg38_or_opened_F3: false
+  treated_minsepie_as_b1_or_b2: false
+  added_minsepie_views_as_one_N: false
+  treated_clinvar_as_pridict2_new_supervision: false
+  rescued_diverse_b1_by_bridging_or_relaxing_flanks: false
+  replaced_native_tm_with_public_tm: false
+  wrote_tfm_unknown_read_as_ignored_by_model: false
+  set_batch_corrected_true: false
+  fit_executed_any: false
+  claimed_native_reproduction: false
+  claimed_task_eligible_or_model_comparable: false
+  reported_actual_evaluable_coverage: false
+  computed_c_task_or_c_end: false
+  filled_empty_common_panel: false
+  wrote_scope_model_into_s09: false
+  overwrote_B_ledger_with_A: false
+  used_min_k_N_g: false
+  treated_missing_weights_as_capability_limit: false
+  any_decision_written_as_support: false
+  yaml_safe_load_checked_after_write: true
+  git_commit_created: false
+  drafts_preserved: true
+  scientific_task_id_remains_S01_ST: true
+  copied_with_cp_not_rewritten: true
+  nested_agents_spawned: false
+claims:
+- claim_id: S10.C1.consumption_paths_written_not_consumed
+  question: 新信息是否有明确消费路径，而不是已经进入模型？
+  evidence: >
+    information_ledger.yaml 四态听 B。TP53 WT74 required_missing；60 nt ignored_by_model；
+    公共 Tm 不得替换原生 Tm。实际消费核回在 S11。
+  decision: 提案
+  limitation: >
+    静态预期 ≠ 实际验证。学习收益未验证。
+
+- claim_id: S10.C1.evaluable_coverage_unverified
+  question: 能力内任务是否已经被写成已经可评？
+  evidence: >
+    task_eligible 全 false。in_S 全 false。C_task／C_end 未核定。
+    不报告可评覆盖百分比。
+  decision: 未验证
+  limitation: >
+    S 尚未取得。3 条 in_R 不是已参评。
+
+- claim_id: S10.C1.empty_common_panel_not_relaxed
+  question: 共同面板是否靠放宽或事后求交凑成非空？
+  evidence: >
+    PAN.S10.common.prequalified.v0 status=empty_prequalified_intersection；
+    n_prequalified_objects=0。未解析 xlsx，未放宽侧翼。
+  decision: 提案
+  limitation: >
+    B 资格表头 panel_id=unassigned 与 A 的空面板标识并置，见 README 第 6 节。
+
+- claim_id: S10.C1.tp53_group_sizes_independent_observation
+  question: TP53 B1 unfiltered 组数是否被写成已验收 N，或使用 min(k,N_g)？
+  evidence: >
+    复算 decision_unit_id × nunique(candidate_id)：组 3850；N_g≥2=3740；
+    N_g≥3=3578；N_g≥5=2599；N_g<3=272；N_g<5=1251。B1 仍需确定性恢复。
+  decision: 提案
+  limitation: >
+    独立观察，不是已验收 N。见到多候选 ≠ B1 已成立。
+
+- claim_id: S10.C1.wt74_intersection_not_data_missing
+  question: TP53×DeepPrime 是否被写成 data_missing 或整族能力外？
+  evidence: >
+    4 行 input_reason=required_missing_wt74，primary_reason 为空，in_U true，in_R false。
+    model_inputs 113331 全是 deepprime_wt74_status=required_missing；wt74 序列非空 0。
+  decision: 提案
+  limitation: >
+    启发式 74 nt ≠ WT74。禁止 hg38。
+
+- claim_id: S10.C1.diverse_zero_groups_endpoint_unidentifiable
+  question: Diverse 保守窗 B1 是否被写成工程缺口或靠桥接凑组？
+  evidence: >
+    n_groups_ge2=0。资格表 Diverse.B1 对有能力变体 primary_reason=endpoint_unidentifiable。
+  decision: 提案
+  limitation: >
+    关掉的是该窗选优路径，不是把空组写成覆盖。
+
+- claim_id: S10.C1.minsepie_views_not_added_not_b1_b2
+  question: MinsePIE 两视图是否被加成一个 N 或改名为 B1／B2？
+  evidence: >
+    sealed_truth view 复算 results 40436、screendata 27362。不进共同面板 B1／B2。
+  decision: 提案
+  limitation: >
+    67798 不是已验收 N。
+
+- claim_id: S10.C1.narrow_panels_do_not_shrink_s09
+  question: 窄支持（PBS=13、INS 专项）是否回写缩小主面板或 S09 本体？
+  evidence: >
+    panel_definitions.yaml：narrow_models_use_special_panels_without_shrinking_main_or_s09。
+    PBS=13 过滤只作专项演示：N_g'≥2 余 2564。S09 parquet 未写回。
+  decision: 提案
+  limitation: >
+    专项不是共同面板。
+
+- claim_id: S10.C2.model_eligibility_198_rows
+  question: 本步是否在新版本写下 198 行 scope=model 资格，且不覆盖 S09 data 行？
+  evidence: >
+    model_eligibility.yaml 复算 198 行，scope 全 model，33 变体，
+    eligibility_version=ELIG.S10.model.v0。S09 三包 eligibility parquet scope=model 仍为 0。
+  decision: 提案
+  limitation: >
+    静态资格 ≠ 已参评。
+
+- claim_id: S10.C2.in_U_in_R_in_S_counts
+  question: U／R／S 计数是否与冻结数字一致，S 是否被提前取得？
+  evidence: >
+    in_U true 47／false 127／unknown 24。in_R true 3。in_S true 0。
+    native_run_claimed 全 false。verified_unseen 使用数 0。
+  decision: 提案
+  limitation: >
+    S 本步不取得。不报告 C_task／C_end。
+
+- claim_id: S10.C2.in_R_three_rows_not_native_run
+  question: 3 行 in_R 是否被写成权重已装、原生已跑或 Feat8 已进候选包？
+  evidence: >
+    DeepPrime.GuideRNA_existing 与 base_and_FT_family × ClinVar B2：
+    package_materialized=false，primary_reason=asset_unavailable。
+    MinsePIE.relative_insertion × INS：package_materialized=true，仍 asset_unavailable。
+    feat8_copied=false。
+  decision: 提案
+  limitation: >
+    in_R 是合同级数据就绪。
+
+- claim_id: S10.C2.data_missing_primenet_f3_closed
+  question: data_missing 是否被扩大，或用 hg38／源坐标填染色质、开放 F3？
+  evidence: >
+    primary_reason=data_missing 仅 4 行，全部 PrimeNet.with_epigenetics。
+    笔记：传感器坐标忽略；Feat8 WT74 不是基因组位点。F3 仍关闭。
+  decision: 提案
+  limitation: >
+    不授权填染色质。
+
+- claim_id: S10.C2.clinvar_pridict2_exposure_disqualified
+  question: ClinVar 是否被写成 PRIDICT2 新监督或共同未见？
+  evidence: >
+    PRIDICT2 × Feat8 四行 primary_reason=exposure_disqualified。
+    verified_unseen_count 全 0。
+  decision: 提案
+  limitation: >
+    来源内 R0 可以是另一张回放面板，不是共同未见。
+
+- claim_id: S10.C2.missing_weights_not_capability_limit
+  question: 缺权重是否被改成 intrinsic_capability_limit？
+  evidence: >
+    3 条 in_R 的 primary_reason 均为 asset_unavailable。
+    in_U true 行上 intrinsic 与 asset 不同时作为划出 U 的主因。
+  decision: 提案
+  limitation: >
+    U 不以平台已实现或权重已取得定义。
+
+- claim_id: S10.C2.paths_are_plans_not_runs
+  question: 原生能力路径是否被写成已经跑通？
+  evidence: >
+    capability_paths.yaml 与 task_access_plan.yaml 为合同规划。
+    planned_prediction_keys 本步行数全 0。native_run_claimed 全 false。
+  decision: 未验证
+  limitation: >
+    接口匹配 ≠ 科学兼容。S11 才验收原生运行。
+
+- claim_id: S10.C2.tfm_u01_u12_unknown
+  question: TFM 在 S10 的 U01–U12 是否升格，未知读取是否写成 ignored？
+  evidence: >
+    TFM普通模型登记.md 与 tfm_registry.yaml：ordinary unpublished；
+    公开 public_unavailable；研究内 unknown；U01–U12 s10_status=unknown。
+    information_ledger.yaml：unknown_whether_read_MUST_NOT_be_ignored_by_model。
+  decision: 未验证
+  limitation: >
+    公开 unavailable 不支持推断未公开结构，也不支持写成能力外。
+
+- claim_id: S10.C2.unknowns_kept_not_deleted_by_schema
+  question: 未知或未实现项是否保留，而不是靠改 schema 删分母使主张变强？
+  evidence: >
+    不报告 C_task／C_end；零／未知分母不填 0 或 100%；
+    多数阈值 unset；δ null；TFM／DP6／DP7 unknown 行保留。
+  decision: 提案
+  limitation: >
+    不得用空共同面板或路径已写增加「可比较」计数。
+
+- claim_id: S10.C1.hek_sheet7_two_zeros_hard_limits
+  question: HEK 两句、两种零、74nt≠WT74、PBS=13、HAP1≠原代 T、公共 Tm 是否被放开？
+  evidence: >
+    panel_definitions.yaml hard_defaults 与 blocked_objects.md 保留。
+    public_Tm_injected 全 false。batch_corrected 全 false。
+  decision: 提案
+  limitation: >
+    硬限制不靠下载或更复杂模型解除。

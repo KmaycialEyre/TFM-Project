@@ -1,0 +1,270 @@
+# S07 正式交付（Agent C）。日期 2026-09-26。
+# E2 条件听 A。本步只写验证条件，不执行 E2，不拟合，不用 Q 估计桥接参数。
+# decision: 提案 / 未验证。校准边界听 B，不得替代本层桥接 E2。
+# 草稿路径引用：_drafts/A/e2_conditions.yaml ；未改写草稿。
+meta:
+  document: e2_conditions
+  date: 2026-09-26
+  agent: S07-C
+  status: S07_formal_unverified
+  integrator: Agent_C
+  schema_version: S07_formal
+  draft_source: _drafts/A/e2_conditions.yaml
+  e2_condition_authority: Agent_A
+  calibration_boundary_authority: Agent_B
+  need_bridge_is_not_already_bridged: true
+  decision: 提案
+  verification_status: 未验证
+  task_eligible: false
+  e2_executed: false
+  fit_executed: false
+  s09_will_run_independent_e2: true
+  s08_freezes_members_before_fit: true
+  final_query_labels_forbidden_for_bridge_fit: true
+  combat_is_not_e2: true
+  global_zscore_is_not_e2: true
+  correlation_is_not_interchange: true
+  no_preset_universal_N: true
+  audit_56_56_54_is_risk_index_not_accepted_pairs: true
+conditions:
+  - e2_id: E2.DET.TP53.BACKSUB
+    relation_type: 可确定对应
+    policy_id: HP.DET.TP53.BACKSUB
+    edge_ids: [E.DET.TP53.UNF_BACKSUB, E.DET.TP53.PLASMID_TERM]
+    question: 确定性重定量是否按声明公式成立，以及相对原生标签改变了什么
+    required_before_pass:
+      - 公式与截断顺序与 S04 合同一致
+      - 失败行清单闭合
+      - 零对齐不得进入实测零
+      - unfiltered 与 backsub 分决策组
+    comparators:
+      - 原生 unfiltered
+      - 重定量 backsub
+    holdout_rule: 规则在开发材料核验；正式查询不参加公式选择
+    pairing_set: same_measurement_all_design_keys_with_plasmid
+    varying_factor: none_formula_only
+    pass_criteria_draft: 重建一致且混组被阻断；不把「误差变小」当新实验
+    fail_domain:
+      - 当新湿实验
+      - 用 (p-b)/(1-b) 顶替
+    if_fail: 只用 unfiltered；backsub 视图保持需确定性恢复
+    uses_final_Q: false
+  - e2_id: E2.DET.TP53.COUNTS
+    relation_type: 可确定对应
+    policy_id: HP.DET.TP53.CORRPERC
+    edge_ids: [E.DET.TP53.COUNTS_CORRPERC]
+    question: 三类计数能否重建 corr_perc，且三种分母不被单位换算混淆
+    required_before_pass:
+      - 恒等式失败行=0 或有清单
+      - 人工三种分母算例写入说明卡
+    comparators: [raw_counts, native_corr_perc]
+    holdout_rule: 开发核验
+    pairing_set: intra_contract
+    varying_factor: none
+    pass_criteria_draft: 重建容差内一致；禁止由一种分母改单位得到另一种
+    fail_domain: [aligned0_as_measured_zero]
+    if_fail: 阻断对应标签版本
+    uses_final_Q: false
+  - e2_id: E2.DET.P2.WINDOW_SYNONYM
+    relation_type: 可确定对应
+    policy_id: HP.SYN.P2.SPLITS_TRAINWIN
+    edge_ids: [E.DET.P2.SPLITS_EQ_TRAINWIN]
+    question: 跨文件列名同义是否仍只指向训练窗
+    required_before_pass:
+      - splits.wide_initial_target 不得按名并入物理窗
+      - R0 拟合窗保持 unknown 直至官方函数
+    comparators: [sheet2_physical, sheet2_train, splits_misnamed_target]
+    holdout_rule: 列身份是规则不是拟合
+    pairing_set: barcode_inner_join
+    varying_factor: file_schema_only
+    pass_criteria_draft: 同义边成立且物理窗分列
+    fail_domain: [pick_higher_correlation_window]
+    if_fail: 两窗继续分列；R0 不选窗
+    uses_final_Q: false
+  - e2_id: E2.BRG.MP.SET12
+    relation_type: 需要桥接
+    policy_id: HP.BRG.MP.SET12
+    edge_ids: [E.BRG.MP.SET1_SET2]
+    question: 在找回的拟合成员上，文库间相对插入尺度桥接是否在声明范围内可用
+    required_before_pass:
+      - 找回过滤、合并顺序、共同序列名单
+      - S08 冻结拟合成员与留出
+      - 只挂 INS
+    comparators:
+      - 原生 percIns 不变换
+      - 作者发布乘数（若成员可复现）
+      - 简单合法尺度（开发集）
+    holdout_rule: 未参与拟合的共同设计／靶点；禁止最终查询标签
+    pairing_set: recovered_fit_members_not_current_intersection_by_default
+    varying_factor: library_batch_scaling_not_cell
+    pass_criteria_draft: 留出残差／排序／活性分层达到预注册允许误差；否则保持原生
+    fail_domain:
+      - 当前交集冒充历史拟合集
+      - 改名为 B2
+      - 仿射到绝对效率
+    if_fail: 分层使用原生 percIns；INS.STD 不开放主分析
+    uses_final_Q: false
+    notes: 审计现存共同设计数量只作风险，不是已验收 N
+  - e2_id: E2.BRG.MP.Z
+    relation_type: 需要桥接
+    policy_id: HP.BRG.MP.Z
+    edge_ids: [E.BRG.MP.PERCINS_Z]
+    question: axis_name 内标准化是否泄漏查询标签
+    required_before_pass:
+      - 训练范围拟合
+      - 查询集不得重算 z 后称零样本
+    comparators: [native_percIns, train_only_z]
+    holdout_rule: 折内变换
+    pairing_set: same_axis_name
+    varying_factor: label_standardization
+    pass_criteria_draft: 无查询分布依赖或明确记入预算
+    fail_domain: [target_pool_mean_variance_as_cleaning]
+    if_fail: 只用原生 percIns
+    uses_final_Q: false
+  - e2_id: E2.BRG.S7.REP_ENDO
+    relation_type: 需要桥接
+    policy_id: HP.BRG.S7.REP_ENDO
+    edge_ids:
+      - E.BRG.P2.S7.K562.REP_ENDO
+      - E.BRG.P2.S7.HEK.REP_ENDO
+      - E.BRG.P2.S7.HEPG2.REP_ENDO
+    question: 同研究内 reporter 与内源在已认证配对、已声明细胞范围内能否互换或有可用映射
+    required_before_pass:
+      - guide 级配对完整性认证（S09）
+      - 分母／窗口同一合同或显式差异
+      - 三细胞分边，不得相加 56/56/54
+    comparators:
+      - 恒等
+      - 简单偏移／斜率
+      - 原生分列 B2
+    holdout_rule: 未参与拟合的 guide／坐标；每细胞单独；禁止 Q
+    pairing_set: certified_pairs_per_cell_not_risk_index
+    varying_factor: measurement_system_reporter_vs_endogenous_same_cell
+    pass_criteria_draft: 允许误差对应应用含义；平均相关高不足以通过
+    fail_domain:
+      - 未认证配对
+      - 声称跨实验室已校正
+      - 一细胞边传递到另一细胞
+      - Diverse HEK-K562 边传递到 sheet7 内源
+    if_fail: 保持分层 B2；B5 主分析不开放
+    uses_final_Q: false
+  - e2_id: E2.SEP.PERCENT_POOL
+    relation_type: 分别评价
+    policy_id: HP.UNJ.PERCENT_POOL
+    edge_ids:
+      - E.SEP.FEAT8_D16
+      - E.SEP.FEAT8_DIVERSE
+      - E.SEP.D16_DIVERSE
+    question: 三类百分数能否联合误差
+    required_before_pass:
+      - 无
+    comparators: [source_stratified_native]
+    holdout_rule: 不适用拟合
+    pairing_set: none_identifiable_cross_contract
+    varying_factor: endpoint_and_lab_and_library
+    pass_criteria_draft: E2 通过条件=明确保持分层；联合误差不开放
+    fail_domain: [joint_MAE, global_zscore]
+    if_fail: 本条件的「失败」即试图联合；保持分别评价
+    uses_final_Q: false
+  - e2_id: E2.SEP.PERCINS_ABS
+    relation_type: 分别评价
+    policy_id: HP.UNJ.PERCINS_B2
+    edge_ids: [E.SEP.MP.PERCINS_ABS]
+    question: percIns 能否当绝对效率
+    required_before_pass: [hard_limit]
+    comparators: [INS_only]
+    holdout_rule: 不适用
+    pairing_set: none
+    varying_factor: denominator_semantics
+    pass_criteria_draft: 保持分别评价
+    fail_domain: [affine_to_B2]
+    if_fail: 阻断 B1/B2 挂接
+    uses_final_Q: false
+  - e2_id: E2.SEP.CELL_MIGRATION
+    relation_type: 分别评价
+    policy_id: HP.UNJ.CELL_STACK_NOT_CORRECT
+    edge_ids:
+      - E.SEP.P2.DIV.HEK_K562
+      - E.SEP.DP.SMALL.293T_A549
+    question: 同设计跨细胞能否当作测量互换
+    required_before_pass:
+      - 堆叠时保留不同 observation_id 与 context
+    comparators: [per_cell_native]
+    holdout_rule: 不拟合测量误差映射
+    pairing_set: same_barcode_or_same_WT74_key
+    varying_factor: cell_not_measurement_protocol
+    pass_criteria_draft: 允许 B3 轴评价；不允许测量桥接通过
+    fail_domain:
+      - 校正掉细胞
+      - 合并为一次观测
+      - 无交叉设计声称净效应
+    if_fail: 分层；轴可登记主张不升格
+    uses_final_Q: false
+  - e2_id: E2.SEP.MMR
+    relation_type: 分别评价
+    policy_id: HP.UNJ.MMR_NOT_BATCH
+    edge_ids:
+      - E.SEP.MP.HAP1_DMLH1
+      - E.SEP.P2.DIV.K562_MLH1
+    question: MMR 差能否当实验室批次
+    required_before_pass: [treat_as_biology]
+    comparators: [per_MMR_native]
+    holdout_rule: 禁止 ComBat 掉 MMR
+    pairing_set: same_insert_or_same_barcode
+    varying_factor: MMR_repair_background
+    pass_criteria_draft: 保留条件；测量桥接不通过
+    fail_domain: [combat_MMR]
+    if_fail: 分层
+    uses_final_Q: false
+  - e2_id: E2.SEP.CROSSLAB
+    relation_type: 分别评价
+    policy_id: HP.UNJ.CROSSLAB
+    edge_ids: [E.SEP.CROSSLAB_ZERO, E.SEP.FEAT8_DIVERSE]
+    question: 跨实验室绝对尺度是否已统一
+    required_before_pass:
+      - 真正交叉实验室共同参照（当前四族确认边 0）
+    comparators: [source_stratified]
+    holdout_rule: 无拟合
+    pairing_set: none_in_audited_four_families
+    varying_factor: lab_x_cell_x_editor_x_delivery_x_assay_bound
+    pass_criteria_draft: 当前通过条件=承认未统一并分层
+    fail_domain: [combat_default, global_zscore, transitivity]
+    if_fail: 保持来源内
+    uses_final_Q: false
+  - e2_id: E2.SEP.REUSE_NOT_BRIDGE
+    relation_type: 分别评价
+    policy_id: HP.UNJ.CLINVAR_P2_UNSEEN
+    edge_ids: [E.SEP.CLINVAR_P2_SUPERVISION]
+    question: ClinVar 能否当 PRIDICT2 新监督或共同未见
+    required_before_pass: [R015_permanent]
+    comparators: [source_internal_B2_only]
+    holdout_rule: 不适用桥接
+    pairing_set: reuse_membership_not_pairs
+    varying_factor: training_exposure
+    pass_criteria_draft: 保持分别评价；复用边不得改桥接边
+    fail_domain: [relabel_reuse_as_unseen]
+    if_fail: EL.DP.CV.B2.P2UNSEEN 保持当前不合格
+    uses_final_Q: false
+  - e2_id: E2.SEP.DIVERSE_B1
+    relation_type: 分别评价
+    policy_id: HP.UNJ.DIVERSE_B1
+    edge_ids: [E.SEP.P2.DIV.PHYS_TRAIN]
+    question: 能否用窗口或桥接给 Diverse 保守窗制造 B1 组
+    required_before_pass: [n_groups_ge2_is_0]
+    comparators: [no_B1_panel]
+    holdout_rule: 不适用
+    pairing_set: none
+    varying_factor: construct_window_definition
+    pass_criteria_draft: B1 该窗保持不合格
+    fail_domain: [relax_flank, merge_train_window, bridge_to_make_groups]
+    if_fail: 不开放该窗 B1
+    uses_final_Q: false
+strength_ladder:
+  levels:
+    - 一致的平均尺度
+    - 相近的排序
+    - 逐设计可互换
+  note: 三者强度不同；相关高只触及中间一层的弱形式，不足以批准可互换
+no_e2_without_identifiable_link:
+  action: 保留分层
+  do_not: 用更复杂模型掩盖缺口

@@ -1,0 +1,145 @@
+{
+  "pridict2": {
+    "rows": 29803,
+    "unique_barcodes": 29803,
+    "unique_guides": 29767,
+    "author_names": 18505,
+    "author_similarity_components": 13679,
+    "input_core_ok": 29767,
+    "small_edit_rows": 14086,
+    "complete_WT99_verified_in_actual_oligo": 29767,
+    "full_window_groups_ge2": 0,
+    "publisher_train_window_matches_repository": 22956
+  },
+  "pridict2_table7": {
+    "rows": 146,
+    "unique_guides": 146,
+    "coordinate_sites": 41
+  },
+  "pridict2_table8": {
+    "rows": 51,
+    "columns": [
+      "sgRNA_sequence",
+      "editor",
+      "K562_edited_percentage_endogenous",
+      "K562_edited_percentage_reporter",
+      "K562_ratio",
+      "HEK293T_edited_percentage_endogenous",
+      "HEK293T_edited_percentage_reporter",
+      "HEK293T_ratio",
+      "chromosome",
+      "position",
+      "genome_version",
+      "ePRIDICT_prediction_full",
+      "Group",
+      "sgRNA_shortname",
+      "target_nr"
+    ]
+  },
+  "pridict2_table12": {
+    "rows": 1202,
+    "columns": [
+      "barcode",
+      "chromosome",
+      "position",
+      "PE_editing_efficiency",
+      "ABE8e_editing_efficiency",
+      "BE4max_editing_efficiency",
+      "Cas9_editing_efficiency"
+    ],
+    "nonmissing_by_column": {
+      "barcode": 1202,
+      "chromosome": 1202,
+      "position": 1202,
+      "PE_editing_efficiency": 1182,
+      "ABE8e_editing_efficiency": 1169,
+      "BE4max_editing_efficiency": 1194,
+      "Cas9_editing_efficiency": 1196
+    }
+  },
+  "tp53": {
+    "rows": 28219,
+    "source_variant_indices": 1225,
+    "genomic_edit_tuples": 1206,
+    "coordinate_tuples": 739,
+    "genes": 1,
+    "unique_guides": 28219,
+    "simple_extension_ok": 13409,
+    "extension_ok": 28219,
+    "pbs_ok": 28219,
+    "rtt_sensor_ok": 28219,
+    "recovered74": 28219,
+    "target99_available": 13409,
+    "dp_core_ok": 27243
+  },
+  "DP_ClinVar": {
+    "rows": 288793,
+    "unique_input_candidates": 288765,
+    "known_target_windows": 58217,
+    "core_valid": 288793,
+    "ngg": 288793,
+    "folds": {
+      "0": 66797,
+      "1": 59465,
+      "2": 54496,
+      "3": 48065,
+      "4": 31087,
+      "Test": 28883
+    },
+    "label_nonmissing": 288793
+  },
+  "DP_A549_PE2max": {
+    "rows": 4107,
+    "unique_input_candidates": 4073,
+    "known_target_windows": 3547,
+    "core_valid": 4107,
+    "ngg": 2208,
+    "folds": {
+      "3": 700,
+      "1": 693,
+      "2": 692,
+      "0": 685,
+      "Test": 671,
+      "4": 666
+    },
+    "label_nonmissing": 4107
+  },
+  "DP_293T_PE2": {
+    "rows": 4064,
+    "unique_input_candidates": 4031,
+    "known_target_windows": 3512,
+    "core_valid": 4064,
+    "ngg": 2181,
+    "folds": {
+      "3": 690,
+      "2": 689,
+      "1": 682,
+      "0": 679,
+      "4": 669,
+      "Test": 655
+    },
+    "label_nonmissing": 4064
+  },
+  "MinsePIE_supp": {
+    "rows": 40436,
+    "insert_sequences": 5627,
+    "target_names": 14,
+    "experiments": 32,
+    "endpoint_keys": 40436,
+    "nonmissing_labels": 40436,
+    "short_insert_rows": 1258,
+    "replicate_mean_mismatch_rows": 3171,
+    "replicate_mean_max_abs_diff": 2.853627016666366
+  },
+  "MinsePIE_screendata": {
+    "rows": 27362,
+    "insert_sequences": 3510,
+    "target_names": 4,
+    "experiments": 12,
+    "endpoint_keys": 27362,
+    "nonmissing_labels": 27362,
+    "short_insert_rows": 922,
+    "replicate_mean_mismatch_rows": 3171,
+    "replicate_mean_max_abs_diff": 2.853627016666366
+  }
+}

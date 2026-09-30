@@ -1,0 +1,181 @@
+{
+  "document": ["主要决策提案.md", "预测前信息边界.md"],
+  "accessed_at_default": "2026-09-13",
+  "notes": "本文件只登记 C 组新查来源，编号 SC-1 起。引用外部评测平台做法时沿用同目录 sources.json 的数字 id，不在此重复。记录风格：url / title / venue_or_org / accessed_at / used_for / reliability。reliability：high=已打开原文或官方页并核到被引句；medium=官方页可见但正文有截断或需交叉核对；low=仅摘要／图注；未证实=说法未核到原文。不引用 PE arena 既有指南中的内部数量。",
+  "citation_policy": "markdown 中 sources.json 用 [^n]；本文件用 [SC-n]。D 组合并时不得改写 SC 编号含义。",
+  "sources": [
+    {
+      "id": "SC-1",
+      "url": "https://hqlo.biomedcentral.com/articles/10.1186/1477-7525-4-54",
+      "title": "Minimal changes in health status questionnaires: distinction between minimally detectable change and minimally important change",
+      "venue_or_org": "Health and Quality of Life Outcomes, 2006; DOI 10.1186/1477-7525-4-54",
+      "accessed_at": "2026-09-13",
+      "used_for": "MID方法学：SEM=SD√(1-R)；MDC/SDC95=1.96√2 SEM；分布法是可检出不是重要；反对把0.5 SD或1 SEM直接叫MIC",
+      "reliability": "high"
+    },
+    {
+      "id": "SC-2",
+      "url": "https://link.springer.com/article/10.1186/s12955-020-01344-w",
+      "title": "How is the minimal clinically important difference established in health-related quality of life instruments? Review of anchors and methods",
+      "venue_or_org": "Health and Quality of Life Outcomes, 2020",
+      "accessed_at": "2026-09-13",
+      "used_for": "MID方法学综述：锚定法为主、分布法为辅；常见0.2/0.3/0.5 SD与1 SEM；MCID随方法与情境高度可变",
+      "reliability": "high"
+    },
+    {
+      "id": "SC-3",
+      "url": "https://www.bmj.com/content/369/bmj.m1714",
+      "title": "Evaluating the credibility of anchor based estimates of minimal important differences for patient reported outcomes: instrument development and reliability study",
+      "venue_or_org": "BMJ, 2020; 369:m1714",
+      "accessed_at": "2026-09-13",
+      "used_for": "锚定法可信度五条核心标准；分布法明确为次要且不含患者视角",
+      "reliability": "high"
+    },
+    {
+      "id": "SC-4",
+      "url": "https://doi.org/10.1136/bmj-2022-073822",
+      "title": "A step-by-step approach for selecting an optimal minimal important difference",
+      "venue_or_org": "BMJ, 2023; 380:e073822",
+      "accessed_at": "2026-09-13",
+      "used_for": "如何在多条MID估计中选最优；锚定法与分布法的选用步骤；一致性规则",
+      "reliability": "high"
+    },
+    {
+      "id": "SC-5",
+      "url": "https://doi.org/10.1016/j.jclinepi.2007.03.012",
+      "title": "Recommended methods for determining responsiveness and minimally important differences for patient-reported outcomes",
+      "venue_or_org": "Journal of Clinical Epidemiology, 2008; Revicki et al.",
+      "accessed_at": "2026-09-13",
+      "used_for": "锚定法提供主证据、分布法提供支持性核对的推荐顺序",
+      "reliability": "medium"
+    },
+    {
+      "id": "SC-6",
+      "url": "https://doi.org/10.1097/01.mlr.0000062554.74615.4c",
+      "title": "Interpretation of changes in health-related quality of life: the remarkable universality of half a standard deviation",
+      "venue_or_org": "Medical Care, 2003; Norman, Sloan, Wyrwich",
+      "accessed_at": "2026-09-13",
+      "used_for": "0.5 SD经验规则及其心理学辨别限度解释；被de Vet等批评为可检出而非重要",
+      "reliability": "high"
+    },
+    {
+      "id": "SC-7",
+      "url": "https://link.springer.com/article/10.1007/s00586-024-08369-5",
+      "title": "Calculation of the minimum clinically important difference (MCID) using different methodologies: case study and practical guide",
+      "venue_or_org": "European Spine Journal, 2024",
+      "accessed_at": "2026-09-13",
+      "used_for": "锚定法操作（整体改变评分的稍好/明显好）；COSMIN视锚定法为金标准；方法选择会改变同一工具的MCID",
+      "reliability": "high"
+    },
+    {
+      "id": "SC-8",
+      "url": "https://link.springer.com/article/10.1186/s41687-025-00966-2",
+      "title": "Defining score interpretation thresholds for clinical outcome assessments: a review of terminology and reporting recommendations",
+      "venue_or_org": "Journal of Patient-Reported Outcomes, 2025",
+      "accessed_at": "2026-09-13",
+      "used_for": "2025术语与报告规范：MID/MIC/MCID/MDC混用；反对把分布阈值标成MCID；须区分个体与组水平",
+      "reliability": "high"
+    },
+    {
+      "id": "SC-9",
+      "url": "https://doi.org/10.1007/s11136-025-03950-x",
+      "title": "COSMIN reporting guideline for studies on measurement properties of patient-reported outcome measures: version 2.0",
+      "venue_or_org": "Quality of Life Research, 2025; published 2025-03-28",
+      "accessed_at": "2026-09-13",
+      "used_for": "COSMIN报告规范2.0：须报告MIC如何收集锚、稳定性、分析与精确度；废止1.0",
+      "reliability": "high"
+    },
+    {
+      "id": "SC-10",
+      "url": "https://doi.org/10.1007/s11136-024-03673-5",
+      "title": "The MID50 is not insensitive to the distribution of the change score if measurement error is taken into account",
+      "venue_or_org": "Quality of Life Research, 2024; Terluin et al.",
+      "accessed_at": "2026-09-13",
+      "used_for": "对MID50的批评：纳入测量误差后不再对变化分布不敏感",
+      "reliability": "high"
+    },
+    {
+      "id": "SC-11",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8481206/",
+      "title": "Minimal important change (MIC): a conceptual clarification and systematic review of MIC estimates of PROMIS measures",
+      "venue_or_org": "Quality of Life Research / PMC8481206, 2021; Terwee, Peipert 等",
+      "accessed_at": "2026-09-13",
+      "used_for": "MIC不是MDC；分布法不捕捉重要性；COSMIN语境下SDC大于MIC表示工具分辨不了重要变化",
+      "reliability": "high"
+    },
+    {
+      "id": "SC-12",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7614945/",
+      "title": "Predicting prime editing efficiency and product purity by deep learning",
+      "venue_or_org": "Nature Biotechnology, 2023; Mathis et al. (PRIDICT)",
+      "accessed_at": "2026-09-13",
+      "used_for": "PE重复性：3个生物重复、每重复≥100 reads；intended-edit R>0.98、r>0.99；非意图编辑R>0.88、r>0.94；同日技术重复先平均",
+      "reliability": "high"
+    },
+    {
+      "id": "SC-13",
+      "url": "https://www.nature.com/articles/s41587-024-02172-9",
+      "title": "High-throughput evaluation of genetic variants with prime editing sensor libraries",
+      "venue_or_org": "Nature Biotechnology, 2024; Gould et al.",
+      "accessed_at": "2026-09-13",
+      "used_for": "TP53 sensor：n=3生物重复；正文称重复间sensor编辑强相关但未给单一r；8对sensor–内源Spearman≥0.9；≥10%作为功能筛选过滤；后期文库均值约8%",
+      "reliability": "high"
+    },
+    {
+      "id": "SC-14",
+      "url": "https://www.nature.com/articles/s41592-024-02502-4",
+      "title": "A benchmarked, high-efficiency prime editing platform for multiplexed dropout screening",
+      "venue_or_org": "Nature Methods, 2024; Nelson et al.",
+      "accessed_at": "2026-09-13",
+      "used_for": "另一测量体系的重复相关：精确编辑Pearson r=0.932–0.999，错误产物r=0.663–0.975；不可与PRIDICT/TP53混算",
+      "reliability": "high"
+    },
+    {
+      "id": "SC-15",
+      "url": "https://www.jmlr.org/papers/volume7/demsar06a/demsar06a.pdf",
+      "title": "Statistical Comparisons of Classifiers over Multiple Data Sets",
+      "venue_or_org": "Journal of Machine Learning Research, 2006; Demšar",
+      "accessed_at": "2026-09-13",
+      "used_for": "多重比较：独立数据集才是比较单位；对应第三层13.4已引原则，补充可打开的PDF",
+      "reliability": "high"
+    },
+    {
+      "id": "SC-16",
+      "url": "https://www.nature.com/articles/s41587-024-02172-9/figures/9",
+      "title": "Extended Data Fig. 3: The TP53 prime editing sensor screen is highly reproducible with low indel rates",
+      "venue_or_org": "Nature Biotechnology, 2024; Gould et al. figure page",
+      "accessed_at": "2026-09-13",
+      "used_for": "确认Gould重复性展示为Spearman热图（≥10 sensor reads），图注未给出可引用的单一相关系数",
+      "reliability": "high"
+    }
+  ],
+  "failed_or_partial_attempts": [
+    {
+      "query": "prime editing prediction MID MCID meaningful difference threshold 2026",
+      "title": "PE预测领域见模型前公布生物学MID的惯例",
+      "venue_or_org": "WebSearch",
+      "accessed_at": "2026-09-13",
+      "used_for": "复核R组§6.1：是否存在公开生物学MID惯例",
+      "reliability": "未证实",
+      "note": "2026-09-13再次检索未命中PE预测基准在见模型前冻结生物学最小有意义差异的规范。临床MID文献另列于SC-1至SC-11。"
+    },
+    {
+      "query": "prime editing endogenous locus biological replicate coefficient of variation amplicon 2024 2025",
+      "title": "内源amplicon阵列实验的统一CV/SD汇总",
+      "venue_or_org": "WebSearch",
+      "accessed_at": "2026-09-13",
+      "used_for": "为内源合同提供可引用的重复SD/CV",
+      "reliability": "未证实",
+      "note": "文献普遍报告n=3的mean±SD或相关，未找到可直接引用的跨研究CV汇总。内源回归MID因此标待补证据。"
+    },
+    {
+      "url": "https://hqlo.biomedcentral.com/articles/10.1186/1477-7525-4-54",
+      "title": "de Vet 2006 HTML via WebFetch",
+      "venue_or_org": "BMC",
+      "accessed_at": "2026-09-13",
+      "used_for": "第一次WebFetch超时；随后用counter/pdf核到SEM与MDC公式",
+      "reliability": "high",
+      "note": "正文引用以PDF核验为准，见 https://hqlo.biomedcentral.com/counter/pdf/10.1186/1477-7525-4-54.pdf"
+    }
+  ]
+}

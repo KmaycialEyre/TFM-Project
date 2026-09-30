@@ -1,0 +1,38 @@
+{
+  "experiment": "E03 companion official comparison (E04 in the branch summary)",
+  "figure": "G3",
+  "metric": "Spearman correlation",
+  "unit": "dimensionless",
+  "aggregation": "Mean of published per-checkpoint cell/seed macro correlations within each reference group.",
+  "pairing": "PrimeTab uses the same eligible sample rows for each official checkpoint comparison; populations differ between groups.",
+  "error_bars": null,
+  "title": null,
+  "colors": {
+    "PrimeTab": "#C5DFF7",
+    "DeepPrime": "#BEADCB",
+    "PRIDICT2": "#FBC48F",
+    "OPED": "#E8B3BF"
+  },
+  "png_pixels": [
+    4800,
+    2550
+  ],
+  "sources": [
+    {
+      "path": "workspace/wangheyi/experiments/project-presentation-figures/results/G3_official_paired.csv",
+      "sha256": "bb9dd5a4b60a0b6608fc3c2068a7b6f3ba2c87521d7f7c075a703be1570ec822"
+    },
+    {
+      "path": "workspace/xudongran/experiments/hek293t_cross_cell_adaptation/reports/formal_v1/official_weights/contamination_audit/pairwise_per_weight.csv",
+      "sha256": "06fb7a74a046e7eef7d22491de0115143307e555c135b5452a46eb2d4d44d6f9"
+    }
+  ],
+  "verified_checkpoint_rows": 186,
+  "verified_groups": 7,
+  "statistical_significance_annotations": {
+    "status": "unchanged",
+    "results": "全部统计检验结果.csv",
+    "correction": "Holm within documented family",
+    "tests": []
+  }
+}

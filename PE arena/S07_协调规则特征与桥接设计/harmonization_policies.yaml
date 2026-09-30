@@ -1,0 +1,463 @@
+# S07 正式交付（Agent C）。日期 2026-09-26。
+# 协调政策听 A。四类分开: 字段同义 / 确定性重建 / 经验桥接 / 语义不可联合。
+# decision: 提案 / 未验证。拟合未执行。禁止全局 batch_corrected=true。
+# 草稿路径引用：_drafts/A/harmonization_policies.yaml ；未改写草稿。
+meta:
+  document: harmonization_policies
+  date: 2026-09-26
+  agent: S07-C
+  status: S07_formal_unverified
+  integrator: Agent_C
+  schema_version: S07_formal
+  draft_source: _drafts/A/harmonization_policies.yaml
+  policy_authority: Agent_A
+  native_feature_authority: Agent_B
+  did_not_fit: true
+  need_bridge_is_not_already_bridged: true
+  decision: 提案
+  verification_status: 未验证
+  task_eligible: false
+  model_comparable: false
+  fit_executed: false
+  no_global_batch_corrected_flag: true
+  compatibility_view_id: unassigned_until_S08
+  policy_classes:
+    - 字段同义
+    - 确定性重建
+    - 经验桥接
+    - 语义不可联合
+policies:
+  - policy_id: HP.SYN.P2.SPLITS_TRAINWIN
+    version: v0
+    policy_class: 字段同义
+    applicable_tasks:
+      - S01.ST.R0.native_replay_access_check
+      - S01.ST.B2.matched_endpoint_precise_edit_prediction
+    source_contract: EC.PRIDICT2.DIVERSE.library_precise_edit.v0
+    target_endpoint: sequence_view_wide_initial_train
+    relation_type: 可确定对应
+    deterministic_procedure: "splits.wide_initial_target[barcode] == sheet2.wide_initial_train[barcode]"
+    fitting_asset: none
+    fit_executed: false
+    fit_scope: not_applicable
+    validation_scope: barcode_inner_join_identity_check_already_in_S04_not_accepted_N
+    native_reference: sheet2 wide_initial_train
+    failure_domain:
+      - 按列名与 sheet2.wide_initial_target 物理窗合并
+      - 用相关更高者选择 R0 拟合窗
+    valid_until: superseded_by_S08_view_if_any
+  - policy_id: HP.SYN.TP53.PBS_LEN
+    version: v0
+    policy_class: 字段同义
+    applicable_tasks:
+      - S01.ST.B1.exact_edit_candidate_selection
+      - S01.ST.B2.matched_endpoint_precise_edit_prediction
+    source_contract: EC.TP53.D16.unfiltered_counts.v0
+    target_endpoint: design_length_fields
+    relation_type: 可确定对应
+    deterministic_procedure: "PBS_length == len(PBS) and RTT_length == len(RTT) on design table"
+    fitting_asset: none
+    fit_executed: false
+    fit_scope: not_applicable
+    validation_scope: S04_field_census_independent_observation
+    native_reference: 原字符串
+    failure_domain:
+      - 把 DeepPrime RTlen/PBSlen 改名为 PBS_RTT 后与 Gould 拼接
+      - 把 PRIDICT2 RTToverhang 直接当 DeepPrime RHA
+    valid_until: superseded_by_S08_view_if_any
+  - policy_id: HP.DET.TP53.CORRPERC
+    version: v0
+    policy_class: 确定性重建
+    applicable_tasks:
+      - S01.ST.B2.matched_endpoint_precise_edit_prediction
+      - S01.ST.B1.exact_edit_candidate_selection
+    source_contract: EC.TP53.D16.unfiltered_counts.v0
+    target_endpoint: corr_perc_precise_over_aligned
+    relation_type: 可确定对应
+    deterministic_procedure: |
+      corr_perc = 100 * correct_edit / Reads_aligned_all_amplicons
+      require aligned == WT + correct_edit + byproduct_all
+      if aligned == 0: missing_status = undefined_no_coverage; not measured_zero
+    fitting_asset: none
+    fit_executed: false
+    fit_scope: not_applicable
+    validation_scope: 开发材料核验恒等式；正式查询不参加规则选择
+    native_reference: raw class counts
+    failure_domain:
+      - 由 corr_perc 只改单位得到精确/(精确+WT) 或精确/已改变
+      - 零对齐填实测零或全野生型
+    valid_until: superseded_by_S08_view_if_any
+  - policy_id: HP.DET.TP53.BACKSUB
+    version: v0
+    policy_class: 确定性重建
+    applicable_tasks:
+      - S01.ST.B2.matched_endpoint_precise_edit_prediction
+      - S01.ST.B1.exact_edit_candidate_selection
+    source_contract: EC.TP53.D16.unfiltered_counts.v0
+    target_endpoint: EC.TP53.D16.backsub.v0
+    relation_type: 可确定对应
+    deterministic_procedure: |
+      corr_perc_backsub = max(0, corr_perc - plasmid.corr_perc)
+      parent_measurement_id 不变
+      质粒字段 scoring_only，默认不进 model_inputs
+      unfiltered 与 backsub 分别成组，禁止同一 decision_unit 混用
+    fitting_asset: none
+    fit_executed: false
+    fit_scope: not_applicable
+    validation_scope: 公式失败行清单；E2 报告重定量对排序/误差的影响，但不把 backsub 当新来源
+    native_reference: EC.TP53.D16.unfiltered_counts.v0
+    failure_domain:
+      - 当作新湿实验或新独立来源
+      - 混组
+      - 使用 (p-b)/(1-b) 冒充本源公式
+      - 先裁剪再平均 vs 本源已 max(0)
+    valid_until: superseded_by_S08_view_if_any
+  - policy_id: HP.DET.P2.S7.RATIO
+    version: v0
+    policy_class: 确定性重建
+    applicable_tasks:
+      - S01.ST.B5.sensor_to_endogenous_or_in_vivo_regime
+    source_contract: EC.PRIDICT2.SHEET7.reporter_endogenous_pairing.v0
+    target_endpoint: derived_ratio_only
+    relation_type: 可确定对应
+    deterministic_procedure: 由 endogenous 与 reporter 两列百分比重建 *_ratio；不把比值当统一效率
+    fitting_asset: none
+    fit_executed: false
+    fit_scope: not_applicable
+    validation_scope: 逐细胞重建核对；三细胞不得相加
+    native_reference: 两列原生百分比
+    failure_domain:
+      - 比值 = 已完成测量桥接
+      - 56/56/54 当已验收 N
+    valid_until: superseded_by_S08_view_if_any
+  - policy_id: HP.BRG.MP.SET12
+    version: v0
+    policy_class: 经验桥接
+    applicable_tasks:
+      - S01.ST.INS.relative_insertion_abundance
+    source_contract: EC.MINSEPIE.RESULTS.percIns.v0
+    target_endpoint: library_scaled_relative_insertion
+    relation_type: 需要桥接
+    deterministic_procedure: null
+    fitting_asset:
+      id: FA.MP.SET12.SCALE.unfitted
+      status: members_not_recovered
+      planned_form: 共同插入序列上的受约束尺度（均值比或等价简单映射）
+      forbidden_form: 仿射到绝对效率；单向 OLS 无误差比时冒称可互换
+    fit_executed: false
+    fit_scope: S08 冻结后的开发共同设计；不得使用最终查询标签
+    validation_scope: 未参与拟合的共同设计／靶点；报告残差、排序、活性分层、失败区
+    native_reference: 原生 percIns；results 与 screendata 禁止相加
+    failure_domain:
+      - 拟合成员未找回仍冻结乘数
+      - 当前过滤交集冒充历史拟合集
+      - 改挂 B1/B2
+      - 把 MMR/细胞差当尺度
+    valid_until: 仅当 S09 E2 通过方可开放 INS.STD 主分析
+  - policy_id: HP.BRG.MP.Z
+    version: v0
+    policy_class: 经验桥接
+    applicable_tasks:
+      - S01.ST.INS.relative_insertion_abundance
+    source_contract: EC.MINSEPIE.RESULTS.percIns.v0
+    target_endpoint: percIns_z_by_axis_name
+    relation_type: 需要桥接
+    deterministic_procedure: null
+    fitting_asset:
+      id: FA.MP.PERCINS_Z.unfitted
+      status: not_executed
+      planned_form: 按 axis_name 在训练／开发范围标准化
+    fit_executed: false
+    fit_scope: 训练折内；禁止查询集重算后称零样本
+    validation_scope: 留出实验／插入序列
+    native_reference: percIns
+    failure_domain:
+      - 用全体目标标签均值方差当确定性清洗
+      - 与绝对效率共同 MAE
+    valid_until: 标准化链找回并经 E2
+  - policy_id: HP.BRG.S7.REP_ENDO
+    version: v0
+    policy_class: 经验桥接
+    applicable_tasks:
+      - S01.ST.B5.sensor_to_endogenous_or_in_vivo_regime
+    source_contract: EC.PRIDICT2.SHEET7.reporter_endogenous_pairing.v0
+    target_endpoint: endogenous_percent_from_reporter
+    relation_type: 需要桥接
+    deterministic_procedure: null
+    fitting_asset:
+      id: FA.S7.REP_ENDO.unfitted
+      status: pairing_uncertified_not_fitted
+      planned_form: 分细胞简单偏移／斜率或恒等对照；误差变量法需重复或误差比
+    fit_executed: false
+    fit_scope: 每细胞单独；开发配对；不得把三细胞对相加当样本
+    validation_scope: 未参与拟合的 guide／坐标；不得用最终查询
+    native_reference: 内源与 reporter 分列 B2
+    failure_domain:
+      - 未认证配对当已验收
+      - 声称跨实验室校正已完成
+      - HEK 边证明 HepG2 边
+      - 56/56/54 当 N
+    valid_until: S09 认证配对且独立 E2 通过
+  - policy_id: HP.UNJ.PERCENT_POOL
+    version: v0
+    policy_class: 语义不可联合
+    applicable_tasks:
+      - S01.ST.B2.matched_endpoint_precise_edit_prediction
+    source_contract: EC.DEEPPRIME.CLINVAR.measured_pe_efficiency.v0
+    target_endpoint: joint_MAE_with_D16_or_Diverse
+    relation_type: 分别评价
+    deterministic_procedure: null
+    fitting_asset: none_forbidden
+    fit_executed: false
+    fit_scope: not_allowed
+    validation_scope: E2 结论=保持分层
+    native_reference: 各 EC 来源内
+    failure_domain:
+      - 共同 MAE
+      - 输出归一化冒充同分母
+      - 全局 z-score 证明尺度一致
+    valid_until: 无期限（除非新的可识别连接+独立 E2）
+    also_covers:
+      - EC.TP53.D16.unfiltered_counts.v0
+      - EC.PRIDICT2.DIVERSE.library_precise_edit.v0
+  - policy_id: HP.UNJ.PERCINS_B2
+    version: v0
+    policy_class: 语义不可联合
+    applicable_tasks:
+      - S01.ST.B1.exact_edit_candidate_selection
+      - S01.ST.B2.matched_endpoint_precise_edit_prediction
+    source_contract: EC.MINSEPIE.RESULTS.percIns.v0
+    target_endpoint: absolute_precise_edit_efficiency
+    relation_type: 分别评价
+    deterministic_procedure: null
+    fitting_asset: none_forbidden
+    fit_executed: false
+    fit_scope: not_allowed
+    validation_scope: 硬限制，不靠下载解除
+    native_reference: INS 原生 percIns
+    failure_domain:
+      - 改名为 B1/B2
+      - 仿射进绝对率
+    valid_until: 硬限制
+  - policy_id: HP.UNJ.CLINVAR_P2_UNSEEN
+    version: v0
+    policy_class: 语义不可联合
+    applicable_tasks:
+      - S01.ST.B2.matched_endpoint_precise_edit_prediction
+    source_contract: EC.DEEPPRIME.CLINVAR.measured_pe_efficiency.v0
+    target_endpoint: PRIDICT2_new_supervision_or_joint_unseen
+    relation_type: 分别评价
+    deterministic_procedure: null
+    fitting_asset: none
+    fit_executed: false
+    fit_scope: not_allowed_as_bridge
+    validation_scope: R015 永久复用边
+    native_reference: 来源内 B2 与 R0 工程身份分列
+    failure_domain:
+      - 把复用边改成未见或桥接边
+    valid_until: 硬限制
+  - policy_id: HP.UNJ.PHYS_TRAIN
+    version: v0
+    policy_class: 语义不可联合
+    applicable_tasks:
+      - S01.ST.B1.exact_edit_candidate_selection
+      - S01.ST.R0.native_replay_access_check
+    source_contract: EC.PRIDICT2.DIVERSE.library_precise_edit.v0
+    target_endpoint: merged_physical_and_training_window
+    relation_type: 分别评价
+    deterministic_procedure: null
+    fitting_asset: none_forbidden
+    fit_executed: false
+    fit_scope: not_allowed
+    validation_scope: 两窗分列
+    native_reference: 物理 99 nt
+    failure_domain:
+      - 合并列
+      - 用训练窗给 B1 凑组
+    valid_until: 硬限制
+  - policy_id: HP.UNJ.TWO_ZEROS
+    version: v0
+    policy_class: 语义不可联合
+    applicable_tasks:
+      - S01.ST.B2.matched_endpoint_precise_edit_prediction
+    source_contract: EC.DEEPPRIME.CLINVAR.measured_pe_efficiency.v0
+    target_endpoint: measured_zero_unified
+    relation_type: 分别评价
+    deterministic_procedure: null
+    fitting_asset: none_forbidden
+    fit_executed: false
+    fit_scope: not_allowed
+    validation_scope: AMB.DP.ZERO vs BLK.TP53.ZERO
+    native_reference: 分列缺失状态
+    failure_domain:
+      - 两种零合并
+      - 文件 0 当实测零
+    valid_until: 硬限制
+  - policy_id: HP.UNJ.CELL_STACK_NOT_CORRECT
+    version: v0
+    policy_class: 语义不可联合
+    applicable_tasks:
+      - S01.ST.B2.matched_endpoint_precise_edit_prediction
+      - S01.ST.B3.cross_cell_editor_source_regime
+    source_contract: EC.PRIDICT2.DIVERSE.library_precise_edit.v0
+    target_endpoint: interchangeable_HEK_K562_measurement
+    relation_type: 分别评价
+    deterministic_procedure: null
+    fitting_asset: none_as_measurement_bridge
+    fit_executed: false
+    fit_scope: not_allowed_as_measurement_error_map
+    validation_scope: B3 轴可登记 ≠ 净效应已证明
+    native_reference: 各细胞列
+    stacking_rule: 允许不同 observation_id 带背景堆叠；禁止合并为一次观测；禁止校正掉细胞
+    failure_domain:
+      - 当测量误差桥接
+      - 两列当两个独立来源
+      - 靠此给 B1 凑组
+    valid_until: 无交叉设计则不可识别净效应
+  - policy_id: HP.UNJ.MMR_NOT_BATCH
+    version: v0
+    policy_class: 语义不可联合
+    applicable_tasks:
+      - S01.ST.B3.cross_cell_editor_source_regime
+      - S01.ST.INS.relative_insertion_abundance
+    source_contract: EC.MINSEPIE.RESULTS.percIns.v0
+    target_endpoint: batch_corrected_MMR_away
+    relation_type: 分别评价
+    deterministic_procedure: null
+    fitting_asset: ComBat_not_default
+    fit_executed: false
+    fit_scope: not_allowed_to_remove_MMR
+    validation_scope: HAP1 vs HAP1dMLH1 保留为修复背景
+    native_reference: 分背景 percIns
+    failure_domain:
+      - ComBat／来源协变量当实验室净效应
+      - Diverse K562 vs K562-MLH1dn 当纯批次
+    valid_until: 硬科学边界
+  - policy_id: HP.UNJ.CROSSLAB
+    version: v0
+    policy_class: 语义不可联合
+    applicable_tasks:
+      - S01.ST.B2.matched_endpoint_precise_edit_prediction
+      - S01.ST.B5.sensor_to_endogenous_or_in_vivo_regime
+    source_contract: mixed_four_families
+    target_endpoint: unified_absolute_scale_across_labs
+    relation_type: 分别评价
+    deterministic_procedure: null
+    fitting_asset: none
+    fit_executed: false
+    fit_scope: not_allowed_without_identifiable_cross_lab_pairs
+    validation_scope: 指定四族确认桥接边 0（风险）
+    native_reference: 来源内分层
+    failure_domain:
+      - 全局 z-score
+      - ComBat 默认清洗
+      - A-B 加 B-C 传递
+    valid_until: 出现真正交叉实验室共同参照并经独立 E2
+  - policy_id: HP.UNJ.DIVERSE_B1
+    version: v0
+    policy_class: 语义不可联合
+    applicable_tasks:
+      - S01.ST.B1.exact_edit_candidate_selection
+    source_contract: EC.PRIDICT2.DIVERSE.library_precise_edit.v0
+    target_endpoint: conservative_full_window_multicandidate_groups
+    relation_type: 分别评价
+    deterministic_procedure: null
+    fitting_asset: none_forbidden
+    fit_executed: false
+    fit_scope: not_allowed
+    validation_scope: n_groups_ge2_observed_0
+    native_reference: 该窗 B1 无定义
+    failure_domain:
+      - 放宽侧翼
+      - 按 Name 并池
+      - 用桥接凑组
+    valid_until: 硬限制
+  - policy_id: HP.UNJ.HERGER_T
+    version: v0
+    policy_class: 语义不可联合
+    applicable_tasks:
+      - S01.ST.FUNC.functional_recovery
+      - S01.ST.B5.sensor_to_endogenous_or_in_vivo_regime
+    source_contract: EC.HERGER.unknown_missing_files.v0
+    target_endpoint: primary_T_truth
+    relation_type: 分别评价
+    deterministic_procedure: null
+    fitting_asset: none_forbidden
+    fit_executed: false
+    fit_scope: not_allowed
+    validation_scope: HAP1_not_primary_T
+    native_reference: HAP1 专项
+    failure_domain:
+      - 补文件改写细胞身份
+    valid_until: 硬限制
+  - policy_id: HP.UNJ.74NT_WT74
+    version: v0
+    policy_class: 语义不可联合
+    applicable_tasks:
+      - S01.ST.B2.matched_endpoint_precise_edit_prediction
+      - S01.ST.R0.native_replay_access_check
+    source_contract: EC.TP53.D16.unfiltered_counts.v0
+    target_endpoint: DeepPrime_WT74_On
+    relation_type: 分别评价
+    deterministic_procedure: null
+    fitting_asset: none_forbidden
+    fit_executed: false
+    fit_scope: not_allowed
+    validation_scope: heuristic_74_is_not_native_WT74
+    native_reference: WT_sensor 60 nt
+    failure_domain:
+      - hg38 补侧翼
+      - 把启发式 74 mer 写入已恢复 DeepPrime 输入
+    valid_until: 硬限制
+  - policy_id: HP.UNJ.PBS13
+    version: v0
+    policy_class: 语义不可联合
+    applicable_tasks:
+      - S01.ST.B7.scheme_or_ngRNA_selection
+    source_contract: null
+    target_endpoint: arbitrary_PBS_optimization
+    relation_type: 分别评价
+    deterministic_procedure: null
+    fitting_asset: none_forbidden
+    fit_executed: false
+    fit_scope: not_allowed
+    validation_scope: OptiPrime_Lib_PBS_equals_13
+    native_reference: PBS=13 设计空间
+    failure_domain:
+      - Diverse 任意 PBS 写成已覆盖
+    valid_until: 硬限制
+  - policy_id: HP.UNJ.PLASMID_B2
+    version: v0
+    policy_class: 语义不可联合
+    applicable_tasks:
+      - S01.ST.B2.matched_endpoint_precise_edit_prediction
+    source_contract: EC.TP53.PLASMID.library_composition.v0
+    target_endpoint: cellular_precise_edit_efficiency
+    relation_type: 分别评价
+    deterministic_procedure: null
+    fitting_asset: none
+    fit_executed: false
+    fit_scope: not_allowed
+    validation_scope: EL.TP.PLA.B2 当前不合格
+    native_reference: 质粒组成对照
+    failure_domain:
+      - 质粒当细胞效率真值
+    valid_until: 硬限制
+  - policy_id: HP.UNJ.PEGG
+    version: v0
+    policy_class: 语义不可联合
+    applicable_tasks:
+      - S01.ST.B1.exact_edit_candidate_selection
+      - S01.ST.B2.matched_endpoint_precise_edit_prediction
+    source_contract: EC.TP53.DESIGN.pegg_score_not_measurement.v0
+    target_endpoint: measured_edit_truth
+    relation_type: 分别评价
+    deterministic_procedure: null
+    fitting_asset: none_forbidden
+    fit_executed: false
+    fit_scope: not_allowed
+    validation_scope: PEGG_is_author_feature
+    native_reference: 隔离设计分
+    failure_domain:
+      - PEGG_score 填 D16 真值
+    valid_until: 硬限制

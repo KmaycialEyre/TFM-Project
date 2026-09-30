@@ -1,0 +1,146 @@
+version: 1
+ontology_version: v1
+mapping_key: [source_study, source_sheet, outcome_source_column]
+expected_source_mapping_count: 31
+
+compatibility_policy:
+  role: source_label_audit
+  default_cross_group_action: never_pool_source_values_as_if_they_were_harmonized
+  unified_training_resolution: recompute harmonized_editing_efficiency_fraction from raw reads under label_harmonization_v1.yaml
+  source_group_views: audit and source-value reproduction only; they are not the final unified-training interface
+  numeric_scale_warning: editing_efficiency_fraction standardizes only the percent-to-fraction scale and does not establish semantic compatibility
+
+evidence_status_values:
+  - verified
+  - verified_with_partial_formula
+  - partially_verified
+
+definitions:
+  deepprime_clean_intended_edit_fraction_v1:
+    label_compatibility_group: deepprime_clean_intended_edit_fraction
+    evidence_status: verified
+    molecular_event: intended prime-edited allele with no unintended mutation in the broad target sequence
+    numerator: background-adjusted reads carrying the intended edit and specified barcode
+    denominator: background-adjusted total specified-barcode reads retained after WT/edited classification and error filtering
+    background_correction: no-PE2 control frequency is subtracted from both numerator and denominator
+    read_filtering:
+      - identify pegRNA-target pairs with the specified 36-nt PBS/barcode/target key
+      - remove WT reads containing random errors
+      - remove edited reads containing variants other than the intended edit
+      - require at least 200 retained WT plus edited reads
+      - require background prime-editing frequency below 5 percent
+      - combine replicate read counts by barcode
+    quantification_window: broad target sequence; exact endpoints are not stated in the public STAR Methods text
+    assay_system: target-matched integrated library and related DeepPrime validation libraries
+    quantification_method: custom Python analysis described in STAR Methods
+    replicate_aggregation: read counts from replicates combined by barcode
+    range_handling: source table reports percent values in the 0 to 100 range
+    evidence:
+      - type: primary_article
+        citation: Yu et al., Cell 2023, STAR Methods, Analysis of prime editing efficiencies, page e8
+        url: https://doi.org/10.1016/j.cell.2023.03.034
+      - type: source_workbook
+        citation: DeepPrime Table S2, sheets 1-20, Measured_PE_efficiency
+
+  pridict2_library_diverse_target_site_fraction_v1:
+    label_compatibility_group: pridict2_library_diverse_target_site_fraction
+    evidence_status: verified
+    molecular_event: intended edited sequence within the declared nick-to-flap comparison window
+    numerator: intended-edit reads minus total target-site reads times the no-editor intended-edit background frequency
+    denominator: total target-site reads minus the same background term; includes unedited, edited, and nonmatch classes after design-identity filtering
+    background_correction: control library not transfected with prime editor; numerator and denominator are both adjusted
+    read_filtering:
+      - require matches to spacer, extension, tevopreQ1 motif, and barcode before final analysis
+      - classify retained target-site reads as unedited, edited, or nonmatch
+      - require at least 100 reads in every replicate, or 50 reads for the in-vivo screen
+      - exclude targets whose control has more than 20 percent unintended editing or more than 5 percent intended editing
+    quantification_window: 2 bp upstream of the nick through 5 bp downstream of the edited-flap end
+    assay_system: Library-Diverse target-matched reporter screen, including cell-culture and in-vivo conditions
+    quantification_method: cutadapt 3.1 followed by in-house scripts
+    replicate_aggregation: average editing values across replicates
+    range_handling: averaged values are clamped to 0 through 100 percent
+    evidence:
+      - type: primary_article
+        citation: Mathis et al., Nature Biotechnology 2024, Methods, Library analysis of Library-Diverse
+        url: https://doi.org/10.1038/s41587-024-02268-2
+      - type: source_workbook
+        citation: PRIDICT2 Supplementary Table 2, *averageedited columns
+
+  pridict2_arrayed_crispresso_hdr_fraction_v1:
+    label_compatibility_group: pridict2_arrayed_crispresso_hdr_fraction
+    evidence_status: verified_with_partial_formula
+    molecular_event: expected HDR-like prime-edited amplicon quantified by CRISPResso2
+    numerator: reads assigned by CRISPResso2 to the expected edited amplicon; exact exported report field is not named in the public methods
+    denominator: CRISPResso2 quantified/aligned reads under batch settings; the exact denominator formula is not stated in the public methods
+    background_correction: control editing efficiency is subtracted from each sample
+    read_filtering:
+      - quantify with CRISPResso2 2.2.12 in batch mode
+      - require more than 500 reads
+      - average one or two technical replicates from the same day into one biological replicate
+    quantification_window: 2 bp upstream of the nick through 5 bp downstream of the edited-flap end
+    assay_system: arrayed endogenous-locus and integrated-reporter validation
+    quantification_method: CRISPResso2 HDR quantification using amplicon_seq and expected_hdr_amplicon_seq
+    replicate_aggregation: technical replicates averaged within biological replicate
+    range_handling: control subtraction can produce a negative source value; invalid absolute fractions are quarantined by the unified pipeline
+    evidence:
+      - type: primary_article
+        citation: Mathis et al., Nature Biotechnology 2024, Methods, Analysis of the arrayed editing experiments
+        url: https://doi.org/10.1038/s41587-024-02268-2
+      - type: source_workbook
+        citation: PRIDICT2 Supplementary Table 7, *_edited_percentage_* columns
+
+  pridict2_trip_barcode_reporter_fraction_v1:
+    label_compatibility_group: pridict2_trip_barcode_reporter_fraction
+    evidence_status: partially_verified
+    molecular_event: prime editing of one piggyBac-integrated TRIP reporter measured per mapped barcode and genomic integration site
+    numerator: not fully specified in the public methods; editing efficiency is computed per barcode by custom scripts
+    denominator: not fully specified in the public methods
+    background_correction: control replicates are used to adjust final rates for background editing and mutations
+    read_filtering:
+      - retain integration sites confirmed by forward and reverse mappings with at least 10 mappings each
+      - require the expected 4-bp spacing between forward and reverse integration coordinates
+      - demultiplex target amplicons by barcode before computing editing efficiency
+    quantification_window: not specified in the public methods
+    assay_system: K562 TRIP piggyBac-integrated reporter across mapped chromatin contexts
+    quantification_method: barcode-level custom scripts after cutadapt and bowtie2 mapping
+    replicate_aggregation: control-adjusted final rates; exact aggregation formula is not public
+    range_handling: source workbook reports percent values; 1,182 non-null PE labels among 1,202 mapped rows
+    evidence:
+      - type: primary_article
+        citation: Mathis et al., Nature Biotechnology 2024, Methods, TRIP library screens and Library analysis of TRIP
+        url: https://doi.org/10.1038/s41587-024-02268-2
+      - type: source_workbook
+        citation: PRIDICT2 Supplementary Table 12, PE_editing_efficiency
+
+source_mappings:
+  - {source_study: DeepPrime, source_sheet: "1", outcome_source_column: Measured_PE_efficiency, label_definition_id: deepprime_clean_intended_edit_fraction_v1}
+  - {source_study: DeepPrime, source_sheet: "2", outcome_source_column: Measured_PE_efficiency, label_definition_id: deepprime_clean_intended_edit_fraction_v1}
+  - {source_study: DeepPrime, source_sheet: "3", outcome_source_column: Measured_PE_efficiency, label_definition_id: deepprime_clean_intended_edit_fraction_v1}
+  - {source_study: DeepPrime, source_sheet: "4", outcome_source_column: Measured_PE_efficiency, label_definition_id: deepprime_clean_intended_edit_fraction_v1}
+  - {source_study: DeepPrime, source_sheet: "5", outcome_source_column: Measured_PE_efficiency, label_definition_id: deepprime_clean_intended_edit_fraction_v1}
+  - {source_study: DeepPrime, source_sheet: "6", outcome_source_column: Measured_PE_efficiency, label_definition_id: deepprime_clean_intended_edit_fraction_v1}
+  - {source_study: DeepPrime, source_sheet: "7", outcome_source_column: Measured_PE_efficiency, label_definition_id: deepprime_clean_intended_edit_fraction_v1}
+  - {source_study: DeepPrime, source_sheet: "8", outcome_source_column: Measured_PE_efficiency, label_definition_id: deepprime_clean_intended_edit_fraction_v1}
+  - {source_study: DeepPrime, source_sheet: "9", outcome_source_column: Measured_PE_efficiency, label_definition_id: deepprime_clean_intended_edit_fraction_v1}
+  - {source_study: DeepPrime, source_sheet: "10", outcome_source_column: Measured_PE_efficiency, label_definition_id: deepprime_clean_intended_edit_fraction_v1}
+  - {source_study: DeepPrime, source_sheet: "11", outcome_source_column: Measured_PE_efficiency, label_definition_id: deepprime_clean_intended_edit_fraction_v1}
+  - {source_study: DeepPrime, source_sheet: "12", outcome_source_column: Measured_PE_efficiency, label_definition_id: deepprime_clean_intended_edit_fraction_v1}
+  - {source_study: DeepPrime, source_sheet: "13", outcome_source_column: Measured_PE_efficiency, label_definition_id: deepprime_clean_intended_edit_fraction_v1}
+  - {source_study: DeepPrime, source_sheet: "14", outcome_source_column: Measured_PE_efficiency, label_definition_id: deepprime_clean_intended_edit_fraction_v1}
+  - {source_study: DeepPrime, source_sheet: "15", outcome_source_column: Measured_PE_efficiency, label_definition_id: deepprime_clean_intended_edit_fraction_v1}
+  - {source_study: DeepPrime, source_sheet: "16", outcome_source_column: Measured_PE_efficiency, label_definition_id: deepprime_clean_intended_edit_fraction_v1}
+  - {source_study: DeepPrime, source_sheet: "17", outcome_source_column: Measured_PE_efficiency, label_definition_id: deepprime_clean_intended_edit_fraction_v1}
+  - {source_study: DeepPrime, source_sheet: "18", outcome_source_column: Measured_PE_efficiency, label_definition_id: deepprime_clean_intended_edit_fraction_v1}
+  - {source_study: DeepPrime, source_sheet: "19", outcome_source_column: Measured_PE_efficiency, label_definition_id: deepprime_clean_intended_edit_fraction_v1}
+  - {source_study: DeepPrime, source_sheet: "20", outcome_source_column: Measured_PE_efficiency, label_definition_id: deepprime_clean_intended_edit_fraction_v1}
+  - {source_study: PRIDICT2, source_sheet: "2", outcome_source_column: HEKaverageedited, label_definition_id: pridict2_library_diverse_target_site_fraction_v1}
+  - {source_study: PRIDICT2, source_sheet: "2", outcome_source_column: K562averageedited, label_definition_id: pridict2_library_diverse_target_site_fraction_v1}
+  - {source_study: PRIDICT2, source_sheet: "2", outcome_source_column: K562MLH1dnaverageedited, label_definition_id: pridict2_library_diverse_target_site_fraction_v1}
+  - {source_study: PRIDICT2, source_sheet: "2", outcome_source_column: AdVaverageedited, label_definition_id: pridict2_library_diverse_target_site_fraction_v1}
+  - {source_study: PRIDICT2, source_sheet: "7", outcome_source_column: K562_edited_percentage_endogenous, label_definition_id: pridict2_arrayed_crispresso_hdr_fraction_v1}
+  - {source_study: PRIDICT2, source_sheet: "7", outcome_source_column: K562_edited_percentage_reporter, label_definition_id: pridict2_arrayed_crispresso_hdr_fraction_v1}
+  - {source_study: PRIDICT2, source_sheet: "7", outcome_source_column: HEK293T_edited_percentage_endogenous, label_definition_id: pridict2_arrayed_crispresso_hdr_fraction_v1}
+  - {source_study: PRIDICT2, source_sheet: "7", outcome_source_column: HEK293T_edited_percentage_reporter, label_definition_id: pridict2_arrayed_crispresso_hdr_fraction_v1}
+  - {source_study: PRIDICT2, source_sheet: "7", outcome_source_column: HepG2_edited_percentage_endogenous, label_definition_id: pridict2_arrayed_crispresso_hdr_fraction_v1}
+  - {source_study: PRIDICT2, source_sheet: "7", outcome_source_column: HepG2_edited_percentage_reporter, label_definition_id: pridict2_arrayed_crispresso_hdr_fraction_v1}
+  - {source_study: PRIDICT2, source_sheet: "12", outcome_source_column: PE_editing_efficiency, label_definition_id: pridict2_trip_barcode_reporter_fraction_v1}

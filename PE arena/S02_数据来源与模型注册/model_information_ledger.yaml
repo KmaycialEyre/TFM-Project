@@ -1,0 +1,489 @@
+# S02 正式交付（Agent C）。检索日期 2026-09-17。decision 仅提案/未验证。
+# 草稿保留在 _drafts/。本文件不覆盖草稿。任务 id 用 S01.ST.*。T01 不是 task_id。
+schema_version: S02_formal
+step_id: S02
+agent: C
+document_type: model_information_ledger
+status: S02_formal_unverified
+decision: 提案
+retrieval_date: '2026-09-17'
+not_a_learning_result: true
+axes_not_additive: true
+unlabeled_sequence_vs_pe_label_separate: true
+hard_constraints:
+- DeepPrime ClinVar 不能当 PRIDICT2.0 新监督或共同未见
+- MinsePIE 相对输出不能当绝对效率监督
+- 工程试跑组合不是正式模型母集
+status_stages:
+  resource_exists: 资源中存在（S02 草登记）
+  relative_history_maybe_novel: 相对完整历史可能新增（待 S04 核实）
+  legal_input_possible: 可形成合法输入（待 S04–S10）
+  supervision_target_available: 监督目标可用（待 S04–S10）
+  actual_consumption: S11_unverified
+  independent_effect: S15_unverified
+novelty_axes:
+- design
+- locus
+- context
+- endpoint
+- replicate
+- feature
+- PE_label
+verification_status_vocab:
+- draft_constraint
+- partial_audit_not_benchmark
+- unknown
+- blocked
+entries:
+- model: DeepPrime.base_and_FT_family
+  variant: DeepPrime.base_HEK293T_PE2_recipe_b97a1b7
+  source_library: DP_ClinVar
+  history_evidence: 可行性审计暴露表：b97a1b7 train mode 排除字面 Test；train_rows=259910，author_test=28883。非正式权重认证。
+  novelty_status_by_axis:
+    design: seen_in_author_train_or_test
+    locus: unknown_near_locus
+    context: seen_library_background_unknown_vs_query
+    endpoint: author_measured_pe_efficiency_present
+    replicate: unknown
+    feature: native_features_in_table
+    PE_label: seen_for_this_recipe
+  encoding_routing_supervision: 编码可能；监督对该配方是历史而非新增。路由按细胞/编辑器检查点。
+  ignored_fields: 超出 1–3 bp 或非 74 nt 的请求不得截短后监督
+  label_contract: Measured_PE_efficiency；处理后表无完整类别计数与生物重复（审计）
+  blocking_reason: 对 DeepPrime 自身 R0 可用作历史重放线索；不能当作未见泛化
+  verification_status: partial_audit_not_benchmark
+  stages:
+    resource_exists: true
+    relative_history_maybe_novel: false
+    legal_input_possible: unknown_pending_native_features
+    supervision_target_available: true_for_author_recipe_not_for_new_N
+    actual_consumption: S11_unverified
+    independent_effect: S15_unverified
+  source_family_id: SF.DEEPPRIME.YU2023
+  library_family_id: LIB.DEEPPRIME.CLINVAR
+  actual_consumption: S11_unverified
+  independent_effect: S15_unverified
+- model: PRIDICT2.deeppridict_existing_candidate
+  variant: PRIDICT2_AB
+  source_library: DP_ClinVar
+  history_evidence: 审计：Model B 使用全部 288793 行，包括 DeepPrime 原 Test。
+  novelty_status_by_axis:
+    design: seen
+    locus: seen_or_unknown_near
+    context: seen_as_pretraining_source
+    endpoint: PE_label_seen
+    replicate: unknown
+    feature: unknown_whether_P2_native_annotation_matches_DP_table
+    PE_label: seen
+  encoding_routing_supervision: 即使序列可投影，PE 标签对 PRIDICT2.0 不是新监督。无标签序列见过 ≠ 本模型未见 PE 标签——此处 PE 标签已见。
+  ignored_fields: 不得把该表当共同未见 Q
+  label_contract: 不得重新划分洗掉暴露
+  blocking_reason: DeepPrime ClinVar 不能当 PRIDICT2.0 新监督/共同未见
+  verification_status: draft_constraint
+  stages:
+    resource_exists: true
+    relative_history_maybe_novel: false
+    legal_input_possible: unknown_window_annotation
+    supervision_target_available: false_as_new_N
+    actual_consumption: S11_unverified
+    independent_effect: S15_unverified
+  source_family_id: SF.DEEPPRIME.YU2023
+  library_family_id: LIB.DEEPPRIME.CLINVAR
+  actual_consumption: S11_unverified
+  independent_effect: S15_unverified
+- model: PRIDICT2.deeppridict_existing_candidate
+  variant: PRIDICT2_AB
+  source_library: PRIDICT2_Diverse
+  history_evidence: 原生训练/调参来源；发布表含逐 fold 与五折平均。五折平均不能整体视为折外。
+  novelty_status_by_axis:
+    design: seen
+    locus: seen
+    context: HEK_K562_seen; dn_AdV_condition_shift
+    endpoint: source_native_score_labels
+    replicate: unknown
+    feature: physical_reporter_vs_wide_initial_train_unresolved
+    PE_label: seen
+  encoding_routing_supervision: 监督历史。物理窗与训练视图分列前，合法输入 unknown。
+  ignored_fields: 测试集百分位不得当特征
+  label_contract: HEK/K562 源标签；dn/AdV 是条件迁移分析
+  blocking_reason: Diverse 保守完整 WT/产物窗口下无多候选组，不开放 B1 主分析（S01 约束）
+  verification_status: partial_audit_not_benchmark
+  stages:
+    resource_exists: true
+    relative_history_maybe_novel: false_for_P2_HEK_K562
+    legal_input_possible: unknown_which_window
+    supervision_target_available: true_historical
+    actual_consumption: S11_unverified
+    independent_effect: S15_unverified
+  source_family_id: SF.PRIDICT2.MATHIS2024
+  library_family_id: LIB.PRIDICT2.DIVERSE
+  actual_consumption: S11_unverified
+  independent_effect: S15_unverified
+- model: DeepPrime.GuideRNA_existing
+  variant: DeepPrime_base_or_predeclared_FT
+  source_library: PRIDICT2_Diverse
+  history_evidence: 静态核心行（74/PBS/RTT/1–3bp）有数量线索；精确暴露与原生特征未认证。
+  novelty_status_by_axis:
+    design: unknown
+    locus: unknown
+    context: unknown_vs_DP_train_cells
+    endpoint: ranking_proxy_pending_endpoint_contract
+    replicate: unknown
+    feature: unknown
+    PE_label: unknown
+  encoding_routing_supervision: 部分行可能可编码；监督是否新增待历史核对。不得把静态核心行当已见或未见总判。
+  ignored_fields: '>3 bp 行'
+  label_contract: Diverse 终点与 DeepPrime 训练终点是否同合同 unknown
+  blocking_reason: 权重与原生特征未复现
+  verification_status: partial_audit_not_benchmark
+  stages:
+    resource_exists: true
+    relative_history_maybe_novel: unknown
+    legal_input_possible: unknown
+    supervision_target_available: unknown
+    actual_consumption: S11_unverified
+    independent_effect: S15_unverified
+  source_family_id: SF.PRIDICT2.MATHIS2024
+  library_family_id: LIB.PRIDICT2.DIVERSE
+  actual_consumption: S11_unverified
+  independent_effect: S15_unverified
+- model: DeepPrime.FT_A549_PE2max
+  variant: DeepPrime.FT_A549_PE2max_b97a1b7_recipe
+  source_library: DP_A549_PE2max
+  history_evidence: 审计 train 3436 / Test 671。Small 子表之间及与 ClinVar 有精确 guide 重合线索。
+  novelty_status_by_axis:
+    design: mixed_overlap_with_ClinVar
+    locus: unknown
+    context: A549_PE2max_seen_in_recipe
+    endpoint: author_label
+    replicate: unknown
+    feature: native_table
+    PE_label: seen_for_this_FT_recipe
+  encoding_routing_supervision: 对该 FT 变体是历史。对 PRIDICT2.0 则是已发表外部 benchmark，监督/选择暴露须分阶段。
+  ignored_fields: Test 列不是全部阶段未见证明
+  label_contract: 作者处理后效率
+  blocking_reason: 近缘位点与权重哈希未认证
+  verification_status: partial_audit_not_benchmark
+  stages:
+    resource_exists: true
+    relative_history_maybe_novel: false_for_matching_FT
+    legal_input_possible: unknown
+    supervision_target_available: true_historical
+    actual_consumption: S11_unverified
+    independent_effect: S15_unverified
+  source_family_id: SF.DEEPPRIME.YU2023
+  library_family_id: LIB.DEEPPRIME.SMALL
+  actual_consumption: S11_unverified
+  independent_effect: S15_unverified
+- model: PRIDICT2.deeppridict_existing_candidate
+  variant: PRIDICT2_AB
+  source_library: DP_Small_A549_or_293T
+  history_evidence: 已作为 PRIDICT2.0 论文外部 benchmark；监督训练 vs 性能评价 vs 选模暴露分开。
+  novelty_status_by_axis:
+    design: unknown
+    locus: unknown
+    context: published_external_eval
+    endpoint: unknown_contract
+    replicate: unknown
+    feature: unknown
+    PE_label: not_certified_as_unseen_or_as_new_N
+  encoding_routing_supervision: 评价暴露可能成立；新监督 N 不自动成立。
+  ignored_fields: 不得把外部测试反馈洗成未见
+  label_contract: unknown
+  blocking_reason: full_asset_history_pending
+  verification_status: partial_audit_not_benchmark
+  stages:
+    resource_exists: true
+    relative_history_maybe_novel: unknown
+    legal_input_possible: unknown
+    supervision_target_available: unknown_as_new_N
+    actual_consumption: S11_unverified
+    independent_effect: S15_unverified
+  source_family_id: SF.DEEPPRIME.YU2023
+  library_family_id: LIB.DEEPPRIME.SMALL
+  actual_consumption: S11_unverified
+  independent_effect: S15_unverified
+- model: DeepPrime.GuideRNA_existing
+  variant: DeepPrime_FT_A549_PE2max
+  source_library: TP53_sensor_A549_D16
+  history_evidence: 精确 spacer/PBS/RTT 与 ClinVar 重合 2 个键（审计）。读深合格 guide 静态 74 nt 核心有线索。epegRNA 被该变体忽略须声明。单基因。
+  novelty_status_by_axis:
+    design: maybe_novel_except_exact_overlaps
+    locus: TP53_single_gene_not_genome_representative
+    context: A549_sensor_vs_library_unknown
+    endpoint: sensor_edit_vs_function_must_split
+    replicate: some_qc_tables_exist
+    feature: epegRNA_ignored
+    PE_label: unknown_vs_all_training_stages
+  encoding_routing_supervision: 部分可编码。PE 标签是否新监督 unknown。无标签序列见过与 PE 结果见过分列。
+  ignored_fields: 功能筛选分数不得当 DNA 编辑标签
+  label_contract: sensor 编辑与 Nutlin 选择分任务
+  blocking_reason: 近缘位点与全部阶段暴露未认证；单基因不支持全基因组代表性
+  verification_status: partial_audit_not_benchmark
+  stages:
+    resource_exists: true
+    relative_history_maybe_novel: unknown
+    legal_input_possible: unknown_pending_construct_flanks
+    supervision_target_available: unknown
+    actual_consumption: S11_unverified
+    independent_effect: S15_unverified
+  source_family_id: SF.TP53.GOULD2024
+  library_family_id: LIB.TP53.SENSOR_D16
+  actual_consumption: S11_unverified
+  independent_effect: S15_unverified
+- model: PRIDICT2.deeppridict_existing_candidate
+  variant: PRIDICT2_AB_predeclared_heads
+  source_library: TP53_sensor_A549_D16
+  history_evidence: 99 nt 可用性只是保守诊断。暴露 unknown。
+  novelty_status_by_axis:
+    design: unknown
+    locus: TP53_only
+    context: unknown
+    endpoint: unknown
+    replicate: unknown
+    feature: unknown
+    PE_label: unknown
+  encoding_routing_supervision: 短窗口合法路径未验证；禁止补碱基。
+  ignored_fields: 来源 ID、文件名
+  label_contract: 与 Diverse 不同
+  blocking_reason: 历史未核
+  verification_status: unknown
+  stages:
+    resource_exists: true
+    relative_history_maybe_novel: unknown
+    legal_input_possible: unknown
+    supervision_target_available: unknown
+    actual_consumption: S11_unverified
+    independent_effect: S15_unverified
+  source_family_id: SF.TP53.GOULD2024
+  library_family_id: LIB.TP53.SENSOR_D16
+  actual_consumption: S11_unverified
+  independent_effect: S15_unverified
+- model: MinsePIE.relative_insertion
+  variant: MinsePIE_relative_original
+  source_library: MinsePIE_screendata_and_supp
+  history_evidence: 自身训练/插入划分/背景验证流程存在。percIns 部分含文库缩放；特征脚本按 axis_name 做标签 z-score。绝对终点资格 0。
+  novelty_status_by_axis:
+    design: insert_sequences_seen_in_own_screens
+    locus: few_sites
+    context: HAP1_MLH1_local_repair_background
+    endpoint: relative_not_absolute
+    replicate: experiment_counts_tabulated
+    feature: structure_reference_is_native_feature
+    PE_label: relative_PE_insert_label_seen
+  encoding_routing_supervision: 相对监督可用。不能作为 B2 绝对效率新监督。
+  ignored_fields: 试图仿射变换得到的绝对概率
+  label_contract: S01.ST.INS.relative_insertion_abundance
+  blocking_reason: 相对输出不能当绝对效率
+  verification_status: draft_constraint
+  stages:
+    resource_exists: true
+    relative_history_maybe_novel: false_for_own_model
+    legal_input_possible: unknown_pending_MMR_and_structure_assets
+    supervision_target_available: true_relative_only
+    actual_consumption: S11_unverified
+    independent_effect: S15_unverified
+  source_family_id: SF.MINSEPIE.KOEPPEL2023
+  library_family_id: LIB.MINSEPIE.INSERTION
+  actual_consumption: S11_unverified
+  independent_effect: S15_unverified
+- model: any_absolute_efficiency_predictor
+  variant: DeepPrime_or_PRIDICT2_or_others
+  source_library: MinsePIE_supp
+  history_evidence: 40436 非空 percIns；混池插入/guide 频率比不能确定性反演为单候选 p(edit)。
+  novelty_status_by_axis:
+    design: inserts_exist
+    locus: limited
+    context: exists
+    endpoint: incompatible_with_B2
+    replicate: exists
+    feature: n_a
+    PE_label: not_absolute_PE_efficiency
+  encoding_routing_supervision: 序列可存在；绝对监督目标不可用。
+  ignored_fields: percIns 作为 B2 标签
+  label_contract: 无绝对合同
+  blocking_reason: MinsePIE 相对输出不能当绝对效率
+  verification_status: blocked
+  stages:
+    resource_exists: true
+    relative_history_maybe_novel: unknown
+    legal_input_possible: maybe_sequence_only
+    supervision_target_available: false_for_B2
+    actual_consumption: S11_unverified
+    independent_effect: S15_unverified
+  source_family_id: SF.MINSEPIE.KOEPPEL2023
+  library_family_id: LIB.MINSEPIE.INSERTION
+  actual_consumption: S11_unverified
+  independent_effect: S15_unverified
+- model: OptiPrime.PREDICT_PE
+  variant: frozen_background_or_source_factor
+  source_library: TP53_or_unseen_lab
+  history_evidence: 文件名路由与来源因子装载已在源码见到。训练复用与检查点覆盖未核。
+  novelty_status_by_axis:
+    design: unknown
+    locus: unknown
+    context: unknown_if_lab_factors_cover
+    endpoint: unknown
+    replicate: unknown
+    feature: mechanism_features
+    PE_label: unknown
+  encoding_routing_supervision: 合法输入须显式背景，禁止文件名捷径。用查询标签估组别因子属 Track B。
+  ignored_fields: filename_or_paper_name
+  label_contract: ODE 百分比 vs 来源终点是否匹配 unknown
+  blocking_reason: 背景资产与暴露未核
+  verification_status: unknown
+  stages:
+    resource_exists: true
+    relative_history_maybe_novel: unknown
+    legal_input_possible: unknown
+    supervision_target_available: unknown
+    actual_consumption: S11_unverified
+    independent_effect: S15_unverified
+  source_family_id: SF.TP53.GOULD2024
+  library_family_id: LIB.TP53.SENSOR_D16
+  actual_consumption: S11_unverified
+  independent_effect: S15_unverified
+- model: PrimeNet.with_epigenetics
+  variant: PrimeNet.pth
+  source_library: TP53_sensor
+  history_evidence: 内源 TP53 坐标不能替代未知 reporter 整合位点。
+  novelty_status_by_axis:
+    design: unknown
+    locus: wrong_physical_object_if_using_endogenous_coords
+    context: chromatin_mismatch
+    endpoint: three_class_vs_source_endpoint_unknown
+    replicate: n_a
+    feature: epigenetics_not_matched
+    PE_label: unknown
+  encoding_routing_supervision: 缺实际位置则 missing_input，不能补轨道。无标签序列 ≠ PE 标签。
+  ignored_fields: sequence_source_genomic_coordinate_as_integration
+  label_contract: Validly_Edited 等字段不得默认进入推理
+  blocking_reason: 物理位置不成立
+  verification_status: blocked
+  stages:
+    resource_exists: true
+    relative_history_maybe_novel: unknown
+    legal_input_possible: false_without_integration_position
+    supervision_target_available: unknown
+    actual_consumption: S11_unverified
+    independent_effect: S15_unverified
+  source_family_id: SF.TP53.GOULD2024
+  library_family_id: LIB.TP53.SENSOR_D16
+  actual_consumption: S11_unverified
+  independent_effect: S15_unverified
+- model: ePRIDICT.light
+  variant: ePRIDICT-light
+  source_library: TRIP_or_sensor_or_endogenous
+  history_evidence: 指南与审计：TRIP 用实际整合位置；sensor 来源位置不代表染色质位置。
+  novelty_status_by_axis:
+    design: not_used_by_ePRIDICT
+    locus: depends_on_true_position
+    context: K562_tracks
+    endpoint: chromatin_score_not_pegRNA_efficiency
+    replicate: n_a
+    feature: ENCODE_tracks
+    PE_label: false_ePRIDICT_does_not_output_PE_efficiency
+  encoding_routing_supervision: 位置合法则可编码染色质分数。该分数不是 pegRNA 监督目标，也不能与 PRIDICT2.0 相乘称原生。
+  ignored_fields: pegRNA 序列效应
+  label_contract: 染色质可编辑性
+  blocking_reason: 错误坐标则阻断
+  verification_status: draft_constraint
+  stages:
+    resource_exists: true
+    relative_history_maybe_novel: unknown
+    legal_input_possible: only_with_actual_position
+    supervision_target_available: false_as_PE_efficiency_N
+    actual_consumption: S11_unverified
+    independent_effect: S15_unverified
+  source_family_id: SF.PRIDICT2.MATHIS2024
+  library_family_id: LIB.PRIDICT2.TRIP
+  actual_consumption: S11_unverified
+  independent_effect: S15_unverified
+- model: TFM.unpublished_ordinary_baseline
+  variant: TFM
+  source_library: any_audited_or_future
+  history_evidence: 无训练成员。公开包 unavailable。
+  novelty_status_by_axis:
+    design: unknown
+    locus: unknown
+    context: unknown
+    endpoint: unknown
+    replicate: unknown
+    feature: unknown
+    PE_label: unknown
+  encoding_routing_supervision: 未知能否编码或监督。不得用推荐表源 ID 或标签列。
+  ignored_fields: figure_ticks_literature_schema
+  label_contract: unknown
+  blocking_reason: 资产未知/公开不可得
+  verification_status: unknown
+  stages:
+    resource_exists: unknown
+    relative_history_maybe_novel: unknown
+    legal_input_possible: unknown
+    supervision_target_available: unknown
+    actual_consumption: S11_unverified
+    independent_effect: S15_unverified
+  source_family_id: null
+  library_family_id: null
+  actual_consumption: S11_unverified
+  independent_effect: S15_unverified
+- model: SimpleFixedReference
+  variant: R_random_and_geometry
+  source_library: any_B1_pool
+  history_evidence: 不消费 PE 标签。
+  novelty_status_by_axis:
+    design: not_learned
+    locus: n_a
+    context: n_a
+    endpoint: uses_scoring_labels_only_at_eval
+    replicate: n_a
+    feature: geometry_pre_prediction_only
+    PE_label: not_used_at_prediction
+  encoding_routing_supervision: 无监督学习。信息增量账本对其主要是「不声称学习收益」。
+  ignored_fields: labels_source_id_filename
+  label_contract: 评价器用实测标签；推理不可见
+  blocking_reason: 无多候选组则公式无定义
+  verification_status: draft_constraint
+  stages:
+    resource_exists: true
+    relative_history_maybe_novel: not_applicable
+    legal_input_possible: true_for_ids_or_geometry
+    supervision_target_available: false
+    actual_consumption: S11_unverified
+    independent_effect: S15_unverified
+  source_family_id: null
+  library_family_id: null
+  actual_consumption: S11_unverified
+  independent_effect: S15_unverified
+- model: DeepPrime7.candidate
+  variant: unknown
+  source_library: unknown_PE7
+  history_evidence: 仅见空 README 手稿仓库名。
+  novelty_status_by_axis:
+    design: unknown
+    locus: unknown
+    context: unknown
+    endpoint: unknown
+    replicate: unknown
+    feature: unknown
+    PE_label: unknown
+  encoding_routing_supervision: 未调查完整
+  ignored_fields: n_a
+  label_contract: unknown
+  blocking_reason: 论文/权重状态 unknown
+  verification_status: unknown
+  stages:
+    resource_exists: unknown
+    relative_history_maybe_novel: unknown
+    legal_input_possible: unknown
+    supervision_target_available: unknown
+    actual_consumption: S11_unverified
+    independent_effect: S15_unverified
+  source_family_id: SF.PE7.YAN2024
+  library_family_id: null
+  actual_consumption: S11_unverified
+  independent_effect: S15_unverified
+uninvestigated_pairs_policy: 未列出的模型×来源组合一律 unknown，不得用图或文献推荐格式填接口。轴之间可重叠，不能相加为独立知识总量。见过无标签序列与见过该序列的 PE 结果必须分列。
+inherits_draft: _drafts/B/model_information_ledger.yaml
+source_family_mapping_note: source_library 草稿名映射到 A 的 source_family_id；未列出的模型×来源一律 unknown。Cirincione/Herger/CFTR/UtPE/PE-tag
+  等已登记来源对本账本多数变体仍是未调查暴露。

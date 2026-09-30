@@ -1,0 +1,36 @@
+{
+  "experiment": "E03",
+  "figure": "G2",
+  "unit": "dimensionless",
+  "bar": "mean Spearman correlation across seeds 42–46",
+  "error_bar": "sample standard deviation (ddof=1)",
+  "title": null,
+  "panel_labels": "cell/experimental condition",
+  "shared_y_range": [
+    0,
+    1
+  ],
+  "model_mapping": {
+    "PrimeTab": "tabpfn3_policy_per_query_ctx1000",
+    "XGBoost": "xgboost",
+    "DeepPrime": "deepprime",
+    "PRIDICT2": "pridict2_74bp",
+    "MLP": "mlp",
+    "OPED": "oped"
+  },
+  "sources": [
+    {
+      "path": "workspace/wangheyi/experiments/project-presentation-figures/results/G2_cell_metrics.csv",
+      "sha256": "6b1bb108104b4eef7ba21c287dd9dfe820295ee47a3ddfaee23e80bff95fc293"
+    },
+    {
+      "path": "workspace/xudongran/experiments/hek293t_cross_cell_adaptation/reports/formal_v1/main_experiment/per_run_metrics.csv",
+      "sha256": "9957b6dd861f05ded10441f31f73ae93f2e2f95e92af5317b37d4f3fdc240880"
+    }
+  ],
+  "validation": "All 54 means and sample standard deviations recomputed from 270 run metrics.",
+  "png_pixels": [
+    5400,
+    3750
+  ]
+}

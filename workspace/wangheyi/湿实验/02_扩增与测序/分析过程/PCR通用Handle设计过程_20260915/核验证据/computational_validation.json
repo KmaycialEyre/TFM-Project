@@ -1,0 +1,64 @@
+{
+  "status": "PASS_COMPUTATIONAL_ONLY_WET_LAB_PILOT_PENDING",
+  "checks": [
+    {
+      "check": "8条完整订购序列仅含ACGT且互不重复",
+      "status": "PASS",
+      "evidence": "本次release序列重建"
+    },
+    {
+      "check": "完整订购序列长度为52-58 nt",
+      "status": "PASS",
+      "evidence": "长度计算"
+    },
+    {
+      "check": "所有基因特异核心Tm位于59-62 C",
+      "status": "PASS",
+      "evidence": "Primer3，50 mM单价盐、1.5 mM Mg2+、0.6 mM dNTP、50 nM寡核苷酸"
+    },
+    {
+      "check": "8条全长引物与4对配对通过声明的保守结构筛选",
+      "status": "PASS",
+      "evidence": "Primer3 60 nt窗口 + ViennaRNA DNA Mathews2004参数"
+    },
+    {
+      "check": "两条handle单独作为PCR2引物通过声明的结构筛选",
+      "status": "PASS",
+      "evidence": "同上"
+    },
+    {
+      "check": "4组原始基因特异核心在保存的Primer-BLAST结果中仅报告目标产物",
+      "status": "PASS",
+      "evidence": "2026-08-31保存的Primer-BLAST结果；本次未改变3'基因特异核心"
+    },
+    {
+      "check": "HEK3新短候选因出现2191 bp chr1潜在产物而未采用",
+      "status": "PASS",
+      "evidence": "本次经授权提交的NCBI Primer-BLAST结果"
+    },
+    {
+      "check": "每个生物学重复20个PCR1反应，最终共15个按组文库",
+      "status": "PASS",
+      "evidence": "4位点×5组×3重复；每组按重复混合4个位点"
+    },
+    {
+      "check": "每个PCR1产物覆盖programmed edit且编辑位点距两端3'至少45 bp",
+      "status": "PASS",
+      "evidence": "原始参考序列与引物几何"
+    }
+  ],
+  "oligo_count": 8,
+  "matched_pair_count": 4,
+  "handle_pair_status": "PASS_COMPUTATIONAL_ONLY",
+  "full_oligo_length_range_nt": [
+    52,
+    58
+  ],
+  "max_full_oligo_hairpin_Tm_C": 47.33540836355138,
+  "max_full_oligo_self_dimer_Tm_C": 39.50736775149426,
+  "max_full_oligo_3prime_end_Tm_C": 32.41823734074785,
+  "max_matched_pair_dimer_Tm_C": 25.52630773567728,
+  "DNA_parameter_set": "DNA - Mathews 2004",
+  "primer3_version": "2.3.0",
+  "vienna_version": "2.7.2"
+}

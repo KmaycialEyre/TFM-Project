@@ -1,0 +1,181 @@
+# S08 Agent B 草稿。日期 2026-09-26。decision 仅提案/未验证。
+# 指标数学定义按第三层 S08.3 书面冻结，不改写公式。人工例子只验证指标，不代表任何模型。
+schema_version: S08_draft_B
+step_id: S08
+agent: B
+document_type: metric_spec
+status: S08_draft_unverified
+decision: 提案
+date: '2026-09-26'
+task_eligible: false
+formulas_frozen_from: 第三层多维评测执行指南.md S08.3
+do_not_rewrite_formulas: true
+worked_example_is_not_a_model_result: true
+primary_metric_b1: gain_over_random_at_k
+also_report_b1:
+  - best_measured_at_k
+  - observed_regret_at_k
+budget_k:
+  report: [1, 3, 5]
+  meaning: 实测不同设计数；技术重复另计实验成本
+  comparison_panel: 只在 N_g >= k 的固定面板比较
+  N_g_lt_k: 不适用
+  forbid_min_k_N_g: true
+  k_equals_N_g: 所有完整评分方法都到达观测最优，不能当有效证据
+score_direction: 越高越优
+candidate_selection:
+  definitions:
+    C_g: 决策组 g 的固定已测候选池
+    N_g: C_g 条数
+    y_gi: 合同内实测结果
+    Top_k: 按预测分数选择 k 条不同候选
+  formulas:
+    best_measured_at_k: 'max{y_gi : i ∈ Top_k(m,C_g)}'
+    observed_regret_at_k: 'max{y_gi : i ∈ C_g} - best_measured_at_k(g,m)'
+    random_best_expectation: |
+      等概率、同成本、无额外组合约束、不放回随机选 k 条。
+      将观测从小到大排列为 y_(1)…y_(N)：
+      E[random_best_at_k] = Σ(j=k…N) y_(j) × C(j-1,k-1) / C(N,k)
+      C(a,b) 为组合数。大 N 用对数组合数或稳定递推。
+      相同值仍按候选位置计数，公式依然适用。
+    gain_over_random_at_k: 'best_measured_at_k - E[random_best_at_k]'
+  curves_1_to_K:
+    main_figure_groups: N_g >= K 的同一批组
+    small_pools: 单列
+  ties:
+    primary_analysis: 对并列边界合法选择取均匀随机期望
+    small_groups: 可枚举
+    large_groups: 固定公共随机序列估计并记录 Monte Carlo 误差
+    deployment_order: 公共散列次序
+    forbid_breaking_ties_with:
+      - 标签
+      - 输入原始行号
+  constant_predictor: top-k 应等于随机选择期望；不得让原始排序给常数模型额外信息
+  forbid_filter_low_activity_then_claim_prospective: true
+  measured_pool_only: true
+  library_formed_by_old_model_screen: 标记选择来源；不自动推广到未测设计空间
+  success_at_k:
+    when: 有明确应用阈值 τ 时，对确定推荐可增加
+    formula_deterministic: 'success_at_k = 1(best_measured_at_k ≥ τ)'
+    formula_random_ties: 'E[1(max_selected_y ≥ τ)]'
+    forbid_threshold_the_expectation_first: true
+    random_reference: '有 h 条达到阈值时，成功概率为 1−C(N−h,k)/C(N,k)；分子不可取的组合数记零'
+    tau_source: 场景需求与测量重复性
+    forbid_test_set_percentile_as_clinical_or_experimental_success: true
+    tau_this_step: unset
+    do_not_prefill_clinical_tau: true
+    groups_not_reaching_tau: 保留
+    budget_exhausted_still_below: 达到目标所需实验数只能报告为超过该预算
+  worked_example_metric_only:
+    y_percent: [2, 5, 20, 40]
+    k: 2
+    model_selected_percent: [5, 20]
+    best_measured_at_k_percent: 20
+    observed_regret_percentage_points: 20
+    E_random_best_formula: '(5 + 2*20 + 3*40)/6 = 27.5'
+    E_random_best_percent: 27.5
+    gain_over_random_percentage_points: -7.5
+    pair_enumeration:
+      n_pairs: 6
+      pairs_best:
+        - {pair: [2, 5], best: 5}
+        - {pair: [2, 20], best: 20}
+        - {pair: [2, 40], best: 40}
+        - {pair: [5, 20], best: 20}
+        - {pair: [5, 40], best: 40}
+        - {pair: [20, 40], best: 40}
+    closed_form_check:
+      sorted_y: [2, 5, 20, 40]
+      terms:
+        - 'j=2: 5 * C(1,1) / C(4,2) = 5/6'
+        - 'j=3: 20 * C(2,1) / C(4,2) = 40/6'
+        - 'j=4: 40 * C(3,1) / C(4,2) = 120/6'
+      sum: 27.5
+    not_a_real_model: true
+  success_at_k_tie_example:
+    candidates_percent: [0, 100]
+    all_tied: true
+    k: 1
+    tau_percent: 75
+    success_rate: 0.5
+    not_threshold_of_expected_value_50_percent: true
+ranking:
+  within_group_spearman:
+    ties: 平均秩
+    implementation_ok: scipy.stats.spearmanr 的系数
+    forbid_default_p_value_to_rank_models: true
+    report_when: 'N_g >= 3'
+    smaller_groups: 仍可参加合格候选选择；不报告组内相关
+    undefined_correlation: 禁止填 0
+    reasons_separately:
+      - 标签恒定
+      - 预测恒定
+      - 输入不足
+    do_not_let_computable_correlation_decide_full_leaderboard_sample: true
+    report_computable_fraction_and_fixed_task_selection: true
+    cross_group_overall_correlation: 可能主要来自位点或背景均值差；优先组内选择
+  ndcg:
+    primary_pe_metric: false
+    if_supplementary:
+      gain: linear
+      k: absolute
+      ignore_ties: false
+      sklearn: 'sklearn.metrics.ndcg_score(..., k=k, ignore_ties=False)'
+      forbid_two_to_the_efficiency: true
+      mark_when_all_zero_gain_or_endpoint_unsatisfied: true
+    proteingym_minmax_top10pct_not_adopted: true
+absolute_prediction:
+  internal_unit: fraction
+  display_mae: MAE × 100，单位百分点
+  primary: MAE
+  supplementary: [RMSE, residual_plots, Pearson, Spearman]
+  formulas:
+    MAE_g: '100 × mean_i |p_gi - y_gi|'
+    RMSE_g: '100 × sqrt(mean_i (p_gi - y_gi)^2)'
+  aggregation: 先组内候选等权，再按位点和来源预定层级汇总
+  full_task_rmse: 按冻结权重汇总平方误差后开方；平均各组 RMSE 须另命名
+  do_not_uniformly_clip_truth: true
+  raw_count_fraction_domain: '[0,1]'
+  untruncated_background_corrected_may_be_negative: true
+  native_predictions_may_be_out_of_bounds: true
+  out_of_bounds_native: 保留并承担真实误差；另报越界比例
+  bounded_output_contract_broken: 工程失败（第二层）
+  no_mape_near_zero: true
+  no_fair_standardization_from_test_mean_var_extrema: true
+  different_denominators_not_same_error_panel: true
+  ranking_only_native_scores: 先参加匹配排序；同终点合法校准变体才进绝对预测
+  relative_insertion: 按其原生单位单设任务；校准不改变测量分母
+  minsepie_not_b1_b2: true
+  feat8_d16_diverse_no_joint_mae: true
+  two_kinds_of_zero_kept_separate: true
+  legal_background_scale_change: 仍按该任务评价实际误差，不偷偷消除
+  calibrated_variant_does_not_overwrite_native: true
+  scorer_does_not_temporarily_clip: true
+calibration_three_meanings:
+  meanings:
+    - id: expected_edit_fraction_p
+      evaluate: 合同和背景内按预测分箱，比较平均预测与平均实测；配合 MAE、残差偏移与条件性
+      not: 'p=0.4 不表示有 40% 概率达到某阈值'
+    - id: threshold_success_probability_q
+      evaluate: 独立二元事件 z=1(y≥τ)；Brier mean((q-z)^2)、可靠性图、判别指标
+      not: 连续效率不能当 CalibratedClassifierCV 的二元真值；p 不能直接充当 q
+    - id: prediction_interval
+      evaluate: 经验覆盖、区间宽度、分场景覆盖
+      not: 集成标准差、均值置信区间 ≠ 未来实验预测区间
+  binning_frozen_in_development: true
+  do_not_fit_map_on_test_calibration_curve: true
+  technical_reads_not_automatic_independent_cells: true
+missing_failure_policy:
+  primary_analysis: required_outputs_complete
+  missing_not_filled_as_zero_efficiency: true
+  failure_does_not_change_data_readiness: true
+  run_failure_not_zero_efficiency: true
+diverse_conservative_full_window_b1:
+  n_groups: 0
+  metric: undefined
+  cannot_bridge_to_make_groups: true
+  scientific_task_id: S01.ST.B1.exact_edit_candidate_selection
+special_metrics_pointers:
+  product_distribution: 共同分母、互斥、完备时才报逐类误差及总变差距离 0.5×Σ|p_c-y_c|；纯度单列
+  offtarget: AP 与梯形 PR-AUC 必须写出实际采用者；未检测/未验证位点不自动真阴性
+  cost: 标签获取、适配计算、特征获取、推理、失败分别记录；不加成综合分数

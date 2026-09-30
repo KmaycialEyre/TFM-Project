@@ -1,0 +1,277 @@
+meta:
+  document: canonical_objects
+  date: 2026-09-23
+  agent: S04-A
+  decision: 提案
+  task_co_not_final: true
+  not_accepted_baseline: true
+  feasibility_audit_counts_are_risk_not_acceptance: true
+  companion_md: canonical_objects.md
+id_rules:
+  construct_id_excludes_pbs_rtt: true
+  empty_values_must_not_share_one_global_id: true
+  scoped_temp_id_pattern: "tmp.{source_family}.{asset}.{native_row_id}"
+  evidence_grades:
+    - source_explicit
+    - reconstructed
+    - inferred
+    - unknown
+    - ambiguous
+object_types:
+  - id: study_id
+    represents: 研究
+  - id: source_asset_id
+    represents: 不可变文件资产
+  - id: source_family_id
+    represents: 原生实验来源族
+  - id: library_family_id
+    represents: 原生文库族
+  - id: sequence_id
+    represents: 确定序列
+  - id: target_locus_id
+    represents: 物种与装配下可核位点；不能定位则留空
+  - id: construct_id
+    represents: 被编辑靶标构建，不含 B1 可变 PBS/RTT
+  - id: target_edit_id
+    represents: 期望最终等位
+  - id: design_id
+    represents: guide 或联合组件，角色化子表
+  - id: context_id
+    represents: 细胞/编辑器/递送/采样/选择
+  - id: biosample_id
+    represents: 可追溯培养或转染单位
+  - id: replicate_id
+    represents: 嵌套重复
+  - id: measurement_id
+    represents: 一次测量事件
+  - id: observation_id
+    represents: 设计×终点×处理版本
+families:
+  SF.PRIDICT2.MATHIS2024:
+    libraries:
+      - LIB.PRIDICT2.DIVERSE
+      - LIB.PRIDICT2.TRIP
+      - LIB.PRIDICT2.ENDOGENOUS
+      - LIB.PRIDICT2.IN_VIVO
+      - LIB.PRIDICT2.TABLE8_NONPE
+    derived_not_native:
+      - LIB.DEEPPRIME.CLINVAR
+  SF.DEEPPRIME.YU2023:
+    libraries:
+      - LIB.DEEPPRIME.CLINVAR
+      - LIB.DEEPPRIME.SMALL
+      - LIB.DEEPPRIME.FINETUNE_MULTI_CONDITION
+  SF.TP53.GOULD2024:
+    libraries:
+      - LIB.TP53.SENSOR_D16
+    single_gene: true
+  SF.MINSEPIE.KOEPPEL2023:
+    libraries:
+      - LIB.MINSEPIE.INSERTION
+    relative_abundance_not_B2: true
+samples:
+  - sample_id: SAMP.TP53.plus_SNV.peg_7047
+    study_id: STUDY.TP53.GOULD2024
+    source_asset_id: A.CACHE.049
+    source_family_id: SF.TP53.GOULD2024
+    library_family_id: LIB.TP53.SENSOR_D16
+    sequence_id: seq.WT_sensor.peg_7047
+    target_locus_id: tmp.SF.TP53.GOULD2024.chr17.7578406_unverified_assembly
+    target_locus_note: gene=TP53 chr17; assembly reconstructed hg19 not source_explicit
+    construct_id: con.TP53.sensor.L257R.WT60_plus_CorrectEdit60
+    construct_id_components:
+      - WT_sensor
+      - CorrectEdit_sensor
+    target_edit_id: edit.TP53.HGVSp.L257R
+    design_id: des.SF.TP53.GOULD2024.peg_7047
+    design_roles:
+      spacer: protospacer column
+      PBS: CACCGAGGAC
+      RTT: TGGACCTCAGAAGGGCACACTACTA
+      ngRNA: null
+    context_id: ctx.A549.D16.no_nutlin
+    PAM_strand: "+"
+    variant_type: SNV
+    PBS_RTT_5to3: ATCATCACACGGGAAGACTCCAGGTCAGGAGCCAC
+    WT_sensor: GCCCATCCTCACCATCATCACACTGGAAGACTCCAGGTCAGGAGCCACTTGCCACCCTGC
+    CorrectEdit_sensor: GCCCATCCTCACCATCATCACACGGGAAGACTCCAGGTCAGGAGCCACTTGCCACCCTGC
+    measurement_id: null
+    observation_id: null
+    evidence_grade: source_explicit
+    class: direction_plus_SNV
+  - sample_id: SAMP.TP53.minus_DEL.peg_26392
+    source_family_id: SF.TP53.GOULD2024
+    design_id: des.SF.TP53.GOULD2024.peg_26392
+    PAM_strand: "-"
+    variant_type: DEL
+    HGVSp: R280EfsTer65
+    PBS_RTT_5to3: GCCGGTCTCCCCAGGACAGGCACAA
+    class: direction_minus_DEL
+  - sample_id: SAMP.TP53.zero.peg_0
+    source_family_id: SF.TP53.GOULD2024
+    design_id: des.SF.TP53.GOULD2024.peg_0
+    measurement_id: meas.TP53.D16.R1
+    observation_id: obs.TP53.D16.R1.unfiltered.peg_0
+    Reads_aligned_all_amplicons: 0
+    corr_perc: 0.0
+    WT_perc_backsub: 100.0
+    missing_status: undefined_no_coverage
+    class: missing_zero_aligned
+  - sample_id: SAMP.P2.div.ACGGGCAG
+    source_family_id: SF.PRIDICT2.MATHIS2024
+    library_family_id: LIB.PRIDICT2.DIVERSE
+    construct_id: con.P2.diverse.win.99nt.ACGGGCAG
+    design_id: des.P2.barcode.ACGGGCAG
+    barcode: ACGGGCAG
+    Name: "2956_NM_000374.5(UROD):c.499G>A (p.Glu167Lys)_editonly"
+    Mutation_Type: 1bpReplacement
+    spacer: 20nt_starts_G
+    wt_window_len: 99
+    HEKaverageedited: 77.2001633717504
+    class: diverse_replacement_HEK_present
+  - sample_id: SAMP.P2.div.deletion_0.pair
+    source_family_id: SF.PRIDICT2.MATHIS2024
+    library_family_id: LIB.PRIDICT2.DIVERSE
+    Name: deletion_0
+    note: same Name is not same construct
+    designs:
+      - barcode: ACGCCGCG
+        RTT: AAAATA
+        wide_initial_target_prefix: GGCGTTTA
+      - barcode: CCTCCAAA
+        RTT: ATGTGGGAAAATA
+        wide_initial_target_prefix: GGAGGTTA
+    class: same_name_distinct_reporters
+  - sample_id: SAMP.P2.div.TCTCTCTG.HEK_null
+    barcode: TCTCTCTG
+    HEKaverageedited: null
+    missing_status: not_measured_in_HEK
+    class: missing_label
+  - sample_id: SAMP.P2.sheet7.503NM
+    library_family_id: LIB.PRIDICT2.ENDOGENOUS
+    design_id: des.P2.sheet7.503NM
+    pegRNA_shortname: 503NM
+    original_target_prefix: AGCTGGACTCACCCACTCATTTTAACAGATGGCCAAGC
+    K562_edited_percentage_endogenous: 13.6945654746008
+    K562_edited_percentage_reporter: 2.23025603305119
+    prediction_columns_isolated:
+      - PRIDICT1_editing_score_Mathis2023
+      - PRIDICT2_0_editing_Score_deep_HEK
+      - ePRIDICT_prediction_full
+    class: reporter_endogenous_pairing
+  - sample_id: SAMP.P2.sheet12.TTGAGGTGTACCGGAG
+    library_family_id: LIB.PRIDICT2.TRIP
+    barcode: TTGAGGTGTACCGGAG
+    chromosome: chr3
+    position: 5775523
+    PE_editing_efficiency: 50.4289178086731
+    construct_id: tmp.SF.PRIDICT2.TRIP.barcode.TTGAGGTGTACCGGAG
+    target_locus_id: null
+    block: BLK.TRIP.LUT
+    class: trip_unverified_coordinates
+  - sample_id: SAMP.P2.sheet8.ABE8e
+    library_family_id: LIB.PRIDICT2.TABLE8_NONPE
+    editor: ABE8e
+    exclude_from_pe_truth: true
+    class: non_pe_control
+  - sample_id: SAMP.DP.feat8.No1
+    source_family_id: SF.DEEPPRIME.YU2023
+    library_family_id: LIB.DEEPPRIME.CLINVAR
+    design_id: des.DP.No.1
+    No: 1
+    WT74_On: GTGTTTTGGCGTGGAGGGAGGTCCAGGGGTGAAAATCATATCTATTCTGAAAGAAACAAACAGAGCAGGGATTA
+    Edited74_On: xxxxxxxxxxGTGGAGGGAGGTCCGGGGTGAAAATxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+    type_del: 1
+    Fold: Test
+    Measured_PE_efficiency: 9.89010989
+    product_kind: author_masked_edited74
+    class: clinvar_deletion_masked
+  - sample_id: SAMP.DP.feat8.No153316.zero
+    No: 153316
+    type_ins: 1
+    Measured_PE_efficiency: 0.0
+    missing_status: unknown_denominator_processed_zero
+    class: processed_zero
+  - sample_id: SAMP.DP.small.293T.No7
+    library_family_id: LIB.DEEPPRIME.SMALL
+    subexperiment_id: SE.SMALL_HEK293T
+    context_id: ctx.HEK293T.PE2.Conv
+    No: 7
+    class: small_293T
+  - sample_id: SAMP.DP.small.A549.No4
+    subexperiment_id: SE.SMALL_A549
+    context_id: ctx.A549.PE2max.Opti
+    not_optiprime_hsu2026: true
+    No: 4
+    class: small_A549
+  - sample_id: SAMP.MP.Gly4.FANCF
+    source_family_id: SF.MINSEPIE.KOEPPEL2023
+    construct_id: con.MINSEPIE.target.FANCF
+    design_id: des.MINSEPIE.Gly4
+    name: Gly4
+    insertion: GGG
+    target: FANCF
+    cell_line: HEK293T
+    experiment: FANCF_293T_PE2_3
+    percIns: 1.8754581841027285
+    endpoint_contract_id: EC.MINSEPIE.RESULTS.percIns.v0
+    class: relative_abundance_near_replicate_mean
+  - sample_id: SAMP.MP.scaled.FANCF_10nt
+    name: FANCF_10nt_seqs
+    experiment: FANCF_293T_PE2_6
+    percIns: 1.1462816646945242
+    arith_mean_R: 1.3352924436178795
+    class: percIns_not_replicate_mean
+  - sample_id: SAMP.MP.rc_not_cell
+    cell_line_field: rc
+    experiment_examples:
+      - ACTBrc_293T_barnacle
+      - LMNB1rc_293T_barnacle
+      - TP53rc_293T_barnacle
+    class: ambiguous_cell_line_name
+  - sample_id: SAMP.OPED.no_raw
+    source_family_id: SF.DESIGN.OPEDVAR.LIU2023
+    rows: []
+    parse_status: unknown_missing_files
+    class: oped_bed_rule_only
+  - sample_id: SAMP.CLINVAR.no_vcf
+    source_family_id: SF.DESIGN.CLINVAR.CATALOG
+    rows: []
+    parse_status: unknown_missing_files
+    class: clinvar_variation_vs_allele_rule_only
+  - sample_id: SAMP.EASYPRIME.no_rawX
+    source_family_id: SF.EASYPRIME.LI2021
+    rows: []
+    parse_status: unknown_missing_files
+    readme_rule: four component rows equal one candidate
+    class: easyprime_four_component_rule_only
+s01_hanging_proposal_only:
+  - objects: Diverse library
+    scientific_task_ids:
+      - S01.ST.B2.matched_endpoint_precise_edit_prediction
+      - S01.ST.B3.cross_cell_editor_source_regime
+      - S01.ST.R0.native_replay_access_check
+    not: B1_multicandidate_under_full_window
+  - objects: sheet7
+    scientific_task_ids:
+      - S01.ST.B5.sensor_to_endogenous_or_in_vivo_regime
+      - S01.ST.B2.matched_endpoint_precise_edit_prediction
+  - objects: MinsePIE percIns
+    scientific_task_ids:
+      - S01.ST.INS.relative_insertion_abundance
+    not: S01.ST.B2
+  - objects: TP53 D16
+    scientific_task_ids:
+      - S01.ST.B2.matched_endpoint_precise_edit_prediction
+      - S01.ST.B1.exact_edit_candidate_selection
+    note: B1 only as existence of multi-design constructs; not eligible
+  - objects: DeepPrime ClinVar
+    scientific_task_ids:
+      - S01.ST.B2.matched_endpoint_precise_edit_prediction
+      - S01.ST.R0.native_replay_access_check
+    not: PRIDICT2_joint_unseen
+  - objects: Nutlin P0 FUNC
+    scientific_task_ids:
+      - S01.ST.FUNC.functional_recovery
+      - S01.ST.SCREEN.enrichment_or_dropout
+    endpoint_contract: unknown_missing_files

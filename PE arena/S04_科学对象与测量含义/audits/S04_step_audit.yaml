@@ -1,0 +1,276 @@
+# S04 步审计正式记录。step_id=S04。
+# 覆盖本步对 C1/C2 的创新审计问题：恢复何种信息、独立核回、接口匹配≠科学兼容。
+# decision 仅为 提案 或 未验证。
+schema_version: S04_formal
+step_id: S04
+language: zh-CN
+status: S04_formal_unverified
+evidence_level_this_step: feasibility
+integrator: Agent_C
+retrieval_date: '2026-09-23'
+decision_policy:
+  allowed:
+  - 提案
+  - 未验证
+  forbidden_at_S04:
+  - 支持
+  - 部分支持
+  - 不支持
+  note: S04 相关 claim 的 decision 只能是提案或未验证。不定稿 CO，不宣称任务合格、模型可比较或原生已复现。已核回方向不等于任务已成立。
+c1_c2_questions_this_step:
+- 恢复了何种原先难以使用的真实信息；独立参考能否核回
+- 不能恢复的部分是否保留原生语义并限制用途
+- 恢复后增加了哪些模型可用事实或合法任务；关键终点仍不可识别时是否限定用途
+- 接口匹配是否被当成科学兼容
+- 评价是否形成新增可信比较；是否宽松组池凑规模
+scientific_task_id_namespace: S01.ST.*
+feasibility_four_families_scope_unchanged: true
+census_counts_are_independent_observations_not_accepted_N: true
+cache_not_redistribution_permission: true
+personal_clone_not_pe_arena_frozen_warehouse: true
+engineering_trial_combo_not_formal_mother_set: true
+native_reproduction_not_claimed: true
+task_eligible: false
+model_comparable: false
+e1_probability_and_stress_not_merged_into_one_accuracy: true
+reference_zero_error_is_not_full_library_error_free: true
+direction_recovered_is_not_task_established: true
+interface_match_is_not_scientific_compatibility: true
+hard_limits:
+- Diverse conservative full-window 0 multi-candidate groups
+- MinsePIE relative abundance ≠ B2
+- DeepPrime ClinVar cannot be PRIDICT2.0 new supervision / joint unseen
+- TP53 single gene
+- OptiPrime PBS=13
+- Herger HAP1 not primary T
+artifact_inventory:
+- README.md
+- canonical_objects.yaml
+- canonical_objects.md
+- coordinate_and_product_recovery.md
+- field_semantic_dictionary.yaml
+- field_semantic_dictionary.md
+- endpoint_contracts.yaml
+- 测量合同.md
+- value_lineage.md
+- replicate_and_missing.md
+- ambiguity_and_blocked.md
+- e1_representation_audit.yaml
+- E1分层报告.md
+- input_output_contracts.yaml
+- 模型输入输出合同草案.md
+- representative_row_maps.md
+- evaluation_units.md
+- status_dictionary.md
+- source_input_output_chain.md
+- TFM普通模型登记.md
+- tfm_registry.yaml
+- 创新审计_S04.md
+- audits/S04_step_audit.yaml
+draft_path_refs:
+- _drafts/A/
+- _drafts/B/
+- _drafts/A/snapshots/
+- _drafts/B/snapshots/
+self_check:
+  delivery_complete: true
+  modified_any_preexisting_file: false
+  modified_drafts_A_or_B: false
+  modified_s01_s02_or_s03: false
+  modified_feasibility_cache: false
+  read_or_cited_v1_0_archive: false
+  copied_feat8_or_pt_pkl_or_fastq_into_S04: false
+  copied_draft_snapshots_as_new_pack: false
+  treated_four_audit_families_as_full_domain: false
+  treated_census_counts_as_accepted_N: false
+  merged_e1_probability_and_stress_into_one_accuracy: false
+  treated_reference_zero_error_as_full_library_error_free: false
+  treated_heuristic_74nt_as_deepprime_wt74: false
+  filled_tp53_flanks_from_hg38: false
+  merged_feat8_zero_with_d16_zero_alignment: false
+  picked_higher_correlation_pridict2_window: false
+  treated_hard_limits_as_missing_downloads: false
+  claimed_native_reproduction: false
+  claimed_task_eligible_or_model_comparable: false
+  treated_recovered_direction_as_task_established: false
+  any_decision_written_as_support: false
+  yaml_safe_load_checked_after_write: true
+  git_commit_created: false
+  drafts_preserved: true
+  s05_co_not_finalized: true
+  s06_source_task_eligibility_not_written: true
+  seven_tables_not_materialized: true
+records:
+- claim_id: S04.C1.four_family_contracts_built_not_task_eligible
+  question: 四族测量合同与输入输出合同是否已建立，以及是否被误写成任务合格或模型可比较？
+  evidence: >
+    endpoint_contracts.yaml 27 条合同全部 task_eligible=false、model_comparable=false。
+    input_output_contracts.yaml 29 变体 decision=提案。README 与 测量合同.md 写明挂 S01.ST.* 仅为提案。
+    未物化七表，未做 S06 资格表。
+  decision: 提案
+  limitation: >
+    合同已建不等于观测已全部可解释（FASTQ/LUT/P0 仍缺），更不等于任务合格。
+    S05 才用真实材料定稿任务 CO。
+
+- claim_id: S04.C1.e1_split_books_no_pooled_accuracy
+  question: E1 概率抽样与压力难例是否被合并成一个总体准确率？参考零错误是否被写成全库无错？
+  evidence: >
+    E1分层报告.md 与 e1_representation_audit.yaml：
+    do_not_merge_probability_and_stress_into_one_accuracy=true；
+    reference_zero_error_is_not_full_library_error_free=true。
+    概率集 n=36 按族按字段记账；压力集 n=8 只报通过数与边界。
+    明确禁止输出 (16+8+6+6)/36=100%。DEV seed=7 排除在 E1 外。
+    快照路径引用 _drafts/A/snapshots/e1_probability_rows_2026-09-23.json 与 e1_stress_rows_2026-09-23.json。
+  decision: 提案
+  limitation: >
+    样本通过只说明所查案例与所核字段。普查恒等式零失败不是全部 CO 字段正确，也不是任务门槛已过。
+
+- claim_id: S04.C1.diverse_zero_groups_hard_limit
+  question: Diverse 保守完整窗口 0 多候选组是否被写成缺下载或已有 B1 组池？
+  evidence: >
+    A 独立观察：29767 个完整 99 nt 窗口对全部唯一，多候选组观察为 0。
+    BLK.DIVERSE.B1.FULLWIN 与 BLK.DIVERSE.NAME（deletion_0 两 barcode 两窗）。
+    B I.L1.GROUP.DIVERSE 绑定该阻断。随机参照无组则公式无定义。
+  decision: 未验证
+  limitation: >
+    改窗口必须另写科学定义。下载更多文件不能解除该硬限制。本步不批准 B1。
+
+- claim_id: S04.C1.minsepie_not_B2
+  question: MinsePIE percIns 是否被改名为 B2 绝对效率或与绝对率共同 MAE？
+  evidence: >
+    EC.MINSEPIE.RESULTS.percIns.v0 / SCREENDATA.percIns.v0 分母写明不是单 guide 绝对编辑概率。
+    BLK.MINSEPIE.B2 绑定 I.L1.EP.MINSEPIE。3171 行 percIns≠重复均值；缩放乘数保留。
+    只挂 S01.ST.INS.relative_insertion_abundance。
+  decision: 未验证
+  limitation: >
+    相对插入专项仍可能有价值。仿射/归一化不改变分母。无 SRA 是来源如此。
+
+- claim_id: S04.C1.clinvar_not_pridict2_new_supervision
+  question: DeepPrime ClinVar / Feat8 是否被写成 PRIDICT2 新监督或共同未见？
+  evidence: >
+    BLK.CLINVAR.JOINT_UNSEEN；EC.DEEPPRIME.CLINVAR.measured_pe_efficiency.v0 reuse=R015。
+    代表行 Feat8 No.=1 Fold=Test 被 Model B 全表消费。I.L1.CLINVAR.OBJ 绑定该阻断。
+  decision: 提案
+  limitation: >
+    这是暴露事实，不是新 N。Feat8 处理后终点仍无类别计数，不得与 D16 共同 MAE。
+
+- claim_id: S04.C1.tp53_direction_recovered_not_generalized_not_task
+  question: TP53 方向核回是否被推广为「凡正链都反转」，或被写成任务已成立？
+  evidence: >
+    coordinate_and_product_recovery.md：+ 14810/14810、− 13409/13409（独立观察）；
+    E1 留出 16/16。规则仅 Gould 该设计表。README 硬默认与下一步边界写明已核回方向≠任务已成立。
+    I.L1.DIR.TP53 绑定为 recovered_proposal_this_source_only。
+  decision: 提案
+  limitation: >
+    未用 FASTQ 核产物分类。未把 hg19 切片重放到 CorrectEdit_sensor 全表。
+    不构成 S05 任务卡或 S06 资格。
+
+- claim_id: S04.C1.tp53_74nt_not_deepprime_window
+  question: TP53 启发式 74 nt 是否被当作 DeepPrime WT74，或用 hg38 补侧翼？
+  evidence: >
+    A：WT_sensor 恒 60 nt；完整 CorrectEdit_sensor 不是 oligo 连续子串（0/28219）；
+    启发式 74 mer 可切出但不是 Feat8 窗口中心/nick 对齐。装配 hg19 reconstructed。
+    正式听 A：DeepPrime 兼容 74 nt 产物本步未恢复。模型入口 required_missing。禁止 hg38 补侧翼。
+    I.L1.74NT.TP53 按此裁定，不再「等待第一层」而不给结论。
+  decision: 提案
+  limitation: >
+    用途仅证明 oligo 含足够侧翼。适配器验收另做。未逐条比对 Feat8（禁止把 Feat8 物化进 S04）。
+
+- claim_id: S04.C1.p0_missing_files_pause
+  question: P0 登录号已冻、文件未取的来源是否被发明序列/分母，或把缺文件写成硬限制？
+  evidence: >
+    EC.HERGER/PE7/CFTR/UTPE/FERREIRA/LARGEDEL/NUTLIN/INVIVO = unknown_missing_files。
+    BLK.P0.MISSING。Herger HAP1≠原代 T 是硬限制不是缺下载。GSE253424≠pegRNA HT。
+  decision: 提案
+  limitation: >
+    登录号冻结≠文件齐。取得文件后仍须重新写合同，不能自动升级为任务合格。
+
+- claim_id: S04.C1.zero_alignment_not_assayed_zero
+  question: D16 零对齐文件 0 / backsub WT%=100 是否被写成实测零？是否与 Feat8 处理后 0 混成一种「零」？
+  evidence: >
+    BLK.TP53.ZERO：peg_0 aligned=0，corr_perc=0，WT_perc_backsub=100 → undefined_no_coverage。
+    AMB.DP.ZERO：Feat8 效率 0 = unknown_denominator。ambiguity_and_blocked.md 分列。
+    unfiltered R1/R2/R3 零对齐独立观察 6386/6975/7204；backsub/设计子集 5934/6523/6752。
+  decision: 提案
+  limitation: >
+    A 用 undefined_no_coverage，B 状态字典示例用 not_measured。对照保留在未决项。
+    两边都禁止 measured_zero。5934 不是 unfiltered 全表，也不是已验收 N。
+
+- claim_id: S04.C1.pridict2_two_windows_not_picked_by_correlation
+  question: PRIDICT2 物理窗与训练窗是否分列，是否挑选相关更高者作为拟合窗？
+  evidence: >
+    AMB.WINDOW.TRAIN；F.P2.wide_initial_target vs F.P2.wide_initial_train。
+    barcode 内连接 22956：物理≠splits 同名列（0/22956），train=splits 同名列（22956/22956）。
+    B：R0 未跑，不知 live 权重拟合哪一列。正式两列分存；R0 窗口身份 unknown。
+  decision: 提案
+  limitation: >
+    pridict2_predict.py 读字面列名，传入哪张表就看见哪套序列。接口能跑≠科学兼容。
+
+- claim_id: S04.C2.eval_units_not_by_row_count
+  question: 评价单位是否按表行数计算，或把 candidate_id/decision_unit_id 与 construct_id 混用？
+  evidence: >
+    evaluation_units.md：observation/candidate/decision_unit/locus/source_family 分列。
+    construct_id 听 A（不含 B1 可变 PBS/RTT）；candidate_id 与 decision_unit_id 听 B 第三层。
+    sheet7 同行多细胞不是六个候选。输入等价类不删候选。
+  decision: 提案
+  limitation: >
+    本步不生成 candidate_id/decision_unit_id 实例，不定稿任务卡。12445 是敏感性观察不是已验收分母。
+
+- claim_id: S04.C2.interface_match_not_compatibility
+  question: 列对齐、张量能进或相关高是否被写成科学兼容？
+  evidence: >
+    创新审计_S04.md C2 列出九类接口匹配但不兼容实例。input_output_contracts.yaml
+    interface_match_is_not_scientific_compatibility=true。选错列也可能保持高相关。
+    输出归一化不能解决分母错配。
+  decision: 未验证
+  limitation: >
+    正式绑定 EC.* 之后仍无一变体达到对象—合同互认。R0 官方函数仍 blocked。
+
+- claim_id: S04.C2.tfm_ordinary_unpublished
+  question: TFM 在 S04 的公开包、研究内资产与 U01–U12 状态是什么？
+  evidence: >
+    TFM普通模型登记.md 与 tfm_registry.yaml：ordinary unpublished；公开 public_unavailable；
+    研究内 unknown；本步 new_internal_materials=false；U01–U12 仍 unknown；
+    图勾选 not_imported_from_figure。不得借用 S04 已恢复的窗/头。不改 S01–S03。
+  decision: 未验证
+  limitation: >
+    公开 unavailable 不支持推断未公开结构，也不支持写成能力外。
+
+- claim_id: S04.C2.engineering_trial_not_mother_set
+  question: DeepPrime、PRIDICT2.0 与简单固定参照的工程试跑名单是否被升格为正式模型母集？
+  evidence: >
+    README 第 3 节与硬默认写明工程试跑 ≠ 正式母集。R0 官方函数对所有学习器仍 blocked。
+    作者公开测试未跑，且不得标为独立科学测试。
+  decision: 未验证
+  limitation: >
+    正式母集规则在看结果前由 S08 规定、S13 封存。本步不生成母集。
+
+- claim_id: S04.C1.audit_numbers_not_baselines
+  question: 可行性审计数字与 A 普查计数（如 28219、22956）是否被写成已验收基准或已验收 N？
+  evidence: >
+    README 硬默认与 canonical_objects.yaml census_counts_are_independent_observations_not_accepted_N=true。
+    所有「本轮观察」均标明独立观察。可行性审计只作风险约束。
+  decision: 提案
+  limitation: >
+    独立观察可核回至缓存文件，但仍不是 S09 验收分母，也不是任务资格 N。
+
+- claim_id: S04.C1.ab_binding_without_deleting_conflicts
+  question: B 起草时 A 正式目录未落盘所造成的 I.L1 等待项，是否用 A 的 EC/BLK/AMB 绑定，冲突是否保留？
+  evidence: >
+    ambiguity_and_blocked.md 第 0 节对照表绑定全部 I.L1.*。
+    input_output_contracts.yaml layer1_formal_binding 记录 drafted_when_layer1_formal_absent=true。
+    未决项保留：peg_0 状态码用词、R1 6386 vs 5934 口径、12445 是否已验收分母、
+    Feat8 合同已提案 vs 不可反演、以及 A 未裁定的 I.L1 隔离项。
+  decision: 提案
+  limitation: >
+    绑定不是任务合格。B 原「等待第一层」句未从草稿删除（草稿只读）。
+
+- claim_id: S04.C2.personal_clone_and_keys_only_not_reproduction
+  question: 是否把 keys-only、个人克隆文件存在或工程试跑写成原生已复现？
+  evidence: >
+    input_output_contracts.yaml native_reproduction_claimed=false；adapter_implemented=false；
+    formal_query_run=false。权重 acquisition_status 沿用 personal_clone_inspected_not_frozen。
+    未复制 .pt/.pkl 进 S04。
+  decision: 未验证
+  limitation: >
+    「未宣称」不是「已经证明不可复现」。后续隔离容器 + 官方函数输出属于 R0 工程身份，仍不是科学测试。

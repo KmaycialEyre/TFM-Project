@@ -1,0 +1,41 @@
+{
+  "experiment": "E03",
+  "figure": "G4",
+  "title": null,
+  "unit": "dimensionless",
+  "difference": "PrimeTab Spearman minus maximum retrained-baseline Spearman, paired within cell and seed",
+  "baseline_models": [
+    "deepprime",
+    "mlp",
+    "oped",
+    "pridict2_74bp",
+    "xgboost"
+  ],
+  "seeds": [
+    42,
+    43,
+    44,
+    45,
+    46
+  ],
+  "boxes": "25th to 75th percentiles (linear interpolation)",
+  "central_line": "median",
+  "whiskers": "most extreme data values within 1.5 IQR of quartiles",
+  "points": "All 45 observations, including any boxplot outliers; fixed seed-based horizontal offsets",
+  "statistical_tests": null,
+  "png_pixels": [
+    5250,
+    2910
+  ],
+  "verification": "Recomputed all 45 paired differences and best-baseline identities from per-run metrics.",
+  "sources": [
+    {
+      "path": "workspace/wangheyi/experiments/project-presentation-figures/results/G4_repeat_comparisons.csv",
+      "sha256": "43e13af8d6a9f6a37ac1535fa1f60ba62c46a450aea31dfeddc7882195705f6d"
+    },
+    {
+      "path": "workspace/xudongran/experiments/hek293t_cross_cell_adaptation/reports/formal_v1/main_experiment/per_run_metrics.csv",
+      "sha256": "9957b6dd861f05ded10441f31f73ae93f2e2f95e92af5317b37d4f3fdc240880"
+    }
+  ]
+}

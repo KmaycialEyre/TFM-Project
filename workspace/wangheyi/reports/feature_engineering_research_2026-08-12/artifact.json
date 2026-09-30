@@ -1,0 +1,472 @@
+{
+  "surface": "report",
+  "manifest": {
+    "version": 1,
+    "surface": "report",
+    "title": "v1.1 特征工程：编码器、可解释特征与机制算法调研",
+    "description": "以 prime_editing_unified v1.1 的真实字段和任务边界为基线，评估序列编码器、可解释特征重构、生物机制算法及其防泄漏验证路线。",
+    "generatedAt": "2026-08-12T14:35:01+08:00",
+    "sources": [
+      {
+        "id": "data_profile",
+        "label": "v1.1 只读数据剖面",
+        "path": "workspace/wangheyi/reports/feature_engineering_research_2026-08-12/data_profile.json"
+      },
+      {
+        "id": "source_notes",
+        "label": "调研证据、文献边界与复现说明",
+        "path": "workspace/wangheyi/reports/feature_engineering_research_2026-08-12/source_notes.md"
+      },
+      {
+        "id": "feature_registry",
+        "label": "v1.1 冻结特征注册表",
+        "path": "data/prime_editing_unified/v1.1/feature_registry_v1.yaml"
+      },
+      {
+        "id": "data_dictionary",
+        "label": "v1.1 数据字典与任务边界",
+        "path": "data/prime_editing_unified/v1.1/data_dictionary_v1.yaml"
+      },
+      {
+        "id": "split_protocol",
+        "label": "v1.1 跨细胞轮换与湿实验验证协议",
+        "path": "workspace/wangheyi/SPLIT_PROTOCOL_V1_1.md"
+      }
+    ],
+    "cards": [
+      {
+        "id": "training_rows",
+        "dataset": "summary",
+        "metrics": [{"field": "training_rows", "label": "clean on-target 行数", "format": "compact"}],
+        "description": "默认训练视图；按 target_locus_id 分组验证。",
+        "sourceId": "data_profile"
+      },
+      {
+        "id": "unique_targets",
+        "dataset": "summary",
+        "metrics": [{"field": "unique_targets", "label": "训练视图唯一 target", "format": "compact"}],
+        "description": "同一 target 的多个设计不能跨训练与查询集合。",
+        "sourceId": "data_profile"
+      },
+      {
+        "id": "f1_width",
+        "dataset": "summary",
+        "metrics": [{"field": "f1_width", "label": "现有 F1 sequence", "format": "number"}],
+        "description": "已覆盖长度、组成、局部碱基、Tm 与 MFE。",
+        "sourceId": "data_profile"
+      },
+      {
+        "id": "chromatin_width",
+        "dataset": "summary",
+        "metrics": [{"field": "chromatin_width", "label": "chromatin track-window 列", "format": "compact"}],
+        "description": "455 tracks × 4 窗口，但只有 1,182 个非空 PE label。",
+        "sourceId": "data_profile"
+      }
+    ],
+    "charts": [
+      {
+        "id": "cell_distribution",
+        "title": "Clean on-target 训练记录的细胞分布",
+        "subtitle": "465,067 条记录；HEK293T 占 77.6%，其余十个目标域规模差异显著。",
+        "intent": "comparison",
+        "question": "v1.1 clean on-target 在不同细胞/实验域中的样本分布有多不均衡？",
+        "rationale": "横向条形图适合显示 11 个长标签类别和显著的规模差异。",
+        "type": "horizontalBar",
+        "dataset": "cell_distribution",
+        "encodings": {
+          "x": {"field": "cell", "type": "nominal", "label": "细胞/实验域"},
+          "y": {"field": "rows", "type": "quantitative", "label": "训练记录数", "format": "compact"},
+          "tooltip": [
+            {"field": "rows", "type": "quantitative", "label": "记录数", "format": "number"},
+            {"field": "share", "type": "quantitative", "label": "占比", "format": "percent"}
+          ]
+        },
+        "comparisonContext": {
+          "grain": "clean on-target observation",
+          "unit": "records",
+          "denominator": "465,067 clean on-target records"
+        },
+        "palette": {"kind": "sequential", "name": "blue"},
+        "labels": {"values": "all"},
+        "settings": {"sort": "none", "showValues": true},
+        "layout": "full",
+        "maxRows": 11,
+        "sourceId": "data_profile"
+      }
+    ],
+    "tables": [
+      {
+        "id": "scope",
+        "title": "v1.1 能提供什么，以及不能强行提供什么",
+        "headerMarkdown": "## 主 on-target、chromatin 与 mismatch 必须分开设计\n\n现有包足以直接构造序列与编辑机制特征；完整 pegRNA 折叠需要补齐精确 scaffold/motif/linker；全局染色质迁移需要可靠基因组坐标。mismatch 源表没有 canonical 序列，不能连接 F0/F1。",
+        "dataset": "scope",
+        "columns": [
+          {"field": "component", "label": "组件"},
+          {"field": "scale", "label": "规模"},
+          {"field": "can_do_now", "label": "可立即开展"},
+          {"field": "hard_boundary", "label": "硬边界"}
+        ],
+        "sourceId": "data_profile"
+      },
+      {
+        "id": "three_answers",
+        "title": "三个问题的直接答案与研究优先级",
+        "headerMarkdown": "## 三条路线都可行，但顺序不相同\n\n第一优先是机制化显式特征，因为它最贴近 v1.1 的数据能力和跨细胞解释目标；第二优先是 edit-aware encoder 与小型冻结 embedding；高容量 foundation model 和全量 chromatin 直灌不应先行。",
+        "dataset": "three_answers",
+        "columns": [
+          {"field": "axis", "label": "方向"},
+          {"field": "answer", "label": "结论"},
+          {"field": "first_experiment", "label": "首个实验"},
+          {"field": "priority", "label": "优先级"},
+          {"field": "success_condition", "label": "成立条件"}
+        ],
+        "sourceId": "source_notes"
+      },
+      {
+        "id": "encoders",
+        "title": "编码器与表示学习候选",
+        "headerMarkdown": "## 最值得测试的是成对、分段、edit-aware 表示\n\n把 spacer、PBS、RTT 和 74-nt target 混成一个无边界字符串会损失角色信息。无论使用自建 encoder 还是 foundation model，都应保留 segment、方向、nick 与 edit marker，并让降维只在训练折拟合。",
+        "dataset": "encoders",
+        "columns": [
+          {"field": "candidate", "label": "候选"},
+          {"field": "input", "label": "输入与输出"},
+          {"field": "v11_readiness", "label": "v1.1 就绪度"},
+          {"field": "role", "label": "建议角色"},
+          {"field": "main_risk", "label": "主要风险"}
+        ],
+        "sourceId": "source_notes"
+      },
+      {
+        "id": "interpretable_features",
+        "title": "把现有 F1 优化为机制可解释特征",
+        "headerMarkdown": "## 解释性来自变量对应的生物步骤，而不只是 SHAP 图\n\n优先保留物理原始量和方向明确的差值；复合评分只在其组成和方向被冻结后进入模型。对 PBS 长度、Tm、RTT 长度等可能存在最适区间的变量，不施加全局单调假设。",
+        "dataset": "interpretable_features",
+        "columns": [
+          {"field": "family", "label": "特征族"},
+          {"field": "proposed_features", "label": "建议特征"},
+          {"field": "biological_meaning", "label": "生物学含义"},
+          {"field": "action_on_f1", "label": "对现有 F1 的处理"},
+          {"field": "availability", "label": "可用性"}
+        ],
+        "sourceId": "source_notes"
+      },
+      {
+        "id": "novel_algorithms",
+        "title": "建议自主设计的机制算法",
+        "headerMarkdown": "## 原创性最好放在“分步机制 + 可审计原始量”\n\n下列算法不是已经验证的事实，而是由 prime editing 步骤推导出的项目假设。第一版应输出一组物理/结构原始量；只有消融证明组合稳定后，才冻结单一指数。",
+        "dataset": "novel_algorithms",
+        "columns": [
+          {"field": "algorithm", "label": "算法"},
+          {"field": "mechanism", "label": "对应步骤"},
+          {"field": "outputs", "label": "核心输出"},
+          {"field": "evidence", "label": "证据等级"},
+          {"field": "v11_status", "label": "v1.1 状态"},
+          {"field": "falsification", "label": "如何证伪/验证"}
+        ],
+        "sourceId": "source_notes"
+      },
+      {
+        "id": "experiments",
+        "title": "必须成组比较的消融矩阵",
+        "headerMarkdown": "## 不用单次随机切分判断新特征\n\n全部预处理在训练折内拟合，按 target_locus_id 分组，并在 HEK293T 锚定的目标细胞轮换中报告 cell-macro、每细胞和最差细胞结果。feature family 的价值应由成组消融而非单列 SHAP 排名决定。",
+        "dataset": "experiments",
+        "columns": [
+          {"field": "id", "label": "实验"},
+          {"field": "feature_set", "label": "特征集"},
+          {"field": "question", "label": "回答的问题"},
+          {"field": "model", "label": "模型"},
+          {"field": "decision", "label": "决策用途"}
+        ],
+        "sourceId": "source_notes"
+      },
+      {
+        "id": "roadmap",
+        "title": "建议的三阶段实施顺序",
+        "headerMarkdown": "## 先做高信息密度、低依赖的路线\n\n第一阶段不需要下载大型权重，也不需要改 v1.1 包本体；第二阶段再把 encoder 当作受控增量；第三阶段才进入完整 scaffold、坐标补全和可微机制模型。",
+        "dataset": "roadmap",
+        "columns": [
+          {"field": "phase", "label": "阶段"},
+          {"field": "deliverable", "label": "交付物"},
+          {"field": "features", "label": "范围"},
+          {"field": "dependency", "label": "前置条件"},
+          {"field": "exit_gate", "label": "阶段门"}
+        ],
+        "sourceId": "source_notes"
+      }
+    ],
+    "blocks": [
+      {
+        "id": "title",
+        "type": "markdown",
+        "layout": "full",
+        "body": "# v1.1 特征工程：编码器、可解释特征与机制算法调研"
+      },
+      {
+        "id": "technical_summary",
+        "type": "markdown",
+        "layout": "full",
+        "sourceId": "source_notes",
+        "body": "## 技术结论\n\n**三个方向都可行，但最强路线不是三选一，而是 `机制显式特征 + 小型 edit-aware 表示 + 分步验证`。** v1.1 已有足够的 spacer/PBS/RTT/74-nt target、编辑几何、Tm/MFE 和实验上下文，能立即开展一批比高阶 k-mer 更有信息密度的机制特征。\n\n**第一优先：构建 F2-mechanistic。** 重点是 PBS–spacer 自抑制、PBS–target priming competition、RTT 延伸负担、3′/5′ flap 竞争、heteroduplex/MMR substrate、PAM/seed 再识别和多尺度 chromatin module。这些变量各自对应 prime editing 的一个步骤，便于跨细胞解释和湿实验验证。\n\n**第二优先：编码器只作严格消融。** 先测试 edit-aware paired CNN/Transformer、DTMP 的配对编码，以及 DNABERT-2/Nucleotide Transformer 的冻结 embedding；把每路 embedding 压到 8–32 维，并与 F1/机制特征分开比较。RNA encoder 只有在准确 scaffold/motif/linker 序列注册后，才能真正评估完整 pegRNA folding 表示。\n\n**第三优先：构建可微机制率模型。** 把 target binding、PBS priming、RT、flap incorporation、MMR retention 写成小模块或状态转移率，最终效率由竞争路径计算。它比一个大黑盒更有原创性，但应在显式特征稳定后再做。\n\n当前不能声称这些新特征一定提高精度；结论是它们具有明确的可计算性、机制依据和可证伪验证路径。"
+      },
+      {
+        "id": "metrics",
+        "type": "metric-strip",
+        "layout": "full",
+        "cardIds": ["training_rows", "unique_targets", "f1_width", "chromatin_width"]
+      },
+      {
+        "id": "cell_distribution_context",
+        "type": "markdown",
+        "layout": "full",
+        "sourceId": "data_profile",
+        "body": "## 细胞分布决定了特征是否真正可泛化\n\nHEK293T 提供 360,809 条记录（77.6%），而 HepG2 只有 107 条。任何在随机行切分或 pooled 指标上表现良好的新特征，都可能只是在重现主导域。下面的分布说明为什么必须按 target 分组、逐细胞报告，并以 cell-macro 和最差细胞作为重要决策依据。"
+      },
+      {
+        "id": "cell_distribution_chart",
+        "type": "chart",
+        "layout": "full",
+        "chartId": "cell_distribution"
+      },
+      {
+        "id": "scope_table",
+        "type": "table",
+        "layout": "full",
+        "tableId": "scope"
+      },
+      {
+        "id": "three_answers_table",
+        "type": "table",
+        "layout": "full",
+        "tableId": "three_answers"
+      },
+      {
+        "id": "encoder_context",
+        "type": "markdown",
+        "layout": "full",
+        "sourceId": "source_notes",
+        "body": "## 方向一：编码器能挖出额外模式，但未必自动带来生物学增益\n\nDTMP-Prime 已提供 PE 领域内的直接先例：把 pegRNA–DNA 成对编码、DNABERT 表示、Transformer 与显式特征混合。更通用的 DNABERT-2、Nucleotide Transformer、RNA-FM 和 RiNALMo 则提供外部预训练表示。\n\n对本项目最合理的输入不是单一字符串，而是五路对象：`74-nt target before edit`、`target after edit`、`spacer`、`PBS`、`RTT`，并增加 segment、链方向、nick、edit span 与 PAM marker。对 reference/edited target 可采用 `embedding(edited) - embedding(reference)`；对 PBS/RTT/spacer 则分别池化，避免角色混淆。\n\n建议从 frozen encoder + linear probe 开始：缓存每个 canonical design/target 的 embedding，在训练折内做 PCA 或 supervised projection，固定为 8/16/32 维。只有 frozen 路线稳定优于 one-hot/k-mer 后，才尝试 LoRA 或端到端 fine-tuning。"
+      },
+      {
+        "id": "encoders_table",
+        "type": "table",
+        "layout": "full",
+        "tableId": "encoders"
+      },
+      {
+        "id": "interpretability_context",
+        "type": "markdown",
+        "layout": "full",
+        "sourceId": "source_notes",
+        "body": "## 方向二：先重构变量，再谈解释模型\n\n现有 F1 已有良好基础，但仍有三类可优化空间：一是删除常数/高度冗余列并显式记录缺失机制；二是把长度、GC、Tm、MFE 转换成有物理意义的比值、差值、单位长度值和最适区间距离；三是把 `editor_system` 等名称拆成 PEmax、MLH1dn、PAM variant、epegRNA protection、RT generation 等机制部件。\n\n解释模型建议采用两层：先用 GAM/EBM 显示平滑响应和交互，再用 XGBoost/MLP 检查非线性上限。解释采用 grouped permutation、ALE 和跨折 SHAP stability；不使用单次全局 SHAP 排名宣称机制。特征只有在不同 target split、不同细胞和不同模型中方向稳定，并能通过 matched-target 或前瞻实验检验时，才提升为“科学解释”。"
+      },
+      {
+        "id": "interpretable_table",
+        "type": "table",
+        "layout": "full",
+        "tableId": "interpretable_features"
+      },
+      {
+        "id": "mechanism_context",
+        "type": "markdown",
+        "layout": "full",
+        "sourceId": "source_notes",
+        "body": "## 方向三：从 prime editing 的分步过程自行设计算法\n\n建议把机制写成可审计的状态链：\n\n`target recognition/nicking → PBS exposure and NTS priming → reverse transcription → 3′ flap annealing/5′ flap resolution → heteroduplex repair/MMR retention`。\n\n每一步先输出物理原始量，不急于合成总分。例如定义结合强度 `B = -ΔG`，则 `priming_margin = B(PBS:target DNA) - B(PBS:spacer)`；正值表示目标异源双链在热力学上强于自互补。再如 `ΔΔG_flap = ΔG(edited 3′ flap annealing) - ΔG(unedited competing flap)`；其符号与效率关系必须由数据验证，不能预设成普适因果。\n\n最终可将每个步骤建成正值 rate module，并用小型 ODE/Markov competition graph 映射到成功概率。模块只接收对应步骤的变量，允许 cell/editor-specific calibration；这样能区分“哪个生物步骤限制了该设计”，而不仅给一个总分。"
+      },
+      {
+        "id": "novel_table",
+        "type": "table",
+        "layout": "full",
+        "tableId": "novel_algorithms"
+      },
+      {
+        "id": "chromatin_strategy",
+        "type": "markdown",
+        "layout": "full",
+        "sourceId": "source_notes",
+        "body": "## Chromatin 应做成独立的低维机制模块\n\n`chromatin_context` 有 455 tracks × 4 windows，却只有 1,182 个非空 PE label，直接输入 1,820 列属于高风险 p≫n。第一基线应复现 ePRIDICT-light 的六类信号：HDAC2、H3K4me1、H3K4me2、H3K9me3、H3K27me3、DNase-seq。\n\n第二步再按预定义生物模块聚合：accessibility（DNase/ATAC）、active promoter/enhancer、transcription/elongation、Polycomb/heterochromatin、chromatin remodeling/repair。每个模块保留局部值与多尺度梯度，例如 `log1p(signal_100) - log1p(signal_5000)`，区分尖锐局部峰和宽域背景。track replicate 先作训练折内稳健标准化和中位数聚合。\n\n该模块目前只能在 1,202 行 chromatin task 上验证。要迁移到主 on-target，必须补齐可靠坐标、参考基因组版本、真实 endogenous/integrated 状态以及相匹配的细胞 track；不能从 74-nt 序列猜坐标。"
+      },
+      {
+        "id": "experiments_table",
+        "type": "table",
+        "layout": "full",
+        "tableId": "experiments"
+      },
+      {
+        "id": "validation",
+        "type": "markdown",
+        "layout": "full",
+        "sourceId": "split_protocol",
+        "body": "## 验证标准必须比普通特征选择更严格\n\n- **分组：** 所有 on-target 切分按 `target_locus_id`；同一 target 的多个 design 不跨 train/query。\n- **跨域：** 按已声明的 HEK293T 锚定目标细胞轮换，报告每细胞 Spearman、MAE/RMSE、cell-macro、最差细胞与种子区间；该协议目前仍是设计声明，训练配置尚未完成迁移。\n- **预处理：** PCA、feature selection、scaling、imputation、category encoding 和任何 supervised bottleneck 只在训练折拟合。\n- **消融：** F0、F1、F1-pruned、F2-mechanistic、embedding-only、F2+embedding、mechanistic-rate-model 成组比较；使用相同 split manifest 与种子。\n- **解释稳定性：** 方向必须跨折、跨细胞、跨 GAM/EBM 与 tree model 稳定；高度相关变量采用 feature-family permutation。\n- **接受门：** 在看到结果前冻结最小有意义改进阈值、允许的最差细胞退化和多重比较策略；不能按某个细胞的最好结果事后挑选特征。"
+      },
+      {
+        "id": "roadmap_table",
+        "type": "table",
+        "layout": "full",
+        "tableId": "roadmap"
+      },
+      {
+        "id": "limitations",
+        "type": "markdown",
+        "layout": "full",
+        "sourceId": "source_notes",
+        "body": "## 限制、不确定性与失败模式\n\n- **数据极不均衡。** clean on-target 中 HEK293T 占 77.6%，DeepPrime 占 81.9%；pooled 指标很容易把来源或细胞捷径误当成普适机制。\n- **label 零膨胀且偏斜。** 至少 25% 标签为 0，中位数仅 0.203%；应同时检查 rank、绝对误差、零/非零区分和高效率 top-k，而不能只优化 RMSE。\n- **现有特征并非全部等质量。** `pam_length` 是常数；严格 nearest-neighbor mismatch Tm 在 49.6% design 中缺失。缺失指示量可能有效，但也可能编码 edit type/来源，应分层审计。\n- **完整 RNA 结构尚缺序列合同。** `scaffold_class` 不是 exact scaffold/motif/linker sequence；在补齐前计算“full pegRNA MFE”会混入假设。\n- **embedding 不等于解释。** attention、latent dimension 或 embedding cluster 不能单独证明机制；外部预训练模型也可能学习物种、GC、重复序列等捷径。\n- **chromatin 不能直接泛化。** 当前 1,202 行属于独立任务；主表大量 integrated reporter/unknown context，且缺坐标。\n- **mismatch 不能加入主序列路线。** 源数据没有 canonical sequence；任何 sequence encoder 连接都会制造伪身份。\n- **OptiPrime 目前是预印本。** 它是重要的方向性证据，不应在项目中表述为已经完成独立同行评议的既定标准。"
+      },
+      {
+        "id": "recommendations",
+        "type": "markdown",
+        "layout": "full",
+        "body": "## 推荐决策\n\n1. **立即创建一个不改写 v1.1 的派生特征层 `F2_mechanistic_v0`。** 第一批只做 PBS–spacer competition、PBS target priming、edit/MMR substrate、RTT/RHA processivity 和 editor mechanism decomposition；目标宽度控制在约 80–100，替换冗余列而非无限追加。\n2. **并行做一个低成本 encoder pilot。** 首选 edit-aware paired encoder 和 DNABERT-2/NT 的 frozen embedding；每路 8/16/32 维，禁止在全数据上拟合 PCA。\n3. **RNA encoder 暂缓到 exact scaffold registry 完成。** registry 至少包含 scaffold、3′ motif、linker、U6 leader、是否 epegRNA 和来源证据。\n4. **chromatin 独立做六轨 baseline 与 pathway modules。** 不把 1,820 列拼进主 on-target。\n5. **在显式机制特征稳定后再实现 rate graph。** 这条路线最可能形成项目原创方法，但需要更严格的参数可辨识性、置信区间和前瞻验证。"
+      },
+      {
+        "id": "questions",
+        "type": "markdown",
+        "layout": "full",
+        "body": "## 下一轮需要回答的问题\n\n- 能否从来源论文与构建记录，为每个 `scaffold_class` 注册精确 scaffold、motif 和 linker 序列？\n- 主 on-target 记录中哪些 target 有可信的染色体坐标与参考基因组版本，哪些只是 integrated reporter？\n- 是否要把“效率预测”扩展成 multi-task：intended editing、unintended editing、indel/purity 与 off-target？v1.1 当前标签支持范围并不相同。\n- 前瞻 HeLa、HepG2 与 mouse primary hepatocyte 实验能否预注册 PBS/self-complementarity、MMR substrate 和 scaffold integrity 的分层候选，以直接检验机制特征？\n- 正式特征宽度是否继续受 70–100 限制，还是允许给 XGBoost/MLP 单设较宽的 F2，而 TFM 保留压缩视图？"
+      }
+    ]
+  },
+  "snapshot": {
+    "version": 1,
+    "status": "ready",
+    "generatedAt": "2026-08-12T14:35:01+08:00",
+    "accessIssues": [],
+    "datasets": {
+      "summary": [
+        {"training_rows": 465067, "unique_targets": 103015, "f1_width": 73, "chromatin_width": 1820}
+      ],
+      "cell_distribution": [
+        {"cell": "HEK293T", "rows": 360809, "share": 0.775814},
+        {"cell": "K562", "rows": 22954, "share": 0.049356},
+        {"cell": "K562-MLH1dn", "rows": 20477, "share": 0.044030},
+        {"cell": "mouse_hepatocyte_in_vivo", "rows": 17775, "share": 0.038220},
+        {"cell": "A549", "rows": 15828, "share": 0.034033},
+        {"cell": "DLD1", "rows": 11369, "share": 0.024446},
+        {"cell": "HeLa", "rows": 4050, "share": 0.008708},
+        {"cell": "HCT116", "rows": 3985, "share": 0.008569},
+        {"cell": "NIH3T3", "rows": 3948, "share": 0.008489},
+        {"cell": "MDA-MB-231", "rows": 3765, "share": 0.008096},
+        {"cell": "HepG2", "rows": 107, "share": 0.000230}
+      ],
+      "scope": [
+        {"component": "clean on-target", "scale": "465,067 rows; 337,399 designs; 103,015 targets", "can_do_now": "sequence/edit/context 特征、encoder、target-grouped validation", "hard_boundary": "HEK293T 77.6%；需按细胞与 target 分组，不能只看 pooled"},
+        {"component": "F1 sequence/context", "scale": "73 / 82 registered features", "can_do_now": "重参数化、机制交互、分组解释", "hard_boundary": "pam_length 常数；mismatch Tm 49.6% 缺失；部分 context 为 unknown"},
+        {"component": "chromatin context", "scale": "1,202 rows; 1,182 labels; 1,820 track-window columns", "can_do_now": "ePRIDICT-light、pathway modules、多尺度梯度", "hard_boundary": "p≫n；当前只能作为独立任务"},
+        {"component": "mismatch/off-target", "scale": "29,496 rows; 347 source groups", "can_do_now": "位置/类型/长度与实验上下文的任务内模型", "hard_boundary": "无 spacer/PBS/RTT/target window；不可连接 F0/F1 或 sequence encoder"},
+        {"component": "完整 pegRNA RNA", "scale": "只有 scaffold_class，未注册 exact sequence", "can_do_now": "extension/PBS/RTT 局部结构", "hard_boundary": "full-fold、scaffold integrity、poison transcript 需先补 exact scaffold/motif/linker"},
+        {"component": "全局 genomic context", "scale": "74-nt target，无通用坐标列", "can_do_now": "局部序列 encoder", "hard_boundary": "AlphaGenome/Borzoi/ENCODE 迁移需坐标、build、细胞与 endogenous/integrated 证据"}
+      ],
+      "three_answers": [
+        {"axis": "1. 编码器挖掘新特征", "answer": "可行；优先 edit-aware paired encoder + frozen DNA embedding", "first_experiment": "F1 vs 16-d embedding vs F1+16-d embedding", "priority": "P1/P2", "success_condition": "跨 target、跨细胞增益；不是只在 pooled IID split 增益"},
+        {"axis": "2. 生物意义与解释性", "answer": "可行；应把变量映射到 priming、RT、flap、MMR、chromatin 步骤", "first_experiment": "F1-pruned vs F2-mechanistic + GAM/EBM", "priority": "P0", "success_condition": "方向跨折/细胞/模型稳定，matched-target 可检验"},
+        {"axis": "3. 自主设计生物算法", "answer": "可行；最有价值的是分步机制 feature vector 与 rate graph", "first_experiment": "PBS competition + heteroduplex/MMR + RT burden", "priority": "P0→P2", "success_condition": "模块消融有效、参数可辨识、前瞻实验支持"}
+      ],
+      "encoders": [
+        {"candidate": "Edit-aware paired CNN/Transformer", "input": "target before/after + spacer/PBS/RTT；segment/nick/edit/PAM marker；8–32 d bottleneck", "v11_readiness": "高", "role": "首选自建 encoder；直接回答配对与 edit geometry", "main_risk": "若 target split 不严，会记忆 locus；end-to-end 易过拟合"},
+        {"candidate": "DTMP-Prime 8×L paired encoding", "input": "pegRNA–DNA 配对矩阵 + DNABERT + handcrafted features", "v11_readiness": "高；有 PE 直接先例与公开代码", "role": "复现基线与输入设计参考", "main_risk": "需重建与 v1.1 方向/坐标完全一致的输入；重复数据审计"},
+        {"candidate": "DNABERT-2", "input": "74-nt target、reference/edited difference、分段序列 frozen embedding", "v11_readiness": "中高", "role": "16/32 d frozen embedding 消融", "main_risk": "通用 DNA 预训练不懂 PBS/RTT 角色；短序列信息增益不确定"},
+        {"candidate": "Nucleotide Transformer 50M/500M", "input": "target 与分段 DNA embedding；train-fold PCA", "v11_readiness": "中", "role": "与 DNABERT-2 的外部预训练对照", "main_risk": "计算和缓存成本；大模型未必优于小模型或 one-hot"},
+        {"candidate": "RiNALMo micro/mega 或 RNA-FM", "input": "U 化的完整 pegRNA，或 extension/PBS/RTT 分段 RNA embedding", "v11_readiness": "局部中；完整低", "role": "结构相关 latent 特征与 ViennaRNA 显式特征互补", "main_risk": "缺 exact scaffold；ncRNA 预训练域与 pegRNA 不同；latent 难解释"},
+        {"candidate": "Autoencoder/PCA on F1", "input": "现有数值特征压缩成 8–32 d", "v11_readiness": "高", "role": "纯压缩负对照，不作为主要创新", "main_risk": "可能只重编码 GC/长度；PCA 若全数据拟合会泄漏"},
+        {"candidate": "AlphaGenome/Borzoi track prediction", "input": "长基因组上下文 → accessibility/histone/TF/RNA tracks", "v11_readiness": "低", "role": "补坐标后的远期上下文路线", "main_risk": "主表缺坐标；integrated reporter 与 endogenous regulatory context 不等价"}
+      ],
+      "interpretable_features": [
+        {"family": "PBS priming balance", "proposed_features": "PBS:DNA ΔG/Tm、|Tm−37|、3′ terminal pairing、priming_margin", "biological_meaning": "nicked NTS 与 PBS 形成可供 RT 识别的 heteroduplex，同时避免 PBS–spacer 自抑制", "action_on_f1": "保留 raw Tm；新增 competition 与最适区间；和 delivery/scaffold 交互", "availability": "立即；full accessibility 需 exact RNA"},
+        {"family": "RT processivity", "proposed_features": "edit fraction of RTT、post-edit homology fraction、RTT structure density、最强局部 hairpin、homopolymer/pause motifs", "biological_meaning": "RT 启动后完成写入并越过 edit 的负担", "action_on_f1": "由 RTT length/edit position/RHA/MFE 重构，减少冗余", "availability": "立即"},
+        {"family": "Flap incorporation", "proposed_features": "edited 3′ flap/competing flap ΔG、length、ΔΔG、RHA terminal pairing", "biological_meaning": "新合成 3′ flap 与原 5′ flap 的竞争及切除/连接", "action_on_f1": "新增；不把符号预设成单调因果", "availability": "大部分可由 target+rtt+rtt_original 重建；需严格单元测试"},
+        {"family": "MMR substrate", "proposed_features": "mismatch/IDL class、bubble length、连续性、nick/PAM 距离、seed/PAM disruption、mmr_status interaction", "biological_meaning": "MutSα/MutSβ 识别与异源双链向 edited/unedited 方向解析", "action_on_f1": "将粗 edit type 拆成 heteroduplex 表型；保留状态交互", "availability": "立即；蛋白结合 rate 是待学习量"},
+        {"family": "Scaffold integrity", "proposed_features": "native hairpin pairing probability、ensemble defect、PBS accessibility、poly-T poison transcript risk", "biological_meaning": "维持 Cas9 scaffold 与 extension 稳定，减少截短和自抑制", "action_on_f1": "替代只看若干 MFE 与三列 poly-T 阈值", "availability": "需 exact scaffold/motif/linker"},
+        {"family": "Editor mechanism", "proposed_features": "PEmax、MLH1dn、PAM variant、RT generation、epegRNA protection、delivery mode", "biological_meaning": "把名称拆成影响 target binding、RT、MMR、RNA stability 的部件", "action_on_f1": "替代/并行于高基数 editor_system；减少来源捷径", "availability": "部分立即；需补元数据证据"},
+        {"family": "Chromatin modules", "proposed_features": "accessibility、active promoter/enhancer、transcription、heterochromatin、local-to-domain gradient", "biological_meaning": "目标可接近性与转录/抑制染色质环境", "action_on_f1": "不拼主 F1；先在 chromatin task 独立验证", "availability": "独立任务立即；主表需坐标"}
+      ],
+      "novel_algorithms": [
+        {"algorithm": "AICI：Auto-Inhibition Competition Index", "mechanism": "PBS 暴露与 spacer 自互补竞争", "outputs": "PBS–spacer pairing probability、最长互补 run、terminal-weighted pairing、ΔGself", "evidence": "A 机制；C 组合指数", "v11_status": "局部序列可立即；完整折叠需 scaffold", "falsification": "matched PBS length/sequence 组内，较高自互补是否稳定对应较低效率"},
+        {"algorithm": "PRI：Priming Readiness Index", "mechanism": "PBS–NTS heteroduplex 形成与 RT initiation", "outputs": "Btarget−Bself、PBS 3′ pairing、Tm window distance、PBS accessibility", "evidence": "A 机制；C 指数", "v11_status": "多数立即", "falsification": "按 delivery/end-protection 分层检验非线性最适区间与交互"},
+        {"algorithm": "RTBI：Reverse-Transcription Burden Index", "mechanism": "RTT elongation/processivity", "outputs": "write distance、edit/RTT fraction、RHA fraction、局部结构峰、pause/homopolymer burden", "evidence": "A/B 机制；C 指数", "v11_status": "立即", "falsification": "在相同 target/PBS/editor 中，增加 burden 是否降低完成编辑；检验非单调"},
+        {"algorithm": "FCV：Flap Competition Vector", "mechanism": "edited 3′ flap annealing、5′ flap resolution", "outputs": "两条 flap 的长度/ΔG/terminal pairing 与 ΔΔGflap", "evidence": "A 机制；C 计算实现", "v11_status": "可重建，但需严格 edit-type 单元测试", "falsification": "substitution/insertion/deletion 分层；matched target 内检验方向"},
+        {"algorithm": "MRSV：MMR Recognition Substrate Vector", "mechanism": "heteroduplex recognition and retention", "outputs": "mismatch/IDL class、bubble topology、position、PAM/seed recutting、MMR interaction", "evidence": "A 机制；C 向量", "v11_status": "立即", "falsification": "MMR-proficient/deficient/inhibited 域中交互方向应不同；不得只看 pooled"},
+        {"algorithm": "SIPE：Scaffold Integrity and Poison-Extension", "mechanism": "scaffold native fold、3′ degradation、U6 premature termination", "outputs": "native stem probability、ensemble defect、unpaired PBS、poly-T truncation mass", "evidence": "A 机制；C 综合算法", "v11_status": "阻塞于 exact scaffold/motif/linker", "falsification": "conventional/epegRNA 与 matched sequence 中检验；对 RNA abundance/效率双终点"},
+        {"algorithm": "CMMS：Chromatin Module Multi-Scale", "mechanism": "accessibility and regulatory state", "outputs": "预定义模块分数、100–5000 bp 梯度、replicate consistency", "evidence": "A ePRIDICT；C 聚合", "v11_status": "chromatin task 立即", "falsification": "grouped CV 比较六轨、模块、全轨；检查模块跨折稳定性"},
+        {"algorithm": "MKR：Mechanistic Kinetic Rate graph", "mechanism": "把全部步骤写成竞争状态转移", "outputs": "kon/nick、kpriming、kRT、kflap、kMMR 与最终成功概率", "evidence": "A 机制；C 项目模型；OptiPrime 为方向性先例", "v11_status": "第二/三阶段", "falsification": "比较同参数量黑盒；检查参数可辨识、置信区间、跨细胞迁移与干预预测"}
+      ],
+      "experiments": [
+        {"id": "S0", "feature_set": "F0_core_v1", "question": "最小几何/组成基线有多强？", "model": "GAM/EBM + XGBoost", "decision": "所有增量实验的下界"},
+        {"id": "S1", "feature_set": "F1_sequence/context 原版", "question": "现有 73/82 特征的正式基线", "model": "同一模型、同一 split", "decision": "禁止更换基线后比较"},
+        {"id": "S2", "feature_set": "F1-pruned/reparameterized", "question": "删除常数/冗余和物理重参数化是否更稳？", "model": "GAM/EBM + XGBoost", "decision": "形成干净解释基线"},
+        {"id": "M1", "feature_set": "S2 + AICI/PRI", "question": "PBS priming/self-inhibition 是否增益？", "model": "GAM/EBM + XGBoost", "decision": "保留/否决 priming family"},
+        {"id": "M2", "feature_set": "M1 + RTBI/FCV", "question": "RT 与 flap 机制是否提供额外信息？", "model": "GAM/EBM + XGBoost", "decision": "形成 F2_mechanistic_v0"},
+        {"id": "M3", "feature_set": "M2 + MRSV + editor parts", "question": "MMR substrate × condition 能否解释跨细胞差异？", "model": "hierarchical GAM/EBM + XGBoost", "decision": "跨细胞解释主实验"},
+        {"id": "E1", "feature_set": "16-d edit-aware encoder only / +S2", "question": "自建 latent 是否超出显式特征？", "model": "linear/MLP/XGBoost head", "decision": "是否推进端到端训练"},
+        {"id": "E2", "feature_set": "16-d DNABERT-2 or NT only / +S2", "question": "外部预训练知识是否有增量？", "model": "linear/MLP/XGBoost head", "decision": "选择一个 DNA foundation model"},
+        {"id": "R1", "feature_set": "RNA encoder / ViennaRNA explicit / hybrid", "question": "RNA latent 与显式结构是否互补？", "model": "linear/MLP/XGBoost head", "decision": "需 exact scaffold registry 后启动"},
+        {"id": "C1", "feature_set": "six-track vs modules vs all-track regularized", "question": "chromatin 低维机制摘要能否替代高维 tracks？", "model": "ElasticNet/XGBoost grouped CV", "decision": "独立 chromatin 路线"},
+        {"id": "K1", "feature_set": "mechanistic rate graph vs matched black-box", "question": "机制约束是否改善 OOD 与干预预测？", "model": "positive-rate modules + ODE/Markov", "decision": "项目原创模型主张"}
+      ],
+      "roadmap": [
+        {"phase": "阶段 1：显式机制特征", "deliverable": "F1-pruned、F2_mechanistic_v0、feature registry、单元测试、消融报告", "features": "AICI/PRI、RTBI、FCV、MRSV、editor parts", "dependency": "仅现有 v1.1；不改写包，生成派生表", "exit_gate": "grouped CV 无泄漏；跨细胞稳定；特征重算 100% 可复现"},
+        {"phase": "阶段 2：受控 encoder", "deliverable": "embedding cache、模型卡、8/16/32 d 消融、计算成本报告", "features": "paired encoder、DNABERT-2/NT；可选局部 RNA", "dependency": "固定 split manifest；外部权重与许可登记", "exit_gate": "对 S2/M3 有稳定增量；embedding-only 不靠来源捷径"},
+        {"phase": "阶段 2b：chromatin 独立线", "deliverable": "six-track baseline、CMMS modules、跨折稳定性", "features": "455×4 → 预定义低维模块", "dependency": "仅 chromatin task；训练折内标准化", "exit_gate": "优于六轨或以更少特征达到相当性能"},
+        {"phase": "阶段 3：完整 RNA + rate graph", "deliverable": "exact scaffold registry、SIPE、MKR、参数不确定性、前瞻验证清单", "features": "full pegRNA ensemble、分步 kinetics", "dependency": "scaffold/motif/linker、delivery、prospective experiment design", "exit_gate": "参数可辨识；OOD/干预预测优于同容量黑盒；湿实验方向一致"}
+      ]
+    }
+  },
+  "sources": [
+    {
+      "id": "data_profile",
+      "label": "v1.1 只读数据剖面",
+      "path": "workspace/wangheyi/reports/feature_engineering_research_2026-08-12/data_profile.json",
+      "query": {
+        "engine": "Python / pyarrow / pandas",
+        "executed_at": "2026-08-12T14:35:01+08:00",
+        "description": "重算 clean on-target、F1 缺失/常数、chromatin track-window 和 mismatch linkage 的规模与边界。下列 SQL 以冻结字面量复现报告指标卡和细胞分布；原始只读重算方法与完整结果保存在 data_profile.json。",
+        "sql": "WITH cell_distribution(cell, rows) AS (VALUES ('HEK293T',360809),('K562',22954),('K562-MLH1dn',20477),('mouse_hepatocyte_in_vivo',17775),('A549',15828),('DLD1',11369),('HeLa',4050),('HCT116',3985),('NIH3T3',3948),('MDA-MB-231',3765),('HepG2',107)) SELECT cell, rows, CAST(rows AS REAL) / 465067 AS share, 465067 AS training_rows, 103015 AS unique_targets, 73 AS f1_width, 1820 AS chromatin_width FROM cell_distribution ORDER BY rows DESC;"
+      }
+    },
+    {
+      "id": "source_notes",
+      "label": "调研证据、文献边界与复现说明",
+      "path": "workspace/wangheyi/reports/feature_engineering_research_2026-08-12/source_notes.md",
+      "query": {
+        "engine": "Primary literature review and local schema audit",
+        "executed_at": "2026-08-12T14:35:01+08:00",
+        "description": "区分直接 PE 证据、通用 encoder 邻近证据和项目待验证假设，并记录直接文献链接。报告中的候选与优先级表是对该证据登记的确定性人工综合，完整边界见 source_notes.md。",
+        "sql": "WITH evidence(tier, topic, source) AS (VALUES ('A','chromatin','Mathis et al. 2024 ePRIDICT'),('A','paired encoder','Alipanahi et al. 2024 DTMP-Prime'),('A-preprint','mechanistic model','Hsu et al. 2026 OptiPrime'),('A','pegRNA stability','Nelson et al. 2022 epegRNA'),('A','PBS-spacer auto-inhibition','Liu et al. 2023 NAR'),('A','PE structure','Shuto et al. 2024 Nature'),('A','MMR','Ferreira da Silva et al. 2022'),('A','MMR and silent edits','Chen et al. 2021'),('B','DNA encoder','DNABERT-2'),('B','DNA encoder','Nucleotide Transformer'),('B','RNA encoder','RiNALMo and RNA-FM'),('C','project algorithms','AICI/PRI/RTBI/FCV/MRSV/SIPE/CMMS/MKR')) SELECT tier, topic, source FROM evidence;"
+      }
+    },
+    {
+      "id": "feature_registry",
+      "label": "v1.1 冻结特征注册表",
+      "path": "data/prime_editing_unified/v1.1/feature_registry_v1.yaml",
+      "query": {
+        "engine": "YAML feature contract",
+        "executed_at": "2026-08-12T14:35:01+08:00",
+        "description": "F0/F1 特征、Tm/MFE 算法参数、context rules 和 never-features。"
+      }
+    },
+    {
+      "id": "data_dictionary",
+      "label": "v1.1 数据字典与任务边界",
+      "path": "data/prime_editing_unified/v1.1/data_dictionary_v1.yaml",
+      "query": {
+        "engine": "YAML data dictionary",
+        "executed_at": "2026-08-12T14:35:01+08:00",
+        "description": "canonical sequence、任务 grain、mismatch linkage 与 feature exclusion 语义。"
+      }
+    },
+    {
+      "id": "split_protocol",
+      "label": "v1.1 跨细胞轮换与湿实验验证协议",
+      "path": "workspace/wangheyi/SPLIT_PROTOCOL_V1_1.md",
+      "query": {
+        "engine": "Project protocol document",
+        "executed_at": "2026-08-12T14:35:01+08:00",
+        "description": "HEK293T 锚定目标细胞轮换、target_locus_id 互斥、cell-macro 与前瞻验证边界；当前为设计声明，尚未完成配置迁移。"
+      }
+    }
+  ],
+  "package_info": {
+    "format": "portable-html",
+    "primary_language": "zh-CN",
+    "report_type": "technical_research",
+    "evidence_boundary": "literature_and_schema_review_no_model_performance_claim"
+  }
+}

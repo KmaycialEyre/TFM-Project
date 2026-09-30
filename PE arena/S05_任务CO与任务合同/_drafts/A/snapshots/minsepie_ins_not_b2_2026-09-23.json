@@ -1,0 +1,36 @@
+{
+  "date": "2026-09-23",
+  "agent": "S05-A",
+  "hard_limit": "percIns != B2; INS only",
+  "gly4_results": {
+    "name": "Gly4",
+    "insertion": "GGG",
+    "cell_line": "HEK293T",
+    "target": "FANCF",
+    "experiment": "FANCF_293T_PE2_3",
+    "percIns_R1": 1.5505224732903926,
+    "percIns_R2": 1.9802631610709704,
+    "percIns_R3": 2.0955889179468223,
+    "percIns": 1.8754581841027285
+  },
+  "product_change_not_B1": {
+    "experiment": "FANCF_293T_PE2_3",
+    "unique_insertions_independent_observation": 2529,
+    "not_accepted_N": true,
+    "gly4_same_name_two_insertions": [
+      {"insertion": "GGG", "percIns": 1.8754581841027285},
+      {"insertion": "CCC", "percIns": 0.8311243850331254}
+    ],
+    "verdict": "不同插入常改最终产物，不能全部进固定精确编辑 B1；改走 INS；产物集合被明确允许时才审 B7。"
+  },
+  "screendata_gly4_FANCF_HEK293T": {
+    "name": "Gly4",
+    "axis_name": "FANCF HEK293T",
+    "percIns": 1.8754581841027285,
+    "observation_id": "obs.MINSEPIE.screendata.Gly4.FANCF_HEK293T",
+    "endpoint_contract_id": "EC.MINSEPIE.SCREENDATA.percIns.v0",
+    "allowed_task": "S01.ST.INS.relative_insertion_abundance",
+    "forbidden_task": "S01.ST.B2.matched_endpoint_precise_edit_prediction",
+    "block": "BLK.MINSEPIE.B2"
+  }
+}

@@ -1,0 +1,207 @@
+{
+  "document": "贡献证据表.md / 对象边界与禁止混淆登记.md / 模型登记_TFM冻结baseline.md",
+  "accessed_at_default": "2026-09-13",
+  "notes": "条目id采用SB-*，避免与sources.json的数字编号以及第三层任务标识B1—B7混淆。记录风格与参考/sources.json一致：url/title/venue_or_org/accessed_at/used_for/reliability。引用R组已核实编号时仍用sources.json的数字id，不在此重复登录。reliability取值：high=已打开原文或官方页并核到被引句；medium=官方页可见但正文有截断或需交叉核对；low=仅检索摘要/403/空仓库；未证实=说法未能核到原文；检索失败=请求未成功。本文件不引用PE arena既有指南中的内部数量。used_for按贡献证据表与对象边界登记的实际脚注位置逐条写明，不用笼统套话。",
+  "sources": [
+    {
+      "id": "SB-1",
+      "url": "https://arxiv.org/abs/2408.04154",
+      "title": "The Data Addition Dilemma",
+      "venue_or_org": "Proceedings of Machine Learning Research 252:1-43, Machine Learning for Healthcare, 2024",
+      "accessed_at": "2026-09-13",
+      "used_for": "贡献证据表§1与C1-LEARNING-GAIN：Shen、Raji 与 Chen 把决策问题直接写成：*will adding data from an additional training data source yield performance improvement or decay?* 他们在医院级对照中观察到：把医院 443 加入医院 243 的训练可使 AUC 升高 0.08，加入医院 420 却使 AUC 下降 0.01；顺序堆叠异源数据可以在参考测试集上显著降准确率。须允许「加入来源后变差」为合法结局，[^SB-1] 且对照必须算力匹配、而不是换一个更大模型。",
+      "reliability": "high"
+    },
+    {
+      "id": "SB-2",
+      "url": "https://openreview.net/forum?id=DimPeeCxKO",
+      "title": "Simple and Scalable Strategies to Continually Pre-train Large Language Models",
+      "venue_or_org": "Transactions on Machine Learning Research, 2024",
+      "accessed_at": "2026-09-13",
+      "used_for": "贡献证据表§1与C1-LEARNING-GAIN、C1-NO-REGRESSION：Ibrahim 等把 *compute-equivalent replay* 定义为：比较有无回放时保持总 token／算力不变，新数据 token 按回放比例相应减少；并把「在全部旧+新数据上从头重训」当作性能上界，而不是「参数量更大的另一个模型」。",
+      "reliability": "high"
+    },
+    {
+      "id": "SB-3",
+      "url": "https://aclanthology.org/2024.eacl-long.174",
+      "title": "Backward Compatibility During Data Updates by Weight Interpolation",
+      "venue_or_org": "EACL 2024 Long Papers",
+      "accessed_at": "2026-09-13",
+      "used_for": "贡献证据表§1与C1-NO-REGRESSION：Schumann 等把 data update 中的回归写成 *negative flips*：旧模型判对、更新后判错。必须与平均准确率分列；[^SB-3] compute-equivalent replay 的存在本身说明「只加新数据、不算力对齐」会把遗忘和适应混在一起。",
+      "reliability": "high"
+    },
+    {
+      "id": "SB-4",
+      "url": "https://arxiv.org/html/2502.21147v1",
+      "title": "Same accuracy, twice as fast: continuous training surpasses retraining from scratch",
+      "venue_or_org": "arXiv 2502.21147, 2025",
+      "accessed_at": "2026-09-13",
+      "used_for": "贡献证据表§1：Verwimp 等在旧数据仍可得时，把连续训练写成：已有旧模型在 old+new 上继续更新，对照是抛弃该模型、在全部数据上 from-scratch；评价框架同时约束「不低于从头重训」和「节省多少计算」。",
+      "reliability": "high"
+    },
+    {
+      "id": "SB-5",
+      "url": "https://arxiv.org/html/2607.24516",
+      "title": "DecoupleMix: Decoupled Ratio Search and Convex Allocation for Scalable VLM Data Recipes",
+      "venue_or_org": "arXiv 2607.24516, 2026-08-10",
+      "accessed_at": "2026-09-13",
+      "used_for": "贡献证据表§1与C1-LEARNING-GAIN：Xie 等（2026）在固定类间比例和总预算后，把「是否接纳一个候选数据集」写成可归因实验，并设置 Stack（改变预算与配比）与 Displace（挤出旧源）两个混淆对照。",
+      "reliability": "high"
+    },
+    {
+      "id": "SB-6",
+      "url": "https://doi.org/10.1038/s41586-019-1711-4",
+      "title": "Search-and-replace genome editing without double-strand breaks or donor DNA",
+      "venue_or_org": "Nature 576:149-157, 2019",
+      "accessed_at": "2026-09-13",
+      "used_for": "对象边界OB-04、OB-06、OB-10：Anzalone 等已表明 PE3 在提高预期编辑率的同时改变 indel；PE3b 使用编辑后才匹配的 nick。Anzalone 等把 PE 效率定义为「含预期编辑且不含 indels 的读段／总读段」，本身就不是细胞计数。",
+      "reliability": "high"
+    },
+    {
+      "id": "SB-7",
+      "url": "https://doi.org/10.1038/s41587-024-02172-9",
+      "title": "High-throughput evaluation of genetic variants with prime editing sensor libraries",
+      "venue_or_org": "Nature Biotechnology, 2024",
+      "accessed_at": "2026-09-13",
+      "used_for": "对象边界OB-02、OB-07、OB-08、OB-11：Gould 等对 >1,000 个 TP53 变异设计文库，中位约 30 条 pegRNA／变异；只保留最有效设计会使文库平均编辑率约提高一倍——这正说明折叠会改变被评价的对象。8 对 pegRNA 上 sensor 与内源 Spearman ≥0.9，但「sensor seems to slightly overestimate」内源，并归因于染色质差异；排序大体保留，不等于尺度可互换。Gould 等把 sensor 用来「经验校准」筛选，正是为了把编辑活动与内源表型拆开；Nutlin 臂提高的是功能信号，不是把富集改名为效率。Gould 等发现部分 TP53 寡聚化结构域变异在内源剂量下与外源过表达系统表型相反。",
+      "reliability": "high"
+    },
+    {
+      "id": "SB-8",
+      "url": "https://doi.org/10.1016/j.cell.2024.03.020",
+      "title": "Chromatin context-dependent regulation and epigenetic manipulation of prime editing",
+      "venue_or_org": "Cell 187(10):2411-2427.e25, 2024-05-09",
+      "accessed_at": "2026-09-13",
+      "used_for": "对象边界OB-03：染色质与位置效应可以使同一靶序列、同一编辑的效率从约 0% 变到约 94%；Li 等同一 HEK3-insCTT pegRNA 在内源位点约 17%，在随机关联的 synHEK3 上覆盖该全区间。17% barcode 对应多于一个基因组位置；一对多 barcode 必须拆开或隔离，不能平均。",
+      "reliability": "high"
+    },
+    {
+      "id": "SB-9",
+      "url": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/human-gene-therapy-products-incorporating-human-genome-editing",
+      "title": "Human Gene Therapy Products Incorporating Human Genome Editing",
+      "venue_or_org": "FDA / CBER Guidance for Industry, 2024-01",
+      "accessed_at": "2026-09-13",
+      "used_for": "对象边界OB-09：FDA 2024 年终稿要求综合评估脱靶及非预期 on-target 后果，而不是用单一实验室阴性代替。",
+      "reliability": "high"
+    },
+    {
+      "id": "SB-10",
+      "url": "https://www.fda.gov/media/177579/download",
+      "title": "FDA CBER Webinar: Human Gene Therapy Products Incorporating Human Genome Editing",
+      "venue_or_org": "FDA CBER OTP, 2024-02-29",
+      "accessed_at": "2026-09-13",
+      "used_for": "对象边界OB-06：FDA 2024 年指南宣讲把 *on-target editing efficiency* 与 *the total number (or frequency) of genome-edited cells* 并列成分开评估项。即2024-02-29 CBER宣讲；不得把细胞比例与读段频率合成同一 MAE。",
+      "reliability": "high"
+    },
+    {
+      "id": "SB-11",
+      "url": "https://www.fda.gov/media/191966/download",
+      "title": "Safety Assessment of Genome Editing in Human Gene Therapy Products Using Next-Generation Sequencing (Draft)",
+      "venue_or_org": "FDA / CBER Draft Guidance, 2026-04",
+      "accessed_at": "2026-09-13",
+      "used_for": "对象边界OB-09：2026 年 4 月 NGS 草案要求报告 read count 与 editing frequencies，并对群体变异等位基因频率阈值给出论证——这是风险评估材料，不是上市安全结论。",
+      "reliability": "high"
+    },
+    {
+      "id": "SB-12",
+      "url": "https://doi.org/10.1038/s41586-025-09537-3",
+      "title": "Engineered prime editors with minimal genomic errors",
+      "venue_or_org": "Nature, 2025",
+      "accessed_at": "2026-09-13",
+      "used_for": "对象边界OB-06：vPE 在小鼠 ESC 上用 BFP+ 细胞比例报告「编辑了多少细胞」，另用 NGS 等位表报告 indel 谱。",
+      "reliability": "high"
+    },
+    {
+      "id": "SB-13",
+      "url": "https://doi.org/10.1038/s41467-025-58653-1",
+      "title": "Modified pegRNAs mitigate scaffold-derived prime editing by-products",
+      "venue_or_org": "Nature Communications, 2025",
+      "accessed_at": "2026-09-13",
+      "used_for": "对象边界OB-10：Antoniou 等指出 scaffold 掺入是「compromises prime editing precision and safety」的独立副产物，更高 processivity 可同时提高编辑与掺入。",
+      "reliability": "high"
+    },
+    {
+      "id": "SB-14",
+      "url": "https://doi.org/10.1038/s41467-025-59708-z",
+      "title": "Dual inhibition of DNA-PK and Polθ boosts precision of diverse prime editing systems",
+      "venue_or_org": "Nature Communications, 2025",
+      "accessed_at": "2026-09-13",
+      "used_for": "对象边界OB-04、OB-10：2025 年的 2iPE 工作进一步写明：第二条 nicking gRNA、双 pegRNA 与核酸酶型 PEn「increase efficiency but compromise precision」。2iPE 把 prime-editing-unrelated indels 与 template duplications 分开抑制。",
+      "reliability": "high"
+    },
+    {
+      "id": "SB-15",
+      "url": "https://doi.org/10.1016/j.xcrm.2024.101544",
+      "title": "Prime editing functionally corrects cystic fibrosis-causing CFTR mutations in human organoids and airway epithelial cells",
+      "venue_or_org": "Cell Reports Medicine, 2024",
+      "accessed_at": "2026-09-13",
+      "used_for": "对象边界OB-07、OB-09：CFTR 研究中，L227R 在 HEK 模型中的校正低于 N1303K，但在患者来源直肠类器官和鼻上皮中的校正与功能挽救更高。CFTR 工作中 GUIDE-seq 找到 Cas9 可结合位点，但 PE 处理后深度测序未见到显著 PE 活性；作者仍把安全结论限制在所测位点。",
+      "reliability": "high"
+    },
+    {
+      "id": "SB-16",
+      "url": "https://doi.org/10.1038/s41592-024-02502-4",
+      "title": "A benchmarked, high-efficiency prime editing platform for multiplexed dropout screening",
+      "venue_or_org": "Nature Methods, 2024",
+      "accessed_at": "2026-09-13",
+      "used_for": "对象边界OB-08：Erwood 等的 multiplexed dropout 以 epegRNA 丰度变化为表型，并用密码子匹配对照声明特异性。禁止把该列重命名为 `DNA_edit_rate` 后做 B2 回归。",
+      "reliability": "high"
+    },
+    {
+      "id": "SB-17",
+      "url": "https://www.nature.com/articles/s41587-023-01678-y",
+      "title": "MinsePIE: predictive modelling of insertion efficiencies for prime editing",
+      "venue_or_org": "Nature Biotechnology, 2023",
+      "accessed_at": "2026-09-13",
+      "used_for": "对象边界OB-12：该终点是目标插入频率与 guide 插入频率之比，再经文库间共同序列缩放；观测分母不是「单独给予一个 guide 后的编辑概率」。不得把 MinsePIE `percIns` 或 `percIns_z` 重命名为绝对编辑率后做 B2。",
+      "reliability": "high"
+    },
+    {
+      "id": "SB-18",
+      "url": "https://doi.org/10.1038/s41467-020-19136-7",
+      "title": "Prime editing for functional repair in patient-derived disease models",
+      "venue_or_org": "Nature Communications, 2020",
+      "accessed_at": "2026-09-13",
+      "used_for": "对象边界五类终点总表的补充依据（正文未单独脚注此号）：功能修复与correct-edit:indel比分列；作者写明未检出全基因组脱靶不等于已证明临床安全，与OB-07/OB-09口径一致但不替代SB-15的CFTR配对证据。",
+      "reliability": "high"
+    },
+    {
+      "id": "SB-19",
+      "url": "https://doi.org/10.48550/arXiv.2403.08763",
+      "title": "Simple and Scalable Strategies to Continually Pre-train Large Language Models (arXiv copy)",
+      "venue_or_org": "arXiv 2403.08763 / TMLR 2024",
+      "accessed_at": "2026-09-13",
+      "used_for": "贡献证据表§1与SB-19：作为SB-2的可下载全文入口，核验compute-equivalent replay定义段。",
+      "reliability": "high"
+    },
+    {
+      "id": "SB-20",
+      "url": "https://proceedings.mlr.press/v252/shen24a.html",
+      "title": "The Data Addition Dilemma (PMLR version)",
+      "venue_or_org": "PMLR 252, MLHC 2024",
+      "accessed_at": "2026-09-13",
+      "used_for": "与SB-1对应的正式会议版本页，供核对医院级加数据可升可降AUC的同一主张；正文主引SB-1，本条作会议落地核验。",
+      "reliability": "medium"
+    }
+  ],
+  "failed_or_partial_attempts": [
+    {
+      "url": "https://arxiv.org/html/2408.04154",
+      "title": "The Data Addition Dilemma HTML",
+      "venue_or_org": "arXiv HTML",
+      "accessed_at": "2026-09-13",
+      "used_for": "首次抓取HTML全文以核验Data Addition Dilemma被引句",
+      "reliability": "检索失败",
+      "note": "WebFetch超时。随后打开PDF与摘要，被引句以PDF为准（SB-1）。"
+    },
+    {
+      "query": "PE prediction benchmark pre-registered biological MID 2026",
+      "title": "PE预测基准是否在见模型前公布生物学MID",
+      "venue_or_org": "WebSearch",
+      "accessed_at": "2026-09-13",
+      "used_for": "核对对象边界§5与贡献证据表：是否存在可直接抄写的PE效率MID惯例",
+      "reliability": "未证实",
+      "note": "沿用R组§6.1：未找到PE预测基准在见模型前公布生物学MID的领域惯例。不把任何模型论文相关系数写成MID。"
+    }
+  ]
+}

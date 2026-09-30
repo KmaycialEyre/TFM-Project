@@ -1,0 +1,15 @@
+issue_id,problem,modules_steps,design_disposition,current_evidence,remaining_gate,claim_id,evidence_refs_relative_to_audit,evidence_level_to_assess,decision
+A01,要求所有记录完整适配所有任务,M02-M04; S04-S09,设计已解耦,任务 CO 与共享身份允许部分用途；尚无正式七文件包,逐来源对象/终点/必需输入验收,C1,../第一层数据与特征工程执行指南.md,feasibility,部分支持
+A02,特征同名、方向与上下文错配,M02/M07; S04/S11,局部实证,TP53 延伸13409→28219；Diverse 22956上下文同名不同,其他来源推广、原生特征/张量/批量核验,C1/C2,结果/representation_recovery.csv; 结果/pridict2_version_comparison.csv; 架构评估/复核结果.json,engineering,部分支持
+A03,不同效率测量被强行联合,M03/M04; S04-S09,设计保留科学边界,TP53计数可核回；MinsePIE相对终点直接B2资格为0,同科学终点合同族的独立兼容验证；专项注册,C1/C2,结果/tp53_replicate_qc.csv; 原始资料/minsepie_dataprep.py,feasibility,部分支持
+A04,跨实验室统一尺度缺乏证据,M04; S07-S09,特定主张仍缺证据,指定四研究族无确认跨实验室桥接边；局部文库/背景配对存在,需要该主张时寻找或补交叉对照；其余任务分层,C1,结果/paired_evidence.csv; 结果/minsepie_batch_scaling.csv,feasibility,未验证
+A05,所有模型必须共享一个未见面板,M04/M06/M09; S06/S10/S14,全局依赖解除,允许分任务与固定模型集合的局部面板；尚未验收实例,每项比较的对象/信息条件/暴露一致,C2,../技术路线与执行步骤.md,feasibility,部分支持
+A06,CO缺失必需输入与模型资产,M02/M05/M07; S04/S10-S11,局部可恢复；执行待验收,TP53 DP核心12073；99窗口为保守诊断；权重/原生特征未验,恢复必需输入，获取真实资产并原生等价验证,C1/C2,结果/panel_counts.csv; 结果/source_model_task_matrix.csv,feasibility,部分支持
+A07,新增数据重复模型历史,M02/M05; S08/S10/S15,局部暴露已证实；完整历史待核,ClinVar全部用于P2；Small各11条Test精确输入重合,分阶段暴露账、近缘位点及权重摘要,C1/C2,结果/exposure_audit.csv; 结果/deepprime_test_overlap_examples.csv,feasibility,部分支持
+A08,接入增多被解释为认知提升,M07/M11; S13/S15-S17,验证路径明确；无学习实证,未执行新H/H+N学习或信息消费验收,可信N/Q、配对起点/计算、消费日志、独立效应与负迁移,C1,../第二层模型适配执行指南.md,independent_science,未验证
+A09,输出格式阻断能力内任务,M07-M09; S10-S12/S14,合同明确；原生执行待验收,预测目标/单位/方向/失败合同已规定,全部预期键及必需输出通过真实运行、指标参考,C2,../第二层模型适配执行指南.md; ../第三层多维评测执行指南.md,engineering,未验证
+A10,adapter补不出模型不存在的科学输出,M05/M06/M08; S05/S10-S11,能力边界处理,相对分数不能直接成为绝对效率；单头不能生成风险/分布,专门模型或有监督的新B变体；派生比例需同分母等条件,C2,../第二层模型适配执行指南.md,feasibility,部分支持
+A11,成功子集和任务拆分抬高覆盖,M06/M09; S08/S10/S14/S16,协议明确；分母待物化,原27行矩阵不是正式任务实例，尚无U/R/S,冻结实例母集；失败不缩U/R；公布未知/广度,C2,结果/source_model_task_matrix.csv,engineering,未验证
+A12,重复、并列、噪声或规则改变排名,M09/M11; S08/S12/S16,数学参考局部验证；平台待验收,随机top-k、并列成功率、RMSE参考通过；正式评分器未实现,依赖统计、完整失败、合法E4、真实闭环验收,C2,架构评估/复核结果.json; ../第三层多维评测执行指南.md,engineering,部分支持
+A13,来源代表性与领域全覆盖,M01/M04/M11; S02/S06/S17,仍缺广泛实证,量化审计限四研究族指定文件；非四独立测试来源,扩展缺失科学场景并审查真实独立对象,C1/C2,结果/source_manifest.csv,feasibility,未验证
+A14,公开排行榜反复使用造成选择偏差,M10/M11; S13/S17-S18,治理规则明确；无运行证据,固定套件/版本/反馈/独立测试规则已写入,实施权限与反馈账目，维持新独立确认,C2,../第三层多维评测执行指南.md,external_validation,未验证

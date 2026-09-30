@@ -1,0 +1,290 @@
+# S10 Agent A 面板定义草稿。日期 2026-09-30。
+# 共同面板 = 固定模型组事先合格的科学对象交集，不是成功预测行的交集。
+# 工程试跑名单不是正式母集。交集为空则 empty_prequalified_intersection，不放宽。
+# 变体清单听 B；模型族名复用 S02，不另造。
+schema_version: S10_draft_A
+document: panel_definitions
+step: S10
+agent: A
+date: '2026-09-30'
+decision: 提案
+verification_status: 未验证
+protocol_id: PROT.S08.draft
+eligibility_version: ELIG.S10.model.v0
+accepted_benchmark: false
+task_eligible: false
+fit_executed: false
+batch_corrected: false
+in_S: false
+in_S_status: not_yet_run
+c_task: 未核定
+c_end: 未核定
+zero_denominator: 不适用
+unknown_denominator: 未核定
+scientific_task_id_namespace: S01.ST.*
+do_not_use_T01_T15_as_task_id: true
+do_not_write_scope_model_into_s09: true
+empty_model_keys_must_not_match: true
+model_variant_id_required_when_scope_model: true
+variant_list_authority: Agent_B
+do_not_invent_model_family_names: true
+engineering_trial_is_not_formal_mother_set: true
+engineering_trial_is_not_accepted_main_panel: true
+common_panel_is_not_success_prediction_intersection: true
+narrow_models_use_special_panels_without_shrinking_main_or_s09: true
+do_not_relax_empty_intersection: true
+static_available_is_not_native_run_is_not_actually_evaluable: true
+data_snapshots_readonly:
+  - snapshot_id: BM.S09.cand.TP53.D16/v0
+    path: S09_基准包构建与数据侧验收/packages/BM.S09.cand.TP53.D16/v0
+  - snapshot_id: BM.S09.cand.INS.MinsePIE/v0
+    path: S09_基准包构建与数据侧验收/packages/BM.S09.cand.INS.MinsePIE/v0
+  - snapshot_id: BM.S09.cand.Diverse.B1/v0
+    path: S09_基准包构建与数据侧验收/packages/BM.S09.cand.Diverse.B1/v0
+model_family_ids_reused_from_s02:
+  - DeepPrime
+  - PRIDICT
+  - PRIDICT2
+  - DeepPE
+  - OptiPrime
+  - MinsePIE
+  - OPED
+  - EasyPrime
+  - PrimeNet
+  - ePRIDICT
+  - PrimeDesign
+  - SimpleFixedReference
+  - TFM
+  - DeepPrime6
+  - DeepPrime7
+  - NYGenomePrimeEdit
+  - PrimeVar
+  - PRIMEDel
+engineering_trial_list_diagnostic_only:
+  families:
+    - DeepPrime
+    - PRIDICT2
+    - SimpleFixedReference
+  is_formal_mother_set: false
+  is_accepted_main_panel: false
+  may_be_used_as_diagnostic_intersection_check: true
+prequalification_requires_all_of:
+  - S06_or_S09_scientific_match_not_weaker_than_可直接纳入_for_common_panel
+  - input_available_not_required_missing_not_待补证据
+  - exposure_satisfies_the_panel_claim
+  - candidate_pool_and_minimum_evaluable_conditions_rechecked
+notes_on_weaker_states:
+  可直接纳入: 仍不是已验收；可进入来源内专项开发面板，不足以单独构成共同面板
+  需确定性恢复: 不得升格为事先合格
+  可确定性恢复: 第二层入口未完成；不是输入已可用
+  待补证据: 不是事先合格
+  当前不合格: 不得放宽进共同面板
+  required_missing: 不是 data_missing；不把整个科学任务划出 U
+model_groups:
+  - model_group_id: MG.S10.proposed.comparison_mother_set
+    role: proposed_common_comparison_group
+    members: listen_to_B
+    members_are_not_the_engineering_trial_list: true
+    panel_id: PAN.S10.common.prequalified.v0
+    note: 正式母集听 B；本步不把试跑三人组写成已验收主面板
+  - model_group_id: MG.S10.diagnostic.trial_trio
+    role: diagnostic_only_not_official
+    model_family_ids:
+      - DeepPrime
+      - PRIDICT2
+      - SimpleFixedReference
+    is_formal_mother_set: false
+    panel_id: PAN.S10.common.prequalified.v0
+    note: 仅用于证明该三人组在 S09 快照上的事先合格交集亦为空
+  - model_group_id: MG.S10.special.sequence_heads_tp53
+    role: special_not_common
+    model_family_ids:
+      - OptiPrime
+      - SimpleFixedReference
+    variant_list: listen_to_B
+    note: 窄支持／入口未完成；不缩小主面板
+  - model_group_id: MG.S10.special.minsepie_ins
+    role: special_not_common
+    model_family_ids:
+      - MinsePIE
+    variant_list: listen_to_B
+  - model_group_id: MG.S10.special.pridict2_diverse_source_internal
+    role: citation_not_materialized
+    model_family_ids:
+      - PRIDICT2
+    variant_list: listen_to_B
+    note: Diverse B2/B3 未在 S09 重解析；不得当作已物化共同对象
+panels:
+  - panel_id: PAN.S10.common.prequalified.v0
+    panel_kind: common
+    status: empty_prequalified_intersection
+    accepted_benchmark: false
+    task_eligible: false
+    in_S: false
+    in_S_status: not_yet_run
+    n_prequalified_objects: 0
+    scientific_task_ids_intended:
+      - S01.ST.B1.exact_edit_candidate_selection
+      - S01.ST.B2.matched_endpoint_precise_edit_prediction
+    model_group_ids:
+      - MG.S10.proposed.comparison_mother_set
+      - MG.S10.diagnostic.trial_trio
+    why_empty:
+      - S09 物化对象为 TP53 D16、MinsePIE INS、Diverse B1 阻断包
+      - TP53×DeepPrime 为 required_missing，不是 data_missing；DeepPrime／PRIDICT2 入口对 TP53 当前不合格
+      - TP53×SimpleFixed B1 为待补证据／可确定性恢复，不是事先合格
+      - TP53×OptiPrime B2 为可确定性恢复，不是输入已可用
+      - Diverse 保守完整窗口 B1 组数 0，指标无定义
+      - Diverse B2/B3 可直接纳入是 S06 资格引用，S09 未重解析，本步不解析 xlsx
+      - MinsePIE 不进 B1/B2；只能进 INS 专项
+      - ClinVar 不在本三个快照物化体内；对 PRIDICT2 不得当共同未见
+    do_not:
+      - 用成功预测行求交
+      - 放宽侧翼或资格词凑非空
+      - 把工程试跑三人组写成已验收主面板
+      - 把空交集填成 0% 或 100% 覆盖
+  - panel_id: PAN.S10.special.TP53.B2.unfiltered
+    panel_kind: special_source_internal
+    status: 提案
+    accepted_benchmark: false
+    task_eligible: false
+    in_S: false
+    scientific_task_id: S01.ST.B2.matched_endpoint_precise_edit_prediction
+    snapshot_id: BM.S09.cand.TP53.D16/v0
+    s06_row: EL.TP.D16U.B2
+    match_state: 可直接纳入
+    match_state_is_not_acceptance: true
+    model_group_id: MG.S10.special.sequence_heads_tp53
+    deepprime_not_prequalified: true
+    pridict2_entrance_currently_unqualified: true
+    not_common_panel: true
+    not_feat8_or_diverse_absolute_error_panel: true
+    n_observations_unfiltered: 86022
+    n_unique_observation_with_backsub_not_added: 170679
+    note: 86022 可直接纳入观察不是已验收 N；455×3=1365 为 WT_sensor 缺失，不进合法传感器池
+  - panel_id: PAN.S10.special.TP53.B1.candidate
+    panel_kind: special_source_internal_candidate
+    status: 提案
+    accepted_benchmark: false
+    task_eligible: false
+    in_S: false
+    scientific_task_id: S01.ST.B1.exact_edit_candidate_selection
+    snapshot_id: BM.S09.cand.TP53.D16/v0
+    s06_row: EL.TP.D16U.B1
+    match_state: 需确定性恢复
+    seeing_multicandidate_is_not_B1_established: true
+    n_decision_units_unfiltered: 3850
+    N_g_ge_2: 3740
+    N_g_ge_1: 3850
+    N_g_ge_3: 3578
+    N_g_ge_5: 2599
+    not_accepted_N: true
+    single_gene: true
+    not_genomewide_representation: true
+  - panel_id: PAN.S10.special.TP53.B2.backsub
+    panel_kind: special_requant_view
+    status: 提案
+    accepted_benchmark: false
+    task_eligible: false
+    scientific_task_id: S01.ST.B2.matched_endpoint_precise_edit_prediction
+    snapshot_id: BM.S09.cand.TP53.D16/v0
+    s06_row: EL.TP.D16B.B2
+    match_state: 需确定性恢复
+    not_a_new_wet_experiment: true
+    do_not_enter_panel_as_extra_independent_objects: true
+    n_observations: 84657
+    must_not_mix_with_unfiltered_in_one_group: true
+  - panel_id: PAN.S10.special.INS.MinsePIE.results
+    panel_kind: special_narrow
+    status: 提案
+    accepted_benchmark: false
+    task_eligible: false
+    scientific_task_id: S01.ST.INS.relative_insertion_abundance
+    snapshot_id: BM.S09.cand.INS.MinsePIE/v0
+    s06_row: EL.MP.RES.INS.NATIVE
+    match_state: 可直接纳入
+    not_B1: true
+    not_B2: true
+    model_group_id: MG.S10.special.minsepie_ins
+    n_rows: 40436
+    do_not_add_with_screendata: true
+    hap1_is_not_primary_T: true
+    affine_to_absolute_rate: false
+    percIns_z_written: false
+    multiplier_frozen: false
+  - panel_id: PAN.S10.special.INS.MinsePIE.screendata
+    panel_kind: special_narrow
+    status: 提案
+    accepted_benchmark: false
+    task_eligible: false
+    scientific_task_id: S01.ST.INS.relative_insertion_abundance
+    snapshot_id: BM.S09.cand.INS.MinsePIE/v0
+    s06_row: EL.MP.SCR.INS.NATIVE
+    match_state: 可直接纳入
+    not_B1: true
+    not_B2: true
+    n_rows: 27362
+    do_not_add_with_results: true
+    shared_decision_unit_id_count_with_results: 27362
+    do_not_collapse_shared_du_id_as_one_N: true
+  - panel_id: PAN.S10.special.Diverse.B1.blocked
+    panel_kind: explicit_block
+    status: empty_prequalified_intersection
+    accepted_benchmark: false
+    task_eligible: false
+    scientific_task_id: S01.ST.B1.exact_edit_candidate_selection
+    snapshot_id: BM.S09.cand.Diverse.B1/v0
+    s06_row: EL.P2.DIV.B1
+    match_state: 当前不合格
+    n_groups_ge2: 0
+    metric_defined: false
+    do_not_relax_flanks: true
+    do_not_reparse_xlsx: true
+  - panel_id: PAN.S10.cite.Diverse.B2.not_reparsed
+    panel_kind: citation_not_materialized
+    status: 提案
+    accepted_benchmark: false
+    task_eligible: false
+    scientific_task_id: S01.ST.B2.matched_endpoint_precise_edit_prediction
+    s06_row: EL.P2.DIV.B2
+    match_state: 可直接纳入
+    reparsed_xlsx: false
+    not_accepted_N: true
+    not_common_unseen: true
+    pridict2_static_input: 直接可用
+    deepprime_static_input: 当前不合格
+    engineering_not_connected: true
+  - panel_id: PAN.S10.cite.Diverse.B3.not_reparsed
+    panel_kind: citation_not_materialized
+    status: 提案
+    accepted_benchmark: false
+    task_eligible: false
+    scientific_task_id: S01.ST.B3.cross_cell_editor_source_regime
+    s06_row: EL.P2.DIV.B3
+    match_state: 可直接纳入
+    axis_registrable_not_net_effect_proven: true
+    HEK_and_K562_must_not_merge: true
+    batch_corrected: false
+    reparsed_xlsx: false
+  - panel_id: PAN.S10.r0.source_internal.not_common_unseen
+    panel_kind: source_internal_replay
+    status: 提案
+    accepted_benchmark: false
+    task_eligible: false
+    scientific_task_id: S01.ST.R0.native_replay_access_check
+    not_common_unseen: true
+    clinvar_not_pridict2_new_supervision: true
+    feat8_not_copied: true
+    not_materialized_in_s09_packages: true
+hard_defaults:
+  - 启发式 74 nt ≠ DeepPrime WT74；禁止 hg38 补侧翼
+  - 公共 Tm 不替换原生 Tm
+  - Feat8／D16／Diverse 禁止共同 MAE，不得进同一绝对误差面板
+  - 两种零分列：AMB.DP.ZERO ≠ BLK.TP53.ZERO
+  - PBS=13；HAP1 ≠ 原代 T
+  - Easy-Prime 四行组件 ≠ 四个候选
+  - PE3 是背景；ngRNA 是 B7
+  - Track A/B ≠ B1–B7 ≠ B-data/B-method/B-feature
+  - 缺权重不得变成能力外；U 不以平台已实现或权重已取得定义
+  - 普查 12445、3740、3054、56/56/54 仍是观察或风险索引
+  - 不宣称原生已复现、模型可比较、主分析已开放

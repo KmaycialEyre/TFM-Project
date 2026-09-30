@@ -1,0 +1,180 @@
+# S04 正式交付（Agent C）。日期 2026-09-23。decision 仅提案/未验证。
+# 承接 S03 tfm_registry.yaml。不修改 S01/S02/S03 文件。本步无新内部材料。
+# TFM = ordinary unpublished baseline。公开 unavailable；研究内 unknown。U01–U12 仍 unknown。
+# 听 B 与 S03。不为 TFM 借用其他模型窗/头。
+schema_version: S04_formal
+step_id: S04
+agent: C
+document_type: tfm_registry_s04_interface_summary
+status: S04_formal_unverified
+decision: 未验证
+retrieval_date: '2026-09-23'
+inherits_from: S03_原始证据与版本冻结/tfm_registry.yaml
+s03_file_not_modified: true
+s02_file_not_modified: true
+s01_file_not_modified: true
+not_a_native_reproduction: true
+not_a_training_task: true
+new_internal_materials: false
+draft_source: _drafts/B/TFM登记_S04.md
+model:
+  model_family_id: TFM
+  display_name: TFM
+  unpublished_disclosure_name: TFM（未公开）
+  figure_label_seen: TFM-X
+  figure_label_usage: orientation_only
+  role: ordinary_baseline
+  publication_status: unpublished
+  dedicated_channel: false
+  dedicated_features: false
+  dedicated_recovery_rules: false
+  dedicated_win_requirement: false
+  required_to_retrain_for_this_project: false
+  same_contract_as_other_models: true
+  platform_innovation_depends_on_tfm_outcome: false
+status_axes:
+  inference_status: unknown
+  learning_status: unknown
+  exposure_status: unknown
+  asset_status: public_unavailable
+  research_internal_asset_status: unknown
+  training_completed_verified: unknown
+  native_equivalence_verified: false
+  comment: >
+    2026-09-23 S04 无新内部材料。公开可分发包仍 unavailable。
+    研究内执行包仍 unknown。U01–U12 不升格。不得借用 DeepPrime 74 nt、
+    PRIDICT2 窗、1–3 bp 或三类产物头。
+identity_fields_from_s03:
+  paper:
+    status: unknown
+    public_doi_seen: false
+  official_code:
+    status: unknown
+    public_repo_seen: false
+  version_or_commit_unknown: true
+  scoring_entry: unknown
+  generation_entry: unknown
+  input_object_and_window: unknown
+  edit_and_context_constraints: unknown
+  required_native_assets: unknown
+  output_targets_units: unknown
+  training_history_and_upstream: unknown
+  weights_availability: public_unavailable
+  training_code_availability: unknown
+  license_or_unknown: unknown
+figure_capability_imports:
+  PE2: not_imported_from_figure
+  PE3: not_imported_from_figure
+  PAM: not_imported_from_figure
+  greater_than_3bp: not_imported_from_figure
+  Cell: not_imported_from_figure
+  Purity: not_imported_from_figure
+  Off_target: not_imported_from_figure
+  tabular_representation: not_imported_from_figure
+u_items:
+- id: U01
+  item: 可核验权重、配置、特征字典、归一化参数与依赖锁定文件是否存在
+  s01: unknown
+  s02_status: unknown
+  s03_status: unknown
+  s04_status: unknown
+  public_redistributable: unavailable
+  evidence: S04 无新内部材料；公开可分发包仍 unavailable；研究内是否存在保持 unknown。
+- id: U02
+  item: 推理入口、批处理单位、是否有状态或表格上下文
+  s01: unknown
+  s02_status: unknown
+  s03_status: unknown
+  s04_status: unknown
+  evidence: 无新执行包。图表格框不入库。
+- id: U03
+  item: 输入对象、序列方向、窗口、PAM、编辑类型与长度支持域
+  s01: unknown
+  s02_status: unknown
+  s03_status: unknown
+  s04_status: unknown
+  evidence: 无新材料。不得借用 DeepPrime 74 nt、PRIDICT2 窗或 1–3 bp 填写 TFM。
+- id: U04
+  item: 是否读取细胞、编辑器、MMR、时间、染色质或 ngRNA
+  s01: unknown
+  s02_status: unknown
+  s03_status: unknown
+  s04_status: unknown
+  evidence: 无新材料。不编码也不自动等于能力外。
+- id: U05
+  item: 输出头、原生单位、方向、有界性、集成与反变换
+  s01: unknown
+  s02_status: unknown
+  s03_status: unknown
+  s04_status: unknown
+  evidence: 无新材料。核实前不预接入 B2 绝对率或 B6 纯度。
+- id: U06
+  item: 是否具备产物、纯度、脱靶或方案生成能力
+  s01: unknown
+  s02_status: unknown
+  s03_status: unknown
+  s04_status: unknown
+  evidence: 图勾选未导入。效率头不得补造专项能力。
+- id: U07
+  item: 监督训练成员、预训练、上游模型与选模暴露
+  s01: unknown
+  s02_status: unknown
+  s03_status: unknown
+  s04_status: unknown
+  evidence: 无训练成员清单。不得把 DeepPrime ClinVar 或其他已审计文库默认记入 TFM 历史。
+- id: U08
+  item: 对拟用查询的 seen / verified_unseen / unknown 暴露分类
+  s01: unknown
+  s02_status: unknown
+  s03_status: unknown
+  s04_status: unknown
+  evidence: 无暴露清单则不能标 verified_unseen。
+- id: U09
+  item: 是否存在可复现的继续学习或从头训练入口
+  s01: unknown
+  s02_status: unknown
+  s03_status: unknown
+  s04_status: unknown
+  evidence: 无新材料。
+- id: U10
+  item: 许可、可重分发等级、参考样例与原生数值容差
+  s01: unknown
+  s02_status: unknown
+  s03_status: unknown
+  s04_status: unknown
+  evidence: 公开许可未见；研究内许可 unknown。
+- id: U11
+  item: 架构图 PE2／PE3／PAM／大于3bp／Cell／Purity／Off-target 勾选对应的真实能力
+  s01: unknown
+  s02_status: unknown
+  s03_status: unknown
+  s04_status: unknown
+  figure_ticks: seen_orientation_only_not_imported
+  evidence: 见到图标签 TFM-X 与勾选，仅定向。真实能力仍 unknown。
+- id: U12
+  item: 文献整理建议的 TFM 统一输入输出列是否与未公开实现一致
+  s01: unknown
+  s02_status: unknown
+  s03_status: unknown
+  s04_status: unknown
+  literature_schema: raw_material_only_not_imported
+  evidence: 推荐格式仅原材料。无实现对照，一致性 unknown。
+access_policy:
+  no_dedicated_channel: true
+  no_query_truth_privilege: true
+  information_budget_same_as_other_models: true
+cannot_auto_fill_from:
+- architecture_figure
+- baselines_recommended_tfm_schema
+- other_models_windows_or_edit_length_limits
+- S04_recovered_TP53_direction_or_74nt_heuristic
+- S04_PRIDICT2_windows
+- S04_endpoint_contracts
+native_reproduction: false
+s04_interface_summary:
+  public_package: unavailable
+  research_internal: unknown
+  acquisition_status: missing
+  weight_location_class: public_unavailable_research_internal_unknown
+  pre_attached_to_B2_or_B6: false
+  note: ordinary unpublished baseline。本步无新内部材料，U01–U12 仍 unknown。

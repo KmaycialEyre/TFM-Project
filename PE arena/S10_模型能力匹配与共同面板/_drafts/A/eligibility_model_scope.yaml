@@ -1,0 +1,162 @@
+# S10 Agent A 模型作用域资格规则行。日期 2026-09-30。
+# eligibility_version=ELIG.S10.model.v0。不写回 S09。不覆盖 S09 scope=data 行。
+# 变体清单听 B；model_variant_id 用非空哨兵，空键不互配。不另造族名。
+# materialization_grain = 规则行，不是逐对象×变体已物化。
+schema_version: S10_draft_A
+document: eligibility_model_scope
+step: S10
+agent: A
+date: '2026-09-30'
+decision: 提案
+verification_status: 未验证
+protocol_id: PROT.S08.draft
+eligibility_version: ELIG.S10.model.v0
+scope: model
+accepted_benchmark: false
+task_eligible: false
+fit_executed: false
+batch_corrected: false
+in_S: false
+in_S_status: not_yet_run
+c_task: 未核定
+c_end: 未核定
+materialization_grain: rule_row_family_placeholder
+variant_list_authority: Agent_B
+model_variant_id_sentinel: VARIANT_LIST_LISTEN_TO_B
+empty_model_keys_must_not_match: true
+do_not_invent_family_names: true
+missing_weight_is_not_capability_out: true
+U_not_defined_by_platform_implemented_or_weights_obtained: true
+rows:
+  - eligibility_rule_id: ELIG.S10.model.v0.TP53.B2.DeepPrime
+    snapshot_id: BM.S09.cand.TP53.D16/v0
+    scientific_task_id: S01.ST.B2.matched_endpoint_precise_edit_prediction
+    s06_row: EL.TP.D16U.B2
+    layer1_match_state: 可直接纳入
+    model_family_id: DeepPrime
+    model_variant_id: VARIANT_LIST_LISTEN_TO_B
+    static_input_state: 当前不合格
+    reason_code: required_missing
+    not_reason: data_missing
+    adapter_gap: false
+    whole_task_moved_out_of_U: false
+    in_common_panel: false
+    in_S: false
+    panel_id: PAN.S10.common.prequalified.v0
+  - eligibility_rule_id: ELIG.S10.model.v0.TP53.B1.DeepPrime
+    snapshot_id: BM.S09.cand.TP53.D16/v0
+    scientific_task_id: S01.ST.B1.exact_edit_candidate_selection
+    s06_row: EL.TP.D16U.B1
+    layer1_match_state: 需确定性恢复
+    model_family_id: DeepPrime
+    model_variant_id: VARIANT_LIST_LISTEN_TO_B
+    static_input_state: 当前不合格
+    reason_code: required_missing
+    whole_task_moved_out_of_U: false
+    in_S: false
+    B1_established: false
+  - eligibility_rule_id: ELIG.S10.model.v0.TP53.B2.PRIDICT2
+    snapshot_id: BM.S09.cand.TP53.D16/v0
+    scientific_task_id: S01.ST.B2.matched_endpoint_precise_edit_prediction
+    model_family_id: PRIDICT2
+    model_variant_id: VARIANT_LIST_LISTEN_TO_B
+    static_input_state: 当前不合格
+    note: S06 第二层入口当前不合格；不是把 Gould 来源写成数据不合格
+    in_common_panel: false
+    in_S: false
+  - eligibility_rule_id: ELIG.S10.model.v0.TP53.B2.OptiPrime
+    snapshot_id: BM.S09.cand.TP53.D16/v0
+    scientific_task_id: S01.ST.B2.matched_endpoint_precise_edit_prediction
+    model_family_id: OptiPrime
+    model_variant_id: VARIANT_LIST_LISTEN_TO_B
+    static_input_state: 可确定性恢复
+    prequalified_for_common_panel: false
+    special_panel_id: PAN.S10.special.TP53.B2.unfiltered
+    pbs_equals_13: true
+    missing_weight_is_asset_unavailable_not_capability_out: true
+    in_S: false
+  - eligibility_rule_id: ELIG.S10.model.v0.TP53.B1.SimpleFixedReference
+    snapshot_id: BM.S09.cand.TP53.D16/v0
+    scientific_task_id: S01.ST.B1.exact_edit_candidate_selection
+    model_family_id: SimpleFixedReference
+    model_variant_id: VARIANT_LIST_LISTEN_TO_B
+    static_input_state: 待补证据_or_可确定性恢复
+    prequalified_for_common_panel: false
+    in_S: false
+    note: 随机／散列待补证据；几何可确定性恢复。不得把试跑参照写成已验收主面板成员
+  - eligibility_rule_id: ELIG.S10.model.v0.INS.MinsePIE
+    snapshot_id: BM.S09.cand.INS.MinsePIE/v0
+    scientific_task_id: S01.ST.INS.relative_insertion_abundance
+    s06_row: EL.MP.RES.INS.NATIVE
+    model_family_id: MinsePIE
+    model_variant_id: VARIANT_LIST_LISTEN_TO_B
+    static_input_state: 直接可用
+    adapter_gap: true
+    sav_missing_is_asset_unavailable_not_capability_out: true
+    not_B1: true
+    not_B2: true
+    special_panel_ids:
+      - PAN.S10.special.INS.MinsePIE.results
+      - PAN.S10.special.INS.MinsePIE.screendata
+    in_common_panel: false
+    in_S: false
+  - eligibility_rule_id: ELIG.S10.model.v0.Diverse.B1.PRIDICT2
+    snapshot_id: BM.S09.cand.Diverse.B1/v0
+    scientific_task_id: S01.ST.B1.exact_edit_candidate_selection
+    model_family_id: PRIDICT2
+    model_variant_id: VARIANT_LIST_LISTEN_TO_B
+    static_input_state: 当前不合格
+    n_groups_ge2: 0
+    metric_defined: false
+    adapter_gap: false
+    in_S: false
+  - eligibility_rule_id: ELIG.S10.model.v0.Diverse.B1.SimpleFixedReference
+    snapshot_id: BM.S09.cand.Diverse.B1/v0
+    scientific_task_id: S01.ST.B1.exact_edit_candidate_selection
+    model_family_id: SimpleFixedReference
+    model_variant_id: VARIANT_LIST_LISTEN_TO_B
+    static_input_state: 当前不合格
+    n_groups_ge2: 0
+    in_S: false
+  - eligibility_rule_id: ELIG.S10.model.v0.Diverse.B2.PRIDICT2.cite
+    snapshot_id: BM.S09.cand.Diverse.B1/v0
+    scientific_task_id: S01.ST.B2.matched_endpoint_precise_edit_prediction
+    s06_row: EL.P2.DIV.B2
+    model_family_id: PRIDICT2
+    model_variant_id: VARIANT_LIST_LISTEN_TO_B
+    layer1_match_state: 可直接纳入
+    static_input_state: 直接可用
+    engineering_not_connected: true
+    objects_materialized_this_step: 0
+    reparsed_xlsx: false
+    in_common_unseen: false
+    in_S: false
+  - eligibility_rule_id: ELIG.S10.model.v0.Diverse.B2.DeepPrime
+    snapshot_id: BM.S09.cand.Diverse.B1/v0
+    scientific_task_id: S01.ST.B2.matched_endpoint_precise_edit_prediction
+    model_family_id: DeepPrime
+    model_variant_id: VARIANT_LIST_LISTEN_TO_B
+    static_input_state: 当前不合格
+    reason: window_99_not_74
+    in_S: false
+  - eligibility_rule_id: ELIG.S10.model.v0.ClinVar.PRIDICT2.unseen
+    snapshot_id: not_in_s09_package_body
+    scientific_task_id: S01.ST.B2.matched_endpoint_precise_edit_prediction
+    s06_row: EL.DP.CV.B2.P2UNSEEN
+    model_family_id: PRIDICT2
+    model_variant_id: VARIANT_LIST_LISTEN_TO_B
+    static_input_state: 当前不合格
+    supervision_state: 不得当新监督
+    in_common_unseen: false
+    source_internal_R0_is_another_replay_panel: true
+    in_S: false
+  - eligibility_rule_id: ELIG.S10.model.v0.TFM.placeholder
+    snapshot_id: all_s09_snapshots
+    scientific_task_id: multiple
+    model_family_id: TFM
+    model_variant_id: VARIANT_LIST_LISTEN_TO_B
+    U01_U12: unknown
+    unknown_read_is_not_ignored_by_model: true
+    absence_does_not_exit_denominator: true
+    in_S: false
+    note: 缺席或未知读取不得写成能力外或 ignored_by_model

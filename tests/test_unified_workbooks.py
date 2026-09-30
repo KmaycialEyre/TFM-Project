@@ -11,7 +11,9 @@ from tfm_pe.data.unified.pipeline import (
     _hamming_one_target_pairs,
     _mismatch_source_target_group,
     _source_declares_unknown_mismatch,
+    label_registration,
     load_contract,
+    load_label_ontology,
 )
 from tfm_pe.data.unified.workbooks import (
     canonicalize_deepprime,
@@ -184,10 +186,59 @@ def test_mismatch_source_target_group_rejects_missing_or_invalid_source_group() 
 
 def test_contract_separates_schema_version_from_package_version() -> None:
     contract = load_contract()
-    assert contract["contract_version"] == "v1"
-    assert contract["package_version"] == "v1.1"
-    assert contract["training_views"]["pegRNA_on_target_training"]["expected_rows"] == 465067
+    assert contract["contract_version"] == "v2"
+    assert contract["package_version"] == "v1.2"
+    assert (
+        contract["non_training_audit_views"]["pegRNA_on_target_clean_mixed_labels"]["expected_rows"]
+        == 465067
+    )
+    groups = contract["source_label_group_audit_views"]["pegRNA_on_target"]["groups"]
+    assert sum(int(value["expected_rows"]) for value in groups.values()) == 465067
+    harmonized = contract["training_views"]["pegRNA_on_target_harmonized"]
+    assert harmonized["label"] == "harmonized_editing_efficiency_fraction"
+    assert "raw-read" in harmonized["availability"]
     assert contract["mismatch_linkage"]["expected_source_target_groups"] == 347
+
+
+def test_label_ontology_registers_every_source_tuple_once() -> None:
+    ontology = load_label_ontology()
+    mappings = ontology["source_mappings"]
+    keys = {
+        (
+            str(item["source_study"]),
+            str(item["source_sheet"]),
+            str(item["outcome_source_column"]),
+        )
+        for item in mappings
+    }
+    assert len(mappings) == len(keys) == 31
+    assert len(ontology["definitions"]) == 4
+
+
+def test_label_registration_separates_incompatible_efficiency_definitions() -> None:
+    deepprime = label_registration("DeepPrime", "1", "Measured_PE_efficiency")
+    library_diverse = label_registration("PRIDICT2", "2", "HEKaverageedited")
+    arrayed = label_registration("PRIDICT2", "7", "K562_edited_percentage_endogenous")
+    trip = label_registration("PRIDICT2", "12", "PE_editing_efficiency")
+
+    assert (
+        len(
+            {
+                deepprime["label_compatibility_group"],
+                library_diverse["label_compatibility_group"],
+                arrayed["label_compatibility_group"],
+                trip["label_compatibility_group"],
+            }
+        )
+        == 4
+    )
+    assert trip["label_evidence_status"] == "partially_verified"
+    assert arrayed["label_evidence_status"] == "verified_with_partial_formula"
+
+
+def test_unregistered_label_source_tuple_fails_closed() -> None:
+    with pytest.raises(ValueError, match="unregistered_label_source_tuple"):
+        label_registration("PRIDICT2", "2", "not_a_real_label")
 
 
 def test_near_target_report_uses_cross_source_hamming_distance_one() -> None:

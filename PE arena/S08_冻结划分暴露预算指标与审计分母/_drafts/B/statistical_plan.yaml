@@ -1,0 +1,101 @@
+# S08 Agent B 草稿。日期 2026-09-26。decision 仅提案/未验证。
+# 第三层 S08.5。δ / practical_effect_margin 为 null。E4 只登记不执行。
+schema_version: S08_draft_B
+step_id: S08
+agent: B
+document_type: statistical_plan
+status: S08_draft_unverified
+decision: 提案
+date: '2026-09-26'
+task_eligible: false
+executed: false
+execution_step: S16
+e4_registered: true
+e4_executed: false
+main_rules_not_chosen_by_final_model_ranking: true
+inference_objects:
+  objects:
+    - id: family_on_fixed_predeclared_panel
+      meaning: 预登记模型族在冻结主面板上的预定指标
+    - id: variant_realization_on_same_panel
+      meaning: 具体 realization 的接通与误差；多种子不增加族计数
+    - id: coverage_ratios
+      meaning: C_task 与 C_end 的计数事实；本步不计算
+  not:
+    - 看每个查询表现后的胜者
+    - 工程试跑名单上的临时冠军
+independent_units:
+  hierarchy:
+    - candidate
+    - decision_group
+    - locus
+    - source_family
+  notes:
+    - 同一设计多次测量不增加候选数
+    - 高度相关 guide 不自动充当独立证据
+    - 同一位点数百条候选不是数百个独立校准点
+    - 同任务 folds/种子/头/支持重复不增加任务实例数
+    - 技术 reads 不自动构成独立细胞
+paired_controls:
+  - 同一批决策组、同一 k、同一终点合同
+  - 共同支持序列和嵌套前缀（有支持预算时），固定查询
+  - H vs H+N 仅在 Track B 且 S15 预登记后比较；本步不跑
+resampling:
+  hierarchy: 先在位点聚类，再在来源族；需要时按支持 episode
+  method_status: 规则冻结；本步不重采样
+  large_tie_groups: 固定公共随机序列；报告 Monte Carlo 误差
+model_and_support_randomness:
+  model_seeds: realization 属性，不是新的 model_family
+  support_sampling: 信息预算单位；一次获得的标签不按复用次数增加实验数
+  cannot_pick_weights_after_seeing_each_query: true
+delta:
+  practical_effect_margin: null
+  status: unset
+  rule: 没有可靠差异阈值时报告效应与区间，不预填「值得更换模型」
+  not_from_test_set_percentile: true
+aggregation:
+  within_compatible_endpoint: 预定 候选→决策组→位点→来源 的汇总及权重
+  source_equal_weight: 透明参照
+  deployment_frequency_weight: 另一问题
+  cannot_post_hoc_choose_between_them: true
+  cannot_directly_average_across:
+    - MAE
+    - 百分比
+    - 排序系数
+    - 不同终点
+  cross_task_summary_requires:
+    - 共同模型/任务面板
+    - 有实际含义的效用尺度
+    - 权重敏感性
+    - 未纳入范围
+majority_and_vast_majority:
+  counting_unit: model_family_id
+  numeric_threshold: unset
+  minimum_task_breadth: unset
+  representativeness_standard: unset
+  unregistered_threshold_policy: 只报告实际比例（本步连比例也不计算，因 U 未物化）
+  claim_status: 未验证
+e4:
+  purpose: 检查哪些合理规则影响领域结论
+  registered_alternative_rules:
+    - source_equal_weight_vs_deployment_frequency
+    - legal_construct_grouping
+    - effective_read_depth_threshold
+    - replicate_aggregation
+    - eligible_background_or_calibration_strategy
+    - common_panel_composition
+  not_reasonable_alternatives:
+    - 零读深伪标签
+    - 错误方向
+    - 错位 join
+    - 已知训练暴露当未见
+    - 故意保留这些错误
+    - 把已见集成与严格未见预测混排
+  this_step: 只登记，不执行
+  lock_step: S13
+  run_step: S16
+s17_note: 未参与规则/学习/选模开发的数据才检验被冻结方案；本步不跑
+hard_limits:
+  - 禁止 batch_corrected: true
+  - Feat8/D16/Diverse 禁止共同 MAE
+  - 不报告已计算的可评覆盖百分比

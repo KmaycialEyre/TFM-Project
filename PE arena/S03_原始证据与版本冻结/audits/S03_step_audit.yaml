@@ -1,0 +1,244 @@
+# S03 步审计正式记录。step_id=S03。
+# 覆盖本步对 C1/C2 的创新审计问题：独立原生证据、镜像扣除、方法完整性、未宣称原生复现。
+# decision 仅为 提案 或 未验证。
+schema_version: S03_formal
+step_id: S03
+language: zh-CN
+status: S03_formal_unverified
+evidence_level_this_step: feasibility
+integrator: Agent_C
+retrieval_date: '2026-09-17'
+decision_policy:
+  allowed:
+  - 提案
+  - 未验证
+  forbidden_at_S03:
+  - 支持
+  - 部分支持
+  - 不支持
+  note: S03 相关 claim 的 decision 只能是提案或未验证。不定稿 CO，不宣称任务合格、模型可比较或原生已复现。
+c1_c2_questions_this_step:
+- 新增了哪些独立原生证据；重复导出、镜像与再分析是否已扣除
+- 证据链断裂时是否暂停相应转换
+- 被比较的方法是否完整、可追溯；缺件是否仍保留潜在资格
+- 主结果能否回到真实来源和具体方法
+scientific_task_id_namespace: S01.ST.*
+feasibility_four_families_scope_unchanged: true
+row_counts_not_accepted_baselines: true
+cache_not_redistribution_permission: true
+personal_clone_not_pe_arena_frozen_warehouse: true
+engineering_trial_combo_not_formal_mother_set: true
+native_reproduction_not_claimed: true
+task_eligible: false
+model_comparable: false
+endpoint_contract_not_recovered: true
+hard_limits:
+- Diverse conservative full-window 0 multi-candidate groups
+- MinsePIE relative abundance ≠ B2
+- DeepPrime ClinVar cannot be PRIDICT2.0 new supervision / joint unseen
+- TP53 single gene
+- OptiPrime PBS=13
+- Herger HAP1 not primary T
+artifact_inventory:
+- README.md
+- source_asset_manifest.yaml
+- source_asset_manifest.csv
+- file_subexperiment_audit.md
+- file_subexperiment_audit.yaml
+- file_subexperiment_audit.csv
+- native_reuse_graph.md
+- reconstructible_entries.md
+- missing_and_conflicts.md
+- artifact_manifest.yaml
+- 模型资产清单.md
+- environment_spec.md
+- load_probe_log.yaml
+- load_probe_log.md
+- reference_assets.md
+- exposure_and_endpoint_evidence.md
+- TFM普通模型登记.md
+- tfm_registry.yaml
+- 创新审计_S03.md
+- audits/S03_step_audit.yaml
+draft_path_refs:
+- _drafts/A/
+- _drafts/B/
+- _drafts/A/snapshots/
+- _drafts/B/snapshots/
+self_check:
+  delivery_complete: true
+  modified_any_preexisting_file: false
+  modified_drafts_A_or_B: false
+  modified_s01_or_s02: false
+  modified_feasibility_cache: false
+  read_or_cited_v1_0_archive: false
+  copied_feat8_or_pt_pkl_into_S03: false
+  copied_draft_snapshots_as_new_pack: false
+  treated_four_audit_families_as_full_domain: false
+  treated_row_counts_as_baselines: false
+  treated_cache_as_redistribution_permission: false
+  treated_personal_clone_as_frozen_warehouse: false
+  treated_hard_limits_as_missing_downloads: false
+  claimed_native_reproduction: false
+  claimed_task_eligible_or_model_comparable: false
+  any_decision_written_as_support: false
+  yaml_safe_load_checked_after_write: true
+  git_commit_created: false
+  drafts_preserved: true
+  endpoint_contract_left_to_S04: true
+records:
+- claim_id: S03.C1.cache_hash_verified
+  question: 可行性审计缓存 58 文件的 SHA-256 是否与 source_manifest 一致，且该核验是否被误写成新实验或已解释观测？
+  evidence: >
+    Agent A 快照 _drafts/A/snapshots/hash_verify_2026-09-17.json：n_manifest=58，n_hash_ok=58，
+    n_missing=0，n_mismatch=0。正式 source_asset_manifest 承接该结果。Feat8 未复制进 S03。
+    Agent C 对 B 草稿 sha256=unknown 的缓存脚本只读复算并写入 artifact_manifest
+    （genet_PrimeEditor.py / dp_utils_data.py / dp_train_ft.py / pridict2_predict.py / minsepie_modelling.py 等）。
+    原文件未改。
+  decision: 提案
+  limitation: >
+    哈希一致只证明缓存字节与 2026-09-12/13 清单相符，不是新原生实验，不是再分发许可，
+    也不是 S04 测量合同。行数不是基准。
+
+- claim_id: S03.C1.p0_p1_accession_frozen_not_files_complete
+  question: P0/P1 登录号与文件角色冻结是否被误写成文件已齐或观测已解释？
+  evidence: >
+    A 冻结 Herger PRJEB85691、PE7 GSE255003/PRJNA1071146/GSE253424、CFTR PRJNA1055086、
+    UtPE PRJNA1308257、Ferreira PRJEB47501、LargeDel PRJNA1055687、PRIDICT2 PRJNA1025026、
+    DeepPrime PRJNA868581/PRJNA906920、Easy-Prime GSE175955、OptiPrime PRJNA1314411、
+    PRJNA1211588。reconstructible_entries.md 与 missing_and_conflicts.md 同时写明 processed／FASTQ／LUT 未取。
+  decision: 提案
+  limitation: >
+    登录号冻结 ≠ 文件齐。Herger Zenodo 超时、TRIP LUT、FineTune run 映射、Nutlin 目录等仍缺。
+    不得把哈希 Feat8 写成 P1.4 完成。
+
+- claim_id: S03.C1.four_family_scope_unchanged
+  question: 可行性审计四族已审计范围是否保持原样、未被外推成全来源已取证？
+  evidence: >
+    source_asset_manifest.meta.four_audit_families_scope_unchanged 列出 PRIDICT2 正式补表及部分作者表、
+    DeepPrime ClinVar Feat8+两个 Small、TP53 设计与 D16（D3 格式已查看）、MinsePIE sequences/results/modelling。
+    file_subexperiment_audit 与 创新审计_S03 重复该范围。P0 独立背景登录号已冻但文件大多未取。
+  decision: 未验证
+  limitation: >
+    四族不是全领域，也不是四个独立测试来源。未调查水稻/小麦、TwinPE/PASTE、临床 iPSC。
+
+- claim_id: S03.C1.independent_native_not_inflated_by_mirrors
+  question: 独立原生证据是否因镜像、processed、再分析或缓存规模而虚增？
+  evidence: >
+    native_reuse_graph.md 将 Feat8→PRIDICT2 R015、PrimeNet 重训、OptiPrime 对 Chen/CFTR/PRJNA1211588、
+    Easy-Prime 对 Anzalone、Diverse splits、D16 backsub 标为 derived/requant_copy。
+    PRJNA1211588 身份核到 Sousa 2025 后仍不新开 family。GSE253424 降级为机制 RNA-seq。
+    24 个 native source_family 分母未因本步哈希而增加。
+  decision: 提案
+  limitation: >
+    扣除膨胀不等于已经取得独立原生测量包。PRJNA1211588 原生研究若要独立接入须另走 S02。
+
+- claim_id: S03.C2.methods_incomplete_but_traceable
+  question: 被比较的方法是否完整、可追溯？缺件是否仍保留潜在资格？
+  evidence: >
+    artifact_manifest.yaml 按变体列出集成成员、输入字典、mean/std、结构软件、上游预测器、轨道。
+    load_probe_log 显示最多 state_dict_keys_read（DeepPrime model_0、PRIDICT v1 decoder、PRIDICT2 decoder_HEK）。
+    无一 complete_method_loaded。missing_and_conflicts 分区 B 保留资格。environment_spec 未建容器。
+  decision: 提案
+  limitation: >
+    可追溯 ≠ 可执行原生合同。单个 .pt/.pkl 不等于完整方法。ViennaRNA 未装。PrimeNet.pth zip 损坏。
+
+- claim_id: S03.C2.native_reproduction_not_claimed
+  question: 是否把 keys-only、源码可读或工程试跑写成原生已复现？
+  evidence: >
+    load_probe_log.yaml keys_only_not_native_reproduction: true；所有 probes native_reproduction: false。
+    README、创新审计、模型资产清单均写 keys-only ≠ load_state_dict ≠ dummy forward ≠ 官方查询 ≠ 原生复现。
+    reference_assets.md：无一变体升到官方函数可重复结果层。
+  decision: 未验证
+  limitation: >
+    「未宣称」不是「已经证明不可复现」。后续隔离容器 + strict 装载 + 作者样例属于后续步骤，且仍只是 R0 工程身份。
+
+- claim_id: S03.C2.tfm_ordinary_unpublished
+  question: TFM 在 S03 的公开包、研究内资产与 U01–U12 状态是什么？
+  evidence: >
+    TFM普通模型登记.md 与 tfm_registry.yaml：ordinary unpublished baseline；公开 public_unavailable；
+    研究内 unknown；本步 new_internal_materials=false；U01–U12 仍 unknown；图勾选 not_imported_from_figure。
+    不为 TFM 创建环境。平台创新不依赖 TFM 胜出。
+  decision: 未验证
+  limitation: >
+    公开 unavailable 不支持推断未公开结构，也不支持写成「不支持」或能力外。
+
+- claim_id: S03.C2.engineering_trial_not_mother_set
+  question: DeepPrime、PRIDICT2.0 与简单固定参照的工程试跑名单是否被升格为正式模型母集？
+  evidence: >
+    README 第 3 节与硬默认写明工程试跑 ≠ 正式母集。SimpleFixed 三条 acquisition_status=s01_rule_definition。
+    作者公开测试未跑，且不得标为独立科学测试。
+  decision: 未验证
+  limitation: >
+    正式母集规则在看结果前由 S08 规定、S13 封存。本步不生成母集。
+
+- claim_id: S03.C2.personal_clone_not_frozen_warehouse
+  question: 个人克隆 workspace/wangheyi/external 是否被写成 PE Arena 冻结仓或已冻结权重？
+  evidence: >
+    artifact_manifest 将含 workspace/wangheyi/external 的条目标为 personal_clone_inspected_not_frozen
+    （14 条）；可行性审计缓存标为 pe_arena_feasibility_cache（7 条）。未复制 .pt/.pkl 进 S03。
+    A 数据清单 weights_not_data_side_completion 保持。README 未决项第 1 条保留 A/B 并置。
+  decision: 提案
+  limitation: >
+    个人克隆部分 SHA-256 与 keys-only 只证明「探查时文件存在且可读键」，不证明与官方 genet-models blob
+    字节相同，也不构成再分发或平台冻结。
+
+- claim_id: S03.C1.hard_limits_not_missing_downloads
+  question: Diverse 0 多候选组、MinsePIE≠B2、ClinVar 复用、TP53 单基因、PBS=13、Herger≠原代 T 是否被写成缺下载？
+  evidence: >
+    missing_and_conflicts.md 分区 A 节 C 与 README 硬默认将上述列为硬限制。
+    NYGenome PBS13/RTT16/NGG 为特定设计空间。MinsePIE 无 SRA 是来源如此。
+  decision: 未验证
+  limitation: >
+    恢复资产后仍须重新审计终点。改窗口必须另写科学定义，不能靠下载解除硬限制。
+
+- claim_id: S03.C1.prjna1211588_sousa_derived_not_new_family
+  question: PRJNA1211588 是否被误开为新的 OptiPrime 原生 family？
+  evidence: >
+    A native_reuse_graph 与 missing_and_conflicts C.REUSE.PRJNA1211588：ENA 指向 Sousa 2025 AHC/ATP1A3；
+    OptiPrime R024 仍为 derived。正式听从 A，不新开 source_family。
+  decision: 提案
+  limitation: >
+    A.ENTRY.024 official_url 仍残留 S02「未核完」字样（草稿未改）。身份以 notes/复用图为准。文件未取。
+
+- claim_id: S03.C1.gse253424_not_pegrna_ht
+  question: GSE253424 是否被写成 pegRNA HT 效率库？
+  evidence: >
+    A：GSE253424 / PRJNA1065772 = K562 small RNA-seq + PE7 vs PEmax mRNA-seq，related to GSE255003，
+    ≠ pegRNA HT。PE7 三子实验身份已冻，矩阵未取。DeepPrime7 仓库 ≠ PE7 数据。
+  decision: 提案
+  limitation: 身份冻结 ≠ 处理矩阵已取得。细胞比例 vs 等位基因效率未认证。
+
+- claim_id: S03.C2.deepprime6_7_fork_not_original
+  question: DeepPrime6/7 live README 是否被写成原版 DeepPrime 或资产已取得？
+  evidence: >
+    B 与正式 模型资产清单：S02 记空壳/稀疏；2026-09-17 live README 已非空壳；权重未取回
+    （DeepPrime6 weights.zip 宣布 sha256 ad16d3f2…，reconstructible_not_fetched）。
+    README 未决项保留分叉：live 描述可变 ≠ 资产已取得 ≠ 原版 DeepPrime。
+  decision: 提案
+  limitation: 论文状态、输入合同仍须独立冻结。不得继承 ClinVar 配方。
+
+- claim_id: S03.C1.trip_lut_and_epridict_tracks_pause_location
+  question: TRIP sheet 12 与 ePRIDICT 轨道缺失时，位置模型是否被暂停？
+  evidence: >
+    A：sheet 12 ≠ 完整实际整合 LUT。B：ePRIDICT light/full 轨道未下载（禁止为探查下载 624GB）。
+    两边一致写入 missing_and_conflicts 与 exposure_and_endpoint_evidence：位置/染色质转换暂停。
+  decision: 提案
+  limitation: sheet 12 仍可作为未认证 processed 登记，不得当已解释位置观测。
+
+- claim_id: S03.C1.endpoint_contract_not_recovered
+  question: S03 是否把已哈希或已冻 sheet 角色写成已解释观测或已定稿终点合同？
+  evidence: >
+    exposure_and_endpoint_evidence.md 明确终点合同证据仍未恢复、指向 S04。
+    任务卡挂接仅为资产角色提案。未物化七表，未定稿 CO。
+  decision: 未验证
+  limitation: S04 才恢复靶序列/产物/endpoint_contract。同名字段（效率、窗口）冲突已登记，本步不裁决测量含义。
+
+- claim_id: S03.C2.cache_vs_live_split
+  question: 缓存资料与实时上游版本是否分开，原文件是否因报告改写？
+  evidence: >
+    可行性审计缓存 snapshot_date 2026-09-12/13 vs A.GIT live HEAD 2026-09-17。
+    hkimlab/DeepPrime live 9927238 ≠ 缓存 HTML 日期；Feat8 仍钉 yumin-c b97a1b7。
+    草稿与缓存原文件未改写。正式只新建 S03 目录内文件。
+  decision: 提案
+  limitation: live HEAD 不是跨版本承诺。A 的 uzh-dqbm-cmi/PRIDICT2 与 B 的 pinellolab/pridict2 同 SHA 并置未字节验收。

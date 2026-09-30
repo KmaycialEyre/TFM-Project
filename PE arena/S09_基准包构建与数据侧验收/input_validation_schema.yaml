@@ -1,0 +1,60 @@
+# S09 Agent B 草稿。日期 2026-09-29。decision 仅提案/未验证。
+# 第二层工程记录，不是另一套主数据表。本步不填真实模型调用。
+schema_version: S09_draft_B
+step_id: S09
+agent: B
+document_type: input_validation_schema
+status: S09_draft_unverified
+decision: 提案
+date: '2026-09-29'
+task_eligible: false
+not_a_master_data_table: true
+this_step_fills_real_model_calls: false
+fit_executed: false
+purpose: >
+  保存逐模型／请求的 validate_input 结果与原因。
+  validate_input 先检验科学事实与入口范围，encode 再构造窗口／注释和原生特征。
+  失败点值为空，不得填成零效率。
+required_columns:
+  - validation_id
+  - request_id
+  - model_variant_id
+  - input_view_id
+  - validate_input_status
+  - reason_code
+  - domain_status
+  - not_a_native_call
+validate_input_status_enum:
+  - not_executed_s09
+  - ok
+  - unsupported_input
+  - missing_input
+  - invalid_contract
+reason_code_examples:
+  - not_executed_s09
+  - required_missing
+  - empty_key_refused
+  - efficiency_column_in_model_inputs
+  - result_path_in_model_inputs
+  - scope_model_missing_model_variant_id
+  - failed_prediction_filled_as_zero
+  - heuristic_74nt_is_not_WT74
+  - public_tm_cannot_replace_native_tm
+s09_placeholder_policy:
+  real_calls_forbidden: true
+  legal_fixture_may_be_header_only_or_explicit_placeholder: true
+  placeholder_status: not_executed_s09
+  placeholder_not_a_native_call: true
+  empty_model_variant_id_must_not_be_used_as_join_key: true
+failure_policy:
+  missing_not_filled_as_zero_efficiency: true
+  failure_does_not_change_data_readiness_R: true
+  native_out_of_range_is_unsupported_input_not_truncated: true
+cardinality:
+  - {left: request_id, right: model_variant_id, relation: n:n, note: S10 之后才物化；S09 占位行不得用空模型键互配}
+  - {left: request_id, right: validate_input_status, relation: 1:n, note: 多视图／多规格分别验证}
+notes:
+  - adapter 未写记工程缺口，不得改写成数据不合格
+  - 缺权重记 asset_unavailable，不得变成 intrinsic_capability_limit
+  - DeepPrime edit_len 超 {1,2,3} = unsupported_input，不得截短
+  - 本记录不是正式评分结果

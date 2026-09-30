@@ -1,0 +1,1022 @@
+# S06 正式交付（Agent C）。日期 2026-09-26。
+# decision 仅提案/未验证。第二层 static_input_state / supervision / query 听 B，不得改写。
+# 正式包绑定 A 的 EL.*。B 起草时「第一层正式资格表尚未落盘」保留为时点，不得把本表冒充 match_state。
+# 两套词汇禁止压成一个 usable。未实现 adapter ≠ 数据不合格。不报告实际可评覆盖。
+# 草稿路径引用：_drafts/B/static_input_supervision.yaml ；未整目录复制 snapshots。
+schema_version: S06_formal
+step_id: S06
+agent: C
+date: '2026-09-26'
+decision: 提案
+verification_status: 未验证
+native_reproduction_claimed: false
+adapter_implemented: false
+formal_query_run: false
+formal_mother_set_claimed: false
+actual_evaluable_coverage_reported: false
+v1_0_read: false
+git_commit: false
+layer1_eligibility_table_landed: true
+layer1_drafts_A_present: true
+layer1_draft_note: '_drafts/A/source_task_eligibility.md 在 B 起草过程中出现；只读不改。 B 仍按 S05 合同做第二层，不替代 A 的 match_state。
+
+  '
+does_not_replace_layer1_match_state: true
+interface_match_is_not_scientific_compatibility: true
+unimplemented_adapter_is_not_data_ineligible: true
+static_intersection_is_not_already_run_or_learned: true
+new_supervision_is_not_verified_unseen_or_gain: true
+independent_query_is_not_joint_unseen_for_all_models: true
+four_families_are_not_four_independent_test_sources: true
+census_counts_are_not_accepted_N: true
+layer_status_vocabularies:
+  layer1_match_state_NOT_USED_HERE:
+    note: 第一层资格词。本文件不填写、不折叠、不替代。
+    values:
+    - 可直接纳入
+    - 需确定性恢复
+    - 需桥接或补件
+    - 当前不合格
+  static_input_state:
+    note: 第二层。该变体入口对来源×任务所需预测前事实能否静态编码。
+    values:
+    - 直接可用
+    - 可确定性恢复
+    - 待补证据
+    - 当前不合格
+  supervision_state:
+    note: 相对该变体历史，该来源标签可否进入 Track B 新监督。不是已学习、不是收益。
+    values:
+    - 可作新监督
+    - 仅合法学习来源
+    - 不得当新监督
+    - unknown
+  query_independence:
+    note: 静态查询独立性档。共同未见未认证 ≠ 已认证共同未见。不生成 U／R。
+    values:
+    - 来源内
+    - 已知位点跨条件
+    - 共同未见未认证
+    - 当前不合格
+  layer3_claim_state_see_md:
+    values:
+    - 可开发
+    - 待补证据
+    - 当前不成立
+hard_limits:
+- id: HL.DIVERSE.B1.FULLWIN
+  rule: Diverse 保守完整窗口 B1 无定义；随机闭式同样无定义。不得放宽侧翼、按 Name、按短窗重叠凑组。
+  block: BLK.DIVERSE.B1.FULLWIN
+- id: HL.MINSEPIE.NOT_B2
+  rule: MinsePIE percIns 不得仿射、z 分数或百分比外观进入 B2 绝对效率真值池。
+  block: BLK.MINSEPIE.B2
+- id: HL.CLINVAR.NOT_PRIDICT2_NEW_N
+  rule: DeepPrime ClinVar（含原 Test，288793 行）已被 PRIDICT2 Model B 监督复用；不得当 PRIDICT2 新监督或共同未见。
+  block: BLK.CLINVAR.JOINT_UNSEEN
+- id: HL.TP53.DP74.NO_HG38
+  rule: TP53 DeepPrime 兼容 74 nt = required_missing。禁止 hg38 补侧翼。60 nt WT_sensor 是 ignored_by_model，不是 74 nt 已恢复。
+  block: required_missing
+- id: HL.SINGLE_HEAD.NOT_B6_PURITY
+  rule: 单头效率不得造 B6 纯度。Feat8 无类别计数，不可反演。
+- id: HL.PRIDICT2.W_MU3.NOT_V1
+  rule: PRIDICT2 W_mu (3,72) 不继承 PRIDICT v1 三类头名。
+  block: I.L1.PRIDICT2.W_MU3
+registered_variants_s05_aligned:
+- DeepPrime.GuideRNA_existing
+- DeepPrime.DeepPrime_generate
+- DeepPrime.base_and_FT_family
+- DeepPrime.Off_specified_site
+- PRIDICT.v1_intended_unintended_unedited
+- PRIDICT2.deeppridict_existing_candidate
+- PRIDICT2.pegRNA_design_generate
+- DeepPE.DeepPE_score
+- DeepPE.PE_type
+- DeepPE.PE_position
+- DeepPE.quantification_scripts
+- OptiPrime.PREDICT_PE
+- OptiPrime.DESIGN_PE
+- MinsePIE.relative_insertion
+- OPED.predict_core
+- OPED.design_or_web
+- EasyPrime.PE2_score
+- EasyPrime.PE3_combo_and_generate
+- PrimeNet.with_epigenetics
+- PrimeNet.no_epigenetics
+- ePRIDICT.light
+- ePRIDICT.full
+- PrimeDesign.rule_generate
+- SimpleFixed.R_random_equal_prob_without_replacement
+- SimpleFixed.R_public_hash_order
+- SimpleFixed.R_geometry_heuristic_v0
+- TFM.unpublished_ordinary_baseline
+- DeepPrime6.candidate
+- DeepPrime7.candidate
+evidence_corpus:
+- S05_任务CO与任务合同/projection_contracts.yaml
+- S05_任务CO与任务合同/投影合同.md
+- S05_任务CO与任务合同/legal_output_targets.md
+- S05_任务CO与任务合同/evaluation_task_cards.md
+- S05_任务CO与任务合同/task_input_whitelist.md
+- S05_任务CO与任务合同/TFM普通模型登记.md
+- S04_科学对象与测量含义/input_output_contracts.yaml
+- S04_科学对象与测量含义/source_input_output_chain.md
+- S04_科学对象与测量含义/status_dictionary.md
+- S03_原始证据与版本冻结/exposure_and_endpoint_evidence.md
+- S03_原始证据与版本冻结/artifact_manifest.yaml
+- S02_数据来源与模型注册/model_registry.yaml
+- S02_数据来源与模型注册/学习条件与缺件清单.md
+- S02_数据来源与模型注册/接入优先级.md
+- S01_科学问题贡献与任务草案/模型侧任务需求.md
+- S01_科学问题贡献与任务草案/简单固定参照.md
+records:
+- record_id: R.HL.DIVERSE.B1.PRIDICT2
+  bound_eligibility_ids:
+  - EL.P2.DIV.B1
+  layer1_match_states:
+  - 当前不合格
+  source_family_id: SF.PRIDICT2.MATHIS2024
+  source_slice: Diverse_conservative_full_99nt_window
+  scientific_task_id: S01.ST.B1.exact_edit_candidate_selection
+  model_variant_id: PRIDICT2.deeppridict_existing_candidate
+  static_input_state: 当前不合格
+  supervision_state: 仅合法学习来源
+  query_independence: 当前不合格
+  adapter_gap_is_engineering: false
+  blocking_reason: 完整 99 nt WT／产物窗对全部唯一，n_groups_ge2=0。B1 主指标与组内排序无定义域。不是缺下载，不是序列 required_missing。生成入口会改产物，B1 必须关闭。
+  evidence_ref: S05 evaluation_task_cards.md §14.1 §15.1; S04 source_input_output_chain.md; BLK.DIVERSE.B1.FULLWIN
+- record_id: R.HL.DIVERSE.B1.RANDOM
+  bound_eligibility_ids:
+  - EL.P2.DIV.B1
+  layer1_match_states:
+  - 当前不合格
+  source_family_id: SF.PRIDICT2.MATHIS2024
+  source_slice: Diverse_conservative_full_99nt_window
+  scientific_task_id: S01.ST.B1.exact_edit_candidate_selection
+  model_variant_id: SimpleFixed.R_random_equal_prob_without_replacement
+  static_input_state: 当前不合格
+  supervision_state: unknown
+  query_independence: 当前不合格
+  adapter_gap_is_engineering: false
+  blocking_reason: 随机闭式需要 N_g≥k≥1 的固定已测池。该窗无多候选组，公式无定义。SimpleFixed 不读序列，故不是序列缺件。散列／几何同样无组内次序可评。
+  evidence_ref: S01 简单固定参照.md §2.1; S05 投影合同.md §7; BLK.DIVERSE.B1.FULLWIN
+- record_id: R.HL.DIVERSE.B1.HASH
+  bound_eligibility_ids:
+  - EL.P2.DIV.B1
+  layer1_match_states:
+  - 当前不合格
+  source_family_id: SF.PRIDICT2.MATHIS2024
+  source_slice: Diverse_conservative_full_99nt_window
+  scientific_task_id: S01.ST.B1.exact_edit_candidate_selection
+  model_variant_id: SimpleFixed.R_public_hash_order
+  static_input_state: 当前不合格
+  supervision_state: unknown
+  query_independence: 当前不合格
+  adapter_gap_is_engineering: false
+  blocking_reason: 无决策组则无组内散列次序可评。同 R.HL.DIVERSE.B1.RANDOM。
+  evidence_ref: S05 投影合同.md §7; BLK.DIVERSE.B1.FULLWIN
+- record_id: R.HL.DIVERSE.B1.GEOM
+  bound_eligibility_ids:
+  - EL.P2.DIV.B1
+  layer1_match_states:
+  - 当前不合格
+  source_family_id: SF.PRIDICT2.MATHIS2024
+  source_slice: Diverse_conservative_full_99nt_window
+  scientific_task_id: S01.ST.B1.exact_edit_candidate_selection
+  model_variant_id: SimpleFixed.R_geometry_heuristic_v0
+  static_input_state: 当前不合格
+  supervision_state: unknown
+  query_independence: 当前不合格
+  adapter_gap_is_engineering: false
+  blocking_reason: 无组则组内几何启发式无定义域。同 R.HL.DIVERSE.B1.RANDOM。
+  evidence_ref: S05 投影合同.md §7; BLK.DIVERSE.B1.FULLWIN
+- record_id: R.HL.MINSEPIE.B2.SELF
+  bound_eligibility_ids:
+  - EL.MP.RES.B2
+  - EL.MP.SCR.B2
+  layer1_match_states:
+  - 当前不合格
+  - 当前不合格
+  source_family_id: SF.MINSEPIE.KOEPPEL2023
+  source_slice: screendata_percIns
+  scientific_task_id: S01.ST.B2.matched_endpoint_precise_edit_prediction
+  model_variant_id: MinsePIE.relative_insertion
+  static_input_state: 当前不合格
+  supervision_state: 不得当新监督
+  query_independence: 当前不合格
+  adapter_gap_is_engineering: false
+  blocking_reason: percIns 是相对插入丰度。仿射变换不改变分母。永久不挂 B2。头仍可服务 INS。
+  evidence_ref: S05 legal_output_targets.md; BLK.MINSEPIE.B2; S04 status_dictionary.md library_scaled_relative
+- record_id: R.HL.MINSEPIE.B2.ABS_HEADS
+  bound_eligibility_ids:
+  - EL.MP.RES.B2
+  - EL.MP.SCR.B2
+  layer1_match_states:
+  - 当前不合格
+  - 当前不合格
+  source_family_id: SF.MINSEPIE.KOEPPEL2023
+  source_slice: screendata_percIns
+  scientific_task_id: S01.ST.B2.matched_endpoint_precise_edit_prediction
+  model_variant_id: SUMMARY.absolute_efficiency_heads
+  variants_covered:
+  - DeepPrime.GuideRNA_existing
+  - DeepPrime.base_and_FT_family
+  - PRIDICT2.deeppridict_existing_candidate
+  - PRIDICT.v1_intended_unintended_unedited
+  - OptiPrime.PREDICT_PE
+  - DeepPE.DeepPE_score
+  - EasyPrime.PE2_score
+  static_input_state: 当前不合格
+  supervision_state: 不得当新监督
+  query_independence: 当前不合格
+  adapter_gap_is_engineering: false
+  blocking_reason: 相对标签对绝对效率模型监督目标不成立。不得进入与 D16／Diverse／Feat8 的共同 MAE。cell_line=rc 不是细胞系。
+  evidence_ref: S02 学习条件与缺件清单.md §2.5; BLK.MINSEPIE.B2
+- record_id: R.HL.CLINVAR.PRIDICT2.B2
+  bound_eligibility_ids:
+  - EL.DP.CV.B2.P2UNSEEN
+  layer1_match_states:
+  - 当前不合格
+  source_family_id: SF.DEEPPRIME.YU2023
+  source_slice: ClinVar_Feat8_288793_incl_original_Test
+  scientific_task_id: S01.ST.B2.matched_endpoint_precise_edit_prediction
+  model_variant_id: PRIDICT2.deeppridict_existing_candidate
+  static_input_state: 当前不合格
+  supervision_state: 不得当新监督
+  query_independence: 当前不合格
+  adapter_gap_is_engineering: false
+  blocking_reason: Model B 使用全部 288793 行含原 DeepPrime Test。Feat8 74 nt ≠ PRIDICT2 99 nt；接口匹配 ≠ 科学兼容。不得当新 PE 标签，也不得当共同未见查询。作者公开 Test 只可 engineering_identity_only。
+  evidence_ref: S03 exposure_and_endpoint_evidence.md; S05 evaluation_task_cards.md §14.5; BLK.CLINVAR.JOINT_UNSEEN
+- record_id: R.HL.CLINVAR.PRIDICT2.B1
+  bound_eligibility_ids:
+  - EL.DP.CV.B1
+  layer1_match_states:
+  - 当前不合格
+  source_family_id: SF.DEEPPRIME.YU2023
+  source_slice: ClinVar_Feat8_288793_incl_original_Test
+  scientific_task_id: S01.ST.B1.exact_edit_candidate_selection
+  model_variant_id: PRIDICT2.deeppridict_existing_candidate
+  static_input_state: 当前不合格
+  supervision_state: 不得当新监督
+  query_independence: 当前不合格
+  adapter_gap_is_engineering: false
+  blocking_reason: 同 BLK.CLINVAR.JOINT_UNSEEN。ClinVar 处理效率无类别计数，亦不可作纯度代理。不得用 Test 列当独立科学测试。
+  evidence_ref: BLK.CLINVAR.JOINT_UNSEEN; AMB.DP.ZERO
+- record_id: R.HL.TP53.DP.B2
+  bound_eligibility_ids:
+  - EL.TP.D16U.B2
+  layer1_match_states:
+  - 可直接纳入
+  source_family_id: SF.TP53.GOULD2024
+  source_slice: D16_unfiltered_counts
+  scientific_task_id: S01.ST.B2.matched_endpoint_precise_edit_prediction
+  model_variant_id: DeepPrime.GuideRNA_existing
+  static_input_state: 当前不合格
+  supervision_state: unknown
+  query_independence: 共同未见未认证
+  adapter_gap_is_engineering: false
+  blocking_reason: DeepPrime 兼容 74 nt required_missing。WT_sensor 60 nt = ignored_by_model，忽略 ≠ 74 nt 已恢复。禁止 hg38 补侧翼。PBS／RTT 方向已核回仍不够构成合法 target。B-data 三项（新增+可合法输入+监督目标）中可合法输入不成立。精确重合极少，剩余不得自动称未见。
+  evidence_ref: S05 投影合同.md §1.1; S05 task_input_whitelist.md 例外表; S04 input_output_contracts.yaml tp53_74nt_ruling
+- record_id: R.HL.TP53.DP.B1
+  bound_eligibility_ids:
+  - EL.TP.D16U.B1
+  layer1_match_states:
+  - 需确定性恢复
+  source_family_id: SF.TP53.GOULD2024
+  source_slice: D16_unfiltered_counts
+  scientific_task_id: S01.ST.B1.exact_edit_candidate_selection
+  model_variant_id: DeepPrime.GuideRNA_existing
+  static_input_state: 当前不合格
+  supervision_state: unknown
+  query_independence: 共同未见未认证
+  adapter_gap_is_engineering: false
+  blocking_reason: 同 74 nt required_missing。组键可定义不改变该入口缺必需。FT 族同合同。单头不得造纯度。
+  evidence_ref: S05 投影合同.md §1.1 §1.3; DeepPrime.base_and_FT_family 同裁定
+- record_id: R.HL.TP53.DP.FT
+  bound_eligibility_ids:
+  - EL.TP.D16U.B2
+  layer1_match_states:
+  - 可直接纳入
+  source_family_id: SF.TP53.GOULD2024
+  source_slice: D16_unfiltered_counts
+  scientific_task_id: S01.ST.B2.matched_endpoint_precise_edit_prediction
+  model_variant_id: DeepPrime.base_and_FT_family
+  static_input_state: 当前不合格
+  supervision_state: unknown
+  query_independence: 共同未见未认证
+  adapter_gap_is_engineering: false
+  blocking_reason: 74 nt 合同同 GuideRNA。FT 检查点未逐文件装载不改变本源缺窗。禁止混用 softplus 与 exp−1。
+  evidence_ref: S05 投影合同.md §1.3
+- record_id: R.DP.CLINVAR.B2.GUIDE
+  bound_eligibility_ids:
+  - EL.DP.CV.B2.SOURCE
+  layer1_match_states:
+  - 可直接纳入
+  source_family_id: SF.DEEPPRIME.YU2023
+  source_slice: ClinVar_Feat8_WT74_On
+  scientific_task_id: S01.ST.B2.matched_endpoint_precise_edit_prediction
+  model_variant_id: DeepPrime.GuideRNA_existing
+  static_input_state: 直接可用
+  supervision_state: 仅合法学习来源
+  query_independence: 来源内
+  adapter_gap_is_engineering: true
+  blocking_reason: Feat8 已有 WT74_On 与 PBS／RTT；adapter 未写、官方函数 blocked、集成除 model_0 外未 keys-only 装入、ViennaRNA 未核。源事实充足。Fold=Test ≠ 独立科学测试。Feat8 0 听 AMB.DP.ZERO，不得当实测零。禁止与 D16 corr_perc 共同 MAE。单头不得造纯度。
+  evidence_ref: S05 legal_output_targets.md §4–5; S05 evaluation_task_cards.md §14.5; S03 artifact_manifest.yaml 头部
+- record_id: R.DP.CLINVAR.R0.GUIDE
+  bound_eligibility_ids:
+  - EL.DP.CV.R0
+  layer1_match_states:
+  - 可直接纳入
+  source_family_id: SF.DEEPPRIME.YU2023
+  source_slice: ClinVar_Feat8_or_author_Test
+  scientific_task_id: S01.ST.R0.native_replay_access_check
+  model_variant_id: DeepPrime.GuideRNA_existing
+  static_input_state: 待补证据
+  supervision_state: 仅合法学习来源
+  query_independence: 来源内
+  adapter_gap_is_engineering: true
+  blocking_reason: 官方函数可重复输出仍 blocked。keys-only ≠ 原生复现。个人克隆 = personal_clone_inspected_not_frozen。不知 Genet exp−1 vs 论文 softplus 哪条是所用检查点原生。公开 Test 只可 engineering_identity_only。
+  evidence_ref: S03 exposure_and_endpoint_evidence.md; S04 source_input_output_chain.md §5
+- record_id: R.DP.CLINVAR.B3.FT
+  bound_eligibility_ids:
+  - EL.DP.FT.B3
+  layer1_match_states:
+  - 需桥接或补件
+  source_family_id: SF.DEEPPRIME.YU2023
+  source_slice: FineTune_conditions
+  scientific_task_id: S01.ST.B3.cross_cell_editor_source_regime
+  model_variant_id: DeepPrime.base_and_FT_family
+  static_input_state: 待补证据
+  supervision_state: unknown
+  query_independence: 已知位点跨条件
+  adapter_gap_is_engineering: true
+  blocking_reason: 74 nt 合同同 GuideRNA（对该切片直接可用若 Feat8 条件行存在）。FineTune 条件映射引用 EC.DEEPPRIME.FINETUNE.unknown_missing_runmap.v0 → 跨条件已覆盖暂停（BLK.FINETUNE.RUNMAP）。两个 BioProject 未映射。不得与 base 五成员混记。
+  evidence_ref: S05 投影合同.md §1.3; S02 接入优先级.md P1.4
+- record_id: R.DP.CLINVAR.B1.GUIDE
+  bound_eligibility_ids:
+  - EL.DP.CV.B1
+  layer1_match_states:
+  - 当前不合格
+  source_family_id: SF.DEEPPRIME.YU2023
+  source_slice: ClinVar_Feat8
+  scientific_task_id: S01.ST.B1.exact_edit_candidate_selection
+  model_variant_id: DeepPrime.GuideRNA_existing
+  static_input_state: 待补证据
+  supervision_state: 仅合法学习来源
+  query_independence: 来源内
+  adapter_gap_is_engineering: true
+  blocking_reason: 74 nt 输入事实充足（工程未接通）。是否存在固定同一精确编辑的已测多候选组，本步不替代第一层组键裁定。不得按 Fold 或处理效率事后删低活性再宣称前瞻选择。
+  evidence_ref: S05 evaluation_task_cards.md §1; 第一层资格未落盘
+- record_id: R.DP.CLINVAR.B6PUR.GUIDE
+  bound_eligibility_ids:
+  - EL.DP.CV.EXT
+  layer1_match_states:
+  - 当前不合格
+  source_family_id: SF.DEEPPRIME.YU2023
+  source_slice: ClinVar_Feat8
+  scientific_task_id: S01.ST.B6.product_purity
+  model_variant_id: DeepPrime.GuideRNA_existing
+  static_input_state: 当前不合格
+  supervision_state: 不得当新监督
+  query_independence: 当前不合格
+  adapter_gap_is_engineering: false
+  blocking_reason: 单头效率永久不适合当纯度代理。Feat8 无类别计数，不可反演。
+  evidence_ref: S05 legal_output_targets.md §2; HL.SINGLE_HEAD.NOT_B6_PURITY
+- record_id: R.DP.GENERATE.B7
+  bound_eligibility_ids: []
+  layer1_match_states: []
+  source_family_id: SF.DEEPPRIME.YU2023
+  source_slice: generate_space_not_training_members
+  scientific_task_id: S01.ST.B7.scheme_or_ngRNA_selection
+  model_variant_id: DeepPrime.DeepPrime_generate
+  static_input_state: 待补证据
+  supervision_state: unknown
+  query_independence: 来源内
+  adapter_gap_is_engineering: true
+  blocking_reason: 生成空间 ≠ 训练成员。B1 禁用用生成替代已有候选。未测候选不是实验真值。edit_len 1–3 同评分入口。
+  evidence_ref: S05 投影合同.md §1.2
+- record_id: R.DP.OFF.B6
+  bound_eligibility_ids: []
+  layer1_match_states: []
+  source_family_id: SF.DEEPPRIME.YU2023
+  source_slice: specified_off_target_sites
+  scientific_task_id: S01.ST.B6.offtarget_risk
+  model_variant_id: DeepPrime.Off_specified_site
+  static_input_state: 待补证据
+  supervision_state: unknown
+  query_independence: 共同未见未认证
+  adapter_gap_is_engineering: true
+  blocking_reason: Off 权重未 load。指定位点 ≠ 发现。PE-tag 未取、合同隔离。未验证位点不得当真阴性。不得由在靶效率头补造。
+  evidence_ref: S05 投影合同.md §1.4; S03 exposure_and_endpoint_evidence.md
+- record_id: R.P2.DIVERSE.B2.SCORE
+  bound_eligibility_ids:
+  - EL.P2.DIV.B2
+  layer1_match_states:
+  - 可直接纳入
+  source_family_id: SF.PRIDICT2.MATHIS2024
+  source_slice: Diverse_library_precise_edit
+  scientific_task_id: S01.ST.B2.matched_endpoint_precise_edit_prediction
+  model_variant_id: PRIDICT2.deeppridict_existing_candidate
+  static_input_state: 直接可用
+  supervision_state: 仅合法学习来源
+  query_independence: 来源内
+  adapter_gap_is_engineering: true
+  blocking_reason: 物理窗与训练窗已分列，一次 request_id 必须声明读哪一列。官方函数未跑，发布权重拟合哪一窗 = unknown（入口合同未闭合，不是用相关更高的列去闭合）。HEK 空保持未测。三维不继承 v1 头名。百分位不得在 PE Arena 测试集重定义。adapter 未写 ≠ 数据不合格。
+  evidence_ref: S05 投影合同.md §2.2; S04 source_input_output_chain.md §2.2; EC.PRIDICT2.DIVERSE.library_precise_edit.v0
+- record_id: R.P2.DIVERSE.B3.HEK_K562
+  bound_eligibility_ids:
+  - EL.P2.DIV.B3
+  layer1_match_states:
+  - 可直接纳入
+  source_family_id: SF.PRIDICT2.MATHIS2024
+  source_slice: Diverse_same_barcode_HEK_vs_K562
+  scientific_task_id: S01.ST.B3.cross_cell_editor_source_regime
+  model_variant_id: PRIDICT2.deeppridict_existing_candidate
+  static_input_state: 直接可用
+  supervision_state: 仅合法学习来源
+  query_independence: 已知位点跨条件
+  adapter_gap_is_engineering: true
+  blocking_reason: 同一 construct（完整 99 nt 物理窗对）上 HEK 与 K562 是两条 observation_id。B3 是轴，不是新终点，不是两个独立来源族。无匹配 decoder 头 = 未条件化外推，不得按测试表现选头。不因此创造 B1 组。
+  evidence_ref: S05 evaluation_task_cards.md §14.6
+- record_id: R.P2.DIVERSE.B2.DEEPPRIME
+  bound_eligibility_ids:
+  - EL.P2.DIV.B2
+  layer1_match_states:
+  - 可直接纳入
+  source_family_id: SF.PRIDICT2.MATHIS2024
+  source_slice: Diverse_99nt
+  scientific_task_id: S01.ST.B2.matched_endpoint_precise_edit_prediction
+  model_variant_id: DeepPrime.GuideRNA_existing
+  static_input_state: 当前不合格
+  supervision_state: unknown
+  query_independence: 共同未见未认证
+  adapter_gap_is_engineering: false
+  blocking_reason: DeepPrime 忽略 PRIDICT2 99 nt，需要恰好 74 nt。无批准的 99→74 切片。接口匹配 ≠ 科学兼容。暴露对 Diverse 未逐条认证。
+  evidence_ref: S05 投影合同.md §1.1 CO.construct.physical_reporter_window ignored_by_model
+- record_id: R.P2.SHEET7.B5.SCORE
+  bound_eligibility_ids:
+  - EL.P2.S7.B5
+  layer1_match_states:
+  - 需桥接或补件
+  source_family_id: SF.PRIDICT2.MATHIS2024
+  source_slice: sheet7_reporter_endogenous
+  scientific_task_id: S01.ST.B5.sensor_to_endogenous_or_in_vivo_regime
+  model_variant_id: PRIDICT2.deeppridict_existing_candidate
+  static_input_state: 待补证据
+  supervision_state: unknown
+  query_independence: 已知位点跨条件
+  adapter_gap_is_engineering: true
+  blocking_reason: reporter 与内源百分比并存，配对未认证，不得写成尺度已统一。预测列 isolation（BLK.SHEET7.PRED）。同行多细胞／reporter／内源是背景不同的观测，不是六个候选。局部配对不外推跨实验室。
+  evidence_ref: S05 evaluation_task_cards.md §14.7; EC.PRIDICT2.SHEET7.reporter_endogenous_pairing.v0
+- record_id: R.P2.TRIP.B5.EPRIDICT
+  bound_eligibility_ids:
+  - EL.P2.S12.B5
+  layer1_match_states:
+  - 需桥接或补件
+  source_family_id: SF.PRIDICT2.MATHIS2024
+  source_slice: sheet12_TRIP_unverified_LUT
+  scientific_task_id: S01.ST.B5.sensor_to_endogenous_or_in_vivo_regime
+  model_variant_id: ePRIDICT.light
+  static_input_state: 当前不合格
+  supervision_state: unknown
+  query_independence: 当前不合格
+  adapter_gap_is_engineering: false
+  blocking_reason: 缺实际整合位置（BLK.TRIP.LUT）。轨道未下载 = required_missing。spacer／PBS／RTT／效率窗 = ignored_by_model。不得借源基因组坐标或填 0。sheet12 可作未认证位置证据，不得当 LUT。full 同裁定且不得用 light 冒充。
+  evidence_ref: S05 投影合同.md §6.7–6.8; S03 artifact_manifest.yaml ePRIDICT tracks
+- record_id: R.P2.TRIP.B5.PRIMENET
+  bound_eligibility_ids:
+  - EL.P2.S12.B5
+  layer1_match_states:
+  - 需桥接或补件
+  source_family_id: SF.PRIDICT2.MATHIS2024
+  source_slice: sheet12_TRIP_unverified_LUT
+  scientific_task_id: S01.ST.B5.sensor_to_endogenous_or_in_vivo_regime
+  model_variant_id: PrimeNet.with_epigenetics
+  static_input_state: 当前不合格
+  supervision_state: unknown
+  query_independence: 当前不合格
+  adapter_gap_is_engineering: false
+  blocking_reason: 表观必须落在 actual_integration_coord。sensor／源基因组坐标 ignored_by_model。未知表观填 0 forbidden。pth zip 损坏。mutated 表观合法性 unknown。
+  evidence_ref: S05 投影合同.md §6.5; I.L1.PRIMENET.MUT_EPI
+- record_id: R.P2.DIVERSE.R0.SCORE
+  bound_eligibility_ids:
+  - EL.P2.DIV.R0
+  layer1_match_states:
+  - 需确定性恢复
+  source_family_id: SF.PRIDICT2.MATHIS2024
+  source_slice: Diverse_author_test_or_published_checkpoint
+  scientific_task_id: S01.ST.R0.native_replay_access_check
+  model_variant_id: PRIDICT2.deeppridict_existing_candidate
+  static_input_state: 待补证据
+  supervision_state: 仅合法学习来源
+  query_independence: 来源内
+  adapter_gap_is_engineering: true
+  blocking_reason: 官方函数未跑。默认 run_ids=[0] ≠ 五折平均。五折平均 ≠ 逐行 OOF。decoder 三维名称未冻。2023-12-22 exp 不是默认发布。
+  evidence_ref: S03 exposure_and_endpoint_evidence.md PRIDICT2 节
+- record_id: R.P2.GENERATE.B7
+  bound_eligibility_ids: []
+  layer1_match_states: []
+  source_family_id: SF.PRIDICT2.MATHIS2024
+  source_slice: pegRNA_design_generate
+  scientific_task_id: S01.ST.B7.scheme_or_ngRNA_selection
+  model_variant_id: PRIDICT2.pegRNA_design_generate
+  static_input_state: 待补证据
+  supervision_state: unknown
+  query_independence: 来源内
+  adapter_gap_is_engineering: true
+  blocking_reason: editseq encoded。silent bystander 等可改产物 → 不得当原 B1 请求成功。未测设计保持未知。
+  evidence_ref: S05 投影合同.md §2.3
+- record_id: R.P2.DIVERSE.B2.OPTIPRIME
+  bound_eligibility_ids:
+  - EL.P2.DIV.B2
+  layer1_match_states:
+  - 可直接纳入
+  source_family_id: SF.PRIDICT2.MATHIS2024
+  source_slice: Diverse_library
+  scientific_task_id: S01.ST.B2.matched_endpoint_precise_edit_prediction
+  model_variant_id: OptiPrime.PREDICT_PE
+  static_input_state: 待补证据
+  supervision_state: unknown
+  query_independence: 共同未见未认证
+  adapter_gap_is_engineering: true
+  blocking_reason: 序列／PBS／RTT 事实在 Diverse 表内可审查，但 OptiPrime 权重与 pe_model.rx reconstructible_not_fetched。禁止文件名路由。100*c6(t) ≠ HEKaverageedited。PBS=13 是 OptiPrime 自有文库约束，不能把 Diverse 任意 PBS 写成已覆盖优化空间。暴露 unknown。
+  evidence_ref: S05 投影合同.md §4.1; S02 学习条件与缺件清单.md
+- record_id: R.TP53.B1.RANDOM
+  bound_eligibility_ids:
+  - EL.TP.D16U.B1
+  layer1_match_states:
+  - 需确定性恢复
+  source_family_id: SF.TP53.GOULD2024
+  source_slice: D16_unfiltered_decision_groups
+  scientific_task_id: S01.ST.B1.exact_edit_candidate_selection
+  model_variant_id: SimpleFixed.R_random_equal_prob_without_replacement
+  static_input_state: 待补证据
+  supervision_state: unknown
+  query_independence: 来源内
+  adapter_gap_is_engineering: false
+  blocking_reason: 随机只读 N 与 k。S05 独立观察见到 construct 键中 ≥2 peg_id 且出现在 D16 的组 3740、aligned>0 的组 3054——不是已验收 N，不是第一层资格。k 未冻。单基因。若第一层批准组键，公式才有定义域。N<k 不得改 min(k,N)。
+  evidence_ref: S05 共享身份约定.md; S05 evaluation_task_cards.md §14.2; S01 简单固定参照.md
+- record_id: R.TP53.B1.HASH
+  bound_eligibility_ids:
+  - EL.TP.D16U.B1
+  layer1_match_states:
+  - 需确定性恢复
+  source_family_id: SF.TP53.GOULD2024
+  source_slice: D16_unfiltered_decision_groups
+  scientific_task_id: S01.ST.B1.exact_edit_candidate_selection
+  model_variant_id: SimpleFixed.R_public_hash_order
+  static_input_state: 待补证据
+  supervision_state: unknown
+  query_independence: 来源内
+  adapter_gap_is_engineering: false
+  blocking_reason: 需要已冻 decision_unit_id+candidate_id。组键听 A，本步不替代。缺 ID 不得用行号。
+  evidence_ref: S05 投影合同.md §7
+- record_id: R.TP53.B1.GEOM
+  bound_eligibility_ids:
+  - EL.TP.D16U.B1
+  layer1_match_states:
+  - 需确定性恢复
+  source_family_id: SF.TP53.GOULD2024
+  source_slice: D16_unfiltered_decision_groups
+  scientific_task_id: S01.ST.B1.exact_edit_candidate_selection
+  model_variant_id: SimpleFixed.R_geometry_heuristic_v0
+  static_input_state: 可确定性恢复
+  supervision_state: unknown
+  query_independence: 来源内
+  adapter_gap_is_engineering: false
+  blocking_reason: Gould 方向已核回，PBS／RTT／编辑长度可由已恢复序列确定性计算。S08 长度区间未冻。禁止故意反转方向当对照。组内常数则退化为无信息。组是否合格仍听第一层。
+  evidence_ref: S05 task_input_whitelist.md Gould 例外; S01 简单固定参照.md §3.2
+- record_id: R.TP53.B2.OPTIPRIME
+  bound_eligibility_ids:
+  - EL.TP.D16U.B2
+  layer1_match_states:
+  - 可直接纳入
+  source_family_id: SF.TP53.GOULD2024
+  source_slice: D16_unfiltered_corr_perc
+  scientific_task_id: S01.ST.B2.matched_endpoint_precise_edit_prediction
+  model_variant_id: OptiPrime.PREDICT_PE
+  static_input_state: 可确定性恢复
+  supervision_state: 可作新监督
+  query_independence: 共同未见未认证
+  adapter_gap_is_engineering: true
+  blocking_reason: Gould PBS／RTT 5-to-3 已核回（本源不推广）。权重未取 = 资产／工程，不是把 TP53 写成数据不合格。100*c6(t) ≠ corr_perc，不得共同 MAE。可作新监督 ≠ 已见认证或收益。peg_0 零对齐不得当 y=0。
+  evidence_ref: S05 投影合同.md §4.1; S04 status_dictionary.md BLK.TP53.ZERO; S02 接入优先级.md P3.1
+- record_id: R.TP53.B2.PRIDICT2
+  bound_eligibility_ids:
+  - EL.TP.D16U.B2
+  layer1_match_states:
+  - 可直接纳入
+  source_family_id: SF.TP53.GOULD2024
+  source_slice: D16_60nt_sensor
+  scientific_task_id: S01.ST.B2.matched_endpoint_precise_edit_prediction
+  model_variant_id: PRIDICT2.deeppridict_existing_candidate
+  static_input_state: 当前不合格
+  supervision_state: unknown
+  query_independence: 共同未见未认证
+  adapter_gap_is_engineering: false
+  blocking_reason: PRIDICT2 一次请求必须声明 99 nt 物理窗或训练窗。TP53 仅有 60 nt WT_sensor；该窗对 PRIDICT2 = ignored_by_model。禁止把 60 nt 补成 99 nt。spacer／PBS／RTT 存在不等于原生窗合同成立。目录挂接 ≠ 编码已认证。这是入口不兼容，不是第一层把 TP53 整族判不合格。
+  evidence_ref: S05 投影合同.md §2.2; 接口匹配≠科学兼容
+- record_id: R.TP53.B2.V1
+  bound_eligibility_ids:
+  - EL.TP.D16U.B2
+  layer1_match_states:
+  - 可直接纳入
+  source_family_id: SF.TP53.GOULD2024
+  source_slice: D16_unfiltered
+  scientific_task_id: S01.ST.B2.matched_endpoint_precise_edit_prediction
+  model_variant_id: PRIDICT.v1_intended_unintended_unedited
+  static_input_state: 当前不合格
+  supervision_state: unknown
+  query_independence: 共同未见未认证
+  adapter_gap_is_engineering: false
+  blocking_reason: v1 窗口文件级 unknown，不得继承 PRIDICT2 99 nt 或 TP53 60 nt。约 67 个预计算特征缺函数。W_mu 形状相同 ≠ 科学相同。
+  evidence_ref: S05 投影合同.md §2.1; I.L1.PRIDICT2.W_MU3
+- record_id: R.TP53.B6PUR.COUNTS
+  bound_eligibility_ids:
+  - EL.TP.D16U.B6P
+  layer1_match_states:
+  - 需确定性恢复
+  source_family_id: SF.TP53.GOULD2024
+  source_slice: D16_three_class_counts
+  scientific_task_id: S01.ST.B6.product_purity
+  model_variant_id: PRIDICT.v1_intended_unintended_unedited
+  static_input_state: 待补证据
+  supervision_state: unknown
+  query_independence: 来源内
+  adapter_gap_is_engineering: true
+  blocking_reason: D16 三类计数可使纯度从 EC.TP53.D16.unfiltered_counts.v0 重建，是否开放听第一层。v1 窗口仍 required_missing。DeepPrime 单头永久不适合。PRIDICT2 三维不继承 v1。本步无批准的纯度→B1 代理。
+  evidence_ref: S05 evaluation_task_cards.md §6; S05 任务合同.md B6 开放留给 S06
+- record_id: R.TP53.B5.NAME
+  bound_eligibility_ids:
+  - EL.TP.SEN.B5
+  layer1_match_states:
+  - 当前不合格
+  source_family_id: SF.TP53.GOULD2024
+  source_slice: sensor_endogenous_Mutation_R175H_no_peg_id
+  scientific_task_id: S01.ST.B5.sensor_to_endogenous_or_in_vivo_regime
+  model_variant_id: PRIDICT2.deeppridict_existing_candidate
+  static_input_state: 当前不合格
+  supervision_state: unknown
+  query_independence: 当前不合格
+  adapter_gap_is_engineering: false
+  blocking_reason: 名称级 8 行无 peg_id，不能认证精确设计配对，不能并入 peg_2 的 D16 组。chr17:7578406 不得冒充整合位置。
+  evidence_ref: S05 evaluation_task_cards.md §14.3; EC.TP53.SENSOR_ENDOGENOUS.pairing_no_peg_id.v0
+- record_id: R.TP53.B2.SHARED_OBS
+  bound_eligibility_ids:
+  - EL.TP.D16U.B2
+  layer1_match_states:
+  - 可直接纳入
+  source_family_id: SF.TP53.GOULD2024
+  source_slice: obs.TP53.D16.R1.unfiltered.peg_2
+  scientific_task_id: S01.ST.B2.matched_endpoint_precise_edit_prediction
+  model_variant_id: SUMMARY.non_deepprime_sequence_scorers
+  variants_covered:
+  - OptiPrime.PREDICT_PE
+  - SimpleFixed.R_geometry_heuristic_v0
+  static_input_state: 可确定性恢复
+  supervision_state: 可作新监督
+  query_independence: 来源内
+  adapter_gap_is_engineering: true
+  blocking_reason: 同一 observation_id 可被 B1 与 B2 引用，禁止当两份独立支持。R2／R3 不增加候选。backsub 不可与 unfiltered 混组。可作新监督 ≠ 未见认证。adapter 未写。几何启发式不服务 C1 学习链。
+  evidence_ref: S05 evaluation_task_cards.md §14.2 §16
+- record_id: R.TP53.FUNC.NUTLIN
+  bound_eligibility_ids:
+  - EL.TP.NUT.FUNC
+  layer1_match_states:
+  - 需桥接或补件
+  source_family_id: SF.TP53.GOULD2024
+  source_slice: Nutlin_enrichment_not_cached
+  scientific_task_id: S01.ST.FUNC.functional_recovery
+  model_variant_id: SUMMARY.no_variant_attached
+  static_input_state: 当前不合格
+  supervision_state: 不得当新监督
+  query_independence: 当前不合格
+  adapter_gap_is_engineering: false
+  blocking_reason: Nutlin 未缓存。不得写入 B1／B2 真值。29 变体未挂 FUNC。零发明观测。
+  evidence_ref: S05 b1_b7_mapping.md; BLK.TP53.NUTLIN
+- record_id: R.MP.INS.SELF
+  bound_eligibility_ids:
+  - EL.MP.RES.INS.NATIVE
+  - EL.MP.SCR.INS.NATIVE
+  layer1_match_states:
+  - 可直接纳入
+  - 可直接纳入
+  source_family_id: SF.MINSEPIE.KOEPPEL2023
+  source_slice: screendata_percIns_native
+  scientific_task_id: S01.ST.INS.relative_insertion_abundance
+  model_variant_id: MinsePIE.relative_insertion
+  static_input_state: 直接可用
+  supervision_state: 仅合法学习来源
+  query_independence: 来源内
+  adapter_gap_is_engineering: true
+  blocking_reason: 仅原生 percIns。insertion／spacer／PBS／HA 可编码。未知 MMR 不得填 0。.sav 与 ViennaRNA／结构参照种子 required_missing（资产）。results 与 screendata 禁止行数相加。四位点不是全基因组。A 草稿对原生 INS 为可直接纳入；本层直接可用 ≠ 已运行。
+  evidence_ref: S05 投影合同.md §5; S04 source_input_output_chain.md §2.3; A EL.MP.RES.INS.NATIVE
+- record_id: R.MP.INS.STD
+  bound_eligibility_ids:
+  - EL.MP.RES.INS.STD
+  - EL.MP.SCR.INS.STD
+  layer1_match_states:
+  - 需桥接或补件
+  - 需桥接或补件
+  source_family_id: SF.MINSEPIE.KOEPPEL2023
+  source_slice: scaled_or_query_z
+  scientific_task_id: S01.ST.INS.relative_insertion_abundance
+  model_variant_id: MinsePIE.relative_insertion
+  static_input_state: 待补证据
+  supervision_state: 不得当新监督
+  query_independence: 来源内
+  adapter_gap_is_engineering: false
+  blocking_reason: 缩放拟合成员未找回；禁止用查询集重算 z。标准化标签不得标成直接可用。对应 A 的需桥接或补件（EL.MP.RES.INS.STD），不是本层把来源写成不合格，也不是仿射进 B2。
+  evidence_ref: S04 source_input_output_chain.md 批次缩放; A EL.MP.RES.INS.STD
+- record_id: R.MP.B1.SELF
+  bound_eligibility_ids:
+  - EL.MP.RES.B1
+  - EL.MP.SCR.B1
+  layer1_match_states:
+  - 当前不合格
+  - 当前不合格
+  source_family_id: SF.MINSEPIE.KOEPPEL2023
+  source_slice: variable_insertion_products
+  scientific_task_id: S01.ST.B1.exact_edit_candidate_selection
+  model_variant_id: MinsePIE.relative_insertion
+  static_input_state: 当前不合格
+  supervision_state: 不得当新监督
+  query_independence: 当前不合格
+  adapter_gap_is_engineering: false
+  blocking_reason: 插入序列常改产物，全库不得当固定同一精确编辑组。
+  evidence_ref: S05 evaluation_task_cards.md §14.4 §15.2
+- record_id: R.MP.B7.OPTIONAL
+  bound_eligibility_ids:
+  - EL.MP.RES.B7
+  layer1_match_states:
+  - 需桥接或补件
+  source_family_id: SF.MINSEPIE.KOEPPEL2023
+  source_slice: allowed_product_change_if_task_says_so
+  scientific_task_id: S01.ST.B7.scheme_or_ngRNA_selection
+  model_variant_id: MinsePIE.relative_insertion
+  static_input_state: 待补证据
+  supervision_state: 仅合法学习来源
+  query_independence: 来源内
+  adapter_gap_is_engineering: true
+  blocking_reason: 仅当任务明确允许不同编码／产物时审查。四族无 ngRNA 实测列。不是把 INS 改名为 B1。
+  evidence_ref: S05 b1_b7_mapping.md B7; S05 投影合同.md §5
+- record_id: R.MP.R0.SELF
+  bound_eligibility_ids:
+  - EL.MP.RES.R0
+  layer1_match_states:
+  - 需确定性恢复
+  source_family_id: SF.MINSEPIE.KOEPPEL2023
+  source_slice: modelling_scripts
+  scientific_task_id: S01.ST.R0.native_replay_access_check
+  model_variant_id: MinsePIE.relative_insertion
+  static_input_state: 待补证据
+  supervision_state: 仅合法学习来源
+  query_independence: 来源内
+  adapter_gap_is_engineering: true
+  blocking_reason: test_size=0.3 seed=0 不是五折。.sav reconstructible_not_fetched。相对插入标签 ≠ 绝对效率标签。
+  evidence_ref: S03 exposure_and_endpoint_evidence.md MinsePIE 行
+- record_id: R.MISS.PRIDICT_V1
+  bound_eligibility_ids: []
+  layer1_match_states: []
+  source_family_id: SUMMARY.all_audited_families
+  source_slice: any
+  scientific_task_id: SUMMARY.B1_B2_B6_R0
+  model_variant_id: PRIDICT.v1_intended_unintended_unedited
+  static_input_state: 当前不合格
+  supervision_state: unknown
+  query_independence: 共同未见未认证
+  adapter_gap_is_engineering: false
+  blocking_reason: 窗口文件级 unknown；67 特征函数缺；完整 11×5 pkl 与 v1 推理源码未进 PE Arena 缓存。全部相关入口 required_missing。不得继承 PRIDICT2 99 nt。
+  evidence_ref: S05 投影合同.md §2.1
+- record_id: R.MISS.DEEPPE_FAMILY
+  bound_eligibility_ids: []
+  layer1_match_states: []
+  source_family_id: SUMMARY.all_audited_families
+  source_slice: any
+  scientific_task_id: SUMMARY.B1_B2_R0
+  model_variant_id: SUMMARY.DeepPE_three_plus_scripts
+  variants_covered:
+  - DeepPE.DeepPE_score
+  - DeepPE.PE_type
+  - DeepPE.PE_position
+  - DeepPE.quantification_scripts
+  static_input_state: 当前不合格
+  supervision_state: unknown
+  query_independence: 共同未见未认证
+  adapter_gap_is_engineering: false
+  blocking_reason: 专用窗／特征／权重全部 required_missing。不得借用 74／99 nt。三子模型不得拼同一 output_contract。quantification_scripts 不是预测模型。deeppe.pth 禁止冒充。自身 SRA unknown。
+  evidence_ref: S05 投影合同.md §3; I.L1.DEEPPE.WINDOW
+- record_id: R.MISS.OPED
+  bound_eligibility_ids:
+  - EL.DES.OPED.TRUTH
+  - EL.DES.OPED.R0
+  layer1_match_states:
+  - 当前不合格
+  - 需桥接或补件
+  source_family_id: SUMMARY.all_audited_families
+  source_slice: any
+  scientific_task_id: SUMMARY.B1_B7_R0
+  model_variant_id: SUMMARY.OPED_predict_and_web
+  variants_covered:
+  - OPED.predict_core
+  - OPED.design_or_web
+  static_input_state: 当前不合格
+  supervision_state: unknown
+  query_independence: 共同未见未认证
+  adapter_gap_is_engineering: false
+  blocking_reason: 权重＋k-mer 字典＋分支 max-len required_missing（BLK.OPED.RAW）。设计库无真值则不能当评测 N。不得继承 PRIDICT 三类。
+  evidence_ref: S05 投影合同.md §6.1–6.2
+- record_id: R.MISS.EASYPRIME
+  bound_eligibility_ids:
+  - EL.DES.EP.RAWX
+  layer1_match_states:
+  - 需桥接或补件
+  source_family_id: SUMMARY.all_audited_families
+  source_slice: any
+  scientific_task_id: SUMMARY.B1_B2_B7_R0
+  model_variant_id: SUMMARY.EasyPrime_PE2_PE3
+  variants_covered:
+  - EasyPrime.PE2_score
+  - EasyPrime.PE3_combo_and_generate
+  static_input_state: 当前不合格
+  supervision_state: unknown
+  query_independence: 共同未见未认证
+  adapter_gap_is_engineering: false
+  blocking_reason: rawX blocked（BLK.EASYPRIME.RAWX）→ 组件序列 required_missing。PE3 模型文件缺。PE2 无 ngRNA 不得填距离 0。恢复后仍要 E1，且 topX ≠ 完整 B1 池。这是资产／解析 blocked，不是「四族效率表不合格」。
+  evidence_ref: S05 投影合同.md §6.3–6.4
+- record_id: R.MISS.PRIMENET
+  bound_eligibility_ids: []
+  layer1_match_states: []
+  source_family_id: SUMMARY.all_audited_families
+  source_slice: any
+  scientific_task_id: SUMMARY.B1_B2_B5_B6_R0
+  model_variant_id: SUMMARY.PrimeNet_with_and_without_epi
+  variants_covered:
+  - PrimeNet.with_epigenetics
+  - PrimeNet.no_epigenetics
+  static_input_state: 当前不合格
+  supervision_state: unknown
+  query_independence: 共同未见未认证
+  adapter_gap_is_engineering: false
+  blocking_reason: pth zip 损坏；装载 required_missing。含表观变体缺真整合位置。无表观不得借用含表观权重。他模型重训目录不得冒充原版。
+  evidence_ref: S05 投影合同.md §6.5–6.6; S03 artifact_manifest.yaml notes
+- record_id: R.MISS.EPRIDICT
+  bound_eligibility_ids: []
+  layer1_match_states: []
+  source_family_id: SUMMARY.all_audited_families
+  source_slice: any
+  scientific_task_id: S01.ST.B5.sensor_to_endogenous_or_in_vivo_regime
+  model_variant_id: SUMMARY.ePRIDICT_light_full
+  variants_covered:
+  - ePRIDICT.light
+  - ePRIDICT.full
+  static_input_state: 当前不合格
+  supervision_state: unknown
+  query_independence: 当前不合格
+  adapter_gap_is_engineering: false
+  blocking_reason: 轨道未下载；TRIP LUT 暂停。不是 pegRNA 效率模型。light 不得冒充 full。全部相关入口 required_missing。
+  evidence_ref: S03 artifact_manifest.yaml complete_method_requirements
+- record_id: R.MISS.PRIMEDESIGN
+  bound_eligibility_ids:
+  - EL.DES.PV.TRUTH
+  - EL.DES.PV.R0
+  layer1_match_states:
+  - 当前不合格
+  - 需桥接或补件
+  source_family_id: SUMMARY.all_audited_families
+  source_slice: designed_unmeasured
+  scientific_task_id: S01.ST.B7.scheme_or_ngRNA_selection
+  model_variant_id: PrimeDesign.rule_generate
+  static_input_state: 待补证据
+  supervision_state: unknown
+  query_independence: 当前不合格
+  adapter_gap_is_engineering: true
+  blocking_reason: 规则语法可审查；源码 reconstructible_not_fetched。ClinVar 计算库 designed_unmeasured，不能当离线真值。无效率权重。CFD 对 PE 效率 ignored_by_model。
+  evidence_ref: S05 投影合同.md §6.9; S02 接入优先级.md P5
+- record_id: R.MISS.OPTIPRIME_DESIGN
+  bound_eligibility_ids: []
+  layer1_match_states: []
+  source_family_id: SUMMARY.all_audited_families
+  source_slice: any
+  scientific_task_id: S01.ST.B7.scheme_or_ngRNA_selection
+  model_variant_id: OptiPrime.DESIGN_PE
+  static_input_state: 待补证据
+  supervision_state: unknown
+  query_independence: 共同未见未认证
+  adapter_gap_is_engineering: true
+  blocking_reason: 权重未取。B1 不得用 DESIGN 替换已测池。DESIGN 与 PREDICT 默认时间／背景是否一致 = unknown。本步无 OptiPrime 测量表。
+  evidence_ref: S05 投影合同.md §4.2
+- record_id: R.MISS.TFM
+  bound_eligibility_ids: []
+  layer1_match_states: []
+  source_family_id: SUMMARY.all_audited_families
+  source_slice: any
+  scientific_task_id: SUMMARY.all_tasks
+  model_variant_id: TFM.unpublished_ordinary_baseline
+  static_input_state: 当前不合格
+  supervision_state: unknown
+  query_independence: 共同未见未认证
+  adapter_gap_is_engineering: false
+  blocking_reason: 公开包 unavailable；研究内 unknown；U01–U12 仍 unknown。全部接口 required_missing。不得借用他模型窗／头。不因缺席退出分母。不预接入 B2／B6。
+  evidence_ref: TFM登记_S06.md; S05 TFM普通模型登记.md
+- record_id: R.MISS.DP6
+  bound_eligibility_ids: []
+  layer1_match_states: []
+  source_family_id: SUMMARY.all_audited_families
+  source_slice: any
+  scientific_task_id: SUMMARY.none_attached
+  model_variant_id: DeepPrime6.candidate
+  static_input_state: 当前不合格
+  supervision_state: unknown
+  query_independence: 共同未见未认证
+  adapter_gap_is_engineering: false
+  blocking_reason: 全部科学接口 required_missing。不得填 DeepPrime 74 nt 默认，不得继承 ClinVar 配方。缺件保留潜在资格，不改称能力外。
+  evidence_ref: S05 投影合同.md §9; I.L1.DP67
+- record_id: R.MISS.DP7
+  bound_eligibility_ids: []
+  layer1_match_states: []
+  source_family_id: SUMMARY.all_audited_families
+  source_slice: any
+  scientific_task_id: SUMMARY.none_attached
+  model_variant_id: DeepPrime7.candidate
+  static_input_state: 当前不合格
+  supervision_state: unknown
+  query_independence: 共同未见未认证
+  adapter_gap_is_engineering: false
+  blocking_reason: 同 DP6。DeepPrime7 ≠ PE7 原代实验来源。
+  evidence_ref: S05 投影合同.md §9; S02 接入优先级.md P0.2
+- record_id: R.P0.UNKNOWN_EXPOSURE
+  bound_eligibility_ids:
+  - EL.P0.HER.FUNC
+  - EL.P0.PE7.FUNC
+  - EL.P0.CFTR.FUNC
+  - EL.P0.UTPE.CELL
+  - EL.P0.FER.B3
+  - EL.P0.LDEL.B6P
+  - EL.P0.LDEL.B6O
+  layer1_match_states:
+  - 需桥接或补件
+  - 需桥接或补件
+  - 需桥接或补件
+  - 需桥接或补件
+  - 需桥接或补件
+  - 需桥接或补件
+  - 需桥接或补件
+  source_family_id: SUMMARY.P0_independent_backgrounds
+  source_slice: Herger_PE7_CFTR_UtPE_Ferreira_LargeDel
+  scientific_task_id: SUMMARY.not_precertified
+  model_variant_id: SUMMARY.all_29
+  static_input_state: 待补证据
+  supervision_state: unknown
+  query_independence: 共同未见未认证
+  adapter_gap_is_engineering: false
+  blocking_reason: S02 已登记这些来源对现有模型是否构成新监督一律 unknown，不得写成已获 B-data 资格。P0 科学价值高不自动变成第二层直接可用。筛选≠效率；植物分母不可外推；大缺失不得由效率头补造。
+  evidence_ref: S02 学习条件与缺件清单.md §1 P0; S02 接入优先级.md P0
+- record_id: R.B4.NO_SUPPORT_MEMBERS
+  bound_eligibility_ids: []
+  layer1_match_states: []
+  source_family_id: SUMMARY.all_audited_families
+  source_slice: any
+  scientific_task_id: S01.ST.B4.fixed_support_information_budget
+  model_variant_id: SUMMARY.underlying_heads_unchanged
+  static_input_state: 待补证据
+  supervision_state: unknown
+  query_independence: 共同未见未认证
+  adapter_gap_is_engineering: false
+  blocking_reason: 无冻结支持成员。B4 不是独立头、不是第三条赛道。底层静态输入沿用 B1／B2 各行，不另造可用性。
+  evidence_ref: S05 b1_b7_mapping.md B4; S05 投影合同.md §10
+integrator: Agent_C
+status: S06_formal_unverified
+draft_source: _drafts/B/static_input_supervision.yaml
+static_input_state_authority: Agent_B
+match_state_authority: Agent_A
+layer1_bound_to_A_EL_ids: true
+b_drafting_time_note_preserved: B 起草时写「第一层正式资格表尚未落盘」。该句保留为起草时点。正式包现已绑定 A 的 EL.*。不得把本文件 static_input_state 冒充第一层 match_state。
+layer1_draft_note_historical: '_drafts/A/source_task_eligibility.md 在 B 起草过程中出现；只读不改。 B 仍按 S05 合同做第二层，不替代 A 的 match_state。
+
+  '
+s07_compatibility_graph_written: false
+engineering_trial_combo_not_formal_mother_set: true
+adapter_unwritten_is_not_data_missing: true
+task_eligible: false
+model_comparable: false
+snapshot_path_refs_not_copied:
+- _drafts/B/snapshots/
+static_input_state_counts:
+  直接可用: 4
+  可确定性恢复: 3
+  待补证据: 19
+  当前不合格: 29
+supervision_state_counts:
+  仅合法学习来源: 10
+  unknown: 35
+  不得当新监督: 8
+  可作新监督: 2
+query_independence_counts:
+  当前不合格: 16
+  共同未见未认证: 20
+  来源内: 16
+  已知位点跨条件: 3
+adapter_gap_is_engineering_counts:
+  'true': 20
+  'false': 35
+n_records: 55

@@ -1,0 +1,58 @@
+# S09 Agent B 草稿。日期 2026-09-29。decision 仅提案/未验证。
+# 第二层工程记录，不是另一套主数据表。本步不填真实模型调用。
+schema_version: S09_draft_B
+step_id: S09
+agent: B
+document_type: request_mapping_schema
+status: S09_draft_unverified
+decision: 提案
+date: '2026-09-29'
+task_eligible: false
+not_a_master_data_table: true
+this_step_fills_real_model_calls: false
+tensor_summary_does_not_replace_scientific_identity: true
+internal_reids_must_not_break_request_relations: true
+fit_executed: false
+purpose: >
+  保存请求、原生 ID、输入摘要及必要的原生调用单位。
+  一个请求映射多个观测或输出头时保持关系表，不在 model_inputs 里复制标签。
+  张量摘要只用于输入审计和缓存，不替代科学身份。
+required_columns:
+  - mapping_id
+  - request_id
+  - model_variant_id
+  - native_id
+  - native_call_unit
+  - input_digest
+  - tensor_summary
+  - adapter_version
+  - status
+  - not_a_native_call
+status_enum:
+  - not_executed_s09
+  - ok
+  - unsupported_input
+  - missing_input
+  - runtime_error
+  - schema_placeholder
+s09_placeholder_policy:
+  real_calls_forbidden: true
+  legal_fixture_may_be_header_only_or_explicit_placeholder: true
+  placeholder_status: not_executed_s09
+  placeholder_not_a_native_call: true
+  empty_model_variant_id_must_not_be_used_as_join_key: true
+cardinality:
+  - {left: request_id, right: native_id, relation: 1:n, note: 原生内部重编 ID 必须旁路映射回 request_id}
+  - {left: request_id, right: observation_id, relation: 1:n, note: 映射表不复制标签；观测关系留在 task_manifest}
+  - {left: request_id, right: output_head, relation: 1:n, note: 多头保持关系行}
+join_keys_must_be_nonempty_when_status_is_real_call:
+  - mapping_id
+  - request_id
+  - model_variant_id
+  - native_id
+notes:
+  - 第二层 S11 才由 validate_input／encode 每次生成真实 mapping
+  - 有损投影保留忽略字段及输入等价类
+  - 接口匹配 ≠ 科学兼容
+  - 个人克隆不是冻结仓
+  - 本记录不得当作已复现原生入口

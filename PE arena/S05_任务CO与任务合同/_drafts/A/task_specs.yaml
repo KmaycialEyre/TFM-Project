@@ -1,0 +1,528 @@
+# S05 任务合同（数据侧）。scientific_task_id 沿用 S01.ST.*；本文件增加 task_spec_id。
+# k/delta/质量门槛仍是提案。不写来源资格表。decision 不得写成支持。
+meta:
+  document: task_specs
+  date: 2026-09-23
+  agent: S05-A
+  status: S05_draft_unverified
+  decision: 提案
+  verification_status: 未验证
+  task_eligible: false
+  model_comparable: false
+  native_reproduction_claimed: false
+  companion_md: 任务合同.md
+  scientific_task_id_namespace: S01.ST.*
+  task_spec_id_namespace: S05.TS.*
+  freeze_note: benchmark/panel/k/delta/quality_threshold/splits 未冻，S08-S10
+  six_axes: [scientific_task, benchmark, regime, information_budget, track, panel]
+  not_the_same_pk: [B1-B7/R0索引, TrackA/B, B-data/B-method/B-feature]
+  hard_limits:
+    - Diverse 保守完整窗口 0 多候选组 → 该窗 B1 无定义
+    - MinsePIE percIns ≠ B2
+    - DeepPrime ClinVar 不能当 PRIDICT2 新监督/共同未见
+    - TP53 单基因不支持全基因组代表性
+    - 启发式 74 nt ≠ DeepPrime WT74
+    - Herger HAP1 ≠ 原代 T
+    - OptiPrime PBS=13
+  snapshot_refs:
+    - _drafts/A/snapshots/
+task_specs:
+  - task_spec_id: S05.TS.B1.exact_edit_candidate_selection
+    scientific_task_id: S01.ST.B1.exact_edit_candidate_selection
+    task_family_index: B1
+    semantic_status: 科学语义定稿
+    status: 主候选
+    contraction:
+      diverse_conservative_full_window: 该窗 B1 无定义，不得放宽侧翼凑组
+      minsepie: 插入产物变化不进本卡
+      tp53_scope: 即使组键可定义，结论限定单基因
+      main_candidate_material_shrink: Diverse 选优路径关闭；不把主候选降为扩展登记
+    prediction_or_selection_target: 在固定同一精确产物、实际构建、背景和终点合同的已测候选池中，选择最多 k 条不同 pegRNA 设计。
+    co_type_version: CO.fixed_edit_candidate_group.v1
+    member_co_type_version: CO.precise_edit_result.v1
+    six_axes:
+      scientific_task: S01.ST.B1.exact_edit_candidate_selection
+      benchmark: S08-S10未冻
+      regime: 默认来源内；跨细胞须叠加 B3 且底层组仍成立
+      information_budget: 默认零查询标签；同目标继续优化改挂 B4
+      track: Track A/B 可作用于本科学任务，不是本卡主键
+      panel: S08-S10未冻
+    fixed_items:
+      - 目标精确产物及本任务允许产物集合
+      - construct_id（TP53 = WT_sensor + CorrectEdit_sensor；不含 PBS/RTT）
+      - context_id（TP53 本卡：A549 × D16 × 未加 Nutlin）
+      - endpoint_contract_id（组内不得混用 unfiltered 与 backsub）
+      - PE2/PE3 仅背景，不是可变动作
+    variable_items:
+      - pegRNA 合法设计：spacer 细节、PBS、RTT、scaffold/稳定结构
+      - 不得改变最终等位、构建、细胞、编辑器或测量合同
+      - ngRNA 若可变 → 改走 S01.ST.B7
+    necessary_facts_and_evidence_grades:
+      - construct_id: source_explicit（TP53 sensor 列；Diverse 99 nt 物理窗）
+      - design roles PBS/RTT: source_explicit；TP53 方向已核回但不推广
+      - 组内标签同一 EC: source_explicit
+      - 整合位置: TP53 sensor 不要求基因组位点；未知整合不得用参考补侧翼
+    allowed_endpoint_contracts:
+      - EC.TP53.D16.unfiltered_counts.v0
+      - EC.TP53.D16.backsub.v0
+    endpoint_contract_notes: 两条 EC 可分别成组，禁止在同一 decision_unit 混用。合同提案 ≠ 资格。
+    forbidden_endpoint_contracts:
+      - EC.PRIDICT2.DIVERSE.library_precise_edit.v0
+      - EC.MINSEPIE.RESULTS.percIns.v0
+      - EC.MINSEPIE.SCREENDATA.percIns.v0
+      - EC.TP53.PLASMID.library_composition.v0
+      - EC.TP53.DESIGN.pegg_score_not_measurement.v0
+      - EC.TP53.NUTLIN.unknown_missing_files.v0
+    legal_comparisons:
+      - 仅在同一 decision_unit 内比较 top-k
+      - 只在 N_g >= k 的同一批组上比较；N_g < k 标不适用，禁止改成 min(k,N_g)
+      - k=N_g 时所有完整评分方法都达观测最优，不得当方法有效证据
+    prohibited_pooling:
+      - 按 HGVSp / Name / ClinVar ID / 短窗口重叠
+      - 按时间点（D3 vs D16）或 sensor vs 内源名称行
+      - Diverse Name=deletion_0 两 barcode
+    candidate_generation_and_measurement_scope: 固定已测完整设计池 C_g；未测设计保持未知；禁止事后按隐藏效率筛掉低活性再宣称前瞻选择。生成器另出一条可实现同一编辑的设计 ≠ 原请求成功。
+    sample_unit:
+      decision_unit: 同一 CorrectEdit_sensor（或 A 批准 construct）× A549 × D16 未加 Nutlin × 同一 EC
+      candidate_unit: candidate_id = 组内独特完整设计
+      observation_reuse: 成员 observation_id 与 B2 共享
+    information_before_prediction:
+      - 白名单序列与完整设计
+      - 合法背景元数据
+      - 默认零查询标签
+    missing_and_failure_policy: 主分析默认必需预测完整。点预测缺失则该组对该模型未完成，不得用成功行重造候选池。并列取均匀随机期望。常数预测应等于随机期望。零对齐观测不得填实测零。Diverse 该窗指标无定义，随机闭式同样无定义。
+    primary_metric_scientific_meaning: 固定预算 k 下所选不同设计的实测最佳精确编辑结果，及相对等概率同成本无额外组合约束的随机抽 k 期望最佳结果的收益；后悔值说明离已测池最优的距离。组内相关仅为补充。k/delta/tau 仍是提案，S08 才冻。
+    k_proposal: {values: [1, 3, 5], freeze: S08}
+    eligibility_and_failure_policy: S06 才裁定来源是否够格。本步只定语义。无合格多候选组则不开放 B1 主分析，保留单设计 B2。不得为数量放宽窗口。TP53 即使形成合格组也不能支持全基因组代表性。
+    worked_example: _drafts/A/snapshots/tp53_b1_b2_shared_observations_2026-09-23.json
+
+  - task_spec_id: S05.TS.B2.matched_endpoint_precise_edit_prediction
+    scientific_task_id: S01.ST.B2.matched_endpoint_precise_edit_prediction
+    task_family_index: B2
+    semantic_status: 科学语义定稿
+    status: 主候选
+    contraction:
+      minsepie: 不进 B2，改挂 INS
+      joint_mae: Diverse 与 TP53 D16 可分层容纳，禁止共同 MAE 池化
+      clinvar: DeepPrime ClinVar 不能当 PRIDICT2 新监督/共同未见
+    prediction_or_selection_target: 预测匹配终点合同下的精准编辑结果（绝对或比例含义以来源合同为准）。新位点是可叠加分布情景，不是新终点。
+    co_type_version: CO.precise_edit_result.v1
+    six_axes:
+      scientific_task: S01.ST.B2.matched_endpoint_precise_edit_prediction
+      benchmark: S08-S10未冻
+      regime: 默认可从来源内按位点留出；跨细胞/来源叠加 B3，不改本卡终点
+      information_budget: 默认零查询标签
+      track: Track A/B 分列；A-calibrated 低自由度同终点映射单列
+      panel: S08-S10未冻
+    fixed_items:
+      - endpoint_contract_id（分子、分母、窗口、背景扣除、时间点、聚合）
+      - 任务输入白名单与标签隔离
+      - 查询相对训练的独立性规则（默认优先来源内按位点留出）
+    variable_items:
+      - 查询对象的设计与位点
+      - 任务明确允许作为输入的背景字段
+      - 分布情景作为轴叠加
+    necessary_facts_and_evidence_grades:
+      - 原生单位与分母: TP53 计数 source_explicit；Diverse/Feat8 处理后百分比不可反演三类分母
+      - 构建窗: Diverse 物理 99 nt source_explicit；训练窗分列；R0 拟合窗 unknown
+      - TP53 74 nt DeepPrime 兼容产物: 未恢复 → required_missing，禁止 hg38 补侧翼
+    allowed_endpoint_contracts:
+      - EC.TP53.D16.unfiltered_counts.v0
+      - EC.TP53.D16.backsub.v0
+      - EC.PRIDICT2.DIVERSE.library_precise_edit.v0
+      - EC.PRIDICT2.SHEET7.reporter_endogenous_pairing.v0
+      - EC.DEEPPRIME.CLINVAR.measured_pe_efficiency.v0
+      - EC.DEEPPRIME.SMALL.293T_PE2_Conv.v0
+      - EC.DEEPPRIME.SMALL.A549_PE2max_Opti.v0
+    compatibility_families_not_joint_mae:
+      - family_TP53_D16_unfiltered: [EC.TP53.D16.unfiltered_counts.v0]
+      - family_TP53_D16_backsub: [EC.TP53.D16.backsub.v0]
+      - family_P2_diverse: [EC.PRIDICT2.DIVERSE.library_precise_edit.v0]
+      - family_P2_sheet7_reporter: [EC.PRIDICT2.SHEET7.reporter_endogenous_pairing.v0]
+      - family_DP_clinvar: [EC.DEEPPRIME.CLINVAR.measured_pe_efficiency.v0]
+      - family_DP_small_293T: [EC.DEEPPRIME.SMALL.293T_PE2_Conv.v0]
+      - family_DP_small_A549: [EC.DEEPPRIME.SMALL.A549_PE2max_Opti.v0]
+    forbidden_endpoint_contracts:
+      - EC.MINSEPIE.RESULTS.percIns.v0
+      - EC.MINSEPIE.SCREENDATA.percIns.v0
+      - EC.TP53.PLASMID.library_composition.v0
+      - EC.TP53.NUTLIN.unknown_missing_files.v0
+      - EC.PRIDICT2.SHEET8.nonPE_exclude.v0
+      - EC.PRIDICT2.SHEET12.TRIP_unverified_LUT.v0
+    legal_comparisons:
+      - 仅在同一兼容合同族内报告原生单位误差
+      - 分层容纳多来源；禁止跨族共同 MAE
+      - 技术重复不增加独立单位；同一原生文库跨论文复用不增加独立来源
+    candidate_generation_and_measurement_scope: 有合格标签的单设计观测集合；不必组成 B1 决策组。评价限定已测池。
+    sample_unit: observation 级误差；重复等权留给第三层协议（S08）；深度不自动当预测特征
+    information_before_prediction:
+      - 白名单序列、设计、合法背景
+      - 可追溯的原生特征
+      - 禁止来源 ID、实验后计数、标签标准化、查询真值作为默认输入
+    missing_and_failure_policy: 必需输出缺失保留失败，不填零效率。越界预测承担真实误差。HEK 空=未测。peg_0 类零对齐=定义未知。Feat8 0=未知分母处理后 0，不得与 D16 零对齐合并。
+    primary_metric_scientific_meaning: 原生单位绝对误差。草案主指标 MAE_g=100×mean|p-y|（百分点）仅在合同族内使用。RMSE/残差/相关为补充。零效率附近不用 MAPE。跨不相容合同不得混算 MAE。delta 仍是提案。
+    eligibility_and_failure_policy: 终点分母不匹配则改专项或分层。共同未见不足则收缩为来源内或按模型分别解释，不宣称全模型独立总榜。ClinVar 对 PRIDICT2 永久 derived。
+    worked_example: _drafts/A/snapshots/tp53_b1_b2_shared_observations_2026-09-23.json
+
+  - task_spec_id: S05.TS.B3.cross_cell_editor_source_regime
+    scientific_task_id: S01.ST.B3.cross_cell_editor_source_regime
+    task_family_index: B3
+    semantic_status: 科学语义定稿
+    status: 轴情景
+    contraction:
+      not_all_combinations: 不预承诺开放全部跨细胞/编辑器/来源组合
+      finetune: 缺 run 映射，暂停「已覆盖跨细胞/编辑器」
+      hap1: HAP1 ≠ 原代 T；不得把 MinsePIE HAP1 写成原代迁移成功
+    prediction_or_selection_target: 在已经合格的 B1 或 B2（或未来合格专项）上，评价跨细胞、编辑器或来源时的预测或选择表现。
+    co_type_version: 底层任务 CO；不新建实验身份
+    six_axes:
+      scientific_task: 沿用底层 scientific_task_id
+      benchmark: S08-S10未冻
+      regime: 本卡自身（已知位点迁移 vs 新位点+新条件必须显式二选一）
+      information_budget: 沿用底层
+      track: 源模型对新背景的预测不继承未经验证的跨域保证
+      panel: S08-S10未冻
+    fixed_items:
+      - 底层科学任务的固定项与终点合同
+      - 已知位点迁移与新位点+新条件的隔离规则
+    variable_items:
+      - 细胞、编辑器、研究来源或其声明组合
+      - 不得把混杂的联合分布变化改名为单一细胞净效应
+    necessary_facts_and_evidence_grades:
+      - context_id 完整: source_explicit
+      - 配对设计: sheet7 配对完整性未认证（inferred/uncertified）
+    allowed_endpoint_contracts:
+      - 底层已允许的 EC；Diverse HEK/K562 列同属 EC.PRIDICT2.DIVERSE.library_precise_edit.v0，但是不同 context 的 observation
+      - EC.DEEPPRIME.SMALL.293T_PE2_Conv.v0
+      - EC.DEEPPRIME.SMALL.A549_PE2max_Opti.v0
+    forbidden_endpoint_contracts:
+      - EC.DEEPPRIME.FINETUNE.unknown_missing_runmap.v0
+    legal_comparisons: 有共同设计配对时按配对单位；否则按自然分布分层。四背景行数不可相加当作新 guide 或四个独立来源。
+    candidate_generation_and_measurement_scope: 须先有底层合格对象。
+    sample_unit: 底层单位 + 背景配对；HEK vs K562 是情景，不是新实验
+    information_before_prediction: 底层白名单；细胞/编辑器作路由必须是合法元数据
+    missing_and_failure_policy: 缺配对或背景身份则本轴不适用，底层任务仍可按其自身范围开放。
+    primary_metric_scientific_meaning: 底层主指标在源条件与目标条件上的配对差异或分层表现；同时报告覆盖损失。
+    eligibility_and_failure_policy: 本轴不创造新终点。无交叉设计只描述联合分布外推。
+    worked_example: _drafts/A/snapshots/diverse_b2_b3_shared_barcode_2026-09-23.json
+
+  - task_spec_id: S05.TS.B4.fixed_support_information_budget
+    scientific_task_id: S01.ST.B4.fixed_support_information_budget
+    task_family_index: B4
+    semantic_status: 科学语义定稿
+    status: 轴情景
+    contraction:
+      no_frozen_support_members: 当前无已冻结支持成员清单；正式预算待 S08
+      not_a_third_track: B4 不是第三条赛道
+    prediction_or_selection_target: 在合格任务与固定查询上，评价给定支持信息预算是否改善预测或选择。
+    co_type_version: 底层 CO + 授权 support 标签视图
+    six_axes:
+      scientific_task: 沿用底层
+      benchmark: S08-S10未冻
+      regime: 沿用底层
+      information_budget: 本卡自身（跨位点支持 vs 同目标继续优化必须分列）
+      track: 输入 adapter/新头/内部参数拟合属 Track B；A 中校准仅限预登记低自由度同终点映射
+      panel: S08-S10未冻
+    fixed_items: [查询集合 Q, 支持用途类型, 支持与查询隔离规则]
+    variable_items: [支持集容量与采样规则, 适配或校准方法]
+    necessary_facts_and_evidence_grades: 隔离证据未冻前本轴不开放正式主张
+    allowed_endpoint_contracts: 沿用底层
+    legal_comparisons: 相对零支持原生方法及简单校准参照；支持容量与选择 k 分列
+    candidate_generation_and_measurement_scope: 固定查询；支持对象按用途移出或隔离
+    sample_unit: 查询单位沿用底层；支持成本以真实实验/独立单位计
+    information_before_prediction: 仅揭示预算内支持标签；一次获得的标签不按复用次数增加实验数
+    missing_and_failure_policy: 容量不足的来源单设预算面板，不把小来源从分母删去。支持标签不得进入最终查询。
+    primary_metric_scientific_meaning: 相对零支持的决策收益或误差下降，并报告单位实验预算成本。开发网格 0/4/8/16/32 不是公认充分样本量。
+    eligibility_and_failure_policy: 无隔离证据则本轴不开放正式主张。同目标继续优化不得称为新位点泛化。不得把作者论文内部微调事后改称为本项目 B4。
+
+  - task_spec_id: S05.TS.B5.sensor_to_endogenous_or_in_vivo_regime
+    scientific_task_id: S01.ST.B5.sensor_to_endogenous_or_in_vivo_regime
+    task_family_index: B5
+    semantic_status: 科学语义定稿
+    status: 轴情景
+    contraction:
+      trip_location: 位置任务暂停（BLK.TRIP.LUT）
+      in_vivo_table: 专表未缓存 → unknown_missing_files
+      tp53_name_pairing: 8 变异名无 peg_id，不能认证精确设计配对
+      herger: HAP1 ≠ 原代 T
+    prediction_or_selection_target: 评价从 sensor/reporter 到内源、原代或体内时，匹配终点的预测或选择是否仍然有用。
+    co_type_version: CO.precise_edit_result.v1 附加实际测量位置关系
+    six_axes:
+      scientific_task: 沿用底层 DNA 精确编辑任务
+      benchmark: S08-S10未冻
+      regime: 本卡自身（同设计配对 vs 新对象必须分开）
+      information_budget: 沿用底层
+      track: 位置模型缺轨道 → unsupported_input
+      panel: S08-S10未冻
+    fixed_items:
+      - 可追溯的设计或配对关系
+      - 各自测量位置与协议
+      - 底层 DNA 精确编辑终点；功能恢复不得并入
+    variable_items: [实际物理位置, 细胞/组织, 递送, 体内/原代条件]
+    necessary_facts_and_evidence_grades:
+      - 实际受编辑位置: TRIP 未认证 → 转换暂停
+      - sheet7 内源/reporter 分列: source_explicit 百分比；配对完整性 uncertified
+    allowed_endpoint_contracts:
+      - EC.PRIDICT2.SHEET7.reporter_endogenous_pairing.v0
+      - EC.TP53.SENSOR_ENDOGENOUS.pairing_no_peg_id.v0
+    paused_endpoint_contracts:
+      - EC.PRIDICT2.SHEET12.TRIP_unverified_LUT.v0
+      - EC.PRIDICT2.INVIVO.unknown_missing_files.v0
+      - EC.TP53.D3.format_viewed_not_requantified.v0
+    legal_comparisons: 完整 guide 配对，而不是变异名称。内源与 reporter 分母/窗口不同则不同合同，需桥接或分层。
+    candidate_generation_and_measurement_scope: 有证据的同设计配对或明确的新对象集合
+    sample_unit: 配对单位 = 完整 guide，不是 Mutation 名
+    information_before_prediction: 实际被编辑位置与合格背景；禁止用另一位置染色质补齐；sensor 来源基因组坐标不得代替整合位置
+    missing_and_failure_policy: 缺实际位置则位置模型返回缺输入；序列任务仍可能适用。TRIP 位置任务暂停。
+    primary_metric_scientific_meaning: 配对迁移误差、排序保留或底层选择收益在目标环境中的保持程度。局部配对不外推跨实验室。
+    eligibility_and_failure_policy: 不预承诺原代/体内全开。功能恢复另走 FUNC。名称级 TP53 线索不能认证精确设计配对。
+
+  - task_spec_id: S05.TS.B6.product_purity
+    scientific_task_id: S01.ST.B6.product_purity
+    task_family_index: B6
+    semantic_status: 科学语义定稿
+    status: 扩展登记
+    contraction:
+      reason: 当前不建主任务；LargeDel 等文件未取，不发明产物真值
+    prediction_or_selection_target: 预测指定产物类别比例、产物分布，或精确编辑纯度。
+    co_type_version: CO.product_purity.v1
+    six_axes:
+      scientific_task: S01.ST.B6.product_purity
+      benchmark: S08-S10未冻
+      regime: 物种仅作背景/迁移轴
+      information_budget: 默认零查询产物计数
+      track: 新产物头学习归 Track B
+      panel: S08-S10未冻
+    fixed_items: [产物定义, 窗口, 共同分母, 类别完备性, 检测范围]
+    variable_items: [设计或任务允许的背景]
+    necessary_facts_and_evidence_grades: TP53 三类计数可使纯度从 D16 重建，但是否开放本卡留给 S06；不得与 B2 主指标互换而不改合同
+    allowed_endpoint_contracts:
+      - EC.TP53.D16.unfiltered_counts.v0
+    paused_endpoint_contracts:
+      - EC.LARGEDEL.unknown_missing_files.v0
+    legal_comparisons: 匹配分母上的误差；完备分布可用逐类误差及总变差距离。不得与精确效率、WT 强行组成概率三元组。
+    candidate_generation_and_measurement_scope: 具有相应产物头或纯度标签的观测；与 B1/B2 共享 observation_id 时不重复计独立证据
+    sample_unit: observation；共享身份不复制实验
+    information_before_prediction: 产物定义与设计序列；不得使用查询产物计数
+    missing_and_failure_policy: 缺产物合同则不开放。P0 缺文件不编造。
+    primary_metric_scientific_meaning: 匹配分母误差；纯度单列。当前不设主任务成功阈值。
+    eligibility_and_failure_policy: 当前不建主任务。不得把图 Task C 勾选写成已成立能力。
+
+  - task_spec_id: S05.TS.B6.offtarget_risk
+    scientific_task_id: S01.ST.B6.offtarget_risk
+    task_family_index: B6
+    semantic_status: 科学语义定稿
+    status: 扩展登记
+    contraction:
+      reason: 当前不建主任务；PE-tag/LargeDel PE 子集未取，不发明脱靶频率
+    prediction_or_selection_target: 在声明检测体系与搜索/验证预算下，预测候选脱靶位点的检出、排序或定量风险。
+    co_type_version: CO.offtarget.v1
+    six_axes:
+      scientific_task: S01.ST.B6.offtarget_risk
+      benchmark: S08-S10未冻
+      regime: 检测体系范围
+      information_budget: 默认零查询脱靶读数
+      track: 专项模型窄面板，不得缩小 B1/B2 主面板
+      panel: S08-S10未冻
+    fixed_items: [在靶设计, 检测方法/限, 验证资格, 阴性搜索空间（若声称特异性）]
+    variable_items: [候选脱靶位置或序列]
+    necessary_facts_and_evidence_grades: 定量与发现是不同终点，须分卡或实例内二选一
+    allowed_endpoint_contracts: []
+    paused_endpoint_contracts:
+      - EC.LARGEDEL.unknown_missing_files.v0
+    legal_comparisons: 验证资格集合上的 AP 或预登记 ROC-AUC；仅在预选已知位点评分不代表全基因组发现率
+    candidate_generation_and_measurement_scope: 有验证资格的正/负位点；按 guide/靶点关系分组
+    sample_unit: 位点 × 在靶设计
+    information_before_prediction: 在靶设计与候选位点序列；未测位点不得填零风险
+    missing_and_failure_policy: 缺阴性空间则不构造全基因组特异性。CHANGE-seq 等 Cas9 资源不作为 PE 频率真值。
+    primary_metric_scientific_meaning: 验证集合上的排序/检出指标。当前不设主任务承诺。
+    eligibility_and_failure_policy: 当前不建主任务。不得把图 Task D 勾选写成能力证据。
+
+  - task_spec_id: S05.TS.B7.scheme_or_ngRNA_selection
+    scientific_task_id: S01.ST.B7.scheme_or_ngRNA_selection
+    task_family_index: B7
+    semantic_status: 科学语义定稿
+    status: 扩展登记
+    contraction:
+      reason: 当前不承诺为主任务。四族实测无 ngRNA 列。PE3 是背景不是科学终点。OptiPrime PBS=13 不能证明任意 PBS 优化。
+    prediction_or_selection_target: 在固定约束、允许产物集合和总实验预算下，选择或生成可改变规定组件的完整方案。
+    co_type_version: CO.scheme_selection.v1
+    six_axes:
+      scientific_task: S01.ST.B7.scheme_or_ngRNA_selection
+      benchmark: S08-S10未冻
+      regime: 声明的组件空间
+      information_budget: 未测方案无离线真值
+      track: 生成策略评价 ≠ 效率模型评价
+      panel: S08-S10未冻
+    fixed_items: [允许产物集合与约束, 总预算与成本规则, 声明不可变的组件与背景]
+    variable_items: [任务明文列出的组件，例如 ngRNA、第二 pegRNA、辅助 dsgRNA]
+    necessary_facts_and_evidence_grades: 联合方案必须有匹配的整体测量才进入离线真值
+    allowed_endpoint_contracts: []
+    paused_endpoint_contracts:
+      - EC.EASYPRIME.rawX.parse_unknown_no_raw.v0
+    legal_comparisons: 同预算下方案级实测收益，相对随机/简单设计规则。B7 的 k 是方案预算，不是 B1 的 k。
+    candidate_generation_and_measurement_scope: 完整联合设计；Easy-Prime 四组件行不算四条候选。计算设计数量不计为实验量。
+    sample_unit: 方案整体
+    information_before_prediction: 约束、允许产物、已测或可生成候选空间
+    missing_and_failure_policy: 未测方案不进入离线真值。图片 Task E 不构成本卡已经开放的证据。
+    primary_metric_scientific_meaning: 方案级实测收益。生成器产出另一个可实现同一编辑的设计，不算原请求成功。不得把两条 guide 分数相乘当作联合效率。
+    eligibility_and_failure_policy: 无整体测量则只保留设计空间资源。不得把 PE3 背景写成独立科学终点。
+
+  - task_spec_id: S05.TS.INS.relative_insertion_abundance
+    scientific_task_id: S01.ST.INS.relative_insertion_abundance
+    task_family_index: INS
+    semantic_status: 科学语义定稿
+    status: 扩展登记
+    contraction:
+      reason: 插入专项；不为套进 B1/B2 改变测量含义。MinsePIE 只走本卡。
+    prediction_or_selection_target: 预测或排序来源合同下的相对插入丰度。
+    co_type_version: CO.relative_insertion.v1
+    six_axes:
+      scientific_task: S01.ST.INS.relative_insertion_abundance
+      benchmark: S08-S10未冻
+      regime: 修复背景可作为 B3 式叠加，但仍使用相对终点
+      information_budget: 标签标准化拟合范围计入预算
+      track: 目标标签拟合范围进入学习预算
+      panel: S08-S10未冻
+    fixed_items: [相对插入终点合同、分母与标准化链, 靶点与文库尺度处理版本]
+    variable_items: [插入序列、长度、同源臂与 pegRNA 设计]
+    necessary_facts_and_evidence_grades: percIns 相对分母 source_explicit；不可反演单候选绝对效率
+    allowed_endpoint_contracts:
+      - EC.MINSEPIE.RESULTS.percIns.v0
+      - EC.MINSEPIE.SCREENDATA.percIns.v0
+    compatibility_notes: 两表同族不同视图，禁止行数相加；禁止与任何 B2 EC 共同 MAE
+    forbidden_endpoint_contracts:
+      - EC.TP53.D16.unfiltered_counts.v0
+      - EC.PRIDICT2.DIVERSE.library_precise_edit.v0
+    legal_comparisons: 相对单位上的误差或组内排序。组键不得假装成固定同一精确编辑的 B1，除非允许产物被明确改写并改走 B7。
+    candidate_generation_and_measurement_scope: 相对终点合格的设计组合；位点覆盖与候选数量分别计数
+    sample_unit: name × experiment × 相对合同
+    information_before_prediction: 插入序列、HA/PBS/spacer 等来源字段
+    missing_and_failure_policy: 直接 B2 用途不成立。缺失标准化链则阻断。cell_line=rc 不得当细胞系。
+    primary_metric_scientific_meaning: 相对单位误差或组内排序/选择收益。不得用绝对百分点语言报告。
+    eligibility_and_failure_policy: 需要绝对效率则另取实验数据。插入内容变化不混入固定产物 B1。
+    worked_example: _drafts/A/snapshots/minsepie_ins_not_b2_2026-09-23.json
+
+  - task_spec_id: S05.TS.FUNC.functional_recovery
+    scientific_task_id: S01.ST.FUNC.functional_recovery
+    task_family_index: FUNC
+    semantic_status: 科学语义定稿
+    status: 收缩为扩展登记
+    contraction:
+      reason: Nutlin/CFTR/Herger/PE7 等功能真值文件缺失（unknown_missing_files）。P0 缺文件不得发明观测。不得用 D16 corr_perc 或 PEGG_score 填补。
+    prediction_or_selection_target: 预测或选择能改善声明功能测定读数的编辑方案。
+    co_type_version: CO.functional_recovery.v1
+    six_axes:
+      scientific_task: S01.ST.FUNC.functional_recovery
+      benchmark: S08-S10未冻
+      regime: 供体/培养不可平均消失
+      information_budget: 不得用查询功能读数
+      track: 若未来训练功能头，归 Track B 新变体
+      panel: S08-S10未冻
+    fixed_items: [功能测定合同, 细胞/供体/培养, 与 DNA 精确编辑观测的引用关系]
+    variable_items: [被授权的方案组件]
+    necessary_facts_and_evidence_grades: 当前资料不足以定稿测定重复与对照
+    allowed_endpoint_contracts: []
+    paused_endpoint_contracts:
+      - EC.TP53.NUTLIN.unknown_missing_files.v0
+      - EC.HERGER.unknown_missing_files.v0
+      - EC.PE7.unknown_missing_files.v0
+      - EC.CFTR.unknown_missing_files.v0
+    legal_comparisons: 功能合同上的效应；与 DNA 指标相关性只作解释线索
+    candidate_generation_and_measurement_scope: 具有功能测定的方案或设计；当前无可物化观测
+    sample_unit: 供体不可平均消失
+    information_before_prediction: 设计与合法背景
+    missing_and_failure_policy: 缺功能真值则不建任务实例。
+    primary_metric_scientific_meaning: 当前不开放主分析，不提案正式 k/delta。
+    eligibility_and_failure_policy: 不建主任务；不可用 DNA 精确编辑成功替代功能主张。HAP1 ≠ 原代 T。
+
+  - task_spec_id: S05.TS.SCREEN.enrichment_or_dropout
+    scientific_task_id: S01.ST.SCREEN.enrichment_or_dropout
+    task_family_index: SCREEN
+    semantic_status: 科学语义定稿
+    status: 收缩为扩展登记
+    contraction:
+      reason: Nutlin-3 富集目录未缓存。不得把筛选效应写入 B1/B2 真值，也不得发明观测。
+    prediction_or_selection_target: 预测筛选条件下的富集、耗竭或 dropout 分数。
+    co_type_version: CO.screen_enrichment.v1
+    six_axes:
+      scientific_task: S01.ST.SCREEN.enrichment_or_dropout
+      benchmark: S08-S10未冻
+      regime: 筛选压力是本终点的一部分，不是 B2 背景可忽略项
+      information_budget: 设计分数须审查泄漏，不得填入编辑真值
+      track: 无默认
+      panel: S08-S10未冻
+    fixed_items: [筛选压力、时间点与文库丰度分母, 与未受筛选影响的编辑测量的分离规则]
+    variable_items: [设计]
+    necessary_facts_and_evidence_grades: 筛选与非筛选样本必须可区分；当前缺文件
+    allowed_endpoint_contracts: []
+    paused_endpoint_contracts:
+      - EC.TP53.NUTLIN.unknown_missing_files.v0
+    legal_comparisons: 若未来开放，使用该筛选合同的排序或效应指标，不与 B2 MAE 互换
+    candidate_generation_and_measurement_scope: 有筛选分析的样本；大筛选文库不全计作效率观测
+    sample_unit: 筛选样本
+    information_before_prediction: 设计序列
+    missing_and_failure_policy: Nutlin-3 富集、StopPR dropout 等不得写入 B1/B2 真值。
+    primary_metric_scientific_meaning: 当前不开放主分析。
+    eligibility_and_failure_policy: 不建主任务。
+
+  - task_spec_id: S05.TS.CELL.edited_cell_fraction
+    scientific_task_id: S01.ST.CELL.edited_cell_fraction
+    task_family_index: CELL
+    semantic_status: 科学语义定稿
+    status: 收缩为扩展登记
+    contraction:
+      reason: UtPE 等细胞/植株分母文件未取。观测单位与分子读段比例不同，不得与 B2 联合 MAE。
+    prediction_or_selection_target: 预测携带目标编辑的细胞、克隆或植株比例。
+    co_type_version: CO.edited_cell_fraction.v1
+    six_axes:
+      scientific_task: S01.ST.CELL.edited_cell_fraction
+      benchmark: S08-S10未冻
+      regime: 培养/再生阶段
+      information_budget: 默认零查询计数
+      track: 无默认分子效率头映射
+      panel: S08-S10未冻
+    fixed_items: [计数对象与分母, 培养/再生阶段]
+    variable_items: [方案或设计，以任务声明为准]
+    necessary_facts_and_evidence_grades: 阶段与分母必须齐全；当前 unknown
+    allowed_endpoint_contracts: []
+    paused_endpoint_contracts:
+      - EC.UTPE.unknown_missing_files.v0
+      - EC.PE7.unknown_missing_files.v0
+    legal_comparisons: 该分母上的误差；愈伤等位基因比例 ≠ T0 植株比例 ≠ 扩增子精确编辑读段比例
+    candidate_generation_and_measurement_scope: 具有相应分母的生物学单位，不是 reads
+    sample_unit: 细胞/愈伤/植株
+    information_before_prediction: 设计与合法组织/阶段背景
+    missing_and_failure_policy: 缺细胞/植株分母则不适用。
+    primary_metric_scientific_meaning: 当前不开放主分析。
+    eligibility_and_failure_policy: 不建主任务。
+
+  - task_spec_id: S05.TS.R0.native_replay_access_check
+    scientific_task_id: S01.ST.R0.native_replay_access_check
+    task_family_index: R0
+    semantic_status: 科学语义定稿
+    status: 扩展登记
+    contraction:
+      reason: 官方函数仍 blocked；静态输入可恢复 ≠ R0 通过。不得宣称原生已复现。
+    prediction_or_selection_target: 在作者声明的输入、预处理、权重与输出头上重放原流程，核验平台接入是否忠实。
+    co_type_version: CO.r0_native_replay.v1
+    six_axes:
+      scientific_task: S01.ST.R0.native_replay_access_check
+      benchmark: 作者材料版本；平台 benchmark 未冻
+      regime: 按真实历史暴露解释，不混入新的未见泛化
+      information_budget: 作者推理所允许的信息；公开测试若用于核验必须标记暴露
+      track: 仅 Track A 冻结方法；改变输入结构的重训是新变体
+      panel: 工程核验名单 ≠ 正式科学母集
+    fixed_items: [作者材料、划分或预处理版本, 真实历史暴露状态]
+    variable_items: 无科学可变项；任何输入结构或输出头改动都登记为新变体
+    necessary_facts_and_evidence_grades: 官方样例/权重/预处理 unknown 则不可标复现
+    allowed_endpoint_contracts:
+      - EC.PRIDICT2.DIVERSE.library_precise_edit.v0
+      - EC.DEEPPRIME.CLINVAR.measured_pe_efficiency.v0
+    legal_comparisons: 与作者参考的预测差异、排序/top-k 一致率、失败率。仅有论文总体相关系数不足以验收逐候选 adapter。R0 一致率不是 B1 科学 k。
+    candidate_generation_and_measurement_scope: 作者参考案例与公开测试成员；engineering_identity_only
+    sample_unit: 逐候选或逐作者声明单位的一致性，不是本项目独立查询单位
+    information_before_prediction: 作者推理允许的信息
+    missing_and_failure_policy: 装载失败、缺键、strict=False 掩盖的新层均不得标原生已复现。R0 成功不写入泛化主张。PRIDICT2 拟合物理窗还是 train 窗 = unknown，不得挑相关更高者。
+    primary_metric_scientific_meaning: 接入忠实性，不是新位点泛化。
+    eligibility_and_failure_policy: 接入失败：该变体不进入对应正式比较，缺口留在分母。Feat8 Test 只可作工程身份，不能当独立科学测试，也不能当 PRIDICT2 共同未见。

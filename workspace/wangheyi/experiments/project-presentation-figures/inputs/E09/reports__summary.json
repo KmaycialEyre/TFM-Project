@@ -1,0 +1,259 @@
+{
+  "status": "completed",
+  "total_records": 111,
+  "summary_table": [
+    {
+      "method": "in_context_policy",
+      "k": 2,
+      "n_seeds": 5,
+      "spearman": 0.5980803228,
+      "spearman_std": 0.2681760056,
+      "mae": 0.2638763666,
+      "mae_std": 0.0060456418,
+      "slope": 5.5042360168,
+      "intercept": 0.1491748733
+    },
+    {
+      "method": "in_context_policy",
+      "k": 4,
+      "n_seeds": 5,
+      "spearman": 0.7138914005,
+      "spearman_std": 0.0199297697,
+      "mae": 0.260737896,
+      "mae_std": 0.0006116994,
+      "slope": 6.8374330668,
+      "intercept": 0.1120260321
+    },
+    {
+      "method": "in_context_policy",
+      "k": 8,
+      "n_seeds": 5,
+      "spearman": 0.6132058502,
+      "spearman_std": 0.1866368812,
+      "mae": 0.2613631666,
+      "mae_std": 0.0055256421,
+      "slope": 4.6430889434,
+      "intercept": 0.1608900634
+    },
+    {
+      "method": "in_context_policy",
+      "k": 16,
+      "n_seeds": 5,
+      "spearman": 0.6557872343,
+      "spearman_std": 0.1067845289,
+      "mae": 0.2556476295,
+      "mae_std": 0.0050981358,
+      "slope": 4.5663403071,
+      "intercept": 0.1451150174
+    },
+    {
+      "method": "in_context_policy",
+      "k": 32,
+      "n_seeds": 5,
+      "spearman": 0.5909308903,
+      "spearman_std": 0.07828889,
+      "mae": 0.2342899352,
+      "mae_std": 0.0052845645,
+      "slope": 1.3580871318,
+      "intercept": 0.1787505279
+    },
+    {
+      "method": "mlp_finetune",
+      "k": 0,
+      "n_seeds": 5,
+      "spearman": 0.5807810811,
+      "spearman_std": 0.061238397,
+      "mae": 0.2965098679,
+      "mae_std": 0.0137692719,
+      "slope": 2.6225403191,
+      "intercept": 0.3041051612
+    },
+    {
+      "method": "mlp_finetune",
+      "k": 2,
+      "n_seeds": 5,
+      "spearman": 0.357619011,
+      "spearman_std": 0.2268344182,
+      "mae": 0.2697636247,
+      "mae_std": 0.0073764408,
+      "slope": 2.007544565,
+      "intercept": 0.2226984612
+    },
+    {
+      "method": "mlp_finetune",
+      "k": 4,
+      "n_seeds": 5,
+      "spearman": 0.3591942231,
+      "spearman_std": 0.1937470503,
+      "mae": 0.268883431,
+      "mae_std": 0.0064138511,
+      "slope": 2.0534992643,
+      "intercept": 0.2141476508
+    },
+    {
+      "method": "mlp_finetune",
+      "k": 8,
+      "n_seeds": 5,
+      "spearman": 0.3743317554,
+      "spearman_std": 0.1811329184,
+      "mae": 0.2674656987,
+      "mae_std": 0.0065273009,
+      "slope": 2.1737700932,
+      "intercept": 0.200985592
+    },
+    {
+      "method": "mlp_finetune",
+      "k": 16,
+      "n_seeds": 5,
+      "spearman": 0.3827713652,
+      "spearman_std": 0.1826289686,
+      "mae": 0.2667542398,
+      "mae_std": 0.0076662516,
+      "slope": 2.2318222681,
+      "intercept": 0.190643223
+    },
+    {
+      "method": "mlp_finetune",
+      "k": 32,
+      "n_seeds": 5,
+      "spearman": 0.3773902132,
+      "spearman_std": 0.1847407167,
+      "mae": 0.2656820774,
+      "mae_std": 0.0073345938,
+      "slope": 2.2060587988,
+      "intercept": 0.1868452128
+    },
+    {
+      "method": "ridge_adapter",
+      "k": 0,
+      "n_seeds": 5,
+      "spearman": 0.708562044,
+      "spearman_std": 0.0,
+      "mae": 0.2743692696,
+      "mae_std": 0.0,
+      "slope": 8.2721502888,
+      "intercept": 0.2004508265
+    },
+    {
+      "method": "ridge_adapter",
+      "k": 2,
+      "n_seeds": 5,
+      "spearman": 0.7085620396,
+      "spearman_std": 9.1e-08,
+      "mae": 0.2760766149,
+      "mae_std": 0.0164506038,
+      "slope": 167.3384522687,
+      "intercept": -20.3685296254
+    },
+    {
+      "method": "ridge_adapter",
+      "k": 4,
+      "n_seeds": 5,
+      "spearman": 0.7085619963,
+      "spearman_std": 6.26e-08,
+      "mae": 0.2719244421,
+      "mae_std": 0.0172451088,
+      "slope": 162.2772712413,
+      "intercept": -21.051896614
+    },
+    {
+      "method": "ridge_adapter",
+      "k": 8,
+      "n_seeds": 5,
+      "spearman": 0.7085620459,
+      "spearman_std": 3.71e-08,
+      "mae": 0.2797476172,
+      "mae_std": 0.03045342,
+      "slope": 34.8125261241,
+      "intercept": -10.0474468253
+    },
+    {
+      "method": "ridge_adapter",
+      "k": 16,
+      "n_seeds": 5,
+      "spearman": 0.7085620374,
+      "spearman_std": 1.57e-08,
+      "mae": 0.269503659,
+      "mae_std": 0.0110510232,
+      "slope": 13.3926761861,
+      "intercept": -3.0007388806
+    },
+    {
+      "method": "ridge_adapter",
+      "k": 32,
+      "n_seeds": 5,
+      "spearman": 0.7085620227,
+      "spearman_std": 2.98e-08,
+      "mae": 0.264189893,
+      "mae_std": 0.0067263687,
+      "slope": 6.4527937848,
+      "intercept": -1.5409844012
+    },
+    {
+      "method": "target_only",
+      "k": 2,
+      "n_seeds": 5,
+      "spearman": -0.0346089938,
+      "spearman_std": 0.3065406293,
+      "mae": 0.2810156703,
+      "mae_std": 0.0164741234,
+      "slope": -0.3540750408,
+      "intercept": 0.0286136469
+    },
+    {
+      "method": "target_only",
+      "k": 4,
+      "n_seeds": 5,
+      "spearman": 0.099806014,
+      "spearman_std": 0.1499884357,
+      "mae": 0.2756788492,
+      "mae_std": 0.0124956606,
+      "slope": 0.4260533235,
+      "intercept": 0.1353828918
+    },
+    {
+      "method": "target_only",
+      "k": 8,
+      "n_seeds": 5,
+      "spearman": 0.267134891,
+      "spearman_std": 0.1527244647,
+      "mae": 0.2742013663,
+      "mae_std": 0.0291873574,
+      "slope": 0.8958292626,
+      "intercept": 0.0415295431
+    },
+    {
+      "method": "target_only",
+      "k": 16,
+      "n_seeds": 5,
+      "spearman": 0.4864739919,
+      "spearman_std": 0.1109034776,
+      "mae": 0.2530968308,
+      "mae_std": 0.0170536375,
+      "slope": 2.3289267982,
+      "intercept": -0.2838462675
+    },
+    {
+      "method": "target_only",
+      "k": 32,
+      "n_seeds": 5,
+      "spearman": 0.6044334271,
+      "spearman_std": 0.0491751956,
+      "mae": 0.2066958904,
+      "mae_std": 0.0225999194,
+      "slope": 0.9967156239,
+      "intercept": -0.0027680486
+    },
+    {
+      "method": "zero_shot_source",
+      "k": 0,
+      "n_seeds": 1,
+      "spearman": 0.6886579793,
+      "spearman_std": null,
+      "mae": 0.2605845034,
+      "mae_std": null,
+      "slope": 6.6362180501,
+      "intercept": 0.1085333713
+    }
+  ]
+}

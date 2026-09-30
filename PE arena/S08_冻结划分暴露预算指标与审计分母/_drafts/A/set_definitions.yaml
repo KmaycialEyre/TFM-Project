@@ -1,0 +1,220 @@
+# S08 Agent A 集合定义草稿。日期 2026-09-26。
+# H_m / N_m / Q_m 与 B-method / B-feature 是实验用途，不是 B1–B7。
+# Track A/B ≠ B1–B7 ≠ B-data/B-method/B-feature。
+# 某模型最大可用训练域 ≠ 共同训练面板。
+# 训练入口未知 → 收益状态未验证。
+# panel_id=unassigned。不物化成员。
+meta:
+  document: set_definitions
+  date: 2026-09-26
+  agent: S08-A
+  status: S08_draft_proposal
+  decision: 提案
+  verification_status: 未验证
+  task_eligible: false
+  model_comparable: false
+  native_reproduction_claimed: false
+  protocol_id: PROT.S08.draft
+  protocol_status: 提案
+  benchmark_id: BM.S05.draft
+  benchmark_is_not_sealed_package: true
+  panel_id: unassigned
+  scientific_task_id_namespace: S01.ST.*
+  task_spec_id_namespace: S05.TS.*
+  fit_executed: false
+  batch_corrected: false
+  this_step_does_not_materialize_members: true
+  names_are_not_the_same_pk:
+    - Track_A_or_B
+    - B1_B7_R0_INS_FUNC_SCREEN_CELL
+    - B_data_B_method_B_feature
+index_disambiguation:
+  scientific_tasks:
+    - S01.ST.B1.exact_edit_candidate_selection
+    - S01.ST.B2.matched_endpoint_precise_edit_prediction
+    - S01.ST.B3.cross_cell_editor_source_regime
+    - S01.ST.B4.fixed_support_information_budget
+    - S01.ST.B5.sensor_to_endogenous_or_in_vivo_regime
+    - S01.ST.B6.product_purity
+    - S01.ST.B6.offtarget_risk
+    - S01.ST.B7.scheme_or_ngRNA_selection
+    - S01.ST.INS.relative_insertion_abundance
+    - S01.ST.FUNC.functional_recovery
+    - S01.ST.SCREEN.enrichment_or_dropout
+    - S01.ST.CELL.edited_cell_fraction
+    - S01.ST.R0.native_replay_access_check
+  tracks:
+    - A-native
+    - A-context
+    - A-calibrated
+    - A-interval
+    - B-controlled
+  learning_uses:
+    - B-data
+    - B-method
+    - B-feature
+  note: 三个 B-* 学习用途与 B1–B7 任务族分别登记
+learning_sets:
+  - set_id: H_m
+    name_zh: 参照训练集合
+    data_meaning: 指定对照可重建的参照训练集合
+    must_satisfy:
+      - 保留原生目标／标签与来源
+      - 不能把全部历史无标签暴露当作监督训练集
+      - 成员身份受 dependency_edges.yaml 约束
+      - 不吸收 final_query
+    records:
+      - 标签合同族
+      - 原生或派生类型
+      - 来源权重
+      - 重复处理
+    not_equal_to:
+      - 共同训练面板
+      - 某模型最大可用训练域
+      - 无标签预训练语料全体
+    benefit_status_if_entry_unknown: 未验证
+  - set_id: N_m
+    name_zh: 新增信息学习集合
+    data_meaning: 相对完整历史确认有新增信息、可用于指定学习的集合
+    must_satisfy:
+      - 输入与监督合同合格
+      - 按信息轴解释（新测量／新设计／新位点／新背景／新来源）
+      - 不吸收最终查询
+      - 未知历史不得记为新增
+    records:
+      - 标签合同族
+      - 原生或派生类型
+      - 来源权重
+      - 重复处理
+      - 信息轴与暴露
+    hard_limits:
+      - PRIDICT2.0 已用的 ClinVar 不能重新记为新增监督
+      - Diverse 对 PRIDICT2.0 不是新增
+      - D16 backsub 不是新实验
+      - MinsePIE results 与 screendata 不得相加冒充新增行
+    benefit_status_if_entry_unknown: 未验证
+  - set_id: Q_m
+    name_zh: 固定独立查询
+    data_meaning: 固定的独立查询及旧域保持／外部子面板
+    must_satisfy:
+      - 与拟合、桥接、早停、规则选择和合法支持按协议隔离
+      - 标签只交评分端
+      - 本步不封存正式查询名单
+    records:
+      - 暴露轴 seen／verified_unseen／unknown
+      - 旧域保持子面板标记
+    default_exposure: unknown
+    clinvar_on_joint_unseen_B2_for_PRIDICT2: excluded
+    author_Test_does_not_create_verified_unseen: true
+  - set_id: B_method_joint_panel
+    name_zh: B-method 共同面板
+    experiment_use: B-method
+    not_a_scientific_task: true
+    data_meaning: 各参评学习方法共同合格的训练与查询
+    must_satisfy:
+      - 共同观测、终点、划分和调参制度
+      - 原生特征差异与继承知识单列
+      - 不能把不同数据组成称为同数据比较
+    panel_id: unassigned
+    members_assigned_in: S10
+    max_available_train_domain_is_not_this_panel: true
+  - set_id: B_feature_contrast
+    name_zh: B-feature 对照集合
+    experiment_use: B-feature
+    not_a_scientific_task: true
+    data_meaning: 各模块在同一批对象上的输入视图
+    must_satisfy:
+      - 样本量固定
+      - 缺失策略与拟合范围一致
+      - 扩大覆盖的效果另报
+      - 公共 Tm 不得替换 DeepPrime 原生 Tm
+    panel_id: unassigned
+    public_feature_is_not_native_feature: true
+  - set_id: B_data_increment_view
+    name_zh: B-data 数据增量视图
+    experiment_use: B-data
+    not_a_scientific_task: true
+    data_meaning: 第一层为数据增量提供可追溯的训练／查询视图
+    must_satisfy:
+      - 实际 batch、loss mask、标签用途可追溯
+      - 只成功产生冻结模型预测不算扩充训练集
+      - N_m 进入学习才算消费
+    panel_id: unassigned
+max_available_vs_joint:
+  statement: 某模型最大可用训练域与共同训练面板分别发布
+  cannot_call_different_compositions_same_data_comparison: true
+  narrow_support_model_uses_special_panel: true
+  adding_narrow_model_cannot_shrink_existing_panels: true
+  success_intersection_is_not_pre_frozen_eligibility: true
+unknown_training_entry:
+  keep_on_information_ledger: true
+  benefit_status: 未验证
+  examples:
+    - 训练入口未知或不可用
+    - FineTune 缺 run 映射
+    - 官方函数仍 blocked
+    - TFM U01–U12 unknown
+    - 个人克隆不是冻结仓
+tracks:
+  Track_A:
+    meaning: 原生赛道；基础权重冻结，使用合法原生输入
+    variants:
+      - A-native
+      - A-context
+      - A-calibrated
+      - A-interval
+    support_allowed: 按登记预算
+    calibration_is_not_bridge: true
+  Track_B:
+    meaning: 受控学习；从头训练、继续学习与微调分开登记
+    must_disclose: 继承的预训练及上游资源
+    even_if_backbone_frozen_still_B:
+      - adapter
+      - new_head
+      - LoRA
+      - residual
+      - internal_background_or_kinetics
+      - base_weights
+coverage_universe_rules:
+  instance_grain: 基准版本 × 任务情景 × 信息协议 × 约定评测范围
+  cannot_post_hoc_slice_easy_tasks_to_raise_coverage: true
+  U_m:
+    meaning: 预登记能力内实例
+    judged_before: 平台实现及分数揭示
+    unknown_capability_listed_separately: true
+    missing_weights_adapter_error_or_poor_extrapolation_are_not_out_of_capability: true
+    members_materialized_in: S09-S10
+    this_step_freezes: 认定规则，不是名单
+  R_m:
+    meaning: 数据及独立性就绪集合，R_m ⊆ U_m
+    asset_or_runtime_failure_does_not_shrink_R: true
+  S_m:
+    meaning: 实际完成合格评价集合，S_m ⊆ R_m
+    obtained_after: S14
+    one_successful_prediction_is_not_whole_task: true
+  ratios:
+    R_over_U: "|R_m|/|U_m|"
+    C_task: "|S_m|/|R_m|"
+    C_end: "|S_m|/|U_m|"
+    this_step_reports_actual_percent: false
+    zero_denominator: 不适用
+    unknown_denominator: 未核定
+    do_not_fill_0_or_100: true
+  majority_rule:
+    status: 提案
+    freezes_now: 判断标准的字段，不是数值阈值
+    fields:
+      - 模型族母集（工程试跑名单不是正式母集）
+      - 任务实例构造
+      - 最低任务广度与代表性
+    no_threshold_then: 只报告实际比例；本步不报告实际比例，因名单未物化
+    seeds_heads_calibrations_do_not_multiply_model_families: true
+    four_audit_families_are_not_entire_domain: true
+hard_limits:
+  - task_eligible: false
+  - 可直接纳入 ≠ 已验收基准 ≠ 主分析已开放
+  - 见到 TP53 多候选组 ≠ B1 已成立
+  - Diverse 保守完整窗口 B1 多候选组为 0，该窗选优指标与随机闭式都无定义
+  - MinsePIE percIns 只挂 INS，不得改名为 B1／B2
+  - 接口匹配 ≠ 科学兼容
+  - 键名对上 ≠ 原生复现

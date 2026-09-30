@@ -1,0 +1,91 @@
+version: 1
+registry_version: raw_registry_v1
+status: deepprime_sheet3_and_pridict2_sheet2_exact_registries_verified
+
+identity_model:
+  design_id: canonical pegRNA and edit event; target context and source are excluded
+  control_match_id: exact raw-library member including barcode, design, target evidence, and allele windows
+  observation_id: immutable source workbook row plus outcome column
+  reason: a design_id can occur at more than one target context and is therefore insufficient for control matching
+
+run_registry:
+  required_sources:
+    DeepPrime:
+      bioproject: PRJNA906920
+      expected_runs: 100
+    PRIDICT2:
+      bioproject: PRJNA1025026
+      expected_runs: 3164
+  unresolved_policy: retain the run, set an explicit mapping_status and failure_code, and exclude it from harmonized training
+  source_label_values_used_for_mapping: false
+
+deepprime_table_s1_to_s2:
+  method: ordered_exact_subsequence
+  required_equalities:
+    - canonical design_id
+    - Table S1 target evidence is an exact substring of the canonical Table S2 74-nt target
+  ordering_evidence: both supplementary tables preserve raw design order after Table S2 filtering
+  duplicate_policy: equal design-target records are linked by their preserved source order and remain separate observations
+  short_target_policy: 43-nt and 72-nt Table S1 targets may define design_id but never define target_locus_id; the latter comes only from the 74-nt Table S2 row
+
+pilot:
+  source_study: DeepPrime
+  source_sheet: "3"
+  table_s1_sheet: Lib-Small
+  condition: HEK293T PE2max optimized scaffold
+  treated_runs:
+    - SRR22699742
+    - SRR22699741
+  control_runs:
+    - SRR22728159
+    - SRR22728158
+  minimum_download_runs:
+    - SRR22699742
+    - SRR22728159
+  read_layout:
+    identity_read: 2
+    allele_read: 2
+    identity: exact Extended Barcode
+    preferred_identity_starts_zero_based: [89, 90, 91]
+    fallback: scan the complete read only when no preferred-position identity is found
+  expected:
+    table_s1_designs: 6000
+    linked_observations: 3916
+    unique_observations: 3916
+    minimum_fastq_bytes: 2621336390
+    full_two_plus_two_fastq_bytes: 6452785482
+
+pridict2_library_diverse:
+  source_sheet: "2"
+  table_designs: 29803
+  linked_observations: 83623
+  mapping_key: exact source Excel row plus canonical design_id and target_locus_id
+  outcome_scopes:
+    - HEKaverageedited
+    - K562averageedited
+    - K562MLH1dnaverageedited
+    - AdVaverageedited
+  sample_run_mapping: exact for 23 treated/control runs
+  bounded_head_pilot:
+    treated_run: SRR26369189
+    control_run: SRR26369186
+    read_pairs_per_run: 1000
+    training_authorized: false
+
+bounded_head_pilots:
+  purpose: source-layout and end-to-end classifier validation only
+  input_verification_status: partial_head_not_checksum_verified
+  training_authorized: false
+
+execution:
+  download: resumable per FASTQ file
+  verification: require exact ENA bytes and MD5 before counting
+  checkpoint_key:
+    - harmonization_version
+    - registry_version
+    - run_accession
+    - both_FASTQ_MD5_values
+    - design_registry_SHA256
+    - observation_links_SHA256
+  publish: write checkpoint to staging and atomically rename after count and invariant verification
+  raw_cleanup_default: false

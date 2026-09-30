@@ -15,6 +15,7 @@ try:
 except ImportError:
     from datetime import datetime, timezone
     UTC = timezone.utc
+from functools import lru_cache
 from pathlib import Path
 from typing import Any
 
@@ -30,6 +31,10 @@ from tfm_pe.data.unified.features import (
     compute_f0,
     compute_f1_sequence,
     stable_hash,
+)
+from tfm_pe.data.unified.harmonization import (
+    HARMONIZATION_CONTRACT_PATH,
+    load_harmonization_contract,
 )
 from tfm_pe.data.unified.workbooks import (
     SheetSpec,
@@ -53,9 +58,10 @@ from tfm_pe.data.unified.workbooks import (
 from tfm_pe.paths import REPOSITORY_ROOT, repository_relative
 
 PROJECT_CONFIG_ROOT = REPOSITORY_ROOT / "projects" / "prime-editing-tfm" / "configs"
-DATA_CONTRACT_PATH = PROJECT_CONFIG_ROOT / "data_contract_v1.yaml"
+DATA_CONTRACT_PATH = PROJECT_CONFIG_ROOT / "data_contract_v2.yaml"
 FEATURE_REGISTRY_PATH = PROJECT_CONFIG_ROOT / "feature_registry_v1.yaml"
-DATA_DICTIONARY_PATH = PROJECT_CONFIG_ROOT / "data_dictionary_v1.yaml"
+DATA_DICTIONARY_PATH = PROJECT_CONFIG_ROOT / "data_dictionary_v2.yaml"
+LABEL_ONTOLOGY_PATH = PROJECT_CONFIG_ROOT / "label_ontology_v1.yaml"
 
 PUBLICATION_DEEPPRIME = "Yu_et_al_Cell_2023"
 PUBLICATION_PRIDICT2 = "Mathis_et_al_NatBiotech_2024"
@@ -72,6 +78,73 @@ def load_contract() -> dict[str, Any]:
 
 def load_feature_registry() -> dict[str, Any]:
     return _load_yaml(FEATURE_REGISTRY_PATH)
+
+
+@lru_cache(maxsize=1)
+def load_label_ontology() -> dict[str, Any]:
+    """Load and structurally validate the frozen label ontology."""
+
+    ontology = _load_yaml(LABEL_ONTOLOGY_PATH)
+    definitions = ontology.get("definitions", {})
+    mappings = ontology.get("source_mappings", [])
+    expected_count = int(ontology["expected_source_mapping_count"])
+    if len(mappings) != expected_count:
+        raise ValueError(f"label_ontology_mapping_count:{len(mappings)}:{expected_count}")
+    allowed_evidence = set(ontology.get("evidence_status_values", []))
+    for definition_id, definition in definitions.items():
+        if not definition.get("label_compatibility_group"):
+            raise ValueError(f"label_definition_missing_group:{definition_id}")
+        if definition.get("evidence_status") not in allowed_evidence:
+            raise ValueError(f"label_definition_invalid_evidence_status:{definition_id}")
+    seen: set[tuple[str, str, str]] = set()
+    for mapping in mappings:
+        key = (
+            str(mapping["source_study"]),
+            str(mapping["source_sheet"]),
+            str(mapping["outcome_source_column"]),
+        )
+        if key in seen:
+            raise ValueError(f"duplicate_label_ontology_mapping:{key}")
+        seen.add(key)
+        if mapping["label_definition_id"] not in definitions:
+            raise ValueError(f"unknown_label_definition:{mapping['label_definition_id']}")
+    return ontology
+
+
+@lru_cache(maxsize=1)
+def _label_ontology_lookup() -> dict[tuple[str, str, str], dict[str, str]]:
+    ontology = load_label_ontology()
+    definitions = ontology["definitions"]
+    result: dict[tuple[str, str, str], dict[str, str]] = {}
+    for mapping in ontology["source_mappings"]:
+        definition_id = str(mapping["label_definition_id"])
+        definition = definitions[definition_id]
+        key = (
+            str(mapping["source_study"]),
+            str(mapping["source_sheet"]),
+            str(mapping["outcome_source_column"]),
+        )
+        result[key] = {
+            "label_ontology_version": str(ontology["ontology_version"]),
+            "label_definition_id": definition_id,
+            "label_compatibility_group": str(definition["label_compatibility_group"]),
+            "label_evidence_status": str(definition["evidence_status"]),
+        }
+    return result
+
+
+def label_registration(
+    source_study: str,
+    source_sheet: str,
+    outcome_source_column: str,
+) -> dict[str, str]:
+    """Resolve one exact source tuple; unregistered labels are build errors."""
+
+    key = (str(source_study), str(source_sheet), str(outcome_source_column))
+    try:
+        return _label_ontology_lookup()[key]
+    except KeyError as exc:
+        raise ValueError(f"unregistered_label_source_tuple:{key}") from exc
 
 
 def feature_columns(registry: dict[str, Any], feature_set: str) -> list[str]:
@@ -169,6 +242,10 @@ ON_TARGET_SCHEMA = pa.schema(
         ("outcome_source_value", pa.float64()),
         ("outcome_source_unit", pa.string()),
         ("editing_efficiency_fraction", pa.float64()),
+        ("label_ontology_version", pa.string()),
+        ("label_definition_id", pa.string()),
+        ("label_compatibility_group", pa.string()),
+        ("label_evidence_status", pa.string()),
         ("cell_line", pa.string()),
         ("editor_system", pa.string()),
         ("pam_family", pa.string()),
@@ -742,6 +819,7 @@ def _observation_record(
     failure_code: str | None = None,
 ) -> tuple[dict[str, Any], str | None]:
     fraction, label_error = _outcome_fraction(outcome_value)
+    registration = label_registration(source_study, source_sheet, outcome_column)
     status = normalization_status if label_error is None else "quarantined"
     stages = [value for value in (failure_stage, "label" if label_error else None) if value]
     codes = [
@@ -769,6 +847,7 @@ def _observation_record(
             "outcome_source_value": _float_or_none(outcome_value),
             "outcome_source_unit": "percent",
             "editing_efficiency_fraction": fraction,
+            **registration,
             **condition,
             "upstream_split": raw_string(upstream_split),
             "upstream_fold": raw_string(upstream_fold),
@@ -1187,22 +1266,36 @@ def _write_chromatin_task(
             for record_id in frame["source_record_id"]
         ],
     )
-    frame.insert(5, "outcome_source_unit", "percent")
+    frame.insert(5, "outcome_type", "absolute_editing_efficiency")
+    frame.insert(6, "outcome_source_column", "PE_editing_efficiency")
+    frame.insert(7, "outcome_source_value", frame["PE_editing_efficiency"])
+    frame.insert(8, "outcome_source_unit", "percent")
     labels = pd.to_numeric(frame["PE_editing_efficiency"], errors="coerce")
     invalid = labels.notna() & ~labels.between(0, 100, inclusive="both")
-    frame.insert(6, "editing_efficiency_fraction", labels.mask(invalid) / 100.0)
+    frame.insert(9, "editing_efficiency_fraction", labels.mask(invalid) / 100.0)
+    registration = label_registration("PRIDICT2", "12", "PE_editing_efficiency")
+    for offset, field in enumerate(
+        (
+            "label_ontology_version",
+            "label_definition_id",
+            "label_compatibility_group",
+            "label_evidence_status",
+        ),
+        start=10,
+    ):
+        frame.insert(offset, field, registration[field])
     frame.insert(
-        7,
+        14,
         "normalization_status",
         ["quarantined" if value else "ok" for value in invalid],
     )
     frame.insert(
-        8,
+        15,
         "failure_stage",
         ["label" if value else None for value in invalid],
     )
     frame.insert(
-        9,
+        16,
         "failure_code",
         ["absolute_efficiency_out_of_range" if value else None for value in invalid],
     )
@@ -1446,39 +1539,224 @@ def _update_categorical_metric(
     metric["exact_match"] += int(source_values[valid].eq(recalculated_values[valid]).sum())
 
 
-def _write_on_target_training_view(staging: Path, contract: dict[str, Any]) -> dict[str, Any]:
-    """Materialize the contract's mandatory clean on-target training filter."""
-
-    source_path = staging / "tasks" / "pegRNA_on_target.parquet"
-    destination = staging / "tasks" / "pegRNA_on_target_training.parquet"
-    frame = pd.read_parquet(source_path)
-    eligible = (
-        frame["normalization_status"].eq("ok")
-        & frame["editing_efficiency_fraction"].notna()
-        & frame["design_id"].notna()
-        & frame["target_locus_id"].notna()
+def _write_parquet_frame(
+    frame: pd.DataFrame,
+    destination: Path,
+    *,
+    schema: pa.Schema | None = None,
+    metadata: dict[str, str] | None = None,
+) -> None:
+    destination.parent.mkdir(parents=True, exist_ok=True)
+    table = pa.Table.from_pandas(frame, schema=schema, preserve_index=False)
+    encoded = dict(table.schema.metadata or {})
+    encoded.update(
+        {str(key).encode(): str(value).encode() for key, value in (metadata or {}).items()}
     )
-    training = frame.loc[eligible].reset_index(drop=True)
-    expected_rows = int(contract["training_views"]["pegRNA_on_target_training"]["expected_rows"])
-    if len(training) != expected_rows:
-        raise ValueError(f"training_view_row_count_mismatch:{len(training)}:{expected_rows}")
+    table = table.replace_schema_metadata(encoded)
     pq.write_table(
-        pa.Table.from_pandas(training, schema=ON_TARGET_SCHEMA, preserve_index=False),
+        table,
         destination,
         compression="zstd",
         use_dictionary=True,
         write_statistics=True,
     )
-    return {
-        "source_rows": len(frame),
-        "training_rows": len(training),
-        "excluded_rows": int((~eligible).sum()),
-        "filter": (
-            "normalization_status == 'ok' and "
-            "editing_efficiency_fraction.notna() and design_id.notna() and "
-            "target_locus_id.notna()"
-        ),
+
+
+def _write_source_label_audit_views(
+    staging: Path,
+    contract: dict[str, Any],
+) -> dict[str, Any]:
+    """Write source-label audit views; none is a unified-training entrypoint."""
+
+    ontology = load_label_ontology()
+    on_target = pd.read_parquet(staging / "tasks" / "pegRNA_on_target.parquet")
+    on_target_eligible = (
+        on_target["normalization_status"].eq("ok")
+        & on_target["editing_efficiency_fraction"].notna()
+        & on_target["design_id"].notna()
+        & on_target["target_locus_id"].notna()
+    )
+    clean = on_target.loc[on_target_eligible].reset_index(drop=True)
+    audit_view = contract["non_training_audit_views"]["pegRNA_on_target_clean_mixed_labels"]
+    expected_clean = int(audit_view["expected_rows"])
+    if len(clean) != expected_clean:
+        raise ValueError(f"clean_mixed_label_view_count:{len(clean)}:{expected_clean}")
+    _write_parquet_frame(
+        clean,
+        staging / str(audit_view["output"]),
+        schema=ON_TARGET_SCHEMA,
+        metadata={
+            "training_authorized": "false",
+            "label_ontology_version": ontology["ontology_version"],
+            "warning": "mixed_incompatible_label_definitions",
+        },
+    )
+
+    on_target_contract = contract["source_label_group_audit_views"]["pegRNA_on_target"]
+    on_target_groups = on_target_contract["groups"]
+    observed_groups = set(clean["label_compatibility_group"])
+    expected_groups = set(on_target_groups)
+    if observed_groups != expected_groups:
+        raise ValueError(
+            "on_target_label_groups_mismatch:"
+            f"observed={sorted(observed_groups)}:expected={sorted(expected_groups)}"
+        )
+    group_entries: list[dict[str, Any]] = []
+    on_target_counts: dict[str, int] = {}
+    on_target_root = staging / str(on_target_contract["output_directory"])
+    for group, definition in on_target_groups.items():
+        group_frame = clean.loc[clean["label_compatibility_group"].eq(group)].reset_index(drop=True)
+        expected_rows = int(definition["expected_rows"])
+        if len(group_frame) != expected_rows:
+            raise ValueError(f"label_group_count:{group}:{len(group_frame)}:{expected_rows}")
+        definition_ids = sorted(group_frame["label_definition_id"].unique())
+        destination = on_target_root / f"{group}.parquet"
+        _write_parquet_frame(
+            group_frame,
+            destination,
+            schema=ON_TARGET_SCHEMA,
+            metadata={
+                "training_authorized": "false",
+                "purpose": "source_label_audit",
+                "task": "pegRNA_on_target",
+                "label_ontology_version": ontology["ontology_version"],
+                "label_compatibility_group": group,
+            },
+        )
+        on_target_counts[group] = len(group_frame)
+        group_entries.append(
+            {
+                "task": "pegRNA_on_target",
+                "label_compatibility_group": group,
+                "label_definition_ids": definition_ids,
+                "rows": len(group_frame),
+                "path": str(destination.relative_to(staging)),
+                "training_authorized": False,
+            }
+        )
+
+    chromatin = pd.read_parquet(staging / "tasks" / "chromatin_context.parquet")
+    chromatin_eligible = (
+        chromatin["normalization_status"].eq("ok")
+        & chromatin["editing_efficiency_fraction"].notna()
+    )
+    chromatin_clean = chromatin.loc[chromatin_eligible].reset_index(drop=True)
+    chromatin_contract = contract["source_label_group_audit_views"]["chromatin_context"]
+    chromatin_groups = chromatin_contract["groups"]
+    observed_chromatin_groups = set(chromatin_clean["label_compatibility_group"])
+    if observed_chromatin_groups != set(chromatin_groups):
+        raise ValueError(
+            "chromatin_label_groups_mismatch:"
+            f"observed={sorted(observed_chromatin_groups)}:"
+            f"expected={sorted(chromatin_groups)}"
+        )
+    chromatin_counts: dict[str, int] = {}
+    chromatin_root = staging / str(chromatin_contract["output_directory"])
+    for group, definition in chromatin_groups.items():
+        group_frame = chromatin_clean.loc[
+            chromatin_clean["label_compatibility_group"].eq(group)
+        ].reset_index(drop=True)
+        expected_rows = int(definition["expected_rows"])
+        if len(group_frame) != expected_rows:
+            raise ValueError(f"label_group_count:{group}:{len(group_frame)}:{expected_rows}")
+        destination = chromatin_root / f"{group}.parquet"
+        _write_parquet_frame(
+            group_frame,
+            destination,
+            metadata={
+                "training_authorized": "false",
+                "purpose": "source_label_audit",
+                "task": "chromatin_context",
+                "label_ontology_version": ontology["ontology_version"],
+                "label_compatibility_group": group,
+            },
+        )
+        chromatin_counts[group] = len(group_frame)
+        group_entries.append(
+            {
+                "task": "chromatin_context",
+                "label_compatibility_group": group,
+                "label_definition_ids": sorted(group_frame["label_definition_id"].unique()),
+                "rows": len(group_frame),
+                "path": str(destination.relative_to(staging)),
+                "training_authorized": False,
+            }
+        )
+
+    index = {
+        "format": "prime_editing_source_label_group_audit_index.v1",
+        "label_ontology_version": ontology["ontology_version"],
+        "training_authorized": False,
+        "unified_training_label_required": "harmonized_editing_efficiency_fraction",
+        "entries": group_entries,
     }
+    index_path = staging / "reports" / "source_label_groups" / "index.json"
+    index_path.parent.mkdir(parents=True, exist_ok=True)
+    index_path.write_text(
+        json.dumps(index, ensure_ascii=False, indent=2) + "\n",
+        encoding="utf-8",
+    )
+
+    source_tuples = pd.concat(
+        [
+            on_target[
+                [
+                    "source_study",
+                    "source_sheet",
+                    "outcome_source_column",
+                    "label_definition_id",
+                    "label_compatibility_group",
+                    "label_evidence_status",
+                ]
+            ],
+            chromatin[
+                [
+                    "source_study",
+                    "source_sheet",
+                    "outcome_source_column",
+                    "label_definition_id",
+                    "label_compatibility_group",
+                    "label_evidence_status",
+                ]
+            ],
+        ],
+        ignore_index=True,
+    ).drop_duplicates()
+    source_tuple_records = source_tuples.sort_values(
+        ["source_study", "source_sheet", "outcome_source_column"]
+    ).to_dict(orient="records")
+    if len(source_tuple_records) != int(ontology["expected_source_mapping_count"]):
+        raise ValueError(
+            "resolved_label_mapping_count:"
+            f"{len(source_tuple_records)}:{ontology['expected_source_mapping_count']}"
+        )
+    audit = {
+        "status": "pass",
+        "label_ontology_version": ontology["ontology_version"],
+        "numeric_scale_semantics": "percent_divided_by_100_only",
+        "source_label_training_authorized": False,
+        "unified_training_resolution": "raw_reads_v1",
+        "resolved_source_mapping_count": len(source_tuple_records),
+        "resolved_source_mappings": source_tuple_records,
+        "on_target": {
+            "source_rows": len(on_target),
+            "clean_mixed_audit_rows": len(clean),
+            "excluded_rows": int((~on_target_eligible).sum()),
+            "source_group_audit_rows": on_target_counts,
+        },
+        "chromatin_context": {
+            "source_rows": len(chromatin),
+            "excluded_missing_or_invalid_label_rows": int((~chromatin_eligible).sum()),
+            "source_group_audit_rows": chromatin_counts,
+        },
+    }
+    reports_root = staging / "reports"
+    reports_root.mkdir(parents=True, exist_ok=True)
+    (reports_root / "label_ontology_audit.json").write_text(
+        json.dumps(audit, ensure_ascii=False, indent=2) + "\n",
+        encoding="utf-8",
+    )
+    return audit
 
 
 def _write_source_recalculation_report(
@@ -1848,18 +2126,26 @@ into this package.
 - `features/`: F0 core, sequence-only F1, and context-enriched F1.
 - `quarantine/`: row-level failures retained with stable source identifiers.
 - `reports/`: raw, normalization, feature, and overlap audits.
-- `data_contract_v1.yaml`, `data_dictionary_v1.yaml`, and
-  `feature_registry_v1.yaml`: frozen schemas, field meanings, feature lists,
+- `data_contract_v2.yaml`, `data_dictionary_v2.yaml`,
+  `label_ontology_v1.yaml`, `label_harmonization_v1.yaml`, and
+  `feature_registry_v1.yaml`: frozen schemas, label meanings, feature lists,
   algorithms, parameters, and exclusions.
 
 Source identifiers, labels, upstream folds/models, and prediction scores are
 lineage-only and are never registered as trainable features.
 
-Use `tasks/pegRNA_on_target_training.parquet` as the default clean on-target
-training view. It materializes the mandatory filter
-`normalization_status == 'ok'`, non-null `editing_efficiency_fraction`,
-non-null `design_id`, and non-null `target_locus_id`; the complete source-
-preserving task remains in `tasks/pegRNA_on_target.parquet`.
+`editing_efficiency_fraction` standardizes only the numerical percent-to-
+fraction scale. It remains a source-label audit field. Source-definition groups
+under `reports/source_label_groups/` are also audit-only and have
+`training_authorized=false`; they are not the final modelling interface.
+
+Unified DeepPrime + PRIDICT2 training requires the separately named
+`harmonized_editing_efficiency_fraction`, recomputed from raw reads according to
+`label_harmonization_v1.yaml`. The workbook-only build records
+`raw_recomputation_required` and intentionally does not materialize a unified
+training table. Once raw counting passes all checks, the training view is
+`tasks/pegRNA_on_target_harmonized_training.parquet`. The complete
+source-preserving task remains in `tasks/pegRNA_on_target.parquet`.
 
 DeepPrime mismatch sheets contain no sequence fields. Consequently,
 `design_id` and `target_locus_id` are explicitly null in
@@ -1892,6 +2178,8 @@ def build_package(
     contract = load_contract()
     registry = load_feature_registry()
     dictionary = _load_yaml(DATA_DICTIONARY_PATH)
+    ontology = load_label_ontology()
+    harmonization = load_harmonization_contract()
     expected_version = str(contract["package_version"])
     expected_package = f"{contract['package_name']}/{expected_version}"
     if version != expected_version:
@@ -1901,6 +2189,17 @@ def build_package(
     if dictionary["package"] != expected_package:
         raise ValueError(
             f"data_dictionary_package_mismatch:{dictionary['package']}:{expected_package}"
+        )
+    if ontology["ontology_version"] != contract["label_ontology"]["version"]:
+        raise ValueError(
+            "label_ontology_version_mismatch:"
+            f"{ontology['ontology_version']}:{contract['label_ontology']['version']}"
+        )
+    if harmonization["harmonization_version"] != contract["harmonized_label"]["version"]:
+        raise ValueError(
+            "label_harmonization_version_mismatch:"
+            f"{harmonization['harmonization_version']}:"
+            f"{contract['harmonized_label']['version']}"
         )
     final = output_root / version
     if final.exists():
@@ -1966,7 +2265,6 @@ def build_package(
         on_target.close()
         mismatch.close()
         recoveries.close()
-        training_view = _write_on_target_training_view(staging, contract)
 
         chromatin = _write_chromatin_task(
             pridict2_path,
@@ -1974,6 +2272,7 @@ def build_package(
             staging / "tasks" / "chromatin_context.parquet",
             quarantine,
         )
+        source_label_audit = _write_source_label_audit_views(staging, contract)
         quarantine.close()
         source_profiles = deep_profiles + pridict_profiles
         source_anomalies = _validate_known_source_anomalies(source_profiles, contract)
@@ -2050,11 +2349,17 @@ def build_package(
             "chromatin_context": chromatin,
             "task_rows": {
                 "pegRNA_on_target": on_target.rows,
-                "pegRNA_on_target_training": training_view["training_rows"],
+                "pegRNA_on_target_clean_mixed_labels": source_label_audit["on_target"][
+                    "clean_mixed_audit_rows"
+                ],
                 "mismatch_off_target": mismatch.rows,
                 "chromatin_context": chromatin["rows"],
             },
-            "training_view": training_view,
+            "source_label_audit_views": source_label_audit,
+            "harmonized_training_views": {
+                "status": "raw_recomputation_required",
+                "label": "harmonized_editing_efficiency_fraction",
+            },
             "source_anomalies": source_anomalies,
             "quarantine_rows": quarantine.rows,
             "quarantine_by_source": {
@@ -2086,9 +2391,14 @@ def build_package(
             staging / "tables" / "target_loci.parquet",
             reports_root / "overlap_audit.json",
         )
-        shutil.copy2(DATA_CONTRACT_PATH, staging / "data_contract_v1.yaml")
+        shutil.copy2(DATA_CONTRACT_PATH, staging / "data_contract_v2.yaml")
         shutil.copy2(FEATURE_REGISTRY_PATH, staging / "feature_registry_v1.yaml")
-        shutil.copy2(DATA_DICTIONARY_PATH, staging / "data_dictionary_v1.yaml")
+        shutil.copy2(DATA_DICTIONARY_PATH, staging / "data_dictionary_v2.yaml")
+        shutil.copy2(LABEL_ONTOLOGY_PATH, staging / "label_ontology_v1.yaml")
+        shutil.copy2(
+            HARMONIZATION_CONTRACT_PATH,
+            staging / "label_harmonization_v1.yaml",
+        )
         (staging / "README.md").write_text(_package_readme(version), encoding="utf-8")
 
         manifest = {
@@ -2096,6 +2406,9 @@ def build_package(
             "package_version": version,
             "contract_version": contract.get("contract_version", f"v{contract['version']}"),
             "dictionary_version": dictionary.get("dictionary_version", f"v{dictionary['version']}"),
+            "label_ontology_version": load_label_ontology()["ontology_version"],
+            "label_harmonization_version": harmonization["harmonization_version"],
+            "harmonized_label_status": "raw_recomputation_required",
             "generated_at_utc": datetime.now(UTC).isoformat(),
             "inputs": raw_audit["sources"],
             "runtime": {
@@ -2165,8 +2478,10 @@ def verify_package(
         raise FileNotFoundError(f"Missing manifest: {manifest_path}")
     manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
     registry = _load_yaml(package / "feature_registry_v1.yaml")
-    contract = _load_yaml(package / "data_contract_v1.yaml")
-    dictionary = _load_yaml(package / "data_dictionary_v1.yaml")
+    contract = _load_yaml(package / "data_contract_v2.yaml")
+    dictionary = _load_yaml(package / "data_dictionary_v2.yaml")
+    ontology = _load_yaml(package / "label_ontology_v1.yaml")
+    harmonization = _load_yaml(package / "label_harmonization_v1.yaml")
     checks: list[dict[str, Any]] = []
 
     expected_package = f"{contract['package_name']}/{contract['package_version']}"
@@ -2178,6 +2493,21 @@ def verify_package(
             manifest["package_version"] == contract["package_version"]
         ),
         "dictionary_matches_contract_package": dictionary["package"] == expected_package,
+        "manifest_matches_label_ontology_version": (
+            manifest["label_ontology_version"] == ontology["ontology_version"]
+        ),
+        "contract_matches_label_ontology_version": (
+            contract["label_ontology"]["version"] == ontology["ontology_version"]
+        ),
+        "manifest_matches_label_harmonization_version": (
+            manifest["label_harmonization_version"] == harmonization["harmonization_version"]
+        ),
+        "contract_matches_label_harmonization_version": (
+            contract["harmonized_label"]["version"] == harmonization["harmonization_version"]
+        ),
+        "workbook_build_requires_raw_recomputation": (
+            manifest["harmonized_label_status"] == "raw_recomputation_required"
+        ),
     }
     for name, passed in metadata_checks.items():
         checks.append({"check": f"metadata:{name}", "passed": passed})
@@ -2235,21 +2565,70 @@ def verify_package(
         if not passed:
             raise ValueError(f"task_count_mismatch:{name}:{count}:{expected_counts[name]}")
 
-    training_path = package / "tasks" / "pegRNA_on_target_training.parquet"
-    training_rows = pq.ParquetFile(training_path).metadata.num_rows
-    expected_training_rows = int(
-        contract["training_views"]["pegRNA_on_target_training"]["expected_rows"]
+    mixed_definition = contract["non_training_audit_views"]["pegRNA_on_target_clean_mixed_labels"]
+    mixed_path = package / str(mixed_definition["output"])
+    mixed_rows = pq.ParquetFile(mixed_path).metadata.num_rows
+    expected_mixed_rows = int(mixed_definition["expected_rows"])
+    mixed_metadata = pq.read_metadata(mixed_path).metadata or {}
+    mixed_checks = {
+        "expected_rows": mixed_rows == expected_mixed_rows,
+        "training_not_authorized": mixed_metadata.get(b"training_authorized") == b"false",
+        "mixed_warning_present": (
+            mixed_metadata.get(b"warning") == b"mixed_incompatible_label_definitions"
+        ),
+    }
+    for name, passed in mixed_checks.items():
+        checks.append({"check": f"mixed_label_audit_view:{name}", "passed": passed})
+        if not passed:
+            raise ValueError(f"mixed_label_audit_view_failed:{name}")
+
+    source_group_paths: dict[str, Path] = {}
+    source_group_counts: dict[str, int] = {}
+    for task_name in ("pegRNA_on_target", "chromatin_context"):
+        definition = contract["source_label_group_audit_views"][task_name]
+        root = package / str(definition["output_directory"])
+        for group, group_definition in definition["groups"].items():
+            group_path = root / f"{group}.parquet"
+            rows = pq.ParquetFile(group_path).metadata.num_rows
+            expected_rows = int(group_definition["expected_rows"])
+            metadata = pq.read_metadata(group_path).metadata or {}
+            group_checks = {
+                "expected_rows": rows == expected_rows,
+                "training_not_authorized": metadata.get(b"training_authorized") == b"false",
+                "source_audit_purpose": metadata.get(b"purpose") == b"source_label_audit",
+                "task_metadata": metadata.get(b"task") == task_name.encode(),
+                "group_metadata": metadata.get(b"label_compatibility_group") == group.encode(),
+            }
+            for name, passed in group_checks.items():
+                checks.append(
+                    {
+                        "check": f"source_label_group_audit:{task_name}:{group}:{name}",
+                        "passed": passed,
+                    }
+                )
+                if not passed:
+                    raise ValueError(f"source_label_group_audit_failed:{task_name}:{group}:{name}")
+            key = f"{task_name}:{group}"
+            source_group_paths[key] = group_path
+            source_group_counts[key] = rows
+
+    source_group_index = json.loads(
+        (package / "reports" / "source_label_groups" / "index.json").read_text(encoding="utf-8")
     )
-    passed = training_rows == expected_training_rows
-    checks.append(
-        {
-            "check": "training_view_count:pegRNA_on_target_training",
-            "passed": passed,
-            "value": training_rows,
-        }
-    )
-    if not passed:
-        raise ValueError(f"training_view_count_mismatch:{training_rows}:{expected_training_rows}")
+    index_paths = {str(entry["path"]) for entry in source_group_index["entries"]}
+    expected_index_paths = {str(path.relative_to(package)) for path in source_group_paths.values()}
+    index_checks = {
+        "ontology_version": source_group_index["label_ontology_version"]
+        == ontology["ontology_version"],
+        "training_not_authorized": source_group_index["training_authorized"] is False,
+        "harmonized_label_required": source_group_index["unified_training_label_required"]
+        == "harmonized_editing_efficiency_fraction",
+        "group_file_inventory_exact": index_paths == expected_index_paths,
+    }
+    for name, passed in index_checks.items():
+        checks.append({"check": f"source_label_group_index:{name}", "passed": passed})
+        if not passed:
+            raise ValueError(f"source_label_group_index_failed:{name}")
 
     f0 = feature_columns(registry, "F0_core_v1")
     f1 = feature_columns(registry, "F1_sequence_v1")
@@ -2396,7 +2775,13 @@ def verify_package(
             "design_id",
             "target_locus_id",
             "source_study",
+            "source_sheet",
+            "outcome_source_column",
             "editing_efficiency_fraction",
+            "label_ontology_version",
+            "label_definition_id",
+            "label_compatibility_group",
+            "label_evidence_status",
             "normalization_status",
             "failure_stage",
             "failure_code",
@@ -2423,17 +2808,70 @@ def verify_package(
         if not passed:
             raise ValueError(f"observation_invariant_failed:{name}")
 
-    training = pd.read_parquet(
-        training_path,
+    chromatin_labels = pd.read_parquet(
+        package / "tasks" / "chromatin_context.parquet",
         columns=[
             "observation_id",
-            "design_id",
-            "target_locus_id",
+            "source_study",
+            "source_sheet",
+            "outcome_source_column",
             "editing_efficiency_fraction",
+            "label_ontology_version",
+            "label_definition_id",
+            "label_compatibility_group",
+            "label_evidence_status",
             "normalization_status",
         ],
     )
-    expected_training_ids = set(
+    mapping_columns = [
+        "source_study",
+        "source_sheet",
+        "outcome_source_column",
+        "label_ontology_version",
+        "label_definition_id",
+        "label_compatibility_group",
+        "label_evidence_status",
+    ]
+    observed_mapping_rows = pd.concat(
+        [on_target[mapping_columns], chromatin_labels[mapping_columns]], ignore_index=True
+    ).drop_duplicates()
+    expected_mapping_rows: list[tuple[str, ...]] = []
+    for mapping in ontology["source_mappings"]:
+        definition_id = str(mapping["label_definition_id"])
+        definition = ontology["definitions"][definition_id]
+        expected_mapping_rows.append(
+            (
+                str(mapping["source_study"]),
+                str(mapping["source_sheet"]),
+                str(mapping["outcome_source_column"]),
+                str(ontology["ontology_version"]),
+                definition_id,
+                str(definition["label_compatibility_group"]),
+                str(definition["evidence_status"]),
+            )
+        )
+    observed_mapping_set = {
+        tuple(str(value) for value in row)
+        for row in observed_mapping_rows.itertuples(index=False, name=None)
+    }
+    expected_mapping_set = set(expected_mapping_rows)
+    ontology_checks = {
+        "expected_mapping_count": len(expected_mapping_set)
+        == int(ontology["expected_source_mapping_count"]),
+        "task_mapping_exact": observed_mapping_set == expected_mapping_set,
+        "on_target_registration_complete": bool(
+            on_target[mapping_columns[3:]].notna().all(axis=None)
+        ),
+        "chromatin_registration_complete": bool(
+            chromatin_labels[mapping_columns[3:]].notna().all(axis=None)
+        ),
+    }
+    for name, passed in ontology_checks.items():
+        checks.append({"check": f"label_ontology_invariant:{name}", "passed": passed})
+        if not passed:
+            raise ValueError(f"label_ontology_invariant_failed:{name}")
+
+    expected_clean_ids = set(
         on_target.loc[
             on_target["normalization_status"].eq("ok")
             & on_target["editing_efficiency_fraction"].notna()
@@ -2442,26 +2880,107 @@ def verify_package(
             "observation_id",
         ]
     )
-    training_checks = {
-        "unique_observation_id": not training["observation_id"].duplicated().any(),
-        "all_status_ok": bool(training["normalization_status"].eq("ok").all()),
+    mixed = pd.read_parquet(
+        mixed_path,
+        columns=[
+            "observation_id",
+            "design_id",
+            "target_locus_id",
+            "editing_efficiency_fraction",
+            "label_compatibility_group",
+            "normalization_status",
+        ],
+    )
+    mixed_view_checks = {
+        "unique_observation_id": not mixed["observation_id"].duplicated().any(),
+        "all_status_ok": bool(mixed["normalization_status"].eq("ok").all()),
         "required_fields_non_null": bool(
-            training[
+            mixed[
                 [
                     "design_id",
                     "target_locus_id",
                     "editing_efficiency_fraction",
+                    "label_compatibility_group",
                 ]
             ]
             .notna()
             .all(axis=None)
         ),
-        "exact_mandatory_filter": set(training["observation_id"]) == expected_training_ids,
+        "exact_mandatory_filter": set(mixed["observation_id"]) == expected_clean_ids,
+        "contains_multiple_incompatible_groups": mixed["label_compatibility_group"].nunique() > 1,
     }
-    for name, passed in training_checks.items():
-        checks.append({"check": f"training_view_invariant:{name}", "passed": passed})
+    for name, passed in mixed_view_checks.items():
+        checks.append({"check": f"mixed_label_audit_invariant:{name}", "passed": passed})
         if not passed:
-            raise ValueError(f"training_view_invariant_failed:{name}")
+            raise ValueError(f"mixed_label_audit_invariant_failed:{name}")
+
+    on_target_group_ids: set[str] = set()
+    on_target_group_row_total = 0
+    for key, path in source_group_paths.items():
+        task_name, group = key.split(":", 1)
+        group_frame = pd.read_parquet(
+            path,
+            columns=[
+                "observation_id",
+                "editing_efficiency_fraction",
+                "label_compatibility_group",
+                "normalization_status",
+            ],
+        )
+        group_checks = {
+            "unique_observation_id": not group_frame["observation_id"].duplicated().any(),
+            "single_declared_group": bool(group_frame["label_compatibility_group"].eq(group).all()),
+            "all_status_ok": bool(group_frame["normalization_status"].eq("ok").all()),
+            "label_non_null": bool(group_frame["editing_efficiency_fraction"].notna().all()),
+        }
+        for name, passed in group_checks.items():
+            checks.append(
+                {
+                    "check": f"source_label_group_invariant:{task_name}:{group}:{name}",
+                    "passed": passed,
+                }
+            )
+            if not passed:
+                raise ValueError(f"source_label_group_invariant_failed:{task_name}:{group}:{name}")
+        ids = set(group_frame["observation_id"])
+        if task_name == "pegRNA_on_target":
+            if on_target_group_ids & ids:
+                raise ValueError(f"source_label_group_overlap:{group}")
+            on_target_group_ids.update(ids)
+            on_target_group_row_total += len(group_frame)
+
+    group_union_checks = {
+        "on_target_union_exact": on_target_group_ids == expected_clean_ids,
+        "on_target_row_conservation": on_target_group_row_total == len(expected_clean_ids),
+    }
+    expected_chromatin_ids = set(
+        chromatin_labels.loc[
+            chromatin_labels["normalization_status"].eq("ok")
+            & chromatin_labels["editing_efficiency_fraction"].notna(),
+            "observation_id",
+        ]
+    )
+    chromatin_group_ids: set[str] = set()
+    chromatin_group_total = 0
+    for key, path in source_group_paths.items():
+        task_name, _group = key.split(":", 1)
+        if task_name != "chromatin_context":
+            continue
+        ids = set(pd.read_parquet(path, columns=["observation_id"])["observation_id"])
+        if chromatin_group_ids & ids:
+            raise ValueError("chromatin_source_label_group_overlap")
+        chromatin_group_ids.update(ids)
+        chromatin_group_total += len(ids)
+    group_union_checks.update(
+        {
+            "chromatin_union_exact": chromatin_group_ids == expected_chromatin_ids,
+            "chromatin_row_conservation": chromatin_group_total == len(expected_chromatin_ids),
+        }
+    )
+    for name, passed in group_union_checks.items():
+        checks.append({"check": f"source_label_group_union:{name}", "passed": passed})
+        if not passed:
+            raise ValueError(f"source_label_group_union_failed:{name}")
 
     if target_loci is not None:
         on_target_loci = set(on_target["target_locus_id"].dropna())
@@ -2709,6 +3228,10 @@ def verify_package(
         "status": "pass",
         "package": package_label or str(package),
         "task_counts": task_counts,
+        "label_ontology_version": ontology["ontology_version"],
+        "label_harmonization_version": harmonization["harmonization_version"],
+        "harmonized_label_status": manifest["harmonized_label_status"],
+        "source_label_group_audit_counts": source_group_counts,
         "feature_widths": {
             "F0_core_v1": len(f0),
             "F1_sequence_v1": len(f1),

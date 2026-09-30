@@ -1,0 +1,160 @@
+version: 1
+harmonization_version: raw_reads_v1
+status: frozen_for_pilot_and_full_recomputation
+
+purpose:
+  primary_label: harmonized_editing_efficiency_fraction
+  description: background-corrected intended-edit fraction recomputed from raw reads under one molecular definition
+  source_label_policy: editing_efficiency_fraction is retained for audit and is never substituted for the harmonized label
+  unified_training_policy: DeepPrime and PRIDICT2 observations may be pooled only when this harmonized label is non-null and training_eligible is true
+
+scope:
+  included:
+    - DeepPrime Table S2 sheets 1-20 on-target observations
+    - PRIDICT2 Supplementary Table 2 Library-Diverse observations
+    - PRIDICT2 Supplementary Table 7 arrayed prime-editing observations when raw sample mapping is exact
+    - PRIDICT2 Supplementary Table 12 TRIP prime-editing observations as a separate chromatin-context task
+  excluded:
+    - DeepPrime sheets 21-30 mismatch relative-efficiency labels
+    - base-editing, Cas9, prediction-score, and product-purity outcomes
+  exclusion_reason: these outcomes are different tasks or do not represent an absolute intended-prime-edit fraction
+
+raw_sources:
+  deepprime:
+    bioproject: PRJNA906920
+    expected_run_count: 100
+    table_s1_url: https://ars.els-cdn.com/content/image/1-s2.0-S0092867423003318-mmc1.zip
+    table_s1_member: Table S1.xlsx
+    table_s1_bytes: 155646851
+    table_s1_sha256: 53e7d89bdccb02cef697a7741afb66d6c3210e3c0bc0a2e8e6e788e7aa8d605a
+    design_evidence:
+      - Extended Barcode
+      - Unedited (gRNA binding -2 ~ RTT binding +2)
+      - Prime-edited (gRNA binding -2 ~ RTT binding +2)
+      - Wide target sequence
+  pridict2:
+    bioproject: PRJNA1025026
+    expected_run_count: 3164
+    design_evidence:
+      - spacer
+      - Extension_seq
+      - barcode
+      - wide_initial_target
+      - wide_mutated_target
+
+read_definition:
+  assignment:
+    mode: exact_source_adapter_then_common_classifier
+    fuzzy_matching: forbidden
+    ambiguous_assignment: exclude_from_denominator_and_report
+    control_matching_key: control_match_id; never design_id alone
+    control_match_id_definition: exact raw-library member including identity barcode, canonical design, target evidence, and WT/intended windows
+    deepprime: exact Extended Barcode or the complete registered library-specific identity key
+    pridict2_library_diverse: exact spacer, extension, tevopreQ1 motif, and barcode
+  quality_control:
+    phred_encoding: phred33
+    minimum_mean_phred_allele_read: 25
+    minimum_identity_token_base_phred: 20
+    reads_with_N_in_identity_or_quantification_window: exclude_and_report
+    low_quality_identity_audit: report separately from sequence-unassigned reads
+    adapter_or_primer_removal: source-layout-specific and version-locked
+  quantification_window:
+    name: nick_minus_2_to_rtt_homology_end_plus_2_v1
+    orientation: canonical pegRNA targeting direction
+    start: 2 nt upstream of the primary nick
+    end: 2 nt downstream of the reference-coordinate end of the edited RTT flap
+    reference_span_formula: RTT_length - (intended_length - reference_length)
+    construction: derive exact WT and intended sequences from the registered wide target and edit event
+    rationale: this is the longest exact common window guaranteed by DeepPrime Table S1 and is reconstructable for PRIDICT2; the source-specific +5 PRIDICT2 window remains an audit comparator
+  classes:
+    wt: exact WT sequence in the common quantification window
+    intended: exact intended-edited sequence in the common quantification window
+    other: every other high-quality, exactly assigned target-site read
+    excluded: low-quality, ambiguous-identity, malformed, or unpaired reads
+  denominator: n_wt + n_intended + n_other
+
+background_correction:
+  control: no-editor or registered background library matched by control_match_id and experimental batch
+  control_pooling: pool read counts across all registered control technical and biological replicates within a control_group_id
+  background_fraction: n_intended_control / n_total_control
+  corrected_fraction: (n_intended_treated / n_total_treated - background_fraction) / (1 - background_fraction)
+  equivalent_count_formula:
+    numerator: n_intended_treated - n_total_treated * background_fraction
+    denominator: n_total_treated - n_total_treated * background_fraction
+  clipping: forbidden
+  invalid_denominator: quarantine
+  output_fields:
+    - harmonized_editing_efficiency_fraction_raw
+    - harmonized_editing_efficiency_fraction
+    - background_intended_fraction
+    - n_wt
+    - n_intended
+    - n_other
+    - n_total
+
+replicate_aggregation:
+  technical_replicates: sum read-class counts before correction
+  biological_replicates: correct separately and take the unweighted arithmetic mean
+  minimum_eligible_biological_replicates: 1
+  failed_biological_replicates: exclude from the primary mean; retain counts and failure codes for audit
+  lineage_rollup_columns:
+    - run_accession
+    - sample_accession
+    - experiment_accession
+    - source_record_id
+  uncertainty_outputs:
+    - biological_replicate_count
+    - eligible_biological_replicate_count
+    - excluded_biological_replicate_count
+    - excluded_replicate_failure_codes
+    - biological_replicate_sd
+    - biological_replicate_sem
+  sensitivity_audit:
+    - pooled-count estimate across biological replicates
+    - source-published efficiency
+
+training_qc:
+  minimum_treated_depth_per_biological_replicate: 200
+  minimum_pooled_control_depth: 200
+  maximum_background_intended_fraction: 0.05
+  maximum_control_other_fraction: 0.20
+  finite_corrected_fraction_required: true
+  corrected_fraction_range: [0.0, 1.0]
+  out_of_range_action: retain raw value, set training_eligible false, and emit failure code
+  source_dataset_as_feature: forbidden
+  source_study_as_feature: forbidden
+  source_sheet_as_feature: forbidden
+
+failure_codes:
+  - missing_control_group
+  - treated_depth_below_200
+  - control_depth_below_200
+  - background_intended_fraction_above_0_05
+  - control_other_fraction_above_0_20
+  - invalid_background_denominator
+  - corrected_fraction_below_0
+  - corrected_fraction_above_1
+  - no_eligible_biological_replicate
+  - ambiguous_design_assignment
+  - low_quality_read
+  - low_quality_identity
+  - malformed_fastq_pair
+  - missing_raw_sample_mapping
+
+storage_and_execution:
+  strategy: checksum-verified run-pair staging, count extraction, checkpoint commit, then optional raw FASTQ deletion
+  full_raw_fastq_compressed_bytes_from_ena_manifest: 729966741504
+  local_peak_storage_policy: never stage the full study; process bounded run batches
+  checkpoint_key: harmonization_version + run_accession + input_md5 + design_registry_sha256
+  deterministic_resume: true
+  raw_deletion_default: false
+  raw_deletion_requirement: explicit keep_raw=false and successful checksum plus count-checkpoint verification
+  run_registry: raw_sample_registry_v1.yaml
+  verified_registry_counts:
+    total_runs: 3264
+    deepprime_runs: 100
+    pridict2_runs: 3164
+    deepprime_sheet3_raw_designs: 6000
+    deepprime_sheet3_linked_observations: 3916
+    pridict2_sheet2_raw_designs: 29803
+    pridict2_sheet2_linked_observations: 83623

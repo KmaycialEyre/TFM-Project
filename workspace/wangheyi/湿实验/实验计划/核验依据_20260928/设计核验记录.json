@@ -1,0 +1,362 @@
+{
+  "status": "PASS_LOCAL_SEQUENCE_AND_DOCUMENT_CONSISTENCY",
+  "scope": "Local sequence, document, and arithmetic checks; no new genome-wide search or wet-lab verification.",
+  "plan_sha256": "674ab30c5065eef134e68f41138fc0cac0a12149c11d91828fcb12571ef0963a",
+  "source_files": {
+    "selection": {
+      "path": "01_引导RNA设计/分析过程/selected_tfm_gradient16.json",
+      "sha256": "cf2483fd591c02855d71d43d93e70cfb2c9de54e3fbbdeb7c1f932190f153992"
+    },
+    "pcr": {
+      "path": "02_扩增与测序/分析过程/PCR通用Handle设计过程_20260915/handle_release.json",
+      "sha256": "98756222e0f9af6ed211ba3a05c203bd7672bfbbb395b153c0a135de93cfd6b5"
+    },
+    "construct_audit": {
+      "path": "03_质粒与克隆/分析过程/金斯瑞序列核验/sequence_audit.json",
+      "sha256": "50bd49706e0d4a55cd12b89f4ee9fa47f98545b5889709fbba3e02bb7422c34c"
+    }
+  },
+  "supporting_files_sha256": {
+    "AF0802_PCR说明书.pdf": "304e7da686f622e2b8900fe8f8800ae4da2c1805e56e107ca747fae05cf546a9",
+    "参考序列_WT_EDIT.fasta": "95cbe87f9487f7298dbf8e9b0e13de0355a82cf345e0d2aeb15e67f95208637d",
+    "GoldenTranDM_优化与用量.png": "e0cbde8ee0d158c70ce4d33a7a4804952ff3e82db4cd682de96a072591b648d2",
+    "AA0902_gDNA提取说明书.pdf": "1859844033e06f349511482d68e2b344e7cf91b29fcc9dc82e4086fedce0312f",
+    "GoldenTranDM_操作说明.png": "9a3a9855c1ecbef46dad31a93c1fb560af1adb785b4403101409b23e72db438f"
+  },
+  "candidate_checks": [
+    {
+      "name": "FANCF-1",
+      "design_id": "design_753e394c4931faa7e7b346e432ee2994b45e6fee35599cd9093384a13cc66d26",
+      "source_file": "ranked_candidates_all.csv",
+      "rank": 1,
+      "predicted_efficiency_raw": 0.7104321718215942,
+      "pbs_nt": 13,
+      "rtt_nt": 14,
+      "cassette_nt": 133,
+      "gb_nt": 2316,
+      "gb_file": "03_质粒与克隆/金斯瑞订单_C6362221G0/质粒序列_GB格式/4_FANCF-1_Addgene #132777.gb",
+      "gb_sha256": "85fac5577702e2f9025b4ea1bea4bfb0481bd599190bde9818dcc2f1377b54a0",
+      "cassette_matches": true
+    },
+    {
+      "name": "FANCF-2",
+      "design_id": "design_0aa7f872bf29967c507c8ca689b87f4de095f350e7279a7cb22bd77216afaea4",
+      "source_file": "ranked_candidates_all.csv",
+      "rank": 2,
+      "predicted_efficiency_raw": 0.5052634477615356,
+      "pbs_nt": 13,
+      "rtt_nt": 19,
+      "cassette_nt": 138,
+      "gb_nt": 2321,
+      "gb_file": "03_质粒与克隆/金斯瑞订单_C6362221G0/质粒序列_GB格式/8_FANCF-2_Addgene #132777.gb",
+      "gb_sha256": "80ce938efc5a191f527319a92fd9d378dc25ac0306304150f1bcbf994dc5e836",
+      "cassette_matches": true
+    },
+    {
+      "name": "FANCF-3",
+      "design_id": "design_81e44c611133d73652417fe5e0faf5b90b621c2807ad308a583e354a5dd062bc",
+      "source_file": "ranked_candidates_all.csv",
+      "rank": 7,
+      "predicted_efficiency_raw": 0.1683164536952972,
+      "pbs_nt": 13,
+      "rtt_nt": 13,
+      "cassette_nt": 132,
+      "gb_nt": 2315,
+      "gb_file": "03_质粒与克隆/金斯瑞订单_C6362221G0/质粒序列_GB格式/12_FANCF-3_Addgene #132777.gb",
+      "gb_sha256": "1e68b3d10db82594c1bfeee0c99a48adc872a0e5c6b15edf075435c937d29331",
+      "cassette_matches": true
+    },
+    {
+      "name": "FANCF-4",
+      "design_id": "design_9848ac9d442f427446aec4588c20ec8299650bff9e40304c406116715bd442b0",
+      "source_file": "ranked_candidates_all.csv",
+      "rank": 55,
+      "predicted_efficiency_raw": 0.082939111,
+      "pbs_nt": 14,
+      "rtt_nt": 13,
+      "cassette_nt": 133,
+      "gb_nt": 2316,
+      "gb_file": "03_质粒与克隆/金斯瑞订单_C6362221G0/质粒序列_GB格式/16_FANCF-4_Addgene #132777.gb",
+      "gb_sha256": "f879837419f5dc8896fa2d5c0dfb375094306e04600c44a595c2561376aee9ff",
+      "cassette_matches": true
+    },
+    {
+      "name": "DNMT1-1",
+      "design_id": "design_a07907e52561fdae4cdddb22193b7a68abded0efd80155e7ddc544f6d38aa128",
+      "source_file": "ranked_candidates_all.csv",
+      "rank": 3,
+      "predicted_efficiency_raw": 0.5864746570587158,
+      "pbs_nt": 13,
+      "rtt_nt": 12,
+      "cassette_nt": 131,
+      "gb_nt": 2314,
+      "gb_file": "03_质粒与克隆/金斯瑞订单_C6362221G0/质粒序列_GB格式/20_DNMT1-1_Addgene #132777.gb",
+      "gb_sha256": "26220017dbb0a3d89f97f08f20150898c13bdc8eb46829c2b73ca377bd0aeab4",
+      "cassette_matches": true
+    },
+    {
+      "name": "DNMT1-2",
+      "design_id": "design_4f5df22622b1f1dbeb7b41e5fe124caa4d8fe177acf7c68a431e22f9a493edaf",
+      "source_file": "ranked_candidates_all.csv",
+      "rank": 5,
+      "predicted_efficiency_raw": 0.4415284991264343,
+      "pbs_nt": 13,
+      "rtt_nt": 11,
+      "cassette_nt": 130,
+      "gb_nt": 2313,
+      "gb_file": "03_质粒与克隆/金斯瑞订单_C6362221G0/质粒序列_GB格式/24_DNMT1-2_Addgene #132777.gb",
+      "gb_sha256": "e079d19a9b6610571ff19df1d5f041238493d46574a17960ecef2a1f86ee979c",
+      "cassette_matches": true
+    },
+    {
+      "name": "DNMT1-3",
+      "design_id": "design_da2853be1b678a0c6ab7d27ed82d7cdc86db69d89fe2f86fb3e7ddf3d758d9e7",
+      "source_file": "ranked_candidates_all.csv",
+      "rank": 19,
+      "predicted_efficiency_raw": 0.1938568353652954,
+      "pbs_nt": 13,
+      "rtt_nt": 21,
+      "cassette_nt": 140,
+      "gb_nt": 2323,
+      "gb_file": "03_质粒与克隆/金斯瑞订单_C6362221G0/质粒序列_GB格式/28_DNMT1-3_Addgene #132777.gb",
+      "gb_sha256": "d97c00e4180ec37e909dc66b0ac36de4c01fd549b621aaa5625ba44be043a2f9",
+      "cassette_matches": true
+    },
+    {
+      "name": "DNMT1-4",
+      "design_id": "design_a24184dc86089bbd50f5096831f496d5d2f09e0fe01d67e5fe65824bade18e0d",
+      "source_file": "ranked_candidates_all.csv",
+      "rank": 106,
+      "predicted_efficiency_raw": 0.070140779,
+      "pbs_nt": 14,
+      "rtt_nt": 16,
+      "cassette_nt": 136,
+      "gb_nt": 2319,
+      "gb_file": "03_质粒与克隆/金斯瑞订单_C6362221G0/质粒序列_GB格式/32_DNMT1-4_Addgene #132777.gb",
+      "gb_sha256": "adb4d42dabf781d7b86f4f93faa0497aa03ca981c2562f2935f4ecdd3cabad16",
+      "cassette_matches": true
+    },
+    {
+      "name": "HEK3-1",
+      "design_id": "design_e8439d3fb4a325fb244c889d962a4def98405f812d870244648defc6731136db",
+      "source_file": "ranked_candidates_all (2).csv",
+      "rank": 2,
+      "predicted_efficiency_raw": 0.4276024401187897,
+      "pbs_nt": 13,
+      "rtt_nt": 10,
+      "cassette_nt": 129,
+      "gb_nt": 2312,
+      "gb_file": "03_质粒与克隆/金斯瑞订单_C6362221G0/质粒序列_GB格式/36_HEK3-1_Addgene #132777.gb",
+      "gb_sha256": "a8e0ae4b7c879a43a56b04615fe42303cc61ce8b4dade76adb009059429c03b9",
+      "cassette_matches": true
+    },
+    {
+      "name": "HEK3-2",
+      "design_id": "design_a0e046227cf4e124fefaa410e5f3db5dce13000bc254d0806c4fc238ad668bc1",
+      "source_file": "ranked_candidates_all (2).csv",
+      "rank": 9,
+      "predicted_efficiency_raw": 0.3278539776802063,
+      "pbs_nt": 13,
+      "rtt_nt": 15,
+      "cassette_nt": 134,
+      "gb_nt": 2317,
+      "gb_file": "03_质粒与克隆/金斯瑞订单_C6362221G0/质粒序列_GB格式/40_HEK3-2_Addgene #132777.gb",
+      "gb_sha256": "b77d852ef74e16dc36fca6fdc5b8a9373a124c6c2f21c2c42261e1384b045cf4",
+      "cassette_matches": true
+    },
+    {
+      "name": "HEK3-3",
+      "design_id": "design_4690e9a4e63b7e65d4b2fc432a7138a263e7c1028a0ade545f345974e66c5dbe",
+      "source_file": "ranked_candidates_all (2).csv",
+      "rank": 21,
+      "predicted_efficiency_raw": 0.1243985071778297,
+      "pbs_nt": 11,
+      "rtt_nt": 13,
+      "cassette_nt": 130,
+      "gb_nt": 2313,
+      "gb_file": "03_质粒与克隆/金斯瑞订单_C6362221G0/质粒序列_GB格式/44_HEK3-3_Addgene #132777.gb",
+      "gb_sha256": "72cedb64d01137164ba947dac2c790c2dffa9abfa39909a347d2cb77d51c65df",
+      "cassette_matches": true
+    },
+    {
+      "name": "HEK3-4",
+      "design_id": "design_8ba31abc60d950907e80ea8f7d0bedda50c3a23f27fc4e80116982ed6fe3694b",
+      "source_file": "ranked_candidates_all (2).csv",
+      "rank": 143,
+      "predicted_efficiency_raw": 0.0514280758798122,
+      "pbs_nt": 11,
+      "rtt_nt": 19,
+      "cassette_nt": 136,
+      "gb_nt": 2319,
+      "gb_file": "03_质粒与克隆/金斯瑞订单_C6362221G0/质粒序列_GB格式/48_HEK3-4_Addgene #132777.gb",
+      "gb_sha256": "883dcba17e5ec4771a393bbc5da2c01b41594b7437641d05e85bf1d2964a8f50",
+      "cassette_matches": true
+    },
+    {
+      "name": "EMX1-1",
+      "design_id": "design_dc37b83406a94c0b0a7906f447fc60445b2895cdf378282ea052c4d0687e7578",
+      "source_file": "ranked_candidates_all (2).csv",
+      "rank": 12,
+      "predicted_efficiency_raw": 0.5647666454315186,
+      "pbs_nt": 13,
+      "rtt_nt": 15,
+      "cassette_nt": 134,
+      "gb_nt": 2317,
+      "gb_file": "03_质粒与克隆/金斯瑞订单_C6362221G0/质粒序列_GB格式/52_EMX1-1_Addgene #132777.gb",
+      "gb_sha256": "54a301a8453f133e2c98f71314c42c7180fcfb0be77bda34bc3f904fd537479c",
+      "cassette_matches": true
+    },
+    {
+      "name": "EMX1-2",
+      "design_id": "design_65075caf8848ad5c82e2f9655b75147a6133a258d62f001458e9ec3c490104cc",
+      "source_file": "ranked_candidates_all (2).csv",
+      "rank": 18,
+      "predicted_efficiency_raw": 0.3784565925598144,
+      "pbs_nt": 13,
+      "rtt_nt": 14,
+      "cassette_nt": 133,
+      "gb_nt": 2316,
+      "gb_file": "03_质粒与克隆/金斯瑞订单_C6362221G0/质粒序列_GB格式/56_EMX1-2_Addgene #132777.gb",
+      "gb_sha256": "b48961d1c5075635dbb685c094a38752af18c46d67c43c863895a527324b88a8",
+      "cassette_matches": true
+    },
+    {
+      "name": "EMX1-3",
+      "design_id": "design_1d5196454947e9df3cdf14af6765aa170ddccd456e384aef12391cc589b2d29e",
+      "source_file": "ranked_candidates_all (2).csv",
+      "rank": 46,
+      "predicted_efficiency_raw": 0.181338220834732,
+      "pbs_nt": 13,
+      "rtt_nt": 21,
+      "cassette_nt": 140,
+      "gb_nt": 2323,
+      "gb_file": "03_质粒与克隆/金斯瑞订单_C6362221G0/质粒序列_GB格式/60_EMX1-3_Addgene #132777.gb",
+      "gb_sha256": "286ba35b8458de47a2c4c693f730f1e422dc6b98e78e50c8a1429c40cbfd2830",
+      "cassette_matches": true
+    },
+    {
+      "name": "EMX1-4",
+      "design_id": "design_4d0f242867be3174e89096f1c80bd1a4c74be62bced9f64459553ed5c456ff7f",
+      "source_file": "ranked_candidates_all (2).csv",
+      "rank": 224,
+      "predicted_efficiency_raw": 0.0675049275159835,
+      "pbs_nt": 12,
+      "rtt_nt": 10,
+      "cassette_nt": 128,
+      "gb_nt": 2311,
+      "gb_file": "03_质粒与克隆/金斯瑞订单_C6362221G0/质粒序列_GB格式/64_EMX1-4_Addgene #132777.gb",
+      "gb_sha256": "cc7ffc7f2ea9d84dfc8b0989c4d6ff35fa9205e3645c387e53de824203b29fb2",
+      "cassette_matches": true
+    }
+  ],
+  "locus_checks": [
+    {
+      "locus": "FANCF",
+      "plus_edit": "chr11:22625788 A>C",
+      "genomic_start_1based": 22625676,
+      "genomic_end_1based": 22625895,
+      "edit_in_genomic_amplicon_1based": 113,
+      "genomic_product_nt": 220,
+      "full_product_nt": 287,
+      "F_core_edit_cycle": 94,
+      "R_core_edit_cycle": 86,
+      "fixed_window_1based_in_genomic_amplicon": [
+        93,
+        133
+      ],
+      "fixed_window_0based_in_genomic_amplicon": [
+        92,
+        132
+      ]
+    },
+    {
+      "locus": "DNMT1",
+      "plus_edit": "chr19:10133644 A>G",
+      "genomic_start_1based": 10133572,
+      "genomic_end_1based": 10133774,
+      "edit_in_genomic_amplicon_1based": 73,
+      "genomic_product_nt": 203,
+      "full_product_nt": 270,
+      "F_core_edit_cycle": 50,
+      "R_core_edit_cycle": 110,
+      "fixed_window_1based_in_genomic_amplicon": [
+        53,
+        93
+      ],
+      "fixed_window_0based_in_genomic_amplicon": [
+        52,
+        92
+      ]
+    },
+    {
+      "locus": "HEK3",
+      "plus_edit": "chr9:107422356 T>A",
+      "genomic_start_1based": 107422239,
+      "genomic_end_1based": 107422443,
+      "edit_in_genomic_amplicon_1based": 118,
+      "genomic_product_nt": 205,
+      "full_product_nt": 274,
+      "F_core_edit_cycle": 93,
+      "R_core_edit_cycle": 67,
+      "fixed_window_1based_in_genomic_amplicon": [
+        98,
+        138
+      ],
+      "fixed_window_0based_in_genomic_amplicon": [
+        97,
+        137
+      ]
+    },
+    {
+      "locus": "EMX1",
+      "plus_edit": "chr2:72933874 G>T",
+      "genomic_start_1based": 72933744,
+      "genomic_end_1based": 72933962,
+      "edit_in_genomic_amplicon_1based": 131,
+      "genomic_product_nt": 219,
+      "full_product_nt": 286,
+      "F_core_edit_cycle": 108,
+      "R_core_edit_cycle": 68,
+      "fixed_window_1based_in_genomic_amplicon": [
+        111,
+        151
+      ],
+      "fixed_window_0based_in_genomic_amplicon": [
+        110,
+        150
+      ]
+    }
+  ],
+  "counts": {
+    "biological_main": 60,
+    "cell_wells_with_qc": 72,
+    "main_pcr": 120,
+    "all_formal_pcr": 183,
+    "main_libraries": 30,
+    "index_slots_with_qc": 48
+  },
+  "annotation_warning_note": "Some supplied GB files omit circular topology for origin-spanning features. Audit uses raw nucleotide sequences, not those feature annotations.",
+  "annotation_warning_count": 16,
+  "limits": [
+    "No claim of HeLa batch genotype identity.",
+    "No claim of experimentally qualified positive control.",
+    "No guarantee of PCR/Sanger success.",
+    "Plasmid concentration, pilot thresholds, and library interface require experimental sign-off."
+  ],
+  "template_reference": {
+    "path": "/Users/kmaycial/Desktop/王赫逸Mac/大学资料/科研工作/课题设计/MUX/MUX预实验方案/模板/230213-课题方案（贾佳馨）.docx",
+    "sha256": "d38fe0ca492bef2c6206ff6057a6460071e2a9d28fcdaaa1cc16b6b44e2e6540",
+    "usage": "Numbered research modules and sub-experiments; Markdown output",
+    "visual_note": "Six-page reference render inspected; missing Chinese glyphs in local renderer. Full OOXML text and structure read independently."
+  },
+  "prior_plan_sha256": "f0bf553ebd676a4a2a660e1291ccf94961179a1a66a593aaa2200035ea477b57",
+  "structure": {
+    "top_level_research_modules": 10,
+    "numbered_subsections": 48,
+    "characters": 31322,
+    "protocols_in_body": true,
+    "original_template_and_plan_preserved": true
+  },
+  "check_scope": "Template structure, preservation, local sequence consistency, arithmetic and Markdown links; not experimental validation."
+}
+

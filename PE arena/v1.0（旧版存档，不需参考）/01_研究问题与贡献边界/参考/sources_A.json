@@ -1,0 +1,189 @@
+{
+  "document": "任务卡草案.md",
+  "accessed_at_default": "2026-09-13",
+  "notes": "仅收录A组新查来源。编号A1起，不与参考/sources.json的1-65冲突。任务卡草案引用外部既有做法时优先使用sources.json原编号。记录风格：url/title/venue_or_org/accessed_at/used_for/reliability。reliability：high=已打开原文或官方页并核到被引句；medium=官方页可见但正文有截断或需交叉核对；low=仅搜索摘要/空仓库；未证实=说法未能核到原文；检索失败=请求未成功。本文件不引用PE arena既有指南中的内部数量。",
+  "sources": [
+    {
+      "id": "A1",
+      "url": "https://the-ai-alliance.github.io/trust-safety-evals/evaluations/benchmark-card-template/",
+      "title": "Benchmark Card Template",
+      "venue_or_org": "AI Alliance / Evaluation Is for Everyone",
+      "accessed_at": "2026-09-13",
+      "used_for": "任务卡字段：Unit of analysis、Intended decisions、Out-of-scope decisions；要求用 not measured/not reported/not applicable 代替假装已知；与可执行 task card 分工",
+      "reliability": "high"
+    },
+    {
+      "id": "A2",
+      "url": "https://www.unitxt.ai/en/stable/docs/adding_task.html",
+      "title": "Unitxt Tasks",
+      "venue_or_org": "IBM Unitxt documentation",
+      "accessed_at": "2026-09-13",
+      "used_for": "可执行任务卡字段：input_fields、reference_fields、prediction_type、metrics；模板不得改任务字段",
+      "reliability": "high"
+    },
+    {
+      "id": "A3",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10687315/",
+      "title": "To split or not to split: CASP15 targets and their processing into tertiary structure evaluation units",
+      "venue_or_org": "Proteins / PMC10687315",
+      "accessed_at": "2026-09-13",
+      "used_for": "决策单位反例：EU在看到结构并比较分域vs合并GDT_TS（Grishin图斜率<1.2）之后才定义",
+      "reliability": "high"
+    },
+    {
+      "id": "A4",
+      "url": "https://github.com/uzh-dqbm-cmi/PRIDICT2/releases",
+      "title": "Releases · uzh-dqbm-cmi/PRIDICT2",
+      "venue_or_org": "GitHub",
+      "accessed_at": "2026-09-13",
+      "used_for": "PRIDICT2.0官方最新软件版本：v1.1 Protocol Integration，2025-08-14，与Nature Protocols同日",
+      "reliability": "high"
+    },
+    {
+      "id": "A5",
+      "url": "https://doi.org/10.5167/uzh-292049",
+      "title": "Systematic pegRNA design with PRIDICT2.0 and ePRIDICT for efficient prime editing",
+      "venue_or_org": "UZH ZORA / Nature Protocols 2025",
+      "accessed_at": "2026-09-13",
+      "used_for": "2025协议全文表述：PRIDICT2.0 accommodates larger edits—up to 40 base pairs",
+      "reliability": "high"
+    },
+    {
+      "id": "A6",
+      "url": "https://krauthammerlab.ch/project/pridict/",
+      "title": "PRIDICT | KrauthammerLab",
+      "venue_or_org": "University of Zurich Krauthammer Lab",
+      "accessed_at": "2026-09-13",
+      "used_for": "作者单位页（Last updated Nov 4, 2025）同步40 bp表述；与2024论文15 bp摘要并存",
+      "reliability": "high"
+    },
+    {
+      "id": "A7",
+      "url": "https://github.com/Goosang-Yu/genet/issues/89",
+      "title": "DeepPrimeGuideRNA: input sequences in uppercase or lowercase changes the output!",
+      "venue_or_org": "GenET GitHub issue #89",
+      "accessed_at": "2026-09-13",
+      "used_for": "已知勘误：小写序列导致GC_count漏计；0.15.0修复；PBS/RTT允许T或U；protospacer必须5prime到3prime",
+      "reliability": "high"
+    },
+    {
+      "id": "A8",
+      "url": "https://goosang-yu.github.io/genet/1_Predict/4_predict_pe/",
+      "title": "DeepPrime - GenET",
+      "venue_or_org": "GenET documentation",
+      "accessed_at": "2026-09-13",
+      "used_for": "官方入口：target必须74 nt；edit_len只能1/2/3；不可组合多种编辑类型；列出当前FT细胞与编辑器表",
+      "reliability": "high"
+    },
+    {
+      "id": "A9",
+      "url": "https://pypi.org/project/genet/",
+      "title": "genet v0.17.2",
+      "venue_or_org": "PyPI",
+      "accessed_at": "2026-09-13",
+      "used_for": "2026-09-13检索到的最新列出版本为0.17.2；可见历史止于2024-10-01的0.17.0上传记录，未见2025-2026新发行说明",
+      "reliability": "medium"
+    },
+    {
+      "id": "A10",
+      "url": "https://www.nature.com/articles/s41587-026-03261-7.pdf",
+      "title": "Mechanistic machine learning for prediction of prime editing outcomes",
+      "venue_or_org": "Nature Biotechnology, 2026",
+      "accessed_at": "2026-09-13",
+      "used_for": "OptiPrime Data availability：SRA PRJNA1314411及PRJNA735408/PRJNA1055086/PRJNA1211588；Lib-MMR/Lib-CV全部PBS length 13；处理后数据在Supplementary Information",
+      "reliability": "high"
+    },
+    {
+      "id": "A11",
+      "url": "https://crossmark.crossref.org/dialog/?doi=10.1038%2Fs41587-024-02172-9",
+      "title": "Crossmark: High-throughput evaluation of genetic variants with prime editing sensor libraries",
+      "venue_or_org": "Crossref",
+      "accessed_at": "2026-09-13",
+      "used_for": "Gould等TP53论文：在线2024-03-12，印刷2025-10；该Crossmark记录未列出correction/erratum",
+      "reliability": "high"
+    },
+    {
+      "id": "A12",
+      "url": "https://doi.org/10.1038/s41587-024-02172-9",
+      "title": "High-throughput evaluation of genetic variants with prime editing sensor libraries",
+      "venue_or_org": "Nature Biotechnology, 2024",
+      "accessed_at": "2026-09-13",
+      "used_for": "Data/Code availability指向samgould2/p53-prime-editing-sensor；sensor为60 nt；图注使用至少100 sequencing reads与三生物学重复；Nutlin-3为功能选择臂",
+      "reliability": "high"
+    },
+    {
+      "id": "A13",
+      "url": "https://github.com/julianeweller/MinsePIE",
+      "title": "julianeweller/MinsePIE",
+      "venue_or_org": "GitHub",
+      "accessed_at": "2026-09-13",
+      "used_for": "官方仓库：最新release v3.0.1（2023-01-05）；页面记录last push 2024-04-01；README写训练22974 events / 2666 inserts，仅作版本说明，不写入本项目登记表数量",
+      "reliability": "high"
+    },
+    {
+      "id": "A14",
+      "url": "https://doi.org/10.5281/zenodo.7505816",
+      "title": "MinsePIE: Modelling insertion efficiency for Prime Insertion Experiments",
+      "venue_or_org": "Zenodo",
+      "accessed_at": "2026-09-13",
+      "used_for": "作者归档版本2022-12-03；2026-09-13未检索到取代2023期刊论文的新正式数据版本",
+      "reliability": "high"
+    },
+    {
+      "id": "A15",
+      "url": "https://github.com/hkimlab/DeepPrime",
+      "title": "hkimlab/DeepPrime",
+      "venue_or_org": "GitHub / Kim lab",
+      "accessed_at": "2026-09-13",
+      "used_for": "官方DeepPrime仓库最新GitHub release仍为v.1.1.0（2023-08-12）；部署入口指向GenET",
+      "reliability": "high"
+    },
+    {
+      "id": "A16",
+      "url": "https://www.unitxt.ai/en/stable/unitxt.card.html",
+      "title": "unitxt.card module",
+      "venue_or_org": "IBM Unitxt",
+      "accessed_at": "2026-09-13",
+      "used_for": "TaskCard = loader + preprocess_steps + task + templates；与AI Alliance可执行task card vs 决策型benchmark card对照",
+      "reliability": "high"
+    }
+  ],
+  "failed_or_partial_attempts": [
+    {
+      "url": "https://github.com/SokolAnn/BenchmarkCards/blob/main/BenchmarkCard_Template.md",
+      "title": "BenchmarkCard_Template.md",
+      "venue_or_org": "GitHub / SokolAnn/BenchmarkCards",
+      "accessed_at": "2026-09-13",
+      "used_for": "拟核NeurIPS 2025 BenchmarkCards仓库模板原文",
+      "reliability": "检索失败",
+      "note": "WebFetch返回404。模板字段改以AI Alliance页（A1）与sources.json id 43的论文表为准。"
+    },
+    {
+      "query": "MinsePIE Koeppel Weller 2026 update correction percIns errata",
+      "title": "MinsePIE 2026勘误或新版本",
+      "venue_or_org": "WebSearch",
+      "accessed_at": "2026-09-13",
+      "used_for": "是否存在取代2023原文的期刊勘误或新数据版本",
+      "reliability": "未证实",
+      "note": "未命中2026年正式勘误。仓库last push止于2024-04-01。"
+    },
+    {
+      "query": "GenET Goosang-Yu latest release 2025 2026",
+      "title": "GenET 2025-2026新版本",
+      "venue_or_org": "WebSearch / PyPI",
+      "accessed_at": "2026-09-13",
+      "used_for": "确认0.17.x之后是否有2026年发行",
+      "reliability": "未证实",
+      "note": "检索未返回2025-2026正式新版本说明。PyPI页面列0.17.2，但可见上传历史止于2024-10。"
+    },
+    {
+      "query": "OptiPrime Hsu source data figshare 2026",
+      "title": "OptiPrime独立source data仓库",
+      "venue_or_org": "WebSearch",
+      "accessed_at": "2026-09-13",
+      "used_for": "是否存在Figshare或独立处理后表入口供本项目审计",
+      "reliability": "未证实",
+      "note": "正式论文Data availability指向SRA与Supplementary Information，未核到独立Figshare处理后表。本项目未审计，保持pending_audit。"
+    }
+  ]
+}

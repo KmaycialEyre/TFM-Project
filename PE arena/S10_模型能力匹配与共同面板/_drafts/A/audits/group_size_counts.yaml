@@ -1,0 +1,145 @@
+# S10 Agent A。日期 2026-09-30。decision: 提案。verification_status: 未验证。
+# 独立观察，不是已验收 N。见到多候选组 ≠ B1 已成立。禁止 min(k, N_g)。
+# 复算：只读 S09 BM.S09.cand.TP53.D16/v0/task_manifest.parquet
+# B1 = scientific_task_id == S01.ST.B1.exact_edit_candidate_selection
+# N_g = nunique(candidate_id) per decision_unit_id；重复不另计候选。
+schema_version: S10_draft_A
+document: group_size_counts
+step: S10
+agent: A
+date: '2026-09-30'
+protocol_id: PROT.S08.draft
+eligibility_version: ELIG.S10.model.v0
+decision: 提案
+verification_status: 未验证
+accepted_benchmark: false
+task_eligible: false
+fit_executed: false
+batch_corrected: false
+census_counts_are_not_accepted_N: true
+forbid_min_k_N_g: true
+k_report: [1, 3, 5]
+N_g_lt_k: 不适用
+b1_match_state_still: 需确定性恢复
+source_snapshot: BM.S09.cand.TP53.D16/v0
+source_table: task_manifest.parquet
+recount_python: /Users/kmaycial/Downloads/agent/TFM Project/.venv/bin/python
+primary_grain: decision_unit_id_within_one_processing_version
+do_not_add_unfiltered_and_backsub_as_independent_experiments: true
+backsub_is_not_a_new_experiment: true
+tp53_b1_unfiltered:
+  n_decision_units: 3850
+  n_candidates_in_design: 28219
+  N_g_eq_0: 0
+  N_g_eq_1: 110
+  N_g_ge_2: 3740
+  k1:
+    N_g_ge_k: 3850
+    N_g_lt_k_inapplicable: 0
+  k3:
+    N_g_ge_k: 3578
+    N_g_lt_k_inapplicable: 272
+  k5:
+    N_g_ge_k: 2599
+    N_g_lt_k_inapplicable: 1251
+  example_du_N_g_eq_1: du.TP53.01a71ab33669833b.ctx.A549.D16.no_nutlin.unfiltered
+  example_du_N_g_ge_5: du.TP53.00334e7111a7b82a.ctx.A549.D16.no_nutlin.unfiltered
+  example_obs_peg_2: obs.TP53.D16.R1.unfiltered.peg_2
+  example_du_peg_2: du.TP53.6fe4c6a6e78512a0.ctx.A549.D16.no_nutlin.unfiltered
+  peg_2_n_candidates_in_group: 9
+tp53_b1_backsub:
+  n_decision_units: 3850
+  same_N_g_distribution_as_unfiltered: true
+  not_a_new_wet_experiment: true
+  k1:
+    N_g_ge_k: 3850
+    N_g_lt_k_inapplicable: 0
+  k3:
+    N_g_ge_k: 3578
+    N_g_lt_k_inapplicable: 272
+  k5:
+    N_g_ge_k: 2599
+    N_g_lt_k_inapplicable: 1251
+tp53_b1_unfiltered_plus_backsub_diagnostic_not_independent:
+  n_decision_units: 7700
+  warning: 不得把 7700 写成独立实验数或已验收 N
+  N_g_eq_1: 220
+  N_g_ge_2: 7480
+  k1:
+    N_g_ge_k: 7700
+    N_g_lt_k_inapplicable: 0
+  k3:
+    N_g_ge_k: 7156
+    N_g_lt_k_inapplicable: 544
+  k5:
+    N_g_ge_k: 5198
+    N_g_lt_k_inapplicable: 2502
+r1_unfiltered_aligned_gt_0_measured_pool:
+  note: 已测池过滤，不是 min(k,N_g)；不是已验收 N。S09 线索 3054 可复算。
+  n_decision_units_index: 3850
+  N_g_prime_eq_0: 414
+  N_g_prime_eq_1: 382
+  N_g_prime_ge_2: 3054
+  N_g_prime_ge_3: 2774
+  N_g_prime_ge_5: 2035
+  k1:
+    N_g_ge_k: 3436
+    N_g_lt_k_inapplicable: 414
+  k3:
+    N_g_ge_k: 2774
+    N_g_lt_k_inapplicable: 1076
+  k5:
+    N_g_ge_k: 2035
+    N_g_lt_k_inapplicable: 1815
+  multi_candidate_became_single: 323
+  multi_candidate_became_zero: 363
+  multi_candidate_stayed_ge2: 3054
+  example_du_became_single: du.TP53.019b2c4215e7f419.ctx.A549.D16.no_nutlin.unfiltered
+  rule: 输入或已测池交集把原 N_g≥2 变成 N_g'<2 后，该组不再支持 B1 主指标
+deepprime_wt74_input_intersection:
+  reason_code: required_missing
+  not_reason: data_missing
+  does_not_move_whole_task_out_of_U: true
+  N_g_prime: 0
+  n_decision_units_unfiltered: 3850
+  multi_candidate_groups_losing_B1_main_metric: 3740
+  k_any_N_g_lt_k_inapplicable: 3850
+optiprime_pbs13_special_does_not_shrink_main_panel:
+  hard_default: PBS=13
+  n_decision_units_index: 3850
+  N_g_prime_ge_2: 2564
+  multi_candidate_became_single: 1074
+  multi_candidate_became_zero: 102
+  k1:
+    N_g_ge_k: 3647
+    N_g_lt_k_inapplicable: 203
+  k3:
+    N_g_ge_k: 1663
+    N_g_lt_k_inapplicable: 2187
+  k5:
+    N_g_ge_k: 445
+    N_g_lt_k_inapplicable: 3405
+diverse_conservative_full_window_B1:
+  n_groups_ge2: 0
+  n_candidates_in_group: 0
+  metric_defined: false
+  random_closed_form_defined: false
+wt_sensor_none_not_in_legal_pool:
+  n_R1_unfiltered_in_design_false: 455
+  n_B2_unfiltered_obs_across_replicates: 1365
+  in_B1_groups: false
+  do_not_impute_sequence: true
+minsepie_views_must_not_be_added:
+  results: 40436
+  screendata: 27362
+  sealed_truth_rows: 67798
+  unique_decision_unit_id: 40436
+  du_id_overlap_across_views: 27362
+  do_not_treat_overlap_as_one_N: true
+  row_counts_must_not_be_added_across_views: true
+s09_census_crosscheck_not_accepted_N:
+  construct_keys: 3850
+  ge2_peg: 3740
+  aligned_gt0_ge2_R1_unfiltered: 3054
+  designs_ge2_reps_aligned_ge100: 12445
+  note: 12445 是敏感性观察，不是已验收过滤分母

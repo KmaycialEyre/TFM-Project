@@ -1,0 +1,298 @@
+{
+  "date": "2026-09-23",
+  "agent": "S05-A",
+  "decision": "提案",
+  "verification_status": "未验证",
+  "not_accepted_N": true,
+  "task_eligible_not_claimed": true,
+  "note": "S04 cache-backed identity samples. Do not copy Feat8/FASTQ/weights.",
+  "example_one_source_many_tasks_TP53": {
+    "source_family_id": "SF.TP53.GOULD2024",
+    "library_family_id": "LIB.TP53.SENSOR_D16",
+    "construct_id": "con.TP53.sensor.R175H.CE.GTCACAGCACATGACGGAGGTTGTGAGGCACTGCCCCCACCATGAGCGCTGCTCAGATAG",
+    "construct_id_components": [
+      "WT_sensor",
+      "CorrectEdit_sensor"
+    ],
+    "WT_sensor": "GTCACAGCACATGACGGAGGTTGTGAGGCGCTGCCCCCACCATGAGCGCTGCTCAGATAG",
+    "CorrectEdit_sensor": "GTCACAGCACATGACGGAGGTTGTGAGGCACTGCCCCCACCATGAGCGCTGCTCAGATAG",
+    "context_id": "ctx.A549.D16.no_nutlin",
+    "endpoint_contract_id": "EC.TP53.D16.unfiltered_counts.v0",
+    "decision_unit_id": "du.TP53.CE.GTCACAGCACATGACGGAGGTTGTGAGGCACTGCCCCCACCATGAGCGCTGCTCAGATAG.ctx.A549.D16.no_nutlin.EC.TP53.D16.unfiltered_counts.v0",
+    "s04_authority": "construct_id excludes PBS/RTT; same CorrectEdit_sensor (A-approved construct pair with WT_sensor) x A549 x D16 no Nutlin x same EC",
+    "members": {
+      "peg_2": {
+        "design": {
+          "peg_id": "peg_2",
+          "design_id": "des.SF.TP53.GOULD2024.peg_2",
+          "candidate_id": "cand.SF.TP53.GOULD2024.peg_2",
+          "HGVSp": "R175H",
+          "variant_type": "SNV",
+          "PAM_strand": "-",
+          "protospacer": "AGCACATGACGGAGGTTGTG",
+          "PBS": "AACCTCCGTC",
+          "RTT": "GCAGCGCTCATGGTGGGGGCAGTGCCTCAC",
+          "PBS_length": 10,
+          "RTT_length": 30,
+          "PBS_RTT_5to3": "GCAGCGCTCATGGTGGGGGCAGTGCCTCACAACCTCCGTC",
+          "WT_sensor": "GTCACAGCACATGACGGAGGTTGTGAGGCGCTGCCCCCACCATGAGCGCTGCTCAGATAG",
+          "CorrectEdit_sensor": "GTCACAGCACATGACGGAGGTTGTGAGGCACTGCCCCCACCATGAGCGCTGCTCAGATAG",
+          "PEGG_score": 3.47
+        },
+        "unfiltered": [
+          {
+            "observation_id": "obs.TP53.D16.R1.unfiltered.peg_2",
+            "measurement_id": "meas.TP53.D16.R1",
+            "peg_id": "peg_2",
+            "replicate": "R1",
+            "processing": "unfiltered",
+            "endpoint_contract_id": "EC.TP53.D16.unfiltered_counts.v0",
+            "Reads_aligned_all_amplicons": 1431,
+            "WT": 1216,
+            "correct_edit": 23,
+            "byproduct_all": 192,
+            "corr_perc": 1.607267645003494,
+            "identity_aligned_eq_sum": true
+          },
+          {
+            "observation_id": "obs.TP53.D16.R2.unfiltered.peg_2",
+            "measurement_id": "meas.TP53.D16.R2",
+            "peg_id": "peg_2",
+            "replicate": "R2",
+            "processing": "unfiltered",
+            "endpoint_contract_id": "EC.TP53.D16.unfiltered_counts.v0",
+            "Reads_aligned_all_amplicons": 815,
+            "WT": 685,
+            "correct_edit": 1,
+            "byproduct_all": 129,
+            "corr_perc": 0.1226993865030674,
+            "identity_aligned_eq_sum": true
+          },
+          {
+            "observation_id": "obs.TP53.D16.R3.unfiltered.peg_2",
+            "measurement_id": "meas.TP53.D16.R3",
+            "peg_id": "peg_2",
+            "replicate": "R3",
+            "processing": "unfiltered",
+            "endpoint_contract_id": "EC.TP53.D16.unfiltered_counts.v0",
+            "Reads_aligned_all_amplicons": 797,
+            "WT": 722,
+            "correct_edit": 10,
+            "byproduct_all": 65,
+            "corr_perc": 1.2547051442910917,
+            "identity_aligned_eq_sum": true
+          }
+        ],
+        "backsub_R1": {
+          "observation_id": "obs.TP53.D16.R1.backsub.peg_2",
+          "measurement_id": "meas.TP53.D16.R1",
+          "peg_id": "peg_2",
+          "replicate": "R1",
+          "processing": "backsub",
+          "endpoint_contract_id": "EC.TP53.D16.backsub.v0",
+          "Reads_aligned_all_amplicons": 1431,
+          "WT": 1216,
+          "correct_edit": 23,
+          "byproduct_all": 192,
+          "corr_perc": 1.607267645003494,
+          "identity_aligned_eq_sum": true,
+          "corr_perc_backsub": 1.4264358186020474,
+          "WT_perc_backsub": 93.47463742018316,
+          "derived_from": "obs.TP53.D16.R1.unfiltered.peg_2",
+          "not_a_new_wet_experiment": true
+        }
+      },
+      "peg_4": {
+        "design": {
+          "peg_id": "peg_4",
+          "design_id": "des.SF.TP53.GOULD2024.peg_4",
+          "candidate_id": "cand.SF.TP53.GOULD2024.peg_4",
+          "HGVSp": "R175H",
+          "variant_type": "SNV",
+          "PAM_strand": "-",
+          "protospacer": "AGCACATGACGGAGGTTGTG",
+          "PBS": "AACCTCCGTCATGTG",
+          "RTT": "GCAGCGCTCATGGTGGGGGCAGTGCCTCAC",
+          "PBS_length": 15,
+          "RTT_length": 30,
+          "PBS_RTT_5to3": "GCAGCGCTCATGGTGGGGGCAGTGCCTCACAACCTCCGTCATGTG",
+          "WT_sensor": "GTCACAGCACATGACGGAGGTTGTGAGGCGCTGCCCCCACCATGAGCGCTGCTCAGATAG",
+          "CorrectEdit_sensor": "GTCACAGCACATGACGGAGGTTGTGAGGCACTGCCCCCACCATGAGCGCTGCTCAGATAG",
+          "PEGG_score": 3.47
+        },
+        "unfiltered": [
+          {
+            "observation_id": "obs.TP53.D16.R1.unfiltered.peg_4",
+            "measurement_id": "meas.TP53.D16.R1",
+            "peg_id": "peg_4",
+            "replicate": "R1",
+            "processing": "unfiltered",
+            "endpoint_contract_id": "EC.TP53.D16.unfiltered_counts.v0",
+            "Reads_aligned_all_amplicons": 1698,
+            "WT": 1560,
+            "correct_edit": 18,
+            "byproduct_all": 120,
+            "corr_perc": 1.060070671378092,
+            "identity_aligned_eq_sum": true
+          },
+          {
+            "observation_id": "obs.TP53.D16.R2.unfiltered.peg_4",
+            "measurement_id": "meas.TP53.D16.R2",
+            "peg_id": "peg_4",
+            "replicate": "R2",
+            "processing": "unfiltered",
+            "endpoint_contract_id": "EC.TP53.D16.unfiltered_counts.v0",
+            "Reads_aligned_all_amplicons": 691,
+            "WT": 629,
+            "correct_edit": 4,
+            "byproduct_all": 58,
+            "corr_perc": 0.5788712011577424,
+            "identity_aligned_eq_sum": true
+          },
+          {
+            "observation_id": "obs.TP53.D16.R3.unfiltered.peg_4",
+            "measurement_id": "meas.TP53.D16.R3",
+            "peg_id": "peg_4",
+            "replicate": "R3",
+            "processing": "unfiltered",
+            "endpoint_contract_id": "EC.TP53.D16.unfiltered_counts.v0",
+            "Reads_aligned_all_amplicons": 986,
+            "WT": 881,
+            "correct_edit": 18,
+            "byproduct_all": 87,
+            "corr_perc": 1.8255578093306288,
+            "identity_aligned_eq_sum": true
+          }
+        ]
+      },
+      "peg_5": {
+        "design": {
+          "peg_id": "peg_5",
+          "design_id": "des.SF.TP53.GOULD2024.peg_5",
+          "candidate_id": "cand.SF.TP53.GOULD2024.peg_5",
+          "HGVSp": "R175H",
+          "variant_type": "SNV",
+          "PAM_strand": "-",
+          "protospacer": "AGCACATGACGGAGGTTGTG",
+          "PBS": "AACCTCCGTCATG",
+          "RTT": "GCTCATGGTGGGGGCAGTGCCTCAC",
+          "PBS_length": 13,
+          "RTT_length": 25,
+          "PBS_RTT_5to3": "GCTCATGGTGGGGGCAGTGCCTCACAACCTCCGTCATG",
+          "WT_sensor": "GTCACAGCACATGACGGAGGTTGTGAGGCGCTGCCCCCACCATGAGCGCTGCTCAGATAG",
+          "CorrectEdit_sensor": "GTCACAGCACATGACGGAGGTTGTGAGGCACTGCCCCCACCATGAGCGCTGCTCAGATAG",
+          "PEGG_score": 3.47
+        },
+        "unfiltered": [
+          {
+            "observation_id": "obs.TP53.D16.R1.unfiltered.peg_5",
+            "measurement_id": "meas.TP53.D16.R1",
+            "peg_id": "peg_5",
+            "replicate": "R1",
+            "processing": "unfiltered",
+            "endpoint_contract_id": "EC.TP53.D16.unfiltered_counts.v0",
+            "Reads_aligned_all_amplicons": 4145,
+            "WT": 3170,
+            "correct_edit": 214,
+            "byproduct_all": 761,
+            "corr_perc": 5.162846803377564,
+            "identity_aligned_eq_sum": true
+          },
+          {
+            "observation_id": "obs.TP53.D16.R2.unfiltered.peg_5",
+            "measurement_id": "meas.TP53.D16.R2",
+            "peg_id": "peg_5",
+            "replicate": "R2",
+            "processing": "unfiltered",
+            "endpoint_contract_id": "EC.TP53.D16.unfiltered_counts.v0",
+            "Reads_aligned_all_amplicons": 2300,
+            "WT": 1647,
+            "correct_edit": 78,
+            "byproduct_all": 575,
+            "corr_perc": 3.391304347826087,
+            "identity_aligned_eq_sum": true
+          },
+          {
+            "observation_id": "obs.TP53.D16.R3.unfiltered.peg_5",
+            "measurement_id": "meas.TP53.D16.R3",
+            "peg_id": "peg_5",
+            "replicate": "R3",
+            "processing": "unfiltered",
+            "endpoint_contract_id": "EC.TP53.D16.unfiltered_counts.v0",
+            "Reads_aligned_all_amplicons": 3043,
+            "WT": 2085,
+            "correct_edit": 153,
+            "byproduct_all": 805,
+            "corr_perc": 5.027932960893855,
+            "identity_aligned_eq_sum": true
+          }
+        ]
+      }
+    },
+    "observation_id_shared_across_tasks": {
+      "observation_id": "obs.TP53.D16.R1.unfiltered.peg_2",
+      "cited_by_scientific_task_id": [
+        "S01.ST.B2.matched_endpoint_precise_edit_prediction",
+        "S01.ST.B1.exact_edit_candidate_selection"
+      ],
+      "s04_files_and_keys": {
+        "design_file": "可行性审计/原始资料/p53_design.csv",
+        "design_key": "peg_id=peg_2",
+        "measurement_file": "可行性审计/原始资料/p53_D16_R1_unfiltered.csv",
+        "measurement_key": "peg_id=peg_2",
+        "s04_representative_row": "representative_row_maps.md §3.2",
+        "s04_stress": "e1_stress_rows peg_4 identity 1698=1560+18+120"
+      },
+      "why_identity_unchanged": "B1 引用该观测作为决策组成员，B2 引用同一观测作单设计结果预测。更换任务不创建新实验。backsub 是同一 measurement_id 的派生 observation_id。"
+    },
+    "variant_name_or_timepoint_not_a_pool": {
+      "R175H_n_CorrectEdit_sensor": 7,
+      "R175H_n_WT_sensor": 7,
+      "peg_0_same_HGVSp_different_construct": {
+        "design": {
+          "peg_id": "peg_0",
+          "design_id": "des.SF.TP53.GOULD2024.peg_0",
+          "candidate_id": "cand.SF.TP53.GOULD2024.peg_0",
+          "HGVSp": "R175H",
+          "variant_type": "SNV",
+          "PAM_strand": "+",
+          "protospacer": "TATCTGAGCAGCGCTCATGG",
+          "PBS": "AGACTCGTCGCGAGT",
+          "RTT": "ACCACCCCCGTCACGGAGTGTTGGAGGCAG",
+          "PBS_length": 15,
+          "RTT_length": 30,
+          "PBS_RTT_5to3": "GACGGAGGTTGTGAGGCACTGCCCCCACCATGAGCGCTGCTCAGA",
+          "WT_sensor": "CAGCACATGACGGAGGTTGTGAGGCGCTGCCCCCACCATGAGCGCTGCTCAGATAGCGAT",
+          "CorrectEdit_sensor": "CAGCACATGACGGAGGTTGTGAGGCACTGCCCCCACCATGAGCGCTGCTCAGATAGCGAT",
+          "PEGG_score": 3.72
+        },
+        "observation": {
+          "observation_id": "obs.TP53.D16.R1.unfiltered.peg_0",
+          "measurement_id": "meas.TP53.D16.R1",
+          "peg_id": "peg_0",
+          "replicate": "R1",
+          "processing": "unfiltered",
+          "endpoint_contract_id": "EC.TP53.D16.unfiltered_counts.v0",
+          "Reads_aligned_all_amplicons": 0,
+          "WT": 0,
+          "correct_edit": 0,
+          "byproduct_all": 0,
+          "corr_perc": 0.0,
+          "identity_aligned_eq_sum": true
+        },
+        "block": "BLK.TP53.ZERO",
+        "missing_status": "undefined_no_coverage"
+      },
+      "sensor_endogenous_name_level": {
+        "file": "可行性审计/原始资料/p53_sensor_endogenous.csv",
+        "Mutation": "R175H",
+        "Endogenous-D3": 0.094687,
+        "Sensor-D3": 0.979819,
+        "Endogenous-D7": 0.267368,
+        "Sensor-D7": 2.39484,
+        "endpoint_contract_id": "EC.TP53.SENSOR_ENDOGENOUS.pairing_no_peg_id.v0",
+        "peg_id": null
+      }
+    }
+  }
+}

@@ -1,0 +1,920 @@
+# S02 正式交付（Agent C）。检索日期 2026-09-17。decision 仅提案/未验证。
+# 草稿保留在 _drafts/。本文件不覆盖草稿。任务 id 用 S01.ST.*。T01 不是 task_id。
+schema_version: S02_formal
+step_id: S02
+agent: C
+document_type: source_task_model_matrix
+status: S02_static_prescreen_draft
+decision: 提案
+retrieval_date: '2026-09-17'
+not_u_r_s: true
+not_the_feasibility_audit_27_row_matrix: true
+not_a_formal_qualification_table: true
+review_case_id_is_not_task_id: true
+scientific_task_id_namespace: S01.ST.*
+read_me: 第三层 S02 验收：来源×科学问题×模型需求的静态预审草表。不是 U_m/R_m/S_m，不定任务合格，不定模型可比较，不复制可行性审计 27 行。四项状态分开；本表最多到目录挂接与硬阻断。
+counting_rule: 一个 source_family 一项研究级原生实验族；同研究多条件不拆来源；设计库无测量则 designed_unmeasured。
+unlisted_pairs_policy: 未列出的来源×任务×模型组合一律 unknown，不得用图勾选或 27 行矩阵填接口。
+known_constraints:
+- Diverse 保守完整窗口下无多候选组
+- MinsePIE 不能进 B2 绝对效率
+- DeepPrime ClinVar 不能当 PRIDICT2.0 新监督/共同未见
+- TP53 非全基因组
+n_entries: 48
+entries:
+- matrix_id: STM001
+  source_family_id: SF.HERGER2025
+  scientific_task_id: S01.ST.SCREEN.enrichment_or_dropout
+  scientific_question: HAP1 代理靶标混池筛选／dropout
+  candidate_model_variant_ids:
+  - PRIDICT2.deeppridict_existing_candidate
+  - DeepPrime.GuideRNA_existing
+  - OptiPrime.PREDICT_PE
+  required_data_facts:
+  - surrogate 编辑、共筛选与功能分数拆分；不是原代 T
+  model_needs:
+  - 效率模型若只读序列，筛选终点不能自动当 B2 监督
+  hard_block: null
+  priority_band: P0
+  note: 独立细胞背景提案；筛选≠效率。模型对该来源暴露未逐条核对（B 未调查）。
+  row_type: candidate_prescreen
+  evaluation_status: uncertified
+  is_u_r_s: false
+  is_feasibility_27_row_matrix: false
+  state_task_eligible: false
+  state_model_comparable: false
+- matrix_id: STM002
+  source_family_id: SF.HERGER2025
+  scientific_task_id: S01.ST.B2.matched_endpoint_precise_edit_prediction
+  scientific_question: 精确编辑绝对效率
+  candidate_model_variant_ids: []
+  required_data_facts:
+  - 仅当存在匹配的直接编辑终点
+  model_needs:
+  - 绝对效率头
+  row_type: blocked_unless_direct_edit_table
+  hard_block: 功能筛选不能直接当 B2
+  priority_band: P0
+  note: B2 仅当存在匹配直接编辑终点且仍未认证。
+  evaluation_status: uncertified
+  is_u_r_s: false
+  is_feasibility_27_row_matrix: false
+  state_task_eligible: false
+  state_model_comparable: false
+- matrix_id: STM003
+  source_family_id: SF.PE7.YAN2024
+  scientific_task_id: S01.ST.B5.sensor_to_endogenous_or_in_vivo_regime
+  scientific_question: 原代 T / HSPC × 新编辑器代次
+  candidate_model_variant_ids:
+  - PRIDICT2.deeppridict_existing_candidate
+  - DeepPrime.GuideRNA_existing
+  - DeepPrime.base_and_FT_family
+  - OptiPrime.PREDICT_PE
+  required_data_facts:
+  - 原代 T 与 HSPC 分列；GSE253424 映射未完成，可能是表征而非 pegRNA HT
+  model_needs:
+  - 合法输入须有可编码序列/设计；细胞比例 vs 等位基因效率未认证
+  priority_band: P0
+  note: 相对 HEK293T PE2 历史面可能是新场景；不是已消费。DeepPrime6/7 仓库与 PE7 数据不是同一对象。
+  row_type: candidate_prescreen
+  evaluation_status: uncertified
+  is_u_r_s: false
+  is_feasibility_27_row_matrix: false
+  state_task_eligible: false
+  state_model_comparable: false
+- matrix_id: STM004
+  source_family_id: SF.CFTR.SOUSA2024
+  scientific_task_id: S01.ST.FUNC.functional_recovery
+  scientific_question: 原代气道 CFTR F508del DNA vs 功能
+  candidate_model_variant_ids:
+  - OptiPrime.PREDICT_PE
+  - PRIDICT2.deeppridict_existing_candidate
+  - DeepPrime.GuideRNA_existing
+  required_data_facts:
+  - DNA 精确编辑与功能恢复分列；供体/基因型/培养不可平均
+  model_needs:
+  - 效率头不能补造功能终点
+  priority_band: P0
+  note: 已被 OptiPrime 复用：对 OptiPrime 不是外部应用测试。
+  row_type: candidate_prescreen
+  evaluation_status: uncertified
+  is_u_r_s: false
+  is_feasibility_27_row_matrix: false
+  state_task_eligible: false
+  state_model_comparable: false
+- matrix_id: STM005
+  source_family_id: SF.UTPE.VU2026
+  scientific_task_id: S01.ST.CELL.edited_cell_fraction
+  scientific_question: 番茄愈伤等位基因比例 vs T0 植株比例
+  candidate_model_variant_ids:
+  - DeepPrime.GuideRNA_existing
+  - PRIDICT2.deeppridict_existing_candidate
+  - OptiPrime.PREDICT_PE
+  required_data_facts:
+  - 两种分母必须分列；不能外推水稻/小麦
+  model_needs:
+  - 人类 HEK293T 训练窗口能否编码植物构建 unknown
+  priority_band: P0
+  note: 植物轴目录覆盖仅番茄；编码/监督对现有模型多半 unknown。
+  row_type: candidate_prescreen
+  evaluation_status: uncertified
+  is_u_r_s: false
+  is_feasibility_27_row_matrix: false
+  state_task_eligible: false
+  state_model_comparable: false
+- matrix_id: STM006
+  source_family_id: SF.FERREIRA2022.MMR
+  scientific_task_id: S01.ST.B3.cross_cell_editor_source_regime
+  scientific_question: 相对 Chen 2021 的独立 MMR 研究
+  candidate_model_variant_ids:
+  - OptiPrime.PREDICT_PE
+  - DeepPrime.base_and_FT_family
+  - PRIDICT2.deeppridict_existing_candidate
+  required_data_facts:
+  - 不要与 Chen 2021 合并成一个 MMR 文库
+  model_needs:
+  - MMR 条件须为路由或合法字段，不能靠文件名
+  priority_band: P0
+  row_type: candidate_prescreen
+  evaluation_status: uncertified
+  is_u_r_s: false
+  is_feasibility_27_row_matrix: false
+  state_task_eligible: false
+  state_model_comparable: false
+- matrix_id: STM007
+  source_family_id: SF.LARGEDEL.2024
+  scientific_task_id: S01.ST.B6.product_purity
+  scientific_question: 非目标大缺失风险（PE 条件）
+  candidate_model_variant_ids:
+  - DeepPrime.Off_specified_site
+  - PRIDICT.v1_intended_unintended_unedited
+  required_data_facts:
+  - Cas9/BE 样本必须排除出 PE 真值；长读长计数不是短窗 HT 效率
+  model_needs:
+  - 现有效率头不能补造大缺失频率
+  priority_band: P0
+  note: 专门能力是否扩展该任务仍是提案；多数效率模型无此头。
+  row_type: candidate_prescreen
+  evaluation_status: uncertified
+  is_u_r_s: false
+  is_feasibility_27_row_matrix: false
+  state_task_eligible: false
+  state_model_comparable: false
+- matrix_id: STM008
+  source_family_id: SF.PRIDICT2.MATHIS2024
+  scientific_task_id: S01.ST.B5.sensor_to_endogenous_or_in_vivo_regime
+  scientific_question: reporter–内源配对与 TRIP 实际整合
+  candidate_model_variant_ids:
+  - PRIDICT2.deeppridict_existing_candidate
+  - ePRIDICT.light
+  - PrimeNet.with_epigenetics
+  required_data_facts:
+  - 配对键；TRIP barcode→整合位置；禁止源基因组坐标冒充观测坐标
+  model_needs:
+  - ePRIDICT/PrimeNet 表观必须真位置；位置分数不是 pegRNA 效率
+  priority_band: P1
+  note: 同研究子实验，不是四个独立来源。
+  row_type: candidate_prescreen
+  evaluation_status: uncertified
+  is_u_r_s: false
+  is_feasibility_27_row_matrix: false
+  state_task_eligible: false
+  state_model_comparable: false
+- matrix_id: STM020
+  source_family_id: SF.PRIDICT2.MATHIS2024
+  scientific_task_id: S01.ST.B1.exact_edit_candidate_selection
+  scientific_question: Diverse 保守完整窗口下的选择任务
+  candidate_model_variant_ids:
+  - PRIDICT2.deeppridict_existing_candidate
+  - DeepPrime.GuideRNA_existing
+  - SimpleFixed.R_random_equal_prob_without_replacement
+  required_data_facts:
+  - 保守完整 WT/产物窗口
+  model_needs:
+  - 多候选组
+  row_type: blocked
+  hard_block: 该窗口 0 个多候选组；不是还没下载文件
+  priority_band: P4
+  evaluation_status: gap
+  is_u_r_s: false
+  is_feasibility_27_row_matrix: false
+  state_task_eligible: false
+  state_model_comparable: false
+- matrix_id: STM021
+  source_family_id: SF.MINSEPIE.KOEPPEL2023
+  scientific_task_id: S01.ST.B2.matched_endpoint_precise_edit_prediction
+  scientific_question: 绝对插入效率
+  candidate_model_variant_ids:
+  - DeepPrime.GuideRNA_existing
+  - PRIDICT2.deeppridict_existing_candidate
+  - MinsePIE.relative_insertion
+  required_data_facts:
+  - 相对插入丰度
+  model_needs:
+  - B2 要求匹配终点连续绝对单位
+  row_type: blocked
+  hard_block: MinsePIE 相对丰度不能进 B2 绝对效率
+  priority_band: P2
+  evaluation_status: gap
+  is_u_r_s: false
+  is_feasibility_27_row_matrix: false
+  state_task_eligible: false
+  state_model_comparable: false
+- matrix_id: STM022
+  source_family_id: SF.MINSEPIE.KOEPPEL2023
+  scientific_task_id: S01.ST.INS.relative_insertion_abundance
+  scientific_question: 相对插入丰度专项
+  candidate_model_variant_ids:
+  - MinsePIE.relative_insertion
+  required_data_facts:
+  - 四位点；补充 Data counts；无 SRA
+  model_needs:
+  - 相对 z / percIns；结构参照不是实验标签
+  priority_band: P2
+  note: 不得改名为 B2。
+  row_type: candidate_prescreen
+  evaluation_status: uncertified
+  is_u_r_s: false
+  is_feasibility_27_row_matrix: false
+  state_task_eligible: false
+  state_model_comparable: false
+- matrix_id: STM023
+  source_family_id: SF.DEEPPRIME.YU2023
+  scientific_task_id: S01.ST.B2.matched_endpoint_precise_edit_prediction
+  scientific_question: ClinVar 样式 HT 效率作为 PRIDICT2.0 新监督或共同未见
+  candidate_model_variant_ids:
+  - PRIDICT2.deeppridict_existing_candidate
+  - DeepPrime.GuideRNA_existing
+  required_data_facts:
+  - DeepPrime ClinVar 原生文库
+  model_needs:
+  - PRIDICT2.0 Model B 已使用全部 288793 行（审计线索，非正式基准）
+  row_type: blocked
+  hard_block: DeepPrime ClinVar 不能当 PRIDICT2.0 新监督或共同未见
+  priority_band: P4
+  evaluation_status: excluded
+  note: 对 DeepPrime 自身可为历史 R0 线索，不能当未见泛化。
+  is_u_r_s: false
+  is_feasibility_27_row_matrix: false
+  state_task_eligible: false
+  state_model_comparable: false
+- matrix_id: STM024
+  source_family_id: SF.TP53.GOULD2024
+  scientific_task_id: S01.ST.B1.exact_edit_candidate_selection
+  scientific_question: 单基因多候选选择（非全基因组）
+  candidate_model_variant_ids:
+  - DeepPrime.GuideRNA_existing
+  - PRIDICT2.deeppridict_existing_candidate
+  - OptiPrime.PREDICT_PE
+  - SimpleFixed.R_random_equal_prob_without_replacement
+  - SimpleFixed.R_geometry_heuristic_v0
+  required_data_facts:
+  - 未选择 sensor 编辑与 Nutlin-3 分列；精确重合不得自动称未见
+  model_needs:
+  - 同终点 ranking_score；禁用生成替代；表观须真位置
+  priority_band: P3
+  note: 单基因不支持全基因组代表性。这是天然限制。
+  row_type: candidate_prescreen
+  evaluation_status: uncertified
+  is_u_r_s: false
+  is_feasibility_27_row_matrix: false
+  state_task_eligible: false
+  state_model_comparable: false
+- matrix_id: STM025
+  source_family_id: SF.TP53.GOULD2024
+  scientific_task_id: S01.ST.FUNC.functional_recovery
+  scientific_question: Nutlin-3 功能选择
+  candidate_model_variant_ids:
+  - DeepPrime.GuideRNA_existing
+  - PRIDICT2.deeppridict_existing_candidate
+  required_data_facts:
+  - 选择后计数分母与未选择表不同
+  model_needs:
+  - 不得与未选择编辑效率合并成一个 B2 标签
+  priority_band: P3
+  row_type: candidate_prescreen
+  evaluation_status: uncertified
+  is_u_r_s: false
+  is_feasibility_27_row_matrix: false
+  state_task_eligible: false
+  state_model_comparable: false
+- matrix_id: STM026
+  source_family_id: SF.OPTIPRIME.HSU2026
+  scientific_task_id: S01.ST.B1.exact_edit_candidate_selection
+  scientific_question: 任意 PBS 长度优化
+  candidate_model_variant_ids:
+  - OptiPrime.PREDICT_PE
+  - OptiPrime.DESIGN_PE
+  required_data_facts:
+  - Lib-MMR/Lib-CV PBS 固定 13 nt
+  model_needs:
+  - DESIGN 枚举不能代表任意 PBS
+  row_type: blocked
+  hard_block: PBS=13 不能写成任意 PBS 优化
+  priority_band: P4
+  evaluation_status: gap
+  is_u_r_s: false
+  is_feasibility_27_row_matrix: false
+  state_task_eligible: false
+  state_model_comparable: false
+- matrix_id: STM027
+  source_family_id: SF.MCDIARMID2025.PARTS
+  scientific_task_id: S01.ST.B2.matched_endpoint_precise_edit_prediction
+  scientific_question: 绝对效率
+  candidate_model_variant_ids:
+  - OptiPrime.PREDICT_PE
+  - DeepPrime.GuideRNA_existing
+  required_data_facts:
+  - barcode-normalized 部件分数
+  model_needs:
+  - B2 绝对单位
+  row_type: blocked
+  hard_block: 归一化分数不是绝对效率
+  priority_band: P5
+  evaluation_status: gap
+  is_u_r_s: false
+  is_feasibility_27_row_matrix: false
+  state_task_eligible: false
+  state_model_comparable: false
+- matrix_id: STM028
+  source_family_id: SF.ADJACENT.CHANGESEQ
+  scientific_task_id: S01.ST.B6.offtarget_risk
+  scientific_question: PE 细胞脱靶真值
+  candidate_model_variant_ids:
+  - DeepPrime.Off_specified_site
+  required_data_facts:
+  - CHANGE-seq 是核酸酶体外脱靶
+  model_needs:
+  - PE 细胞真值
+  row_type: excluded
+  hard_block: 相邻非 PE，不能当 PE 真值
+  priority_band: P5
+  evaluation_status: excluded
+  is_u_r_s: false
+  is_feasibility_27_row_matrix: false
+  state_task_eligible: false
+  state_model_comparable: false
+- matrix_id: STM029
+  source_family_id: SF.ADJACENT.BEDATAHIVE
+  scientific_task_id: S01.ST.B2.matched_endpoint_precise_edit_prediction
+  scientific_question: PE 效率
+  candidate_model_variant_ids: []
+  required_data_facts:
+  - 碱基编辑汇集
+  model_needs: []
+  row_type: excluded
+  hard_block: 非 PE 真值
+  priority_band: P5
+  evaluation_status: excluded
+  is_u_r_s: false
+  is_feasibility_27_row_matrix: false
+  state_task_eligible: false
+  state_model_comparable: false
+- matrix_id: STM040
+  source_family_id: SF.PRIDICT2.MATHIS2024
+  scientific_task_id: S01.ST.B2.matched_endpoint_precise_edit_prediction
+  scientific_question: Diverse 短编辑效率（报告体系）
+  candidate_model_variant_ids:
+  - PRIDICT2.deeppridict_existing_candidate
+  - DeepPrime.GuideRNA_existing
+  - OptiPrime.PREDICT_PE
+  - DeepPE.DeepPE_score
+  required_data_facts:
+  - 物理窗 vs wide_initial_train；HEK/K562 双头；同研究多细胞不是多个独立测试来源
+  model_needs:
+  - 匹配终点连续单位；无校准排序分不得当绝对率
+  priority_band: P4
+  note: 对 PRIDICT2.0 为训练/开发域。目录密、评测未认证。
+  row_type: candidate_prescreen
+  evaluation_status: uncertified
+  is_u_r_s: false
+  is_feasibility_27_row_matrix: false
+  state_task_eligible: false
+  state_model_comparable: false
+- matrix_id: STM041
+  source_family_id: SF.DEEPPE.KIM2021
+  scientific_task_id: S01.ST.B2.matched_endpoint_precise_edit_prediction
+  scientific_question: 早期 HEK293T PE2 HT 效率面
+  candidate_model_variant_ids:
+  - DeepPE.DeepPE_score
+  - DeepPrime.GuideRNA_existing
+  - PRIDICT2.deeppridict_existing_candidate
+  required_data_facts:
+  - processed 表；自身 SRA/GEO unknown；不以 PRJNA624815 顶替
+  model_needs:
+  - 三子模型不可混输出；PrimeNet 重训非原版
+  priority_band: P4
+  row_type: candidate_prescreen
+  evaluation_status: uncertified
+  is_u_r_s: false
+  is_feasibility_27_row_matrix: false
+  state_task_eligible: false
+  state_model_comparable: false
+- matrix_id: STM042
+  source_family_id: SF.DEEPPRIME.YU2023
+  scientific_task_id: S01.ST.B2.matched_endpoint_precise_edit_prediction
+  scientific_question: ClinVar 样式 HT（DeepPrime 原生）
+  candidate_model_variant_ids:
+  - DeepPrime.GuideRNA_existing
+  - DeepPrime.base_and_FT_family
+  - OptiPrime.PREDICT_PE
+  required_data_facts:
+  - 两个 BioProject 未映射；行数不是已验收基准
+  model_needs:
+  - 权重未装载；FT 检查点覆盖 unknown
+  priority_band: P4
+  note: 对 DeepPrime 为训练域；被 PRIDICT2.0 复用后对 P2 不是未见。
+  row_type: candidate_prescreen
+  evaluation_status: uncertified
+  is_u_r_s: false
+  is_feasibility_27_row_matrix: false
+  state_task_eligible: false
+  state_model_comparable: false
+- matrix_id: STM043
+  source_family_id: SF.PRIDICT.MATHIS2023
+  scientific_task_id: S01.ST.B6.product_purity
+  scientific_question: 目标 vs 非目标编辑速率
+  candidate_model_variant_ids:
+  - PRIDICT.v1_intended_unintended_unedited
+  - PrimeNet.with_epigenetics
+  required_data_facts:
+  - 三类产物分母；与效率分列
+  model_needs:
+  - 不得由单效率头补造纯度
+  priority_band: P4
+  row_type: candidate_prescreen
+  evaluation_status: uncertified
+  is_u_r_s: false
+  is_feasibility_27_row_matrix: false
+  state_task_eligible: false
+  state_model_comparable: false
+- matrix_id: STM050
+  source_family_id: SF.PRIMEDEL.CHOI2021
+  scientific_task_id: S01.ST.B7.scheme_or_ngRNA_selection
+  scientific_question: 程序化删除联合设计
+  candidate_model_variant_ids:
+  - PRIMEDel.paired_guide_generate
+  - PrimeDesign.rule_generate
+  required_data_facts:
+  - 成对 pegRNA 作为整体
+  model_needs:
+  - 单 guide 分数相乘不得当联合效率；模型入口稀疏
+  priority_band: P2
+  row_type: candidate_prescreen
+  evaluation_status: uncertified
+  is_u_r_s: false
+  is_feasibility_27_row_matrix: false
+  state_task_eligible: false
+  state_model_comparable: false
+- matrix_id: STM051
+  source_family_id: SF.PETAG.LIANG2023
+  scientific_task_id: S01.ST.B6.offtarget_risk
+  scientific_question: 标签/捕获与 GUIDE-seq 风格终点
+  candidate_model_variant_ids:
+  - DeepPrime.Off_specified_site
+  required_data_facts:
+  - PRJNA811252；不得合并 CRA021006
+  model_needs:
+  - 指定位点打分 ≠ 全基因组发现；效率头不得补造
+  priority_band: P2
+  note: A 草稿受益模型写 DeepPrime/PRIDICT2.0 效率族；正式 B6 脱靶优先 Off 变体。冲突见 README。
+  row_type: candidate_prescreen
+  evaluation_status: uncertified
+  is_u_r_s: false
+  is_feasibility_27_row_matrix: false
+  state_task_eligible: false
+  state_model_comparable: false
+- matrix_id: STM052
+  source_family_id: SF.CIRINCIONE2024
+  scientific_task_id: S01.ST.B3.cross_cell_editor_source_regime
+  scientific_question: K562 稳定表达 sensor、时间/MMR
+  candidate_model_variant_ids:
+  - DeepPrime.GuideRNA_existing
+  - PRIDICT2.deeppridict_existing_candidate
+  - OptiPrime.PREDICT_PE
+  required_data_facts:
+  - sensor 直接编辑与 StopPR dropout 分列；部分靶点复用 Kim
+  model_needs:
+  - 同研究多条件不是多个独立测试来源；复用 Kim 的靶点不能当相对 DeepPE 的独立测试
+  priority_band: P2
+  note: 模型对该来源暴露未逐条核对。
+  row_type: candidate_prescreen
+  evaluation_status: uncertified
+  is_u_r_s: false
+  is_feasibility_27_row_matrix: false
+  state_task_eligible: false
+  state_model_comparable: false
+- matrix_id: STM053
+  source_family_id: SF.CIRINCIONE2024
+  scientific_task_id: S01.ST.SCREEN.enrichment_or_dropout
+  scientific_question: StopPR dropout
+  candidate_model_variant_ids:
+  - DeepPrime.GuideRNA_existing
+  - PRIDICT2.deeppridict_existing_candidate
+  required_data_facts:
+  - 筛选计数不是效率表别名
+  model_needs:
+  - 不能直接当 B2
+  priority_band: P2
+  row_type: candidate_prescreen
+  evaluation_status: uncertified
+  is_u_r_s: false
+  is_feasibility_27_row_matrix: false
+  state_task_eligible: false
+  state_model_comparable: false
+- matrix_id: STM060
+  source_family_id: SF.PE6.DOMAN2023
+  scientific_task_id: S01.ST.B3.cross_cell_editor_source_regime
+  scientific_question: PE6 蛋白变体表征
+  candidate_model_variant_ids:
+  - DeepPrime.base_and_FT_family
+  - PRIDICT2.deeppridict_existing_candidate
+  - OptiPrime.PREDICT_PE
+  required_data_facts:
+  - 对象是新蛋白变体，不是 pegRNA HT
+  model_needs:
+  - 未证明是 pegRNA 选择 HT 之前不要排进 B1/B2 主盘；DeepPrime6 仓库≠PE6 数据
+  priority_band: P4
+  row_type: candidate_prescreen
+  evaluation_status: uncertified
+  is_u_r_s: false
+  is_feasibility_27_row_matrix: false
+  state_task_eligible: false
+  state_model_comparable: false
+- matrix_id: STM061
+  source_family_id: SF.PE8.TAO2026
+  scientific_task_id: S01.ST.B3.cross_cell_editor_source_regime
+  scientific_question: PE8 代次与递送/原代/体内条件
+  candidate_model_variant_ids:
+  - DeepPrime.base_and_FT_family
+  - PRIDICT2.deeppridict_existing_candidate
+  - OptiPrime.PREDICT_PE
+  required_data_facts:
+  - 递送途径必须保留为条件键；ClinVar 样式若存在须去重
+  model_needs:
+  - DeepPrime7 空仓库不是 PE8 数据入口
+  priority_band: P4
+  row_type: candidate_prescreen
+  evaluation_status: uncertified
+  is_u_r_s: false
+  is_feasibility_27_row_matrix: false
+  state_task_eligible: false
+  state_model_comparable: false
+- matrix_id: STM062
+  source_family_id: SF.ANZALONE2019
+  scientific_task_id: S01.ST.B7.scheme_or_ngRNA_selection
+  scientific_question: PE3/ngRNA 经典内源方案
+  candidate_model_variant_ids:
+  - EasyPrime.PE3_combo_and_generate
+  - PrimeDesign.rule_generate
+  - PRIDICT2.pegRNA_design_generate
+  required_data_facts:
+  - 阵列式内源，不是 HT；被广泛复用，独立 holdout 弱
+  model_needs:
+  - 生成序列冒充实测效率禁止
+  priority_band: P3
+  row_type: candidate_prescreen
+  evaluation_status: uncertified
+  is_u_r_s: false
+  is_feasibility_27_row_matrix: false
+  state_task_eligible: false
+  state_model_comparable: false
+- matrix_id: STM063
+  source_family_id: SF.CHEN2021.DETERMINANTS
+  scientific_task_id: S01.ST.B3.cross_cell_editor_source_regime
+  scientific_question: PE4/PE5 MMR 操纵
+  candidate_model_variant_ids:
+  - OptiPrime.PREDICT_PE
+  - DeepPrime.base_and_FT_family
+  required_data_facts:
+  - 被 OptiPrime 复用后不能当 OptiPrime 独立外部测试
+  model_needs:
+  - 背景因子不得按测试来源挑有利实验室
+  priority_band: P4
+  row_type: candidate_prescreen
+  evaluation_status: uncertified
+  is_u_r_s: false
+  is_feasibility_27_row_matrix: false
+  state_task_eligible: false
+  state_model_comparable: false
+- matrix_id: STM064
+  source_family_id: SF.NELSON2021.EPEGRNA
+  scientific_task_id: S01.ST.B3.cross_cell_editor_source_regime
+  scientific_question: 早期 epegRNA motif
+  candidate_model_variant_ids:
+  - DeepPrime.GuideRNA_existing
+  - PRIDICT2.deeppridict_existing_candidate
+  required_data_facts:
+  - 不是 Cirincione 稳定性大文库
+  model_needs:
+  - 规模小于后续 HT
+  priority_band: P2
+  row_type: candidate_prescreen
+  evaluation_status: uncertified
+  is_u_r_s: false
+  is_feasibility_27_row_matrix: false
+  state_task_eligible: false
+  state_model_comparable: false
+- matrix_id: STM065
+  source_family_id: SF.MCDIARMID2025.PARTS
+  scientific_task_id: S01.ST.B7.scheme_or_ngRNA_selection
+  scientific_question: 启动子/scaffold 部件
+  candidate_model_variant_ids:
+  - OptiPrime.DESIGN_PE
+  - PrimeDesign.rule_generate
+  required_data_facts:
+  - barcode-normalized 终点必须保留
+  model_needs:
+  - 部件分数≠方案效率
+  priority_band: P5
+  row_type: candidate_prescreen
+  evaluation_status: uncertified
+  is_u_r_s: false
+  is_feasibility_27_row_matrix: false
+  state_task_eligible: false
+  state_model_comparable: false
+- matrix_id: STM070
+  source_family_id: SF.PRIMEDESIGN.HSU2021
+  scientific_task_id: S01.ST.R0.native_replay_access_check
+  scientific_question: 设计空间入口核验（无湿实验真值则不可评测）
+  candidate_model_variant_ids:
+  - PrimeDesign.rule_generate
+  - NYGenome.ClinVar_design_tool
+  - OPED.design_or_web
+  required_data_facts:
+  - designed_unmeasured；预测分数不变成实验标签
+  model_needs:
+  - B7 生成可以登记；不能进入评测覆盖
+  row_type: designed_unmeasured
+  priority_band: P5
+  evaluation_status: gap
+  is_u_r_s: false
+  is_feasibility_27_row_matrix: false
+  state_task_eligible: false
+  state_model_comparable: false
+- matrix_id: STM071
+  source_family_id: SF.EASYPRIME.LI2021
+  scientific_task_id: S01.ST.R0.native_replay_access_check
+  scientific_question: 设计空间入口核验（无湿实验真值则不可评测）
+  candidate_model_variant_ids:
+  - PrimeDesign.rule_generate
+  - NYGenome.ClinVar_design_tool
+  - OPED.design_or_web
+  required_data_facts:
+  - designed_unmeasured；预测分数不变成实验标签
+  model_needs:
+  - B7 生成可以登记；不能进入评测覆盖
+  row_type: designed_unmeasured
+  priority_band: P5
+  evaluation_status: gap
+  is_u_r_s: false
+  is_feasibility_27_row_matrix: false
+  state_task_eligible: false
+  state_model_comparable: false
+- matrix_id: STM072
+  source_family_id: SF.DESIGN.OPEDVAR.LIU2023
+  scientific_task_id: S01.ST.R0.native_replay_access_check
+  scientific_question: 设计空间入口核验（无湿实验真值则不可评测）
+  candidate_model_variant_ids:
+  - PrimeDesign.rule_generate
+  - NYGenome.ClinVar_design_tool
+  - OPED.design_or_web
+  required_data_facts:
+  - designed_unmeasured；预测分数不变成实验标签
+  model_needs:
+  - B7 生成可以登记；不能进入评测覆盖
+  row_type: designed_unmeasured
+  priority_band: P5
+  evaluation_status: gap
+  is_u_r_s: false
+  is_feasibility_27_row_matrix: false
+  state_task_eligible: false
+  state_model_comparable: false
+- matrix_id: STM073
+  source_family_id: SF.DESIGN.NYGENOME
+  scientific_task_id: S01.ST.R0.native_replay_access_check
+  scientific_question: 设计空间入口核验（无湿实验真值则不可评测）
+  candidate_model_variant_ids:
+  - PrimeDesign.rule_generate
+  - NYGenome.ClinVar_design_tool
+  - OPED.design_or_web
+  required_data_facts:
+  - designed_unmeasured；预测分数不变成实验标签
+  model_needs:
+  - B7 生成可以登记；不能进入评测覆盖
+  row_type: designed_unmeasured
+  priority_band: P5
+  evaluation_status: gap
+  is_u_r_s: false
+  is_feasibility_27_row_matrix: false
+  state_task_eligible: false
+  state_model_comparable: false
+- matrix_id: STM074
+  source_family_id: SF.DESIGN.CLINVAR.CATALOG
+  scientific_task_id: S01.ST.R0.native_replay_access_check
+  scientific_question: 设计空间入口核验（无湿实验真值则不可评测）
+  candidate_model_variant_ids:
+  - PrimeDesign.rule_generate
+  - NYGenome.ClinVar_design_tool
+  - OPED.design_or_web
+  required_data_facts:
+  - designed_unmeasured；预测分数不变成实验标签
+  model_needs:
+  - B7 生成可以登记；不能进入评测覆盖
+  row_type: designed_unmeasured
+  priority_band: P5
+  evaluation_status: gap
+  is_u_r_s: false
+  is_feasibility_27_row_matrix: false
+  state_task_eligible: false
+  state_model_comparable: false
+- matrix_id: STM080
+  source_family_id: SF.PE_DB.UNVERIFIED
+  scientific_task_id: S01.ST.R0.native_replay_access_check
+  scientific_question: 是否独立来源
+  candidate_model_variant_ids: []
+  required_data_facts:
+  - 入口 unverified
+  model_needs: []
+  row_type: unverified
+  priority_band: P5
+  evaluation_status: gap
+  is_u_r_s: false
+  is_feasibility_27_row_matrix: false
+  state_task_eligible: false
+  state_model_comparable: false
+- matrix_id: STM081
+  source_family_id: SF.PRIMEDESIGN.HSU2021
+  scientific_task_id: S01.ST.B2.matched_endpoint_precise_edit_prediction
+  scientific_question: 20 个致病变异小规模实测
+  candidate_model_variant_ids:
+  - PrimeDesign.rule_generate
+  - OptiPrime.PREDICT_PE
+  - PRIDICT.v1_intended_unintended_unedited
+  required_data_facts:
+  - PRJNA688137；n 小，不能当 HT 基准
+  model_needs:
+  - 与 PrimeVar 目录分列
+  priority_band: P3
+  row_type: candidate_prescreen
+  evaluation_status: uncertified
+  is_u_r_s: false
+  is_feasibility_27_row_matrix: false
+  state_task_eligible: false
+  state_model_comparable: false
+- matrix_id: STM090
+  source_family_id: UNINVESTIGATED
+  scientific_task_id: S01.ST.B7.scheme_or_ngRNA_selection
+  scientific_question: TwinPE / PASTE / eePASSIGE 大片段写入
+  candidate_model_variant_ids: []
+  required_data_facts:
+  - 未登记独立 source_family
+  model_needs:
+  - 禁止用 MinsePIE 四位点顶替
+  row_type: uninvestigated
+  priority_band: gap
+  evaluation_status: gap
+  is_u_r_s: false
+  is_feasibility_27_row_matrix: false
+  state_task_eligible: false
+  state_model_comparable: false
+- matrix_id: STM091
+  source_family_id: UNINVESTIGATED
+  scientific_task_id: S01.ST.B5.sensor_to_endogenous_or_in_vivo_regime
+  scientific_question: 水稻/小麦等其他植物 PE
+  candidate_model_variant_ids: []
+  required_data_facts:
+  - 除番茄 UtPE 外未系统检索
+  model_needs:
+  - 不得把番茄分母套到水稻
+  row_type: uninvestigated
+  priority_band: gap
+  evaluation_status: gap
+  is_u_r_s: false
+  is_feasibility_27_row_matrix: false
+  state_task_eligible: false
+  state_model_comparable: false
+- matrix_id: STM092
+  source_family_id: UNINVESTIGATED
+  scientific_task_id: S01.ST.B5.sensor_to_endogenous_or_in_vivo_regime
+  scientific_question: 类器官 / iPSC / 临床级批次
+  candidate_model_variant_ids: []
+  required_data_facts:
+  - 本轮未调查
+  model_needs: []
+  row_type: uninvestigated
+  priority_band: gap
+  evaluation_status: gap
+  is_u_r_s: false
+  is_feasibility_27_row_matrix: false
+  state_task_eligible: false
+  state_model_comparable: false
+- matrix_id: STM093
+  source_family_id: UNINVESTIGATED
+  scientific_task_id: S01.ST.B6.offtarget_risk
+  scientific_question: 除 PE-tag 与大缺失论文外的系统脱靶方法
+  candidate_model_variant_ids:
+  - DeepPrime.Off_specified_site
+  required_data_facts:
+  - 未展开
+  model_needs:
+  - 指定位点打分不能外推为全基因组发现能力
+  row_type: uninvestigated
+  priority_band: gap
+  evaluation_status: gap
+  is_u_r_s: false
+  is_feasibility_27_row_matrix: false
+  state_task_eligible: false
+  state_model_comparable: false
+- matrix_id: STM100
+  source_family_id: ANY
+  scientific_task_id: S01.ST.B2.matched_endpoint_precise_edit_prediction
+  scientific_question: TFM 作为普通 unpublished baseline 的预接入
+  candidate_model_variant_ids:
+  - TFM.unpublished_ordinary_baseline
+  required_data_facts:
+  - 实际执行包；当前公开 unavailable，研究内 unknown
+  model_needs:
+  - U01–U12 无新证据则 unknown；图勾选不入库
+  row_type: unknown_pending_materials
+  priority_band: n/a
+  evaluation_status: uncertified
+  note: 取得材料前不预填能力，不规划专属 B-data。
+  is_u_r_s: false
+  is_feasibility_27_row_matrix: false
+  state_task_eligible: false
+  state_model_comparable: false
+- matrix_id: STM101
+  source_family_id: ANY
+  scientific_task_id: S01.ST.B4.fixed_support_information_budget
+  scientific_question: 固定支持信息预算（本轮无划分）
+  candidate_model_variant_ids:
+  - SimpleFixed.R_random_equal_prob_without_replacement
+  required_data_facts:
+  - 任何将来被切成支持集的 HT 文库
+  model_needs:
+  - 本轮无信息预算划分，目录可登记、评测为空
+  row_type: catalog_only
+  priority_band: catalog
+  evaluation_status: gap
+  is_u_r_s: false
+  is_feasibility_27_row_matrix: false
+  state_task_eligible: false
+  state_model_comparable: false
+- matrix_id: STM102
+  source_family_id: SF.PE7.YAN2024
+  scientific_task_id: S01.ST.CELL.edited_cell_fraction
+  scientific_question: 原代编辑细胞比例
+  candidate_model_variant_ids:
+  - PRIDICT2.deeppridict_existing_candidate
+  - DeepPrime.GuideRNA_existing
+  required_data_facts:
+  - 细胞比例 vs 等位基因效率必须分列
+  model_needs:
+  - 效率头单位若为等位基因效率则不能直接当 CELL
+  priority_band: P0
+  row_type: candidate_prescreen
+  evaluation_status: uncertified
+  is_u_r_s: false
+  is_feasibility_27_row_matrix: false
+  state_task_eligible: false
+  state_model_comparable: false
+- matrix_id: STM103
+  source_family_id: SF.CFTR.SOUSA2024
+  scientific_task_id: S01.ST.B2.matched_endpoint_precise_edit_prediction
+  scientific_question: CFTR DNA 精确编辑（非功能）
+  candidate_model_variant_ids:
+  - OptiPrime.PREDICT_PE
+  - PRIDICT2.deeppridict_existing_candidate
+  - DeepPrime.GuideRNA_existing
+  required_data_facts:
+  - 单突变；DNA 不能代替功能
+  model_needs:
+  - 匹配终点连续单位
+  priority_band: P0
+  row_type: candidate_prescreen
+  evaluation_status: uncertified
+  is_u_r_s: false
+  is_feasibility_27_row_matrix: false
+  state_task_eligible: false
+  state_model_comparable: false
+- matrix_id: STM104
+  source_family_id: SF.OPTIPRIME.HSU2026
+  scientific_task_id: S01.ST.B2.matched_endpoint_precise_edit_prediction
+  scientific_question: Lib-MMR / Lib-CV 新测效率（PBS=13）
+  candidate_model_variant_ids:
+  - OptiPrime.PREDICT_PE
+  - DeepPrime.GuideRNA_existing
+  - PRIDICT2.deeppridict_existing_candidate
+  required_data_facts:
+  - 新测 PRJNA1314411；复用 BioProject 不是新原生
+  model_needs:
+  - 禁止文件名路由；背景因子覆盖 unknown
+  priority_band: P4
+  note: 新测可以提案为额外观测；PBS 固定与第三方复用不是新能力。
+  row_type: candidate_prescreen
+  evaluation_status: uncertified
+  is_u_r_s: false
+  is_feasibility_27_row_matrix: false
+  state_task_eligible: false
+  state_model_comparable: false

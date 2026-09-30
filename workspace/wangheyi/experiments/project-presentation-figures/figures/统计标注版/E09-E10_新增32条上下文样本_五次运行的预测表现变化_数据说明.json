@@ -1,0 +1,62 @@
+{
+  "experiments": [
+    "E09",
+    "E10"
+  ],
+  "figure": "G6",
+  "method": "target_only",
+  "pairing": "Same seed and fixed evaluation set",
+  "line": "one seed",
+  "bold_line": "arithmetic mean across five seeds",
+  "metric_units": [
+    "dimensionless",
+    "percentage points"
+  ],
+  "validation": "20 plotted per-seed values checked against original E09/E10 metric rows",
+  "title": null,
+  "statistical_significance_annotations": {
+    "status": "annotated",
+    "results": "全部统计检验结果.csv",
+    "correction": "Holm within documented family",
+    "tests": [
+      {
+        "family": "E09_E10_4",
+        "figure": "G6",
+        "comparison": "spearman",
+        "method": "Exact paired Wilcoxon, two-sided",
+        "n": 5,
+        "statistic": 0.0,
+        "p_raw": 0.0625,
+        "effect": 0.13624334175582373,
+        "note": "",
+        "p_holm": 0.125,
+        "family_size": 4,
+        "stars": ""
+      },
+      {
+        "family": "E09_E10_4",
+        "figure": "G6",
+        "comparison": "mae",
+        "method": "Exact paired Wilcoxon, two-sided",
+        "n": 5,
+        "statistic": 1.0,
+        "p_raw": 0.125,
+        "effect": -0.048109921813011165,
+        "note": "",
+        "p_holm": 0.125,
+        "family_size": 4,
+        "stars": ""
+      }
+    ]
+  },
+  "png_pixels": [
+    4650,
+    2400
+  ],
+  "sources": [
+    {
+      "path": "results/G6_update_pairs.csv",
+      "sha256": "404edb4d30f8a66a9123434d523eb4ed56f7f6a67ca6b6c9b2b6bc15e7042b3c"
+    }
+  ]
+}

@@ -1,0 +1,429 @@
+# S08 步审计正式记录。step=S08。status=提案。
+# 开发期协议登记，不是 S13 封存。decision 仅为 提案 或 未验证。
+# 覆盖 C1（新增训练信息与独立验证是否都保留；覆盖母集是否独立于实现和胜负）
+# 与 C2（信息与选择机会是否清楚；未知项是否保留而不是靠改赛道删分母）。
+schema_version: S08_formal
+step: S08
+step_id: S08
+language: zh-CN
+status: 提案
+protocol_id: PROT.S08.draft
+protocol_status: 提案
+this_step_is_not_s13_seal: true
+evidence_level_this_step: protocol_registration
+integrator: Agent_C
+retrieval_date: '2026-09-26'
+decision_policy:
+  allowed:
+  - 提案
+  - 未验证
+  forbidden_at_S08:
+  - 支持
+  - 部分支持
+  - 不支持
+  note: >
+    S08 相关 claim 的 decision 只能是提案或未验证。
+    本步是开发期协议登记，不是已封正式查询。
+    可直接纳入不等于基准已验收。不宣称任务合格已验收、模型可比较或原生已复现。
+    fit_executed 必须保持 false。禁止 batch_corrected=true。
+c1_c2_questions_this_step:
+- 新增训练信息与独立验证是否都得到保留
+- 覆盖母集是否独立于实现和胜负
+- 不同方法能得到的信息与选择机会是否清楚
+- 未知或未实现项是否保留，而不是靠改赛道和删分母使主张变强
+scientific_task_id_namespace: S01.ST.*
+task_spec_id_namespace: S05.TS.*
+do_not_use_T01_T15_as_task_id: true
+benchmark_id: BM.S05.draft
+panel_id: unassigned
+fit_executed: false
+task_eligible_any_true: false
+task_eligible: false
+verified_unseen_count: 0
+verified_unseen_used: false
+majority_numeric_threshold: unset
+practical_effect_margin: null
+budget_k:
+- 1
+- 3
+- 5
+forbid_min_k_N_g: true
+N_g_lt_k: 不适用
+delta_status: unset
+census_counts_are_independent_observations_not_accepted_N: true
+audit_56_56_54_is_risk_index_not_accepted_pairs: true
+direct_inclusion_is_not_accepted_baseline: true
+need_bridge_is_not_already_bridged: true
+no_global_batch_corrected_flag: true
+combat_run: false
+global_zscore_used_as_scale_proof: false
+calibration_b_fitted: false
+multiplier_frozen: false
+fitted_b_or_multiplier_written: false
+e2_executed: false
+e4_executed: false
+seven_tables_materialized: false
+datasail_or_groupkfold_run: false
+native_reproduction_not_claimed: true
+model_comparable: false
+actual_evaluable_coverage_reported: false
+c_task_computed: false
+c_end_computed: false
+members_materialized: false
+sra_downloaded: false
+feat8_or_weights_copied_into_s08: false
+read_or_cited_v1_0_archive: false
+git_commit_created: false
+layer1_identity_split_authority: Agent_A
+layer1_support_budget_authority: Agent_A
+layer1_audit_denominator_authority: Agent_A
+layer2_track_authority: Agent_B
+layer2_exposure_ledger_authority: Agent_B
+layer3_metric_authority: Agent_B
+layer3_coverage_policy_authority: Agent_B
+layer3_statistical_plan_authority: Agent_B
+tfm_authority: Agent_B
+identity_edges_are_not_s07_compatibility_edges: true
+exposure_records_are_not_identity_edges: true
+did_not_merge_into_usable_graph: true
+engineering_trial_is_not_formal_mother_set: true
+interface_match_is_not_scientific_compatibility: true
+personal_clone_not_pe_arena_frozen_warehouse: true
+cache_not_redistribution_permission: true
+counts:
+  dependency_edges: 35
+  dependency_edges_existence_fact: 30
+  dependency_edges_existence_protocol_selected: 5
+  dependency_edges_isolation_selected_true: 34
+  dependency_edges_isolation_selected_false: 1
+  explicit_non_edges: 20
+  edge_type_catalog: 7
+  s07_compatibility_edges_not_this_file: 38
+  s07_compatibility_nodes_not_this_file: 35
+  family_stage_records: 144
+  family_stage_seen: 16
+  family_stage_unknown: 128
+  family_stage_verified_unseen: 0
+  must_include_audit_constraints: 9
+  exposure_records_total: 153
+  exposure_recount_method: yaml.safe_load of formal model_exposure.yaml; len(family_stage_records)+len(must_include_audit_constraints)
+  n_families: 18
+  n_stages: 8
+  tracks: 5
+  primary_roles: 4
+  auxiliary_roles: 5
+  total_role_definitions: 9
+  registered_exposure_facts_in_split_protocol: 10
+  fit_protocols: 11
+  fit_executed_true: 0
+  support_use_types: 4
+  development_grid_points: 5
+  diverse_conservative_window_b1_groups: 0
+  note: 目录计数不是已验收 N；153 为正式 YAML 复算，与草稿声明一致
+hard_limits:
+- Diverse conservative full-window B1 groups=0; metric and random closed form undefined; cannot relax flanks
+- MinsePIE percIns ≠ B1/B2; affine forbidden; results+screendata must not be added; multiplier not frozen
+- ClinVar cannot be PRIDICT2 new supervision / joint unseen; must not resplit away
+- author Test/Fold is not verified_unseen; this step verified_unseen_count=0
+- two zeros listed separately
+- heuristic 74 nt ≠ DeepPrime WT74; hg38 forbidden
+- OptiPrime PBS=13
+- Herger HAP1 not primary T
+- Easy-Prime four rows ≠ four candidates
+- TP53 single gene; PE3 is background; ngRNA is B7
+- public unified Tm must not replace native DeepPrime Tm
+- HEK↔K562 separately evaluated AND stackable as different observations
+- sheet7 ratio reconstruction ≠ reporter≡endogenous; 56/56/54 is risk index
+- backsub is same-measurement label version, not new experiment, not B1 upgrade
+- Feat8/D16/Diverse no joint MAE
+- Track A/B ≠ B1–B7 ≠ B-data/B-method/B-feature
+- same-endpoint calibration ≠ measurement bridge
+- strictly monotone transform does not improve within-group rank
+- forbid batch_corrected: true
+- census counts are not accepted N
+- TFM ordinary unpublished; U01–U12 unknown; unknown read is not ignored_by_model
+- missing weights are not out of capability
+- majority numeric threshold unset; do not invent 80%
+- practical_effect_margin null
+- budget_k [1,3,5]; N_g<k inapplicable; forbid min(k,N_g)
+- development grid 0/4/8/16/32 is not domain-sufficient n
+- four audited families are not four independent test sources
+- T01–T15 are not task_id
+- worked example 2/5/20/40 is metric-only, not a model result
+forbidden_outcomes:
+- outcome: treated_census_counts_as_accepted_N
+  occurred: false
+  note: 本步未把 12445／3740／3054／259910／28883／27362／40436／56／56／54 写成已验收 N
+- outcome: merged_35_identity_edges_with_s07_38_compatibility_edges
+  occurred: false
+  note: 本步未把身份边与兼容边合并成一张可用图
+- outcome: replaced_exposure_ledger_with_identity_edges
+  occurred: false
+  note: 本步未用 A 的边取代 B 的 153 条暴露记录
+- outcome: set_task_eligible_true
+  occurred: false
+  note: 全部正式 YAML 的 task_eligible 保持 false
+- outcome: fit_executed_true_or_wrote_fitted_b_or_multiplier
+  occurred: false
+  note: 全部 fit_executed=false；未写出拟合 b 或乘数
+- outcome: reported_computed_C_task_or_C_end_or_actual_coverage_percent
+  occurred: false
+  note: 本步未计算、未报告实际可评覆盖
+- outcome: wrote_verified_unseen_count_nonzero
+  occurred: false
+  note: 族×阶段 verified_unseen=0；使用数=0
+- outcome: majority_threshold_set_to_percent
+  occurred: false
+  note: majority_numeric_threshold 保持 unset；未发明 80%
+- outcome: rescued_diverse_b1_by_relaxing_flanks_or_bridging
+  occurred: false
+  note: 该窗组=0，指标无定义，未放宽侧翼
+- outcome: treated_clinvar_as_pridict2_new_supervision_or_joint_unseen
+  occurred: false
+  note: 保持 seen；不得重划洗掉
+- outcome: wrote_decision_as_support_partial_or_not_support
+  occurred: false
+  note: decision 仅提案或未验证
+- outcome: wrote_tfm_unknown_read_as_ignored_by_model
+  occurred: false
+  note: U01–U12 仍 unknown
+- outcome: copied_feat8_fastq_weights_or_downloaded_sra_or_materialized_seven_tables
+  occurred: false
+  note: 未复制大资产，未下载 SRA，未物化七表
+- outcome: ran_datasail_groupkfold_combat_or_models
+  occurred: false
+  note: 未跑 DataSAIL／GroupKFold／ComBat／模型
+- outcome: git_commit_or_modified_drafts_or_s01_s07
+  occurred: false
+  note: 未 git commit；未改草稿或 S01–S07
+artifact_inventory:
+- README.md
+- dependency_edges.yaml
+- 依赖边与隔离规则.md
+- split_protocol.yaml
+- 划分角色.md
+- set_definitions.yaml
+- support_budget.yaml
+- 支持预算.md
+- 审计分母.md
+- dual_track.yaml
+- 双赛道与变体.md
+- model_exposure.yaml
+- 暴露账.md
+- metric_spec.yaml
+- 指标规范.md
+- coverage_rules.yaml
+- 覆盖与失败政策.md
+- statistical_plan.yaml
+- task_config_template.yaml
+- TFM普通模型登记.md
+- tfm_registry.yaml
+- 创新审计_S08.md
+- audits/S08_step_audit.yaml
+draft_path_refs:
+- _drafts/A/
+- _drafts/B/
+- _drafts/A/snapshots/
+- _drafts/B/snapshots/
+audit_denominator_formal_filename: 审计分母.md
+audit_denominator_draft_filename: _drafts/A/audit_denominators.md
+self_check:
+  delivery_complete: true
+  modified_any_preexisting_file_outside_s08_formal_new_files: false
+  modified_drafts_A_or_B: false
+  modified_s01_s02_s03_s04_s05_s06_or_s07: false
+  modified_four_guides: false
+  modified_architecture_figures: false
+  modified_feasibility_cache: false
+  modified_baselines: false
+  modified_other_member_workspace: false
+  read_or_cited_v1_0_archive: false
+  copied_feat8_or_pt_pkl_sav_or_fastq_into_S08: false
+  copied_draft_snapshots_as_new_pack: false
+  downloaded_sra: false
+  materialized_seven_tables: false
+  numerical_fit_executed: false
+  ran_model_or_datasail: false
+  treated_census_counts_as_accepted_N: false
+  treated_56_56_54_as_accepted_pairs: false
+  treated_need_bridge_as_already_bridged: false
+  treated_direct_inclusion_as_accepted_baseline: false
+  treated_heuristic_74nt_as_deepprime_wt74: false
+  filled_tp53_flanks_from_hg38: false
+  merged_feat8_zero_with_d16_zero_alignment: false
+  treated_minsepie_as_b1_or_b2: false
+  treated_clinvar_as_pridict2_new_supervision: false
+  rescued_diverse_b1_by_bridging_or_relaxing_flanks: false
+  replaced_native_tm_with_public_tm: false
+  dropped_one_of_hek_k562_sentences: false
+  treated_sheet7_ratio_as_reporter_equals_endogenous: false
+  treated_backsub_as_new_experiment_or_b1_upgrade: false
+  wrote_tfm_unknown_read_as_ignored_by_model: false
+  set_batch_corrected_true: false
+  fit_executed_any: false
+  combat_run: false
+  calibration_b_fitted: false
+  claimed_native_reproduction: false
+  claimed_task_eligible_or_model_comparable: false
+  reported_actual_evaluable_coverage: false
+  computed_c_task_or_c_end: false
+  froze_panel_or_official_query: false
+  invented_majority_percent_threshold: false
+  used_min_k_N_g: false
+  merged_identity_and_compatibility_into_usable_graph: false
+  any_decision_written_as_support: false
+  yaml_safe_load_checked_after_write: true
+  git_commit_created: false
+  drafts_preserved: true
+  scientific_task_id_remains_S01_ST: true
+  nested_agents_spawned: false
+claims:
+- claim_id: S08.C1.new_train_info_and_independent_validation_separated
+  question: 新增训练信息与独立验证是否都在协议层被分开登记、而不是互相冒充？
+  evidence: >
+    创新审计_S08.md C1 表：seen 不得洗掉；拟合成员⊂开发／支持；Q 不参与拟合；
+    H_m／N_m／Q_m 与共同面板分列。split_protocol.yaml 全部 fit_protocols.fit_executed=false。
+  decision: 提案
+  limitation: >
+    这是规则提案，不是证据已经表明信息与验证都得到保留。名单尚未物化。
+
+- claim_id: S08.C1.coverage_universe_independent_of_impl_and_outcome
+  question: 覆盖母集是否独立于实现和胜负？
+  evidence: >
+    set_definitions.yaml 与 coverage_rules.yaml：U_m 在平台实现及分数揭示前判断；
+    缺权重／adapter／超时不改变 R；不能事后按成功预测求交。本步不物化成员。
+  decision: 提案
+  limitation: >
+    独立性本身仍待 S09–S10 按规则执行后核验。主张「大多数可评」保持未验证。
+
+- claim_id: S08.C1.identity_edges_not_compatibility_graph
+  question: A 的 35 条身份边是否被写成 S07 兼容图的 38 条边，或合并成一张可用图？
+  evidence: >
+    dependency_edges.yaml counts.edges_total=35；meta.s07_compatibility_counts_for_reference_only
+    合计边 38／节点 35。README 第 6 节并置。did_not_merge_into_usable_graph=true。
+  decision: 提案
+  limitation: >
+    目录边不是已认证科学等价，也不是已验收 N。
+
+- claim_id: S08.C1.clinvar_not_new_supervision_or_joint_unseen
+  question: ClinVar 是否被写成 PRIDICT2 新监督或共同未见，或靠随机重划洗掉？
+  evidence: >
+    DE.FACT.REUSE.CLINVAR_P2_R015 isolation_selected=true；
+    model_exposure.yaml AUD.P2.CLINVAR.MODEL_B_288793 status=seen，含原 Test 288793；
+    must_not_resplit_away=true。
+  decision: 提案
+  limitation: >
+    288793 是约束观察，不是已验收 N。
+
+- claim_id: S08.C1.diverse_b1_zero_undefined
+  question: Diverse 保守完整窗口 B1 是否靠放宽侧翼或桥接凑组？
+  evidence: >
+    split_protocol.yaml k_and_delta_ruling.diverse_conservative_window_b1
+    n_groups_ge2_observation_not_N=0；selection_metric_defined=false；
+    random_closed_form_defined=false；cannot_relax_flanks_to_make_groups=true。
+    metric_spec.yaml diverse_conservative_full_window_b1.n_groups=0。
+  decision: 提案
+  limitation: >
+    关掉的是该窗选优路径，不是把空组写成覆盖；B2／B3 不依赖该组池。
+
+- claim_id: S08.C1.backsub_same_measurement_not_b1_upgrade
+  question: D16 backsub 是否被写成新实验或升格 B1？
+  evidence: >
+    DE.FACT.MEAS.TP53.D16.UNF_BACKSUB fact=同一测量的标签版本；must_not 含升格 B1。
+    审计分母.md：不得混用 unfiltered 与 backsub。
+  decision: 提案
+  limitation: >
+    S06 B1 仍只到需确定性恢复。见到多候选组 ≠ B1 已成立。
+
+- claim_id: S08.C1.no_fit_no_seven_tables_no_datasail
+  question: 本步是否拟合、物化七表、跑 DataSAIL 或写出 b／乘数？
+  evidence: >
+    全部正式 YAML fit_executed=false。MinsePIE multiplier_frozen=false。
+    seven_tables_materialized=false。did_not_run_datasail_or_groupkfold=true。
+  decision: 提案
+  limitation: >
+    需要拟合的变换只能在 S09 已物化的合法成员上执行。需要桥接 ≠ 已经桥接成功。
+
+- claim_id: S08.C1.author_test_not_verified_unseen
+  question: 作者 Test／Fold 是否被自动写成 verified_unseen？
+  evidence: >
+    split_protocol.yaml exposure_axis.author_Test_is_not_verified_unseen=true；
+    DE.FACT.DES.MAIN.TEST_28883 isolation_selected=false。
+    听 B：verified_unseen_count=0。
+  decision: 提案
+  limitation: >
+    精确无重合只是其中一种检查；近缘与全部训练阶段仍 unknown。
+
+- claim_id: S08.C2.info_and_choice_opportunity_clear
+  question: 不同方法能得到的信息与选择机会是否清楚？
+  evidence: >
+    dual_track.yaml 五条赛道 freeze_requirements 与 may_not 已登记；
+    B4 必须同时给出真实赛道；高 dof 归 B；不能临时选最优算法；
+    不能看每个查询表现后挑权重。
+  decision: 提案
+  limitation: >
+    本步不定具体支持行、不拟合、不选模。S13 才封存两轨清单。
+
+- claim_id: S08.C2.unknowns_kept_not_deleted_by_track_or_denominator
+  question: 未知或未实现项是否保留，而不是靠改赛道和删分母使主张变强？
+  evidence: >
+    TFM 八阶段 unknown；U01–U12 s08_status=unknown；不得写成 ignored_by_model；
+    不退出分母。TP53→现有模型 unknown。Small-FT 不得升格 verified_unseen。
+    缺权重记 asset_unavailable，不得变成 intrinsic_capability_limit。
+    零／未知分母不填 0 或 100%。
+  decision: 提案
+  limitation: >
+    未调查来源×模型组合保持 unknown。不得用填 100% 增加「大多数可评」计数。
+
+- claim_id: S08.C2.majority_threshold_unset_delta_null
+  question: 多数／绝大多数数值阈值与 δ 是否被写成已验证百分比？
+  evidence: >
+    coverage_rules.yaml majority_numeric_threshold=unset；majority_claim_status=未验证。
+    statistical_plan.yaml practical_effect_margin=null。task_config_template.yaml
+    fields.practical_effect_margin=null。budget_k=[1,3,5]。
+  decision: 未验证
+  limitation: >
+    指南允许未设阈值时只报告实际比例；本步连实际比例也不计算，因 U 未物化。不发明 80%。
+
+- claim_id: S08.C2.exposure_ledger_153_verified_unseen_zero
+  question: 暴露账是否按族×阶段登记，且本步 verified_unseen 使用数为 0？
+  evidence: >
+    正式 model_exposure.yaml yaml.safe_load 复算：family_stage_records=144
+    （seen 16／unknown 128／verified_unseen 0）+ must_include_audit_constraints=9
+    → exposure_records_total=153。verified_unseen_used=false。
+  decision: 提案
+  limitation: >
+    审计数字是约束，不是已验收 N，也不等于部署权重已逐字节验证。
+    A 的 10 条 registered_exposure_facts 不是本账编号子集。
+
+- claim_id: S08.C2.tfm_ordinary_unpublished_u01_u12_unknown
+  question: TFM 在 S08 的公开包、研究内资产与 U01–U12 状态是什么？未知读取是否写成 ignored？
+  evidence: >
+    TFM普通模型登记.md 与 tfm_registry.yaml：ordinary unpublished；
+    公开 public_unavailable；研究内 unknown；new_internal_materials=false；
+    U01–U12 s08_status=unknown。不得登记 ignored_by_model。
+    remains_in_denominator=true。A-native／A-calibrated 当前不成立。
+  decision: 未验证
+  limitation: >
+    公开 unavailable 不支持推断未公开结构，也不支持写成能力外。
+
+- claim_id: S08.C2.metric_worked_example_not_a_model
+  question: 人工例子 2／5／20／40 是否被写成某一模型的成绩？
+  evidence: >
+    metric_spec.yaml worked_example_metric_only：best=20，regret=20，
+    E_random=27.5，gain=-7.5；not_a_real_model=true。
+    k 报告 [1,3,5]；N_g<k 不适用；forbid_min_k_N_g=true。
+  decision: 提案
+  limitation: >
+    例子只验证指标定义。Diverse 该窗 B1 指标无定义，不得填该闭式分数。
+
+- claim_id: S08.C1.hek_sheet7_two_zeros_hard_limits
+  question: HEK 两句、sheet7 比值、两种零、74nt≠WT74、PBS=13、HAP1≠原代 T 是否被放开？
+  evidence: >
+    dependency_edges.yaml explicit_non_edges 含 NE.NO_BATCH.HEK_K562（两句）、
+    NE.NO_EQUIV.SHEET7_RATIO_VS_ENDO、NE.NO_EQUIV.TWO_ZEROS、
+    NE.NO_EQUIV.HEURISTIC74_WT74、NE.NO_EQUIV.PBS13、NE.NO_EQUIV.HAP1_PRIMARY_T。
+    禁止 batch_corrected。Feat8／D16／Diverse 禁止共同 MAE。
+  decision: 提案
+  limitation: >
+    硬限制不靠下载或更复杂模型解除。56／56／54 仍是风险索引。

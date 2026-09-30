@@ -1,0 +1,132 @@
+# S08 正式交付（Agent C）。日期 2026-09-26。
+# 开发期协议登记（提案），不是 S13 封存。草稿路径引用，未改写草稿。
+# decision 仅提案/未验证。fit_executed 必须保持 false。task_eligible 必须保持 false。
+# bound_from: _drafts/B/coverage_rules.yaml
+# S08 Agent B 草稿。日期 2026-09-26。decision 仅提案/未验证。
+# U/R/S 认定规则冻结。本步不物化成员，不计算实际 C_task/C_end，多数阈值 unset。
+schema_version: S08_formal
+step_id: S08
+agent: C
+draft_agent: B
+authority: Agent_B
+bound_from: _drafts/B/coverage_rules.yaml
+protocol_id: PROT.S08.draft
+protocol_benchmark_id: BM.S05.draft
+panel_id: unassigned
+this_step_is_not_s13_seal: true
+document_type: coverage_rules
+status: S08_formal_unverified
+decision: 提案
+fit_executed: false
+date: '2026-09-26'
+task_eligible: false
+members_materialized: false
+c_task_computed: false
+c_end_computed: false
+do_not_report_computed_coverage_percent: true
+majority_numeric_threshold: unset
+majority_claim_status: 未验证
+u_not_defined_by_platform_implemented_or_weights_obtained: true
+missing_weights_are_not_out_of_capability: true
+sets:
+  U_m:
+    definition: 预登记能力内任务实例；假设必要事实可得，原生对象和输出支持任务
+    judged_before: 平台实现及分数揭示
+    unknown_capability: 单列，不计入已确认能力外
+    cannot_drop_from_denominator:
+      - 平台未实现
+      - 缺资产
+      - 未见背景
+      - 效果差
+      - 缺权重
+      - adapter 未接通
+  R_m:
+    definition: U_m 中数据、终点、组池、质量、划分和独立性就绪的实例
+    subset_of: U_m
+    cannot_drop_from_denominator:
+      - 缺权重/环境
+      - 输入输出遗漏
+      - 超时
+      - 弃权
+      - 运行失败
+  S_m:
+    definition: R_m 中按冻结请求、必需头与成功政策完成合格评价的实例
+    subset_of: R_m
+    cannot_enter_by:
+      - 任意一条有效预测
+      - 事后删除失败
+      - 成功行交集
+coverage_ratios:
+  C_task:
+    formula: '|S_m| / |R_m|'
+    meaning: 就绪子集接通
+    high_value_does_not_prove_vast_majority_of_in_capability_tasks: true
+  C_end:
+    formula: '|S_m| / |U_m|'
+    meaning: 能力内任务实际可评
+    vast_majority_in_capability_requires:
+      - C_end
+      - 任务族/来源广度
+      - 预登记模型族分母
+  data_readiness_rate: '|R_m| / |U_m|（另报；本步不计算）'
+  effective_prediction_coverage: 以预期请求及其必需输出规格为单位，不按长表行数
+  zero_denominator: 不适用
+  unknown_denominator: 未核定
+  never_fill_100_percent_for_zero_or_unknown: true
+  this_step_values: unset
+additional_counts_to_report_later:
+  - 任务族广度
+  - 来源广度
+  - 未知项
+  - 必需请求有效输出率
+  - 逐头覆盖
+same_task_folds_seeds_heads_support_repeats_do_not_increase_instance_count: true
+family_multiple_variants_do_not_count_as_multiple_models: true
+selective_prediction:
+  may_enter_S_if_preregistered_and_abstention_fully_evaluable: true
+  cannot_equate_evaluable_abstention_with_complete_numeric_coverage: true
+primary_reason_priority:
+  - intrinsic_capability_limit
+  - data_missing
+  - endpoint_unidentifiable
+  - exposure_disqualified
+  - asset_unavailable
+  - adapter_input_bug
+  - adapter_output_gap
+  - executor_error
+  - native_abstention
+  - unknown
+multiple_reasons_may_coexist: true
+primary_reason_counted_once: true
+all_reasons_reported_separately: true
+derived_undefined_uses_reason_code_not_native_abstention: true
+failure_policy:
+  primary_analysis: required_outputs_complete
+  missing_prediction: 保留失败；该面板主性能未完成
+  missing_not_zero_efficiency: true
+  failure_does_not_change_data_readiness_R: true
+  deployment_utility_protocols_separate:
+    - 无有效推荐则服务成功事件为 0（须预定）
+    - 固定回退并计成本
+  native_and_derived_abstention_attributed_separately: true
+panels:
+  main_panel: 同一批合格候选/组与独立查询；预先合格科学对象
+  native_max_support_domain: 各模型另报
+  new_narrow_model_cannot_shrink_existing_panels: true
+  success_subset_comparison: 条件性补充，不获完整主面板名次
+  no_post_prediction_intersection: true
+u_recognition_rules_frozen:
+  - 按原生合同与任务需求，在实现和分数揭示前判断
+  - 资料支持其能力但缺资产，仍留在原本就绪分母对应的能力侧，资产问题记 asset_unavailable
+  - 能力证据不足则单列未知
+  - 模型没有细胞输入仍可参加合法跨细胞外推，如实标明未条件化；新细胞或表现差不能自动排到能力外
+  - 相对标签与绝对标签错配由科学终点决定，不能按测试相关高低改变资格
+  - 静态输入可用 ≠ 已进入 U 的已参评成员
+  - 工程试跑名单 ≠ U
+  - TFM 不因缺席退出分母
+  - 本步不物化成员；S09–S10 物化，S13 封存
+hard_limits:
+  - Diverse 保守完整窗口 B1：组数 0，不得用桥接凑进 U 的可计算 B1 组
+  - MinsePIE 不得因相对丰度行数进入 B1/B2 的 U
+  - ClinVar 对 PRIDICT2 不得因行数进入共同未见查询 U
+  - 缺权重不得在报表里变成 intrinsic_capability_limit

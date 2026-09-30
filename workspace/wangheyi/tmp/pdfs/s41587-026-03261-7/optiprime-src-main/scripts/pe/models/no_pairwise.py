@@ -1,0 +1,234 @@
+from argparse import ArgumentParser
+import json
+from pathlib import Path
+from typing import Tuple
+
+import jax.numpy as jnp
+from jax.nn import softmax
+from jax.random import PRNGKey, bernoulli, split
+import flax.linen as nn
+
+from scripts.modules.positional_encodings import PositionalEncodings
+from scripts.utils import make_attention_mask, make_sequence_mask, jnp_stable_log
+
+
+_NINF = jnp.finfo(jnp.float32).min
+_EPS = 0.001
+
+
+# noinspection PyAttributeOutsideInit
+class MultiHeadCrossAttention(nn.Module):
+    embed_dim: int
+    num_heads: int
+    head_dim: int  # NOT qkv_features; number of features PER head
+    dropout_rate: float
+
+    def setup(self):
+        qkv_features = (self.num_heads, self.head_dim)
+        self.w_query = nn.DenseGeneral(name='W_Q', axis=-1, features=qkv_features)
+        self.w_key   = nn.DenseGeneral(name='W_K', axis=-1, features=qkv_features)
+        self.w_value = nn.DenseGeneral(name='W_V', axis=-1, features=qkv_features)
+        self.w_out   = nn.DenseGeneral(name='W_O', axis=(-2, -1), features=self.embed_dim)
+
+    def __call__(self, u_enc: jnp.ndarray, e_enc: jnp.ndarray,
+                 ue_mask: jnp.ndarray, eu_mask: jnp.ndarray,
+                 dropout_key: PRNGKey = None, deterministic: bool = True) \
+            -> Tuple[jnp.ndarray, jnp.ndarray]:
+        assert u_enc.ndim == e_enc.ndim, 'u, e must have the same rank.'
+        scale = jnp.reciprocal(jnp.sqrt(self.head_dim))
+        # Use input_u and input_e as both queries and keys
+        q_u, q_e = scale * self.w_query(u_enc), scale * self.w_query(e_enc)
+        k_u, k_e = self.w_key(u_enc), self.w_key(e_enc)
+        # Attention weights
+        ue_weights = jnp.einsum('...qhd,...khd->...hqk', q_u, k_e)
+        eu_weights = jnp.einsum('...qhd,...khd->...hqk', q_e, k_u)
+        # Apply masks to entries and compute softmax
+        ue_ninf = ~ue_mask * _NINF
+        eu_ninf = ~eu_mask * _NINF
+        ue_weights = softmax(ue_weights + ue_ninf + _EPS)
+        eu_weights = softmax(eu_weights + eu_ninf + _EPS)
+        if not deterministic and self.dropout_rate > 0.0:
+            ue_key, eu_key = split(dropout_key)
+            keep_prob = 1.0 - self.dropout_rate
+            ue_keep = bernoulli(ue_key, keep_prob, ue_weights.shape)
+            eu_keep = bernoulli(eu_key, keep_prob, eu_weights.shape)
+            ue_weights = ue_keep * ue_weights
+            eu_weights = eu_keep * eu_weights
+        # Value/output
+        ue_weights = ue_mask * ue_weights
+        eu_weights = eu_mask * eu_weights
+        v_u, v_e = self.w_value(u_enc), self.w_value(e_enc)
+        u_update = self.w_out(jnp.einsum('...hqk,...khd->...qhd', ue_weights, v_e))
+        e_update = self.w_out(jnp.einsum('...hqk,...khd->...qhd', eu_weights, v_u))
+        return u_update, e_update
+
+
+# noinspection PyAttributeOutsideInit
+class HetFormerBlock(nn.Module):
+    embed_dim: int
+    attn_heads: int
+    attn_dim: int
+    mlp_dim: int
+    dropout: float
+
+    def setup(self):
+        # Compute total QKV dimension needed
+        qkv_features = self.attn_heads * self.attn_dim
+        # Sequence representation update blocks
+        self.cross_attn = MultiHeadCrossAttention(name='cross_attn',
+                                                  embed_dim=self.embed_dim,
+                                                  num_heads=self.attn_heads,
+                                                  head_dim=self.attn_dim,
+                                                  dropout_rate=self.dropout)
+        self.self_attn = nn.MultiHeadDotProductAttention(name='self_attn',
+                                                         num_heads=self.attn_heads,
+                                                         qkv_features=qkv_features,
+                                                         dropout_rate=self.dropout)
+        self.mlp_in = nn.Dense(name='mlp_in', features=self.mlp_dim)
+        self.mlp_out = nn.Dense(name='mlp_out', features=self.embed_dim)
+        # LayerNorms
+        self.cross_norm = nn.LayerNorm()
+        self.self_norm = nn.LayerNorm()
+        self.mlp_norm = nn.LayerNorm()
+
+    def __call__(self, u_enc: jnp.ndarray, e_enc: jnp.ndarray,
+                 u_mask: jnp.ndarray, e_mask: jnp.ndarray,
+                 ue_mask: jnp.ndarray, eu_mask: jnp.ndarray, deterministic: bool):
+        # Cross-attention
+        u_update, e_update = self.cross_attn(u_enc, e_enc, ue_mask, eu_mask)
+        u_enc = self.cross_norm(u_enc + u_update)
+        e_enc = self.cross_norm(e_enc + e_update)
+        # Self-attention
+        u_update = self.self_attn(u_enc, u_enc, mask=u_mask, deterministic=deterministic)
+        e_update = self.self_attn(e_enc, e_enc, mask=e_mask, deterministic=deterministic)
+        u_enc = self.self_norm(u_enc + u_update)
+        e_enc = self.self_norm(e_enc + e_update)
+        # MLP updates
+        u_update = self.mlp_out(nn.relu(self.mlp_in(u_enc)))
+        e_update = self.mlp_out(nn.relu(self.mlp_in(e_enc)))
+        u_enc = self.mlp_norm(u_enc + u_update)
+        e_enc = self.mlp_norm(e_enc + e_update)
+        return u_enc, e_enc
+
+
+# noinspection PyAttributeOutsideInit
+class OutputBlock(nn.Module):
+    def setup(self):
+        self.gate = nn.Dense(1)
+
+    def __call__(self, u_enc: jnp.ndarray, e_enc: jnp.ndarray, ue_mask: jnp.ndarray):
+        # Mask out positions outside sequence
+        ue_mask = ue_mask.squeeze()
+        u_mask = jnp.expand_dims(~(~ue_mask).all(axis=-1), -1)
+        e_mask = jnp.expand_dims(~(~ue_mask).all(axis=-2), -1)
+        # Learnable gate for which positions in u and e to take
+        u_gate = u_mask * nn.sigmoid(self.gate(u_enc))
+        e_gate = e_mask * nn.sigmoid(self.gate(e_enc))
+        self.sow('hetformer', 'indel_u_gate', u_gate)
+        self.sow('hetformer', 'indel_e_gate', e_gate)
+        # Take positions in each sequence weighted by gate and sum
+        u_enc = (u_gate * u_enc).sum(axis=-2)
+        e_enc = (e_gate * e_enc).sum(axis=-2)
+        return jnp.concatenate([u_enc, e_enc], axis=-1)
+
+
+# noinspection PyAttributeOutsideInit
+class PairlessModel(nn.Module):
+    # Sequence lengths
+    max_u_len: int
+    max_e_len: int
+    # Model hyperparameters
+    embed_dim: int
+    # HetFormer blocks
+    num_recycles: int
+    num_blocks: int
+    # HetFormer hyperparams
+    attn_heads: int
+    attn_dim: int
+    mlp_dim: int
+    dropout: float
+    # Output MLP features
+    out_dim: int
+    # Whether to output sequence-vectors or not
+    pretraining: bool = False
+
+    def setup(self):
+        self.embedding = nn.Dense(self.embed_dim)
+        self.pos_enc_u = PositionalEncodings(self.embed_dim, self.max_u_len)
+        self.pos_enc_e = PositionalEncodings(self.embed_dim, self.max_e_len)
+        self.hetformer = [HetFormerBlock(self.embed_dim, self.attn_heads, self.attn_dim,
+                                         self.mlp_dim, self.dropout)
+                          for _ in range(self.num_blocks)]
+        # Obtaining output embeddings
+        self.out_block = OutputBlock()
+        # Output MLP
+        self.out_norm = nn.LayerNorm(name='out_norm')
+        self.out_dense = nn.Dense(name='out_dense', features=self.out_dim)
+        self.output = nn.Dense(name='out', features=3)
+
+    def __call__(self, u: jnp.ndarray, e: jnp.ndarray, _: jnp.ndarray, u_len: int, e_len: int,
+                 hom_end_oh: jnp.ndarray, hom_end: jnp.ndarray, deterministic: bool):
+        # Make various attention masks to be reused throughout model
+        u_mask = make_attention_mask(u, u, u_len, u_len)
+        e_mask = make_attention_mask(e, e, e_len, e_len)
+        ue_mask = make_attention_mask(u, e, u_len, e_len)
+        eu_mask = make_attention_mask(e, u, e_len, u_len)
+        # Convert to embeddings and add positional embeddings
+        u, e = self.embedding(u), self.embedding(e)
+        u = self.pos_enc_u(u, 0, make_sequence_mask(u, u_len))
+        e = self.pos_enc_e(e, 0, make_sequence_mask(e, e_len))
+        # Run the hetformer
+        for _ in range(self.num_recycles):
+            for block in self.hetformer:
+                u, e = block(u, e, u_mask, e_mask, ue_mask, eu_mask, deterministic=deterministic)
+        # Output layers
+        out = self.out_block(u, e, ue_mask)
+        out = jnp.hstack([out, hom_end_oh, hom_end])
+        out = self.out_norm(out)
+        self.sow('hetformer', 'out_normed', out)
+        out = self.out_dense(out)
+        out = nn.relu(out)
+        out = self.output(out)
+        return out
+
+    @staticmethod
+    def add_model_parser_args(parser: ArgumentParser):
+        group = parser.add_argument_group('edit_model', 'Edit model parameters')
+        group.add_argument('--edit_embed_dim', '-eed', type=int, default=16,
+                           help='Embedding dimension for edit model')
+        group.add_argument('--edit_num_recycles', '-eN', type=int, default=1,
+                           help='Number of recycle stages for edit model')
+        group.add_argument('--edit_num_blocks', '-en', type=int, default=1,
+                           help='Number of HetFormer blocks for edit model')
+        group.add_argument('--edit_attn_heads', '-eah', type=int, default=4,
+                           help='Number of attention heads per attention layer for edit model')
+        group.add_argument('--edit_attn_dim', '-ead', type=int, default=8,
+                           help='Number of dimensions per attention layer for edit model')
+        group.add_argument('--edit_mlp_dim', '-emd', type=int, default=16,
+                           help='Number of intermediate MLP dimensions per HetFormer blocks')
+        group.add_argument('--edit_dropout', '-ed', type=float, default=0.0,
+                           help='Dropout rate for edit model')
+        group.add_argument('--edit_out_dim', '-eod', type=int, default=16,
+                           help='Number of intermediate MLP dimensions for output for edit model')
+
+    @staticmethod
+    def process_model_args(args):
+        return dict(embed_dim=args.edit_embed_dim,
+                    num_recycles=args.edit_num_recycles,
+                    num_blocks=args.edit_num_blocks,
+                    attn_heads=args.edit_attn_heads,
+                    attn_dim=args.edit_attn_dim,
+                    mlp_dim=args.edit_mlp_dim,
+                    dropout=args.edit_dropout,
+                    out_dim=args.edit_out_dim)
+
+    def dump_model_hyperparams(self, out_path: Path):
+        with (out_path / 'EditModel_hparams.json').open('w+') as f:
+            json.dump({'embed_dim': self.embed_dim,
+                       'num_recycles': self.num_recycles,
+                       'num_blocks': self.num_blocks,
+                       'attn_heads': self.attn_heads,
+                       'attn_dim': self.attn_dim,
+                       'mlp_dim': self.mlp_dim,
+                       'dropout': self.dropout,
+                       'out_dim': self.out_dim}, f)

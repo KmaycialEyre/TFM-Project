@@ -1,0 +1,215 @@
+version: 2
+contract_version: v2
+package_name: prime_editing_unified
+package_version: v1.2
+
+inputs:
+  deepprime:
+    default_path: data/raw/DeepPrime/1-s2.0-S0092867423003318-mmc2.xlsx
+    bytes: 84548442
+    sha256: 22d996020e5ddbb05da5eb1b6b2e26ab5bef7d70e4b61f32e736d8c44ed32673
+    sheet_count: 31
+    summary_sheet: Summary
+    summary_header_row: 5
+    data_header_row: 4
+    expected_rows:
+      total: 410531
+      on_target_sheets_1_20: 381035
+      mismatch_sheets_21_30: 29496
+  pridict2:
+    default_path: data/raw/PRIDICT2/41587_2024_2268_MOESM3_ESM.xlsx
+    bytes: 63547345
+    sha256: 4ecaef896047a96605f232d26525883052d28322494a459ca34c79f67db9ee12
+    sheet_count: 13
+    overview_sheet: Overview
+    overview_header_row: 4
+    data_header_row: 1
+    expected_rows:
+      sheet_2_designs: 29803
+      sheet_2_observations: 83623
+      sheet_7_designs: 146
+      sheet_7_observations: 422
+      sheet_12_rows: 1202
+      sheet_12_pe_labels: 1182
+      sheet_2_deterministic_target_pair_recoveries: 36
+
+label_ontology:
+  file: label_ontology_v1.yaml
+  version: v1
+  mapping_key: [source_study, source_sheet, outcome_source_column]
+  expected_source_mapping_count: 31
+  fraction_semantics: numeric_scale_only
+  cross_group_default: source_values_audit_only
+  required_task_columns:
+    - label_ontology_version
+    - label_definition_id
+    - label_compatibility_group
+    - label_evidence_status
+
+harmonized_label:
+  file: label_harmonization_v1.yaml
+  version: raw_reads_v1
+  field: harmonized_editing_efficiency_fraction
+  raw_field: harmonized_editing_efficiency_fraction_raw
+  source_label_field: editing_efficiency_fraction
+  source_label_role: audit_only
+  unified_training_requirement: training_eligible == true and harmonized_editing_efficiency_fraction.notna()
+  sample_registry: raw_sample_registry_v1.yaml
+  current_workbook_build_status: exact_design_registries_and_bounded_head_pilots_passed; full checksum-verified raw recomputation required
+  control_matching_key: control_match_id
+  control_matching_warning: design_id alone is invalid because one canonical design may occur in multiple target contexts or raw-library members
+  verified_raw_registry:
+    total_runs: 3264
+    unclassified_runs: 0
+    deepprime_sheet3_raw_designs: 6000
+    deepprime_sheet3_observations: 3916
+    pridict2_sheet2_raw_designs: 29803
+    pridict2_sheet2_observations: 83623
+
+canonical_sequence:
+  alphabet: ACGT
+  spacer_direction: targeting_5_to_3
+  pbs_direction: pegRNA_transcript_5_to_3
+  rtt_direction: pegRNA_transcript_5_to_3
+  extension: RTT+PBS
+  edit_position_origin: first_base_after_primary_nick_is_1
+  deepprime_nick_index_in_74nt_window: 21
+  deepprime_sheet_20:
+    role: Library-Off on-target reference rows
+    alignment_policy: retain designed RTT mismatches outside the intended edit interval and count them in the normalization audit
+
+context_evidence:
+  deepprime:
+    workbook_fields:
+      cell_line: Summary.Cell line
+      editor_system: Summary.PE system
+      scaffold_class: Summary.Scaffold
+    derived_from_editor_definition:
+      pam_family: NRCH editor names imply NRCH; otherwise NGG
+      mmr_status: PE4 systems include MMR inhibition; otherwise unknown
+    conservative_unknown_fields: [assay_type, target_context, delivery_context]
+  pridict2:
+    publication: Mathis et al., Nature Biotechnology 2024, doi:10.1038/s41587-024-02268-2
+    sheet_2:
+      assay: Library-Diverse target-matched integrated reporter screen
+      mmr: HEK293T deficient; K562 proficient; K562-MLH1dn inhibited; mouse hepatocytes functional/proficient
+      in_vivo_target_caveat: AAV targets may be Sleeping-Beauty-integrated or episomal
+      delivery: plasmid electroporation/transfection or AAV+Sleeping Beauty library with AdV5 editor
+      edit_position_source_origin: zero_based; add 1 after exact edit-sequence validation
+      missing_target_pair_recovery: if and only if both wide target cells are empty, use the same row's complete wide_initial_train and wide_mutated_train pair, then require all normal spacer, RTT, edit-alignment, and 74-nt-window checks
+    sheet_7:
+      assay: arrayed paired endogenous and integrated-reporter validation
+      editor: PE2 plasmid
+      mmr: HEK293T deficient; K562 proficient; HepG2 unknown
+      edit_position_source_origin: one_based; retain after exact edit-sequence validation
+
+task_views:
+  pegRNA_on_target:
+    expected_observations: 465080
+    sources: [DeepPrime:1-20, PRIDICT2:2, PRIDICT2:7]
+  mismatch_off_target:
+    expected_rows: 29496
+    sources: [DeepPrime:21-30]
+  chromatin_context:
+    expected_rows: 1202
+    sources: [PRIDICT2:12]
+
+non_training_audit_views:
+  pegRNA_on_target_clean_mixed_labels:
+    source_task: tasks/pegRNA_on_target.parquet
+    output: tasks/pegRNA_on_target_clean_mixed_labels.parquet
+    expected_rows: 465067
+    mandatory_filter: normalization_status == 'ok' and editing_efficiency_fraction.notna() and design_id.notna() and target_locus_id.notna()
+    training_authorized: false
+    reason: contains three incompatible label definitions
+
+source_label_group_audit_views:
+  pegRNA_on_target:
+    source_task: tasks/pegRNA_on_target.parquet
+    output_directory: reports/source_label_groups/pegRNA_on_target
+    mandatory_filter: normalization_status == 'ok' and editing_efficiency_fraction.notna() and design_id.notna() and target_locus_id.notna()
+    training_authorized: false
+    groups:
+      deepprime_clean_intended_edit_fraction:
+        expected_rows: 381023
+      pridict2_library_diverse_target_site_fraction:
+        expected_rows: 83623
+      pridict2_arrayed_crispresso_hdr_fraction:
+        expected_rows: 421
+  chromatin_context:
+    source_task: tasks/chromatin_context.parquet
+    output_directory: reports/source_label_groups/chromatin_context
+    mandatory_filter: normalization_status == 'ok' and editing_efficiency_fraction.notna()
+    training_authorized: false
+    groups:
+      pridict2_trip_barcode_reporter_fraction:
+        expected_rows: 1182
+
+training_views:
+  pegRNA_on_target_harmonized:
+    output: tasks/pegRNA_on_target_harmonized_training.parquet
+    label: harmonized_editing_efficiency_fraction
+    availability: materialized only after checksum-verified raw-read recomputation
+    mandatory_filter: training_eligible == true and harmonized_editing_efficiency_fraction.notna() and design_id.notna() and target_locus_id.notna()
+    feature_join: join features/f1_context_v1.parquet on observation_id; use target_locus_id for grouped splitting
+  chromatin_context_harmonized:
+    output: tasks/chromatin_context_harmonized_training.parquet
+    label: harmonized_editing_efficiency_fraction
+    availability: materialized only after checksum-verified raw-read recomputation; remains a separate chromatin-context task
+
+row_policy:
+  preserve_raw_rows: true
+  heuristic_repairs: false
+  deterministic_redundant_field_recovery: allowed only when explicitly registered and reported
+  invalid_row_action: quarantine
+  duplicate_observation_action: retain
+  overwrite_existing_package: false
+
+mismatch_missingness:
+  expected_source_unknown_rows: 432
+  source_unknown_tuple:
+    "# of MM": "?"
+    "pos of MM": "?"
+    "Wild to MM": "?"
+    "type of MM": "-"
+  canonical_action: preserve null mismatch_count and source strings; mark complete_with_source_unknown_fields rather than an integer parse failure
+
+mismatch_linkage:
+  canonical_sequence_fields_available: false
+  canonical_action: keep design_id and target_locus_id explicitly null; never infer sequence identifiers without source sequence evidence
+  source_group_fields: [INDEX.GroupN_prefix, "Target #"]
+  source_group_output: source_target_group_id
+  expected_source_target_groups: 347
+  split_policy: use source_target_group_id only for grouped splitting within mismatch_off_target; never equate it with target_locus_id and never join it to F0/F1
+
+known_source_anomalies:
+  - id: pridict2_sheet2_beforeafteredit_name_errors
+    source_study: PRIDICT2
+    sheet: "2"
+    anomaly_type: formula_error_cells
+    source_column: beforeafteredit
+    expected_error_cells: 7803
+    expected_formula_cells: 7803
+    expected_formula_cells_missing_cached_value: 0
+    downstream_policy: retain immutable raw values; exclude beforeafteredit from canonical features and labels; use sequence reconstruction instead
+  - id: deepprime_sheet1_exact_duplicate_rows
+    source_study: DeepPrime
+    sheet: "1"
+    anomaly_type: exact_duplicate_rows
+    expected_duplicate_rows: 16
+    expected_duplicate_groups: 16
+    downstream_policy: retain source rows and unique observation IDs; require target_locus_id grouped splitting; do not silently deduplicate
+
+overlap_audit:
+  near_target_definition: equal-length canonical oriented 74-nt target windows from different sources with Hamming distance exactly 1
+  action: report_only_no_automatic_merge
+
+forbidden_feature_roles:
+  - id
+  - lineage
+  - label
+  - label_semantics
+  - prediction
+  - upstream_split
+  - upstream_fold
+  - upstream_model

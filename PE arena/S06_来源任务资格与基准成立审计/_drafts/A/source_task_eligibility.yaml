@@ -1,0 +1,2111 @@
+meta:
+  document: source_task_eligibility
+  date: '2026-09-26'
+  agent: S06-A
+  status: S06_draft_A_unverified
+  decision: 提案
+  verification_status: 未验证
+  task_eligible: false
+  model_comparable: false
+  native_reproduction_claimed: false
+  compatibility_view_id_policy: unassigned_until_S07
+  scientific_task_id_namespace: S01.ST.*
+  s05_ts_is_not_scientific_task_id: true
+  t01_t15_are_not_scientific_task_id: true
+  four_audit_families_are_not_four_independent_test_sources: true
+  census_counts_are_independent_observations_not_accepted_N: true
+  direct_inclusion_is_not_accepted_baseline: true
+  adapter_unwritten_is_not_data_missing: true
+  did_not_read_v1_0: true
+  did_not_copy_feat8_fastq_weights: true
+  did_not_download_sra: true
+  did_not_materialize_seven_tables: true
+  did_not_freeze_k_delta_split_panel: true
+  c1_c2_decision_must_be_提案_or_未验证: true
+  match_state_vocabulary:
+  - 可直接纳入
+  - 需确定性恢复
+  - 需桥接或补件
+  - 当前不合格
+  requirement_priority:
+  - REQ.R1.OBJECT_MEASUREMENT
+  - REQ.R2.NECESSARY_FACTS
+  - REQ.R3.LABEL_COMPARISON
+  - REQ.R4.QUALIFIED_UNITS
+  - REQ.R5.INDEPENDENCE
+  primary_blocker_rule: 未满足时取固定优先级中的第一项以闭合数量账目；可直接纳入时 primary_blocker=none_eligibility_is_not_acceptance。
+  n_rows: 114
+  match_state_counts:
+    可直接纳入: 14
+    需确定性恢复: 13
+    需桥接或补件: 37
+    当前不合格: 50
+  snapshot_refs:
+  - _drafts/A/snapshots/s06_a_focus_rulings_2026-09-26.json
+  - _drafts/A/snapshots/s06_a_eligibility_counts_2026-09-26.json
+  readonly_inputs:
+  - 第一层数据与特征工程执行指南.md#S06
+  - 第三层多维评测执行指南.md#S06
+  - 技术路线与执行步骤.md#S06
+  - S05_任务CO与任务合同/
+  - S04_科学对象与测量含义/endpoint_contracts.yaml
+  - S04_科学对象与测量含义/ambiguity_and_blocked.md
+  - S04_科学对象与测量含义/evaluation_units.md
+  - S04_科学对象与测量含义/E1分层报告.md
+  - S03_原始证据与版本冻结/native_reuse_graph.md
+  - S02_数据来源与模型注册/resource_registry.yaml
+  - S02_数据来源与模型注册/接入优先级.md
+  - 可行性审计/可比性与独立评测可行性审计.md
+rows:
+- eligibility_id: EL.P2.DIV.B1
+  source_family_id: SF.PRIDICT2.MATHIS2024
+  source_asset_id: A.CACHE.026#sheet2
+  asset_role: measured_library_plus_splits
+  subexperiment_id: SE.DIVERSE_HEK293T_K562_BACKGROUNDS
+  scientific_task_id: S01.ST.B1.exact_edit_candidate_selection
+  also_covers_task_ids: []
+  endpoint_contract_id: EC.PRIDICT2.DIVERSE.library_precise_edit.v0
+  compatibility_view_id: unassigned_until_S07
+  requirement_id: REQ.R4.QUALIFIED_UNITS
+  match_state: 当前不合格
+  evidence_ref: S04 EC.PRIDICT2.DIVERSE.library_precise_edit.v0; S05 任务合同.md 例2; S05 snapshots diverse_b2_b3_shared_barcode_2026-09-23.json;
+    S04 BLK.DIVERSE.B1.FULLWIN / AMB.WINDOW.TRAIN
+  blocking_reason: 硬限制：保守完整99nt窗 0 个多候选组，B1指标与随机闭式均无定义。不得按Name并池，不得放宽侧翼凑组。这不是缺下载。
+  repair_action: 保留资源及原因，改审其他科学用途。不得放宽身份或侧翼凑组。本步不执行。
+  primary_blocker: REQ.R4.QUALIFIED_UNITS
+  layer_counts_note: 独立观察非已验收N：sheet2 行 29803；完整99nt窗对 29767 且全部唯一；n_groups_ge2=0；Name>1窗 11262；HEK空 7184；K562空
+    7051；barcode内连 splits 22956。位点代理 unknown（Name/group≠位点）。独立来源=1（本族 Diverse），不是四个审计族之一的新来源。
+- eligibility_id: EL.P2.DIV.B2
+  source_family_id: SF.PRIDICT2.MATHIS2024
+  source_asset_id: A.CACHE.026#sheet2
+  asset_role: measured_library_plus_splits
+  subexperiment_id: SE.DIVERSE_HEK293T_K562_BACKGROUNDS
+  scientific_task_id: S01.ST.B2.matched_endpoint_precise_edit_prediction
+  also_covers_task_ids: []
+  endpoint_contract_id: EC.PRIDICT2.DIVERSE.library_precise_edit.v0
+  compatibility_view_id: unassigned_until_S07
+  requirement_id: REQ.R5.INDEPENDENCE
+  match_state: 可直接纳入
+  evidence_ref: S04 EC.PRIDICT2.DIVERSE.library_precise_edit.v0; S05 任务合同.md 例2; S05 snapshots diverse_b2_b3_shared_barcode_2026-09-23.json;
+    S04 BLK.DIVERSE.B1.FULLWIN / AMB.WINDOW.TRAIN
+  blocking_reason: 无阻断：原生处理后百分比与barcode/99nt物理窗已有证据。HEK空=未测，不得填0。不可反演三类分母。禁止与TP53/Feat8共同MAE。物理窗与训练窗分列。adapter未写不得回写为数据缺失。
+  repair_action: S08–S09 生成实际资格与划分。本步不冻结 k/δ/划分/面板，不物化七表。可直接纳入 ≠ 基准已验收，也不是已开放主分析。
+  primary_blocker: none_eligibility_is_not_acceptance
+  layer_counts_note: 独立观察非已验收N：sheet2 行 29803；完整99nt窗对 29767 且全部唯一；n_groups_ge2=0；Name>1窗 11262；HEK空 7184；K562空
+    7051；barcode内连 splits 22956。位点代理 unknown（Name/group≠位点）。独立来源=1（本族 Diverse），不是四个审计族之一的新来源。
+- eligibility_id: EL.P2.DIV.B3
+  source_family_id: SF.PRIDICT2.MATHIS2024
+  source_asset_id: A.CACHE.026#sheet2
+  asset_role: measured_library_plus_splits
+  subexperiment_id: SE.DIVERSE_HEK293T_K562_BACKGROUNDS
+  scientific_task_id: S01.ST.B3.cross_cell_editor_source_regime
+  also_covers_task_ids: []
+  endpoint_contract_id: EC.PRIDICT2.DIVERSE.library_precise_edit.v0
+  compatibility_view_id: unassigned_until_S07
+  requirement_id: REQ.R5.INDEPENDENCE
+  match_state: 可直接纳入
+  evidence_ref: S04 EC.PRIDICT2.DIVERSE.library_precise_edit.v0; S05 任务合同.md 例2; S05 snapshots diverse_b2_b3_shared_barcode_2026-09-23.json;
+    S04 BLK.DIVERSE.B1.FULLWIN / AMB.WINDOW.TRAIN
+  blocking_reason: 本轴不依赖保守B1组池。同一barcode的HEK与K562是不同context观测，不是两个终点，也不是两个独立来源。四背景行数不可相加。无交叉设计时不解释为可识别细胞净效应。
+  repair_action: S08–S09 生成实际资格与划分。本步不冻结 k/δ/划分/面板，不物化七表。可直接纳入 ≠ 基准已验收，也不是已开放主分析。
+  primary_blocker: none_eligibility_is_not_acceptance
+  layer_counts_note: 独立观察非已验收N：sheet2 行 29803；完整99nt窗对 29767 且全部唯一；n_groups_ge2=0；Name>1窗 11262；HEK空 7184；K562空
+    7051；barcode内连 splits 22956。位点代理 unknown（Name/group≠位点）。独立来源=1（本族 Diverse），不是四个审计族之一的新来源。
+- eligibility_id: EL.P2.DIV.B5
+  source_family_id: SF.PRIDICT2.MATHIS2024
+  source_asset_id: A.CACHE.026#sheet2
+  asset_role: measured_library_plus_splits
+  subexperiment_id: SE.DIVERSE_HEK293T_K562_BACKGROUNDS
+  scientific_task_id: S01.ST.B5.sensor_to_endogenous_or_in_vivo_regime
+  also_covers_task_ids: []
+  endpoint_contract_id: EC.PRIDICT2.DIVERSE.library_precise_edit.v0
+  compatibility_view_id: unassigned_until_S07
+  requirement_id: REQ.R1.OBJECT_MEASUREMENT
+  match_state: 当前不合格
+  evidence_ref: S04 EC.PRIDICT2.DIVERSE.library_precise_edit.v0; S05 任务合同.md 例2; S05 snapshots diverse_b2_b3_shared_barcode_2026-09-23.json;
+    S04 BLK.DIVERSE.B1.FULLWIN / AMB.WINDOW.TRAIN
+  blocking_reason: Diverse是pooled reporter文库，不是sensor→内源/原代/体内配对材料。B5改看sheet7/体内专表。
+  repair_action: 保留资源及原因，改审其他科学用途。不得放宽身份或侧翼凑组。本步不执行。
+  primary_blocker: REQ.R1.OBJECT_MEASUREMENT
+  layer_counts_note: 独立观察非已验收N：sheet2 行 29803；完整99nt窗对 29767 且全部唯一；n_groups_ge2=0；Name>1窗 11262；HEK空 7184；K562空
+    7051；barcode内连 splits 22956。位点代理 unknown（Name/group≠位点）。独立来源=1（本族 Diverse），不是四个审计族之一的新来源。
+- eligibility_id: EL.P2.DIV.B6P
+  source_family_id: SF.PRIDICT2.MATHIS2024
+  source_asset_id: A.CACHE.026#sheet2
+  asset_role: measured_library_plus_splits
+  subexperiment_id: SE.DIVERSE_HEK293T_K562_BACKGROUNDS
+  scientific_task_id: S01.ST.B6.product_purity
+  also_covers_task_ids: []
+  endpoint_contract_id: EC.PRIDICT2.DIVERSE.library_precise_edit.v0
+  compatibility_view_id: unassigned_until_S07
+  requirement_id: REQ.R3.LABEL_COMPARISON
+  match_state: 当前不合格
+  evidence_ref: S04 EC.PRIDICT2.DIVERSE.library_precise_edit.v0; S05 任务合同.md 例2; S05 snapshots diverse_b2_b3_shared_barcode_2026-09-23.json;
+    S04 BLK.DIVERSE.B1.FULLWIN / AMB.WINDOW.TRAIN
+  blocking_reason: 发布百分比无类别计数，不能重建纯度分母。不得由效率头变换制造纯度。
+  repair_action: 保留资源及原因，改审其他科学用途。不得放宽身份或侧翼凑组。本步不执行。
+  primary_blocker: REQ.R3.LABEL_COMPARISON
+  layer_counts_note: 类别计数 unknown；独立来源不增加。
+- eligibility_id: EL.P2.DIV.B6O
+  source_family_id: SF.PRIDICT2.MATHIS2024
+  source_asset_id: A.CACHE.026#sheet2
+  asset_role: measured_library_plus_splits
+  subexperiment_id: SE.DIVERSE_HEK293T_K562_BACKGROUNDS
+  scientific_task_id: S01.ST.B6.offtarget_risk
+  also_covers_task_ids: []
+  endpoint_contract_id: EC.PRIDICT2.DIVERSE.library_precise_edit.v0
+  compatibility_view_id: unassigned_until_S07
+  requirement_id: REQ.R1.OBJECT_MEASUREMENT
+  match_state: 当前不合格
+  evidence_ref: S04 EC.PRIDICT2.DIVERSE.library_precise_edit.v0; S05 任务合同.md 例2; S05 snapshots diverse_b2_b3_shared_barcode_2026-09-23.json;
+    S04 BLK.DIVERSE.B1.FULLWIN / AMB.WINDOW.TRAIN
+  blocking_reason: 无已取PE脱靶频率表。
+  repair_action: 保留资源及原因，改审其他科学用途。不得放宽身份或侧翼凑组。本步不执行。
+  primary_blocker: REQ.R1.OBJECT_MEASUREMENT
+  layer_counts_note: 脱靶位点分母 unknown。
+- eligibility_id: EL.P2.DIV.B7
+  source_family_id: SF.PRIDICT2.MATHIS2024
+  source_asset_id: A.CACHE.026#sheet2
+  asset_role: measured_library_plus_splits
+  subexperiment_id: SE.DIVERSE_HEK293T_K562_BACKGROUNDS
+  scientific_task_id: S01.ST.B7.scheme_or_ngRNA_selection
+  also_covers_task_ids: []
+  endpoint_contract_id: EC.PRIDICT2.DIVERSE.library_precise_edit.v0
+  compatibility_view_id: unassigned_until_S07
+  requirement_id: REQ.R1.OBJECT_MEASUREMENT
+  match_state: 当前不合格
+  evidence_ref: S04 EC.PRIDICT2.DIVERSE.library_precise_edit.v0; S05 任务合同.md 例2; S05 snapshots diverse_b2_b3_shared_barcode_2026-09-23.json;
+    S04 BLK.DIVERSE.B1.FULLWIN / AMB.WINDOW.TRAIN
+  blocking_reason: 四族无ngRNA实测列。PE3只是背景，不是本卡可变动作。
+  repair_action: 保留资源及原因，改审其他科学用途。不得放宽身份或侧翼凑组。本步不执行。
+  primary_blocker: REQ.R1.OBJECT_MEASUREMENT
+  layer_counts_note: 方案级整体测量 unknown。
+- eligibility_id: EL.P2.DIV.INS
+  source_family_id: SF.PRIDICT2.MATHIS2024
+  source_asset_id: A.CACHE.026#sheet2
+  asset_role: measured_library_plus_splits
+  subexperiment_id: SE.DIVERSE_HEK293T_K562_BACKGROUNDS
+  scientific_task_id: S01.ST.INS.relative_insertion_abundance
+  also_covers_task_ids: []
+  endpoint_contract_id: EC.PRIDICT2.DIVERSE.library_precise_edit.v0
+  compatibility_view_id: unassigned_until_S07
+  requirement_id: REQ.R1.OBJECT_MEASUREMENT
+  match_state: 当前不合格
+  evidence_ref: S04 EC.PRIDICT2.DIVERSE.library_precise_edit.v0; S05 任务合同.md 例2; S05 snapshots diverse_b2_b3_shared_barcode_2026-09-23.json;
+    S04 BLK.DIVERSE.B1.FULLWIN / AMB.WINDOW.TRAIN
+  blocking_reason: 不是相对插入丰度合同。INS只挂MinsePIE percIns。
+  repair_action: 保留资源及原因，改审其他科学用途。不得放宽身份或侧翼凑组。本步不执行。
+  primary_blocker: REQ.R1.OBJECT_MEASUREMENT
+  layer_counts_note: 独立观察非已验收N：sheet2 行 29803；完整99nt窗对 29767 且全部唯一；n_groups_ge2=0；Name>1窗 11262；HEK空 7184；K562空
+    7051；barcode内连 splits 22956。位点代理 unknown（Name/group≠位点）。独立来源=1（本族 Diverse），不是四个审计族之一的新来源。
+- eligibility_id: EL.P2.DIV.FUNC_SCREEN_CELL
+  source_family_id: SF.PRIDICT2.MATHIS2024
+  source_asset_id: A.CACHE.026#sheet2
+  asset_role: measured_library_plus_splits
+  subexperiment_id: SE.DIVERSE_HEK293T_K562_BACKGROUNDS
+  scientific_task_id: S01.ST.FUNC.functional_recovery
+  also_covers_task_ids:
+  - S01.ST.SCREEN.enrichment_or_dropout
+  - S01.ST.CELL.edited_cell_fraction
+  endpoint_contract_id: EC.PRIDICT2.DIVERSE.library_precise_edit.v0
+  compatibility_view_id: unassigned_until_S07
+  requirement_id: REQ.R1.OBJECT_MEASUREMENT
+  match_state: 当前不合格
+  evidence_ref: S04 EC.PRIDICT2.DIVERSE.library_precise_edit.v0; S05 任务合同.md 例2; S05 snapshots diverse_b2_b3_shared_barcode_2026-09-23.json;
+    S04 BLK.DIVERSE.B1.FULLWIN / AMB.WINDOW.TRAIN
+  blocking_reason: 无功能/筛选/细胞比例真值。不得用averageedited填补。
+  repair_action: 保留资源及原因，改审其他科学用途。不得放宽身份或侧翼凑组。本步不执行。
+  primary_blocker: REQ.R1.OBJECT_MEASUREMENT
+  layer_counts_note: 功能/筛选/细胞分母 unknown。
+- eligibility_id: EL.P2.DIV.R0
+  source_family_id: SF.PRIDICT2.MATHIS2024
+  source_asset_id: A.CACHE.026#sheet2;A.CACHE.025
+  asset_role: measured_library_plus_splits
+  subexperiment_id: SE.DIVERSE_HEK293T_K562_BACKGROUNDS
+  scientific_task_id: S01.ST.R0.native_replay_access_check
+  also_covers_task_ids: []
+  endpoint_contract_id: EC.PRIDICT2.DIVERSE.library_precise_edit.v0
+  compatibility_view_id: unassigned_until_S07
+  requirement_id: REQ.R2.NECESSARY_FACTS
+  match_state: 需确定性恢复
+  evidence_ref: S04 EC.PRIDICT2.DIVERSE.library_precise_edit.v0; S05 任务合同.md 例2; S05 snapshots diverse_b2_b3_shared_barcode_2026-09-23.json;
+    S04 BLK.DIVERSE.B1.FULLWIN / AMB.WINDOW.TRAIN
+  blocking_reason: 重放材料与splits存在，但R0拟合的是物理窗还是训练窗=unknown，不得挑相关更高者。官方函数blocked、adapter未写是工程未接通，不得回写为数据缺失。不宣称原生已复现。
+  repair_action: S07 写清来源转换与视图边界；S09 完成转换核验与 E1 后再生成资格。本步不执行桥接拟合，不物化七表。
+  primary_blocker: REQ.R2.NECESSARY_FACTS
+  layer_counts_note: 独立观察非已验收N：sheet2 行 29803；完整99nt窗对 29767 且全部唯一；n_groups_ge2=0；Name>1窗 11262；HEK空 7184；K562空
+    7051；barcode内连 splits 22956。位点代理 unknown（Name/group≠位点）。独立来源=1（本族 Diverse），不是四个审计族之一的新来源。 R0窗口身份 unknown。
+- eligibility_id: EL.P2.S7.B1
+  source_family_id: SF.PRIDICT2.MATHIS2024
+  source_asset_id: A.CACHE.026#sheet7
+  asset_role: reporter_endogenous_pairing_table
+  subexperiment_id: SE.REPORTER_ENDOGENOUS_PAIRING
+  scientific_task_id: S01.ST.B1.exact_edit_candidate_selection
+  also_covers_task_ids: []
+  endpoint_contract_id: EC.PRIDICT2.SHEET7.reporter_endogenous_pairing.v0
+  compatibility_view_id: unassigned_until_S07
+  requirement_id: REQ.R4.QUALIFIED_UNITS
+  match_state: 当前不合格
+  evidence_ref: S04 EC.PRIDICT2.SHEET7.reporter_endogenous_pairing.v0; S05 任务合同/cross_source 例5; S04 BLK.SHEET7.PRED
+    / I.L1.PAIR.SHEET7
+  blocking_reason: 同行多细胞/位置是背景不同的观测，不是固定构建多候选组。不得按坐标名top-k。
+  repair_action: 保留资源及原因，改审其他科学用途。不得放宽身份或侧翼凑组。本步不执行。
+  primary_blocker: REQ.R4.QUALIFIED_UNITS
+  layer_counts_note: 独立观察非已验收N：sheet7 行 146。可行性审计配对线索 K562 56 / HEK293T 56 / HepG2 54，不得相加为新guide或三个独立来源。配对完整性
+    uncertified。位点代理=表内坐标，未认证。
+- eligibility_id: EL.P2.S7.B2
+  source_family_id: SF.PRIDICT2.MATHIS2024
+  source_asset_id: A.CACHE.026#sheet7
+  asset_role: reporter_endogenous_pairing_table
+  subexperiment_id: SE.REPORTER_ENDOGENOUS_PAIRING
+  scientific_task_id: S01.ST.B2.matched_endpoint_precise_edit_prediction
+  also_covers_task_ids: []
+  endpoint_contract_id: EC.PRIDICT2.SHEET7.reporter_endogenous_pairing.v0
+  compatibility_view_id: unassigned_until_S07
+  requirement_id: REQ.R5.INDEPENDENCE
+  match_state: 可直接纳入
+  evidence_ref: S04 EC.PRIDICT2.SHEET7.reporter_endogenous_pairing.v0; S05 任务合同/cross_source 例5; S04 BLK.SHEET7.PRED
+    / I.L1.PAIR.SHEET7
+  blocking_reason: 内源与reporter百分比分列、各自可作来源内B2。预测列必须隔离。禁止共同MAE或写成尺度已统一。
+  repair_action: S08–S09 生成实际资格与划分。本步不冻结 k/δ/划分/面板，不物化七表。可直接纳入 ≠ 基准已验收，也不是已开放主分析。
+  primary_blocker: none_eligibility_is_not_acceptance
+  layer_counts_note: 独立观察非已验收N：sheet7 行 146。可行性审计配对线索 K562 56 / HEK293T 56 / HepG2 54，不得相加为新guide或三个独立来源。配对完整性
+    uncertified。位点代理=表内坐标，未认证。
+- eligibility_id: EL.P2.S7.B3
+  source_family_id: SF.PRIDICT2.MATHIS2024
+  source_asset_id: A.CACHE.026#sheet7
+  asset_role: reporter_endogenous_pairing_table
+  subexperiment_id: SE.REPORTER_ENDOGENOUS_PAIRING
+  scientific_task_id: S01.ST.B3.cross_cell_editor_source_regime
+  also_covers_task_ids: []
+  endpoint_contract_id: EC.PRIDICT2.SHEET7.reporter_endogenous_pairing.v0
+  compatibility_view_id: unassigned_until_S07
+  requirement_id: REQ.R5.INDEPENDENCE
+  match_state: 可直接纳入
+  evidence_ref: S04 EC.PRIDICT2.SHEET7.reporter_endogenous_pairing.v0; S05 任务合同/cross_source 例5; S04 BLK.SHEET7.PRED
+    / I.L1.PAIR.SHEET7
+  blocking_reason: 细胞列是context，不是新实验。同研究内可叠加B3；不是新source_family。
+  repair_action: S08–S09 生成实际资格与划分。本步不冻结 k/δ/划分/面板，不物化七表。可直接纳入 ≠ 基准已验收，也不是已开放主分析。
+  primary_blocker: none_eligibility_is_not_acceptance
+  layer_counts_note: 独立观察非已验收N：sheet7 行 146。可行性审计配对线索 K562 56 / HEK293T 56 / HepG2 54，不得相加为新guide或三个独立来源。配对完整性
+    uncertified。位点代理=表内坐标，未认证。
+- eligibility_id: EL.P2.S7.B5
+  source_family_id: SF.PRIDICT2.MATHIS2024
+  source_asset_id: A.CACHE.026#sheet7
+  asset_role: reporter_endogenous_pairing_table
+  subexperiment_id: SE.REPORTER_ENDOGENOUS_PAIRING
+  scientific_task_id: S01.ST.B5.sensor_to_endogenous_or_in_vivo_regime
+  also_covers_task_ids: []
+  endpoint_contract_id: EC.PRIDICT2.SHEET7.reporter_endogenous_pairing.v0
+  compatibility_view_id: unassigned_until_S07
+  requirement_id: REQ.R2.NECESSARY_FACTS
+  match_state: 需桥接或补件
+  evidence_ref: S04 EC.PRIDICT2.SHEET7.reporter_endogenous_pairing.v0; S05 任务合同/cross_source 例5; S04 BLK.SHEET7.PRED
+    / I.L1.PAIR.SHEET7
+  blocking_reason: 配对键在表内，但配对完整性未认证，不能当已统一尺度的sensor→内源正式轴。局部配对不外推跨实验室。
+  repair_action: 指定补件；S07 仅在对象可联合后建桥接；S09 未通过前不进相关正式任务。本步不执行、不下载 SRA、不发明观测。
+  primary_blocker: REQ.R2.NECESSARY_FACTS
+  layer_counts_note: 独立观察非已验收N：sheet7 行 146。可行性审计配对线索 K562 56 / HEK293T 56 / HepG2 54，不得相加为新guide或三个独立来源。配对完整性
+    uncertified。位点代理=表内坐标，未认证。
+- eligibility_id: EL.P2.S7.OTHER_EXT
+  source_family_id: SF.PRIDICT2.MATHIS2024
+  source_asset_id: A.CACHE.026#sheet7
+  asset_role: reporter_endogenous_pairing_table
+  subexperiment_id: SE.REPORTER_ENDOGENOUS_PAIRING
+  scientific_task_id: S01.ST.B6.product_purity
+  also_covers_task_ids:
+  - S01.ST.B6.offtarget_risk
+  - S01.ST.B7.scheme_or_ngRNA_selection
+  - S01.ST.INS.relative_insertion_abundance
+  - S01.ST.FUNC.functional_recovery
+  - S01.ST.SCREEN.enrichment_or_dropout
+  - S01.ST.CELL.edited_cell_fraction
+  endpoint_contract_id: EC.PRIDICT2.SHEET7.reporter_endogenous_pairing.v0
+  compatibility_view_id: unassigned_until_S07
+  requirement_id: REQ.R1.OBJECT_MEASUREMENT
+  match_state: 当前不合格
+  evidence_ref: S04 EC.PRIDICT2.SHEET7.reporter_endogenous_pairing.v0; S05 任务合同/cross_source 例5; S04 BLK.SHEET7.PRED
+    / I.L1.PAIR.SHEET7
+  blocking_reason: 无纯度/脱靶/ngRNA/相对插入/功能真值。
+  repair_action: 保留资源及原因，改审其他科学用途。不得放宽身份或侧翼凑组。本步不执行。
+  primary_blocker: REQ.R1.OBJECT_MEASUREMENT
+  layer_counts_note: 扩展终点分母 unknown。
+- eligibility_id: EL.P2.S7.R0
+  source_family_id: SF.PRIDICT2.MATHIS2024
+  source_asset_id: A.CACHE.026#sheet7
+  asset_role: reporter_endogenous_pairing_table
+  subexperiment_id: SE.REPORTER_ENDOGENOUS_PAIRING
+  scientific_task_id: S01.ST.R0.native_replay_access_check
+  also_covers_task_ids: []
+  endpoint_contract_id: EC.PRIDICT2.SHEET7.reporter_endogenous_pairing.v0
+  compatibility_view_id: unassigned_until_S07
+  requirement_id: REQ.R2.NECESSARY_FACTS
+  match_state: 需确定性恢复
+  evidence_ref: S04 EC.PRIDICT2.SHEET7.reporter_endogenous_pairing.v0; S05 任务合同/cross_source 例5; S04 BLK.SHEET7.PRED
+    / I.L1.PAIR.SHEET7
+  blocking_reason: 表内预测列只可工程核验，不得当测量。官方函数blocked是工程问题。不宣称原生已复现。
+  repair_action: S07 写清来源转换与视图边界；S09 完成转换核验与 E1 后再生成资格。本步不执行桥接拟合，不物化七表。
+  primary_blocker: REQ.R2.NECESSARY_FACTS
+  layer_counts_note: 独立观察非已验收N：sheet7 行 146。可行性审计配对线索 K562 56 / HEK293T 56 / HepG2 54，不得相加为新guide或三个独立来源。配对完整性
+    uncertified。位点代理=表内坐标，未认证。
+- eligibility_id: EL.P2.S12.B2
+  source_family_id: SF.PRIDICT2.MATHIS2024
+  source_asset_id: A.CACHE.026#sheet12
+  asset_role: trip_unverified_lut_table
+  subexperiment_id: SE.TRIP_K562_ACTUAL_INTEGRATION
+  scientific_task_id: S01.ST.B2.matched_endpoint_precise_edit_prediction
+  also_covers_task_ids:
+  - S01.ST.B1.exact_edit_candidate_selection
+  endpoint_contract_id: EC.PRIDICT2.SHEET12.TRIP_unverified_LUT.v0
+  compatibility_view_id: unassigned_until_S07
+  requirement_id: REQ.R3.LABEL_COMPARISON
+  match_state: 当前不合格
+  evidence_ref: S04 EC.PRIDICT2.SHEET12.TRIP_unverified_LUT.v0; S04 BLK.TRIP.LUT; S05 任务合同 paused TRIP;
+    S03 P1.2
+  blocking_reason: S05禁止该EC进入B2。ABE/BE/Cas9列不得混成PE真值。
+  repair_action: 保留资源及原因，改审其他科学用途。不得放宽身份或侧翼凑组。本步不执行。
+  primary_blocker: REQ.R3.LABEL_COMPARISON
+  layer_counts_note: 独立观察非已验收N：sheet12 行约1202，PE非空1182。不能当上千种guide的B1池。完整实际整合LUT unknown。坐标不得当源基因组LUT。
+- eligibility_id: EL.P2.S12.B5
+  source_family_id: SF.PRIDICT2.MATHIS2024
+  source_asset_id: A.CACHE.026#sheet12
+  asset_role: trip_unverified_lut_table
+  subexperiment_id: SE.TRIP_K562_ACTUAL_INTEGRATION
+  scientific_task_id: S01.ST.B5.sensor_to_endogenous_or_in_vivo_regime
+  also_covers_task_ids: []
+  endpoint_contract_id: EC.PRIDICT2.SHEET12.TRIP_unverified_LUT.v0
+  compatibility_view_id: unassigned_until_S07
+  requirement_id: REQ.R2.NECESSARY_FACTS
+  match_state: 需桥接或补件
+  evidence_ref: S04 EC.PRIDICT2.SHEET12.TRIP_unverified_LUT.v0; S04 BLK.TRIP.LUT; S05 任务合同 paused TRIP;
+    S03 P1.2
+  blocking_reason: 有barcode+chr+pos，但不能认证完整实际整合LUT。位置任务暂停。缺完整LUT写需补件，不发明整合位置。
+  repair_action: 指定补件；S07 仅在对象可联合后建桥接；S09 未通过前不进相关正式任务。本步不执行、不下载 SRA、不发明观测。
+  primary_blocker: REQ.R2.NECESSARY_FACTS
+  layer_counts_note: 独立观察非已验收N：sheet12 行约1202，PE非空1182。不能当上千种guide的B1池。完整实际整合LUT unknown。坐标不得当源基因组LUT。
+- eligibility_id: EL.P2.S12.OTHER
+  source_family_id: SF.PRIDICT2.MATHIS2024
+  source_asset_id: A.CACHE.026#sheet12
+  asset_role: trip_unverified_lut_table
+  subexperiment_id: SE.TRIP_K562_ACTUAL_INTEGRATION
+  scientific_task_id: S01.ST.B3.cross_cell_editor_source_regime
+  also_covers_task_ids:
+  - S01.ST.B6.product_purity
+  - S01.ST.B6.offtarget_risk
+  - S01.ST.B7.scheme_or_ngRNA_selection
+  - S01.ST.INS.relative_insertion_abundance
+  - S01.ST.FUNC.functional_recovery
+  - S01.ST.SCREEN.enrichment_or_dropout
+  - S01.ST.CELL.edited_cell_fraction
+  - S01.ST.R0.native_replay_access_check
+  endpoint_contract_id: EC.PRIDICT2.SHEET12.TRIP_unverified_LUT.v0
+  compatibility_view_id: unassigned_until_S07
+  requirement_id: REQ.R2.NECESSARY_FACTS
+  match_state: 需桥接或补件
+  evidence_ref: S04 EC.PRIDICT2.SHEET12.TRIP_unverified_LUT.v0; S04 BLK.TRIP.LUT; S05 任务合同 paused TRIP;
+    S03 P1.2
+  blocking_reason: 位置未认证前不开放跨条件正式轴。B6/B7/INS/FUNC无对应真值。
+  repair_action: 指定补件；S07 仅在对象可联合后建桥接；S09 未通过前不进相关正式任务。本步不执行、不下载 SRA、不发明观测。
+  primary_blocker: REQ.R2.NECESSARY_FACTS
+  layer_counts_note: 独立观察非已验收N：sheet12 行约1202，PE非空1182。不能当上千种guide的B1池。完整实际整合LUT unknown。坐标不得当源基因组LUT。
+- eligibility_id: EL.P2.S8.PE
+  source_family_id: SF.PRIDICT2.MATHIS2024
+  source_asset_id: A.CACHE.026#sheet8
+  asset_role: native_non_pe_control
+  subexperiment_id: SE.ABE_BE_CAS9_EXCLUDE_FROM_PE_TRUTH
+  scientific_task_id: S01.ST.B2.matched_endpoint_precise_edit_prediction
+  also_covers_task_ids:
+  - S01.ST.B1.exact_edit_candidate_selection
+  - S01.ST.B3.cross_cell_editor_source_regime
+  - S01.ST.B5.sensor_to_endogenous_or_in_vivo_regime
+  - S01.ST.INS.relative_insertion_abundance
+  - S01.ST.FUNC.functional_recovery
+  - S01.ST.SCREEN.enrichment_or_dropout
+  - S01.ST.CELL.edited_cell_fraction
+  endpoint_contract_id: EC.PRIDICT2.SHEET8.nonPE_exclude.v0
+  compatibility_view_id: unassigned_until_S07
+  requirement_id: REQ.R1.OBJECT_MEASUREMENT
+  match_state: 当前不合格
+  evidence_ref: S04 EC.PRIDICT2.SHEET8.nonPE_exclude.v0; S05 forbidden EC; S03 sheet8 native_non_pe_control
+  blocking_reason: 非PE对照，排除出PE真值。不得进入B1/B2/INS。
+  repair_action: 保留资源及原因，改审其他科学用途。不得放宽身份或侧翼凑组。本步不执行。
+  primary_blocker: REQ.R1.OBJECT_MEASUREMENT
+  layer_counts_note: 独立观察非已验收N：51行，ABE8e/BE4max/Cas9各17。不增加PE独立来源。
+- eligibility_id: EL.P2.S8.R0
+  source_family_id: SF.PRIDICT2.MATHIS2024
+  source_asset_id: A.CACHE.026#sheet8
+  asset_role: native_non_pe_control
+  subexperiment_id: SE.ABE_BE_CAS9_EXCLUDE_FROM_PE_TRUTH
+  scientific_task_id: S01.ST.R0.native_replay_access_check
+  also_covers_task_ids: []
+  endpoint_contract_id: EC.PRIDICT2.SHEET8.nonPE_exclude.v0
+  compatibility_view_id: unassigned_until_S07
+  requirement_id: REQ.R1.OBJECT_MEASUREMENT
+  match_state: 当前不合格
+  evidence_ref: S04 EC.PRIDICT2.SHEET8.nonPE_exclude.v0; S05 forbidden EC; S03 sheet8 native_non_pe_control
+  blocking_reason: 可作排除对照登记，不能当PE原生重放真值。
+  repair_action: 保留资源及原因，改审其他科学用途。不得放宽身份或侧翼凑组。本步不执行。
+  primary_blocker: REQ.R1.OBJECT_MEASUREMENT
+  layer_counts_note: 独立观察非已验收N：51行，ABE8e/BE4max/Cas9各17。不增加PE独立来源。
+- eligibility_id: EL.P2.VIVO.B5
+  source_family_id: SF.PRIDICT2.MATHIS2024
+  source_asset_id: files_not_fetched
+  asset_role: dedicated_in_vivo_table_missing
+  subexperiment_id: SE.PRIMARY_OR_IN_VIVO_INSTALL
+  scientific_task_id: S01.ST.B5.sensor_to_endogenous_or_in_vivo_regime
+  also_covers_task_ids:
+  - S01.ST.B2.matched_endpoint_precise_edit_prediction
+  - S01.ST.FUNC.functional_recovery
+  - S01.ST.CELL.edited_cell_fraction
+  endpoint_contract_id: EC.PRIDICT2.INVIVO.unknown_missing_files.v0
+  compatibility_view_id: unassigned_until_S07
+  requirement_id: REQ.R2.NECESSARY_FACTS
+  match_state: 需桥接或补件
+  evidence_ref: S04 EC.PRIDICT2.INVIVO.unknown_missing_files.v0; S05 paused in-vivo table
+  blocking_reason: 体内专表未单独缓存。缺文件→需补件。不发明原代/体内观测。HAP1≠原代T不适用于本行，但原代主张仍缺材料。
+  repair_action: 指定补件；S07 仅在对象可联合后建桥接；S09 未通过前不进相关正式任务。本步不执行、不下载 SRA、不发明观测。
+  primary_blocker: REQ.R2.NECESSARY_FACTS
+  layer_counts_note: 行/设计/组/位点/独立来源全部 unknown（文件未取）。
+- eligibility_id: EL.DP.CV.B1
+  source_family_id: SF.DEEPPRIME.YU2023
+  source_asset_id: A.CACHE.009
+  asset_role: clinvar_processed_ht_not_copied
+  subexperiment_id: SE.HT_CLINVAR_LIBRARY
+  scientific_task_id: S01.ST.B1.exact_edit_candidate_selection
+  also_covers_task_ids: []
+  endpoint_contract_id: EC.DEEPPRIME.CLINVAR.measured_pe_efficiency.v0
+  compatibility_view_id: unassigned_until_S07
+  requirement_id: REQ.R4.QUALIFIED_UNITS
+  match_state: 当前不合格
+  evidence_ref: S04 EC.DEEPPRIME.CLINVAR.measured_pe_efficiency.v0; S03 native_reuse_graph R015; S04 BLK.CLINVAR.JOINT_UNSEEN
+    / AMB.DP.ZERO; S05 任务合同 ClinVar硬限制。S04只读Feat8首行，未复制全表。
+  blocking_reason: Fold是配方成员不是生物决策组。无固定构建多候选组合同。不得按ClinVar ID并池。
+  repair_action: 保留资源及原因，改审其他科学用途。不得放宽身份或侧翼凑组。本步不执行。
+  primary_blocker: REQ.R4.QUALIFIED_UNITS
+  layer_counts_note: 库存独立观察非已验收N：Feat8 约288793行；非Test 259910、Test 28883（配方成员，不是生物重复）。WT74种类与位点代理 unknown（WT74≠基因组位点）。独立来源：本族ClinVar文库=1。对PRIDICT2是R015派生监督，不增加PRIDICT2独立测试来源。
+- eligibility_id: EL.DP.CV.B2.SOURCE
+  source_family_id: SF.DEEPPRIME.YU2023
+  source_asset_id: A.CACHE.009
+  asset_role: clinvar_processed_ht_not_copied
+  subexperiment_id: SE.HT_CLINVAR_LIBRARY
+  scientific_task_id: S01.ST.B2.matched_endpoint_precise_edit_prediction
+  also_covers_task_ids: []
+  endpoint_contract_id: EC.DEEPPRIME.CLINVAR.measured_pe_efficiency.v0
+  compatibility_view_id: unassigned_until_S07
+  requirement_id: REQ.R5.INDEPENDENCE
+  match_state: 可直接纳入
+  evidence_ref: S04 EC.DEEPPRIME.CLINVAR.measured_pe_efficiency.v0; S03 native_reuse_graph R015; S04 BLK.CLINVAR.JOINT_UNSEEN
+    / AMB.DP.ZERO; S05 任务合同 ClinVar硬限制。S04只读Feat8首行，未复制全表。
+  blocking_reason: 来源内、本EC族的处理后效率事实与原生终点已有证据。不可反演三类分母；Feat8的0=未知分母处理后0，不得与D16零对齐合并。本行不是PRIDICT2新监督，也不是共同未见。禁止共同MAE。
+  repair_action: S08–S09 生成实际资格与划分。本步不冻结 k/δ/划分/面板，不物化七表。可直接纳入 ≠ 基准已验收，也不是已开放主分析。
+  primary_blocker: none_eligibility_is_not_acceptance
+  layer_counts_note: 库存独立观察非已验收N：Feat8 约288793行；非Test 259910、Test 28883（配方成员，不是生物重复）。WT74种类与位点代理 unknown（WT74≠基因组位点）。独立来源：本族ClinVar文库=1。对PRIDICT2是R015派生监督，不增加PRIDICT2独立测试来源。
+- eligibility_id: EL.DP.CV.B2.P2UNSEEN
+  source_family_id: SF.DEEPPRIME.YU2023
+  source_asset_id: A.CACHE.009
+  asset_role: clinvar_processed_ht_not_copied
+  subexperiment_id: SE.HT_CLINVAR_LIBRARY
+  scientific_task_id: S01.ST.B2.matched_endpoint_precise_edit_prediction
+  also_covers_task_ids: []
+  endpoint_contract_id: EC.DEEPPRIME.CLINVAR.measured_pe_efficiency.v0
+  compatibility_view_id: unassigned_until_S07
+  requirement_id: REQ.R5.INDEPENDENCE
+  match_state: 当前不合格
+  evidence_ref: S04 EC.DEEPPRIME.CLINVAR.measured_pe_efficiency.v0; S03 native_reuse_graph R015; S04 BLK.CLINVAR.JOINT_UNSEEN
+    / AMB.DP.ZERO; S05 任务合同 ClinVar硬限制。S04只读Feat8首行，未复制全表。
+  blocking_reason: R015永久复用边：Feat8被PRIDICT2 Model B用作监督（含原Test）。不能当PRIDICT2新监督或二者共同未见。四个审计族≠四个独立测试来源。
+  repair_action: 保留资源及原因，改审其他科学用途。不得放宽身份或侧翼凑组。本步不执行。
+  primary_blocker: REQ.R5.INDEPENDENCE
+  layer_counts_note: 库存独立观察非已验收N：Feat8 约288793行；非Test 259910、Test 28883（配方成员，不是生物重复）。WT74种类与位点代理 unknown（WT74≠基因组位点）。独立来源：本族ClinVar文库=1。对PRIDICT2是R015派生监督，不增加PRIDICT2独立测试来源。
+- eligibility_id: EL.DP.CV.B3
+  source_family_id: SF.DEEPPRIME.YU2023
+  source_asset_id: A.CACHE.009
+  asset_role: clinvar_processed_ht_not_copied
+  subexperiment_id: SE.HT_CLINVAR_LIBRARY
+  scientific_task_id: S01.ST.B3.cross_cell_editor_source_regime
+  also_covers_task_ids: []
+  endpoint_contract_id: EC.DEEPPRIME.CLINVAR.measured_pe_efficiency.v0
+  compatibility_view_id: unassigned_until_S07
+  requirement_id: REQ.R1.OBJECT_MEASUREMENT
+  match_state: 当前不合格
+  evidence_ref: S04 EC.DEEPPRIME.CLINVAR.measured_pe_efficiency.v0; S03 native_reuse_graph R015; S04 BLK.CLINVAR.JOINT_UNSEEN
+    / AMB.DP.ZERO; S05 任务合同 ClinVar硬限制。S04只读Feat8首行，未复制全表。
+  blocking_reason: ClinVar主表不是跨细胞/编辑器交叉设计。Small与FineTune另审。
+  repair_action: 保留资源及原因，改审其他科学用途。不得放宽身份或侧翼凑组。本步不执行。
+  primary_blocker: REQ.R1.OBJECT_MEASUREMENT
+  layer_counts_note: 库存独立观察非已验收N：Feat8 约288793行；非Test 259910、Test 28883（配方成员，不是生物重复）。WT74种类与位点代理 unknown（WT74≠基因组位点）。独立来源：本族ClinVar文库=1。对PRIDICT2是R015派生监督，不增加PRIDICT2独立测试来源。
+- eligibility_id: EL.DP.CV.B5
+  source_family_id: SF.DEEPPRIME.YU2023
+  source_asset_id: A.CACHE.009
+  asset_role: clinvar_processed_ht_not_copied
+  subexperiment_id: SE.HT_CLINVAR_LIBRARY
+  scientific_task_id: S01.ST.B5.sensor_to_endogenous_or_in_vivo_regime
+  also_covers_task_ids: []
+  endpoint_contract_id: EC.DEEPPRIME.CLINVAR.measured_pe_efficiency.v0
+  compatibility_view_id: unassigned_until_S07
+  requirement_id: REQ.R1.OBJECT_MEASUREMENT
+  match_state: 当前不合格
+  evidence_ref: S04 EC.DEEPPRIME.CLINVAR.measured_pe_efficiency.v0; S03 native_reuse_graph R015; S04 BLK.CLINVAR.JOINT_UNSEEN
+    / AMB.DP.ZERO; S05 任务合同 ClinVar硬限制。S04只读Feat8首行，未复制全表。
+  blocking_reason: HT reporter处理后表，不是sensor→内源配对。
+  repair_action: 保留资源及原因，改审其他科学用途。不得放宽身份或侧翼凑组。本步不执行。
+  primary_blocker: REQ.R1.OBJECT_MEASUREMENT
+  layer_counts_note: 库存独立观察非已验收N：Feat8 约288793行；非Test 259910、Test 28883（配方成员，不是生物重复）。WT74种类与位点代理 unknown（WT74≠基因组位点）。独立来源：本族ClinVar文库=1。对PRIDICT2是R015派生监督，不增加PRIDICT2独立测试来源。
+- eligibility_id: EL.DP.CV.EXT
+  source_family_id: SF.DEEPPRIME.YU2023
+  source_asset_id: A.CACHE.009
+  asset_role: clinvar_processed_ht_not_copied
+  subexperiment_id: SE.HT_CLINVAR_LIBRARY
+  scientific_task_id: S01.ST.B6.product_purity
+  also_covers_task_ids:
+  - S01.ST.B6.offtarget_risk
+  - S01.ST.B7.scheme_or_ngRNA_selection
+  - S01.ST.INS.relative_insertion_abundance
+  - S01.ST.FUNC.functional_recovery
+  - S01.ST.SCREEN.enrichment_or_dropout
+  - S01.ST.CELL.edited_cell_fraction
+  endpoint_contract_id: EC.DEEPPRIME.CLINVAR.measured_pe_efficiency.v0
+  compatibility_view_id: unassigned_until_S07
+  requirement_id: REQ.R3.LABEL_COMPARISON
+  match_state: 当前不合格
+  evidence_ref: S04 EC.DEEPPRIME.CLINVAR.measured_pe_efficiency.v0; S03 native_reuse_graph R015; S04 BLK.CLINVAR.JOINT_UNSEEN
+    / AMB.DP.ZERO; S05 任务合同 ClinVar硬限制。S04只读Feat8首行，未复制全表。
+  blocking_reason: 无类别计数、无PE脱靶频率、无ngRNA、非相对插入、无功能/筛选/细胞分母。
+  repair_action: 保留资源及原因，改审其他科学用途。不得放宽身份或侧翼凑组。本步不执行。
+  primary_blocker: REQ.R3.LABEL_COMPARISON
+  layer_counts_note: 扩展终点 unknown。
+- eligibility_id: EL.DP.CV.R0
+  source_family_id: SF.DEEPPRIME.YU2023
+  source_asset_id: A.CACHE.009
+  asset_role: clinvar_processed_ht_not_copied
+  subexperiment_id: SE.HT_CLINVAR_LIBRARY
+  scientific_task_id: S01.ST.R0.native_replay_access_check
+  also_covers_task_ids: []
+  endpoint_contract_id: EC.DEEPPRIME.CLINVAR.measured_pe_efficiency.v0
+  compatibility_view_id: unassigned_until_S07
+  requirement_id: REQ.R5.INDEPENDENCE
+  match_state: 可直接纳入
+  evidence_ref: S04 EC.DEEPPRIME.CLINVAR.measured_pe_efficiency.v0; S03 native_reuse_graph R015; S04 BLK.CLINVAR.JOINT_UNSEEN
+    / AMB.DP.ZERO; S05 任务合同 ClinVar硬限制。S04只读Feat8首行，未复制全表。
+  blocking_reason: Feat8可作R0/合法学习来源候选与工程身份，不是独立科学测试，也不是PRIDICT2新监督。官方函数blocked、adapter未写是工程未接通。不宣称原生已复现。
+  repair_action: S08–S09 生成实际资格与划分。本步不冻结 k/δ/划分/面板，不物化七表。可直接纳入 ≠ 基准已验收，也不是已开放主分析。
+  primary_blocker: none_eligibility_is_not_acceptance
+  layer_counts_note: 库存独立观察非已验收N：Feat8 约288793行；非Test 259910、Test 28883（配方成员，不是生物重复）。WT74种类与位点代理 unknown（WT74≠基因组位点）。独立来源：本族ClinVar文库=1。对PRIDICT2是R015派生监督，不增加PRIDICT2独立测试来源。
+    工程身份 only。
+- eligibility_id: EL.DP.S293.B1
+  source_family_id: SF.DEEPPRIME.YU2023
+  source_asset_id: A.CACHE.010
+  asset_role: small_hek293t_processed
+  subexperiment_id: SE.SMALL_HEK293T
+  scientific_task_id: S01.ST.B1.exact_edit_candidate_selection
+  also_covers_task_ids: []
+  endpoint_contract_id: EC.DEEPPRIME.SMALL.293T_PE2_Conv.v0
+  compatibility_view_id: unassigned_until_S07
+  requirement_id: REQ.R4.QUALIFIED_UNITS
+  match_state: 当前不合格
+  evidence_ref: S04 EC.DEEPPRIME.SMALL.293T_PE2_Conv.v0; S04 AMB.CELL.OPTI对照；可行性审计 Small Test键重叠独立观察11
+  blocking_reason: 无固定构建多候选组合同。不同No.可同输入不同测量，不得按张量去重，也不得当B1组。
+  repair_action: 保留资源及原因，改审其他科学用途。不得放宽身份或侧翼凑组。本步不执行。
+  primary_blocker: REQ.R4.QUALIFIED_UNITS
+  layer_counts_note: 独立观察非已验收N：库存约4064行。同研究非子来源。Test与非Test序列键重叠独立观察11。位点代理=WT74，不是基因组位点。独立来源不因Small表增加。
+- eligibility_id: EL.DP.S293.B2
+  source_family_id: SF.DEEPPRIME.YU2023
+  source_asset_id: A.CACHE.010
+  asset_role: small_hek293t_processed
+  subexperiment_id: SE.SMALL_HEK293T
+  scientific_task_id: S01.ST.B2.matched_endpoint_precise_edit_prediction
+  also_covers_task_ids: []
+  endpoint_contract_id: EC.DEEPPRIME.SMALL.293T_PE2_Conv.v0
+  compatibility_view_id: unassigned_until_S07
+  requirement_id: REQ.R5.INDEPENDENCE
+  match_state: 可直接纳入
+  evidence_ref: S04 EC.DEEPPRIME.SMALL.293T_PE2_Conv.v0; S04 AMB.CELL.OPTI对照；可行性审计 Small Test键重叠独立观察11
+  blocking_reason: 来源内本EC可分层容纳。与ClinVar/A549禁止共同MAE。同研究不是新source_family。
+  repair_action: S08–S09 生成实际资格与划分。本步不冻结 k/δ/划分/面板，不物化七表。可直接纳入 ≠ 基准已验收，也不是已开放主分析。
+  primary_blocker: none_eligibility_is_not_acceptance
+  layer_counts_note: 独立观察非已验收N：库存约4064行。同研究非子来源。Test与非Test序列键重叠独立观察11。位点代理=WT74，不是基因组位点。独立来源不因Small表增加。
+- eligibility_id: EL.DP.S293.B3
+  source_family_id: SF.DEEPPRIME.YU2023
+  source_asset_id: A.CACHE.010
+  asset_role: small_hek293t_processed
+  subexperiment_id: SE.SMALL_HEK293T
+  scientific_task_id: S01.ST.B3.cross_cell_editor_source_regime
+  also_covers_task_ids: []
+  endpoint_contract_id: EC.DEEPPRIME.SMALL.293T_PE2_Conv.v0
+  compatibility_view_id: unassigned_until_S07
+  requirement_id: REQ.R5.INDEPENDENCE
+  match_state: 可直接纳入
+  evidence_ref: S04 EC.DEEPPRIME.SMALL.293T_PE2_Conv.v0; S04 AMB.CELL.OPTI对照；可行性审计 Small Test键重叠独立观察11
+  blocking_reason: 可与同研究A549表作细胞/编辑器轴叠加，前提是底层B2分层成立。不是FineTune已覆盖。Test重叠留给S08暴露，不是本步数据缺失。
+  repair_action: S08–S09 生成实际资格与划分。本步不冻结 k/δ/划分/面板，不物化七表。可直接纳入 ≠ 基准已验收，也不是已开放主分析。
+  primary_blocker: none_eligibility_is_not_acceptance
+  layer_counts_note: 独立观察非已验收N：库存约4064行。同研究非子来源。Test与非Test序列键重叠独立观察11。位点代理=WT74，不是基因组位点。独立来源不因Small表增加。
+- eligibility_id: EL.DP.S293.R0
+  source_family_id: SF.DEEPPRIME.YU2023
+  source_asset_id: A.CACHE.010
+  asset_role: small_hek293t_processed
+  subexperiment_id: SE.SMALL_HEK293T
+  scientific_task_id: S01.ST.R0.native_replay_access_check
+  also_covers_task_ids: []
+  endpoint_contract_id: EC.DEEPPRIME.SMALL.293T_PE2_Conv.v0
+  compatibility_view_id: unassigned_until_S07
+  requirement_id: REQ.R2.NECESSARY_FACTS
+  match_state: 需确定性恢复
+  evidence_ref: S04 EC.DEEPPRIME.SMALL.293T_PE2_Conv.v0; S04 AMB.CELL.OPTI对照；可行性审计 Small Test键重叠独立观察11
+  blocking_reason: 表可作为工程身份。官方函数blocked是工程问题。不宣称原生已复现。
+  repair_action: S07 写清来源转换与视图边界；S09 完成转换核验与 E1 后再生成资格。本步不执行桥接拟合，不物化七表。
+  primary_blocker: REQ.R2.NECESSARY_FACTS
+  layer_counts_note: 独立观察非已验收N：库存约4064行。同研究非子来源。Test与非Test序列键重叠独立观察11。位点代理=WT74，不是基因组位点。独立来源不因Small表增加。
+- eligibility_id: EL.DP.S293.EXT
+  source_family_id: SF.DEEPPRIME.YU2023
+  source_asset_id: A.CACHE.010
+  asset_role: small_hek293t_processed
+  subexperiment_id: SE.SMALL_HEK293T
+  scientific_task_id: S01.ST.B5.sensor_to_endogenous_or_in_vivo_regime
+  also_covers_task_ids:
+  - S01.ST.B6.product_purity
+  - S01.ST.B6.offtarget_risk
+  - S01.ST.B7.scheme_or_ngRNA_selection
+  - S01.ST.INS.relative_insertion_abundance
+  - S01.ST.FUNC.functional_recovery
+  - S01.ST.SCREEN.enrichment_or_dropout
+  - S01.ST.CELL.edited_cell_fraction
+  endpoint_contract_id: EC.DEEPPRIME.SMALL.293T_PE2_Conv.v0
+  compatibility_view_id: unassigned_until_S07
+  requirement_id: REQ.R1.OBJECT_MEASUREMENT
+  match_state: 当前不合格
+  evidence_ref: S04 EC.DEEPPRIME.SMALL.293T_PE2_Conv.v0; S04 AMB.CELL.OPTI对照；可行性审计 Small Test键重叠独立观察11
+  blocking_reason: Small 293T无sensor→内源配对，也无纯度/脱靶/ngRNA/相对插入/功能/筛选/细胞分母。
+  repair_action: 保留资源及原因，改审其他科学用途。不得放宽身份或侧翼凑组。本步不执行。
+  primary_blocker: REQ.R1.OBJECT_MEASUREMENT
+  layer_counts_note: 扩展终点 unknown。
+- eligibility_id: EL.DP.SA549.B1
+  source_family_id: SF.DEEPPRIME.YU2023
+  source_asset_id: A.CACHE.011
+  asset_role: small_a549_processed
+  subexperiment_id: SE.SMALL_A549
+  scientific_task_id: S01.ST.B1.exact_edit_candidate_selection
+  also_covers_task_ids: []
+  endpoint_contract_id: EC.DEEPPRIME.SMALL.A549_PE2max_Opti.v0
+  compatibility_view_id: unassigned_until_S07
+  requirement_id: REQ.R4.QUALIFIED_UNITS
+  match_state: 当前不合格
+  evidence_ref: S04 EC.DEEPPRIME.SMALL.A549_PE2max_Opti.v0; 文件名Opti≠SF.OPTIPRIME
+  blocking_reason: 同293T：无固定构建多候选组。文件名Opti不是OptiPrime实验。
+  repair_action: 保留资源及原因，改审其他科学用途。不得放宽身份或侧翼凑组。本步不执行。
+  primary_blocker: REQ.R4.QUALIFIED_UNITS
+  layer_counts_note: 独立观察非已验收N：库存约4107行。同研究A549 PE2max。Test键重叠独立观察11。Small两表共享精确设计键独立观察3914，不是两个独立来源。
+- eligibility_id: EL.DP.SA549.B2
+  source_family_id: SF.DEEPPRIME.YU2023
+  source_asset_id: A.CACHE.011
+  asset_role: small_a549_processed
+  subexperiment_id: SE.SMALL_A549
+  scientific_task_id: S01.ST.B2.matched_endpoint_precise_edit_prediction
+  also_covers_task_ids: []
+  endpoint_contract_id: EC.DEEPPRIME.SMALL.A549_PE2max_Opti.v0
+  compatibility_view_id: unassigned_until_S07
+  requirement_id: REQ.R5.INDEPENDENCE
+  match_state: 可直接纳入
+  evidence_ref: S04 EC.DEEPPRIME.SMALL.A549_PE2max_Opti.v0; 文件名Opti≠SF.OPTIPRIME
+  blocking_reason: 来源内本EC可分层容纳。不是OptiPrime新测，PBS=13硬限制也不因本表解除。
+  repair_action: S08–S09 生成实际资格与划分。本步不冻结 k/δ/划分/面板，不物化七表。可直接纳入 ≠ 基准已验收，也不是已开放主分析。
+  primary_blocker: none_eligibility_is_not_acceptance
+  layer_counts_note: 独立观察非已验收N：库存约4107行。同研究A549 PE2max。Test键重叠独立观察11。Small两表共享精确设计键独立观察3914，不是两个独立来源。
+- eligibility_id: EL.DP.SA549.B3
+  source_family_id: SF.DEEPPRIME.YU2023
+  source_asset_id: A.CACHE.011
+  asset_role: small_a549_processed
+  subexperiment_id: SE.SMALL_A549
+  scientific_task_id: S01.ST.B3.cross_cell_editor_source_regime
+  also_covers_task_ids: []
+  endpoint_contract_id: EC.DEEPPRIME.SMALL.A549_PE2max_Opti.v0
+  compatibility_view_id: unassigned_until_S07
+  requirement_id: REQ.R5.INDEPENDENCE
+  match_state: 可直接纳入
+  evidence_ref: S04 EC.DEEPPRIME.SMALL.A549_PE2max_Opti.v0; 文件名Opti≠SF.OPTIPRIME
+  blocking_reason: 与293T互为同研究轴，不增加独立来源。FineTune映射仍缺，不得写已覆盖跨细胞/编辑器全集。
+  repair_action: S08–S09 生成实际资格与划分。本步不冻结 k/δ/划分/面板，不物化七表。可直接纳入 ≠ 基准已验收，也不是已开放主分析。
+  primary_blocker: none_eligibility_is_not_acceptance
+  layer_counts_note: 独立观察非已验收N：库存约4107行。同研究A549 PE2max。Test键重叠独立观察11。Small两表共享精确设计键独立观察3914，不是两个独立来源。
+- eligibility_id: EL.DP.SA549.R0
+  source_family_id: SF.DEEPPRIME.YU2023
+  source_asset_id: A.CACHE.011
+  asset_role: small_a549_processed
+  subexperiment_id: SE.SMALL_A549
+  scientific_task_id: S01.ST.R0.native_replay_access_check
+  also_covers_task_ids: []
+  endpoint_contract_id: EC.DEEPPRIME.SMALL.A549_PE2max_Opti.v0
+  compatibility_view_id: unassigned_until_S07
+  requirement_id: REQ.R2.NECESSARY_FACTS
+  match_state: 需确定性恢复
+  evidence_ref: S04 EC.DEEPPRIME.SMALL.A549_PE2max_Opti.v0; 文件名Opti≠SF.OPTIPRIME
+  blocking_reason: 工程身份可审。官方函数blocked是工程问题。不宣称原生已复现。
+  repair_action: S07 写清来源转换与视图边界；S09 完成转换核验与 E1 后再生成资格。本步不执行桥接拟合，不物化七表。
+  primary_blocker: REQ.R2.NECESSARY_FACTS
+  layer_counts_note: 独立观察非已验收N：库存约4107行。同研究A549 PE2max。Test键重叠独立观察11。Small两表共享精确设计键独立观察3914，不是两个独立来源。
+- eligibility_id: EL.DP.SA549.EXT
+  source_family_id: SF.DEEPPRIME.YU2023
+  source_asset_id: A.CACHE.011
+  asset_role: small_a549_processed
+  subexperiment_id: SE.SMALL_A549
+  scientific_task_id: S01.ST.B5.sensor_to_endogenous_or_in_vivo_regime
+  also_covers_task_ids:
+  - S01.ST.B6.product_purity
+  - S01.ST.B6.offtarget_risk
+  - S01.ST.B7.scheme_or_ngRNA_selection
+  - S01.ST.INS.relative_insertion_abundance
+  - S01.ST.FUNC.functional_recovery
+  - S01.ST.SCREEN.enrichment_or_dropout
+  - S01.ST.CELL.edited_cell_fraction
+  endpoint_contract_id: EC.DEEPPRIME.SMALL.A549_PE2max_Opti.v0
+  compatibility_view_id: unassigned_until_S07
+  requirement_id: REQ.R1.OBJECT_MEASUREMENT
+  match_state: 当前不合格
+  evidence_ref: S04 EC.DEEPPRIME.SMALL.A549_PE2max_Opti.v0; 文件名Opti≠SF.OPTIPRIME
+  blocking_reason: Small A549无sensor→内源配对，也无纯度/脱靶/ngRNA/相对插入/功能/筛选/细胞分母。
+  repair_action: 保留资源及原因，改审其他科学用途。不得放宽身份或侧翼凑组。本步不执行。
+  primary_blocker: REQ.R1.OBJECT_MEASUREMENT
+  layer_counts_note: 扩展终点 unknown。
+- eligibility_id: EL.DP.FT.B3
+  source_family_id: SF.DEEPPRIME.YU2023
+  source_asset_id: files_not_fetched
+  asset_role: finetune_runmap_missing
+  subexperiment_id: SE.ADDITIONAL_CELL_EDITOR_CONDITIONS
+  scientific_task_id: S01.ST.B3.cross_cell_editor_source_regime
+  also_covers_task_ids:
+  - S01.ST.B2.matched_endpoint_precise_edit_prediction
+  - S01.ST.R0.native_replay_access_check
+  endpoint_contract_id: EC.DEEPPRIME.FINETUNE.unknown_missing_runmap.v0
+  compatibility_view_id: unassigned_until_S07
+  requirement_id: REQ.R2.NECESSARY_FACTS
+  match_state: 需桥接或补件
+  evidence_ref: S04 EC.DEEPPRIME.FINETUNE.unknown_missing_runmap.v0; S04 BLK.FINETUNE.RUNMAP; S05 FineTune暂停已覆盖
+  blocking_reason: 条件→run映射未取。暂停「已覆盖跨细胞/编辑器」。缺文件→需补件，不发明条件标签。
+  repair_action: 指定补件；S07 仅在对象可联合后建桥接；S09 未通过前不进相关正式任务。本步不执行、不下载 SRA、不发明观测。
+  primary_blocker: REQ.R2.NECESSARY_FACTS
+  layer_counts_note: 行/设计/组/位点 unknown。不得把两个BioProject标题写成已映射。
+- eligibility_id: EL.DP.FT.OTHER
+  source_family_id: SF.DEEPPRIME.YU2023
+  source_asset_id: files_not_fetched
+  asset_role: finetune_runmap_missing
+  subexperiment_id: SE.ADDITIONAL_CELL_EDITOR_CONDITIONS
+  scientific_task_id: S01.ST.B1.exact_edit_candidate_selection
+  also_covers_task_ids:
+  - S01.ST.B5.sensor_to_endogenous_or_in_vivo_regime
+  - S01.ST.B6.product_purity
+  - S01.ST.B6.offtarget_risk
+  - S01.ST.B7.scheme_or_ngRNA_selection
+  - S01.ST.INS.relative_insertion_abundance
+  - S01.ST.FUNC.functional_recovery
+  - S01.ST.SCREEN.enrichment_or_dropout
+  - S01.ST.CELL.edited_cell_fraction
+  endpoint_contract_id: EC.DEEPPRIME.FINETUNE.unknown_missing_runmap.v0
+  compatibility_view_id: unassigned_until_S07
+  requirement_id: REQ.R2.NECESSARY_FACTS
+  match_state: 需桥接或补件
+  evidence_ref: S04 BLK.FINETUNE.RUNMAP
+  blocking_reason: 映射未到前不审B1/B5/扩展真值。不发明观测。
+  repair_action: 指定补件；S07 仅在对象可联合后建桥接；S09 未通过前不进相关正式任务。本步不执行、不下载 SRA、不发明观测。
+  primary_blocker: REQ.R2.NECESSARY_FACTS
+  layer_counts_note: unknown。
+- eligibility_id: EL.TP.DES.B1
+  source_family_id: SF.TP53.GOULD2024
+  source_asset_id: A.CACHE.049
+  asset_role: design_only
+  subexperiment_id: SE.TP53_SINGLE_GENE_SENSOR
+  scientific_task_id: S01.ST.B1.exact_edit_candidate_selection
+  also_covers_task_ids: []
+  endpoint_contract_id: EC.TP53.DESIGN.pegg_score_not_measurement.v0
+  compatibility_view_id: unassigned_until_S07
+  requirement_id: REQ.R3.LABEL_COMPARISON
+  match_state: 需确定性恢复
+  evidence_ref: S04 EC.TP53.DESIGN.pegg_score_not_measurement.v0; S05 共享身份约定；S03 A.CACHE.049
+  blocking_reason: 设计表恢复construct键与PBS/RTT，本身无编辑真值。见到多候选组键≠B1基准已成立。须与D16测量连接后才能审组。
+  repair_action: S07 写清来源转换与视图边界；S09 完成转换核验与 E1 后再生成资格。本步不执行桥接拟合，不物化七表。
+  primary_blocker: REQ.R3.LABEL_COMPARISON
+  layer_counts_note: 独立观察非已验收N：设计行28219；construct键3850；≥2 peg_id 的键3740。单基因。PEGG_score不是测量。位点代理：作者variant_index/坐标元组不是已证明独立位点。独立来源=1。
+- eligibility_id: EL.TP.DES.B2
+  source_family_id: SF.TP53.GOULD2024
+  source_asset_id: A.CACHE.049
+  asset_role: design_only
+  subexperiment_id: SE.TP53_SINGLE_GENE_SENSOR
+  scientific_task_id: S01.ST.B2.matched_endpoint_precise_edit_prediction
+  also_covers_task_ids:
+  - S01.ST.INS.relative_insertion_abundance
+  - S01.ST.FUNC.functional_recovery
+  - S01.ST.SCREEN.enrichment_or_dropout
+  - S01.ST.CELL.edited_cell_fraction
+  endpoint_contract_id: EC.TP53.DESIGN.pegg_score_not_measurement.v0
+  compatibility_view_id: unassigned_until_S07
+  requirement_id: REQ.R3.LABEL_COMPARISON
+  match_state: 当前不合格
+  evidence_ref: S04 EC.TP53.DESIGN.pegg_score_not_measurement.v0; S05 共享身份约定；S03 A.CACHE.049
+  blocking_reason: PEGG_score不得填补编辑真值，也不得进B1/B2标签。
+  repair_action: 保留资源及原因，改审其他科学用途。不得放宽身份或侧翼凑组。本步不执行。
+  primary_blocker: REQ.R3.LABEL_COMPARISON
+  layer_counts_note: 独立观察非已验收N：设计行28219；construct键3850；≥2 peg_id 的键3740。单基因。PEGG_score不是测量。位点代理：作者variant_index/坐标元组不是已证明独立位点。独立来源=1。
+- eligibility_id: EL.TP.D16U.B1
+  source_family_id: SF.TP53.GOULD2024
+  source_asset_id: A.CACHE.045;A.CACHE.046;A.CACHE.047
+  asset_role: d16_unfiltered_counts
+  subexperiment_id: SE.TP53_SINGLE_GENE_SENSOR
+  scientific_task_id: S01.ST.B1.exact_edit_candidate_selection
+  also_covers_task_ids: []
+  endpoint_contract_id: EC.TP53.D16.unfiltered_counts.v0
+  compatibility_view_id: unassigned_until_S07
+  requirement_id: REQ.R4.QUALIFIED_UNITS
+  match_state: 需确定性恢复
+  evidence_ref: S04 EC.TP53.D16.unfiltered_counts.v0; S04 BLK.TP53.ZERO; S05 任务合同/cross_source 例1; S05
+    snapshots tp53_b1_b2_shared_observations_2026-09-23.json / s05_a_independent_probe_2026-09-23.json;
+    S04 E1分层报告；可行性审计仅作风险约束
+  blocking_reason: 固定构建(WT_sensor,CorrectEdit_sensor)×A549×D16无Nutlin×本EC下，S05见到多候选组，故可开发候选版本；本步裁定为需确定性恢复，不是可直接纳入，更不是已验收基准。正式开放前还缺：逐组构建/终点核验、重叠位点关系、暴露账、读深分母冻结。3740/3054不得写成已验收N或已开放主分析。零对齐行不得进真值池。单基因。B2单设计预测与本行分开。
+  repair_action: S07 写清来源转换与视图边界；S09 完成转换核验与 E1 后再生成资格。本步不执行桥接拟合，不物化七表。
+  primary_blocker: REQ.R4.QUALIFIED_UNITS
+  layer_counts_note: 独立观察非已验收N：D16 R1行28674（含不在clean设计的455）；设计连接后construct≥2且入D16的组3740；aligned>0的组3054。unfiltered
+    R1零对齐6386。读深规则「至少两重复各≥100」留下12445是敏感性观察，不是已验收筛选分母，也不是已开放主分析N。位点重叠关系 unknown。单基因不支持全基因组代表性。独立来源=1。
+- eligibility_id: EL.TP.D16U.B2
+  source_family_id: SF.TP53.GOULD2024
+  source_asset_id: A.CACHE.045;A.CACHE.046;A.CACHE.047
+  asset_role: d16_unfiltered_counts
+  subexperiment_id: SE.TP53_SINGLE_GENE_SENSOR
+  scientific_task_id: S01.ST.B2.matched_endpoint_precise_edit_prediction
+  also_covers_task_ids: []
+  endpoint_contract_id: EC.TP53.D16.unfiltered_counts.v0
+  compatibility_view_id: unassigned_until_S07
+  requirement_id: REQ.R5.INDEPENDENCE
+  match_state: 可直接纳入
+  evidence_ref: S04 EC.TP53.D16.unfiltered_counts.v0; S04 BLK.TP53.ZERO; S05 任务合同/cross_source 例1; S05
+    snapshots tp53_b1_b2_shared_observations_2026-09-23.json / s05_a_independent_probe_2026-09-23.json;
+    S04 E1分层报告；可行性审计仅作风险约束
+  blocking_reason: 来源内、本EC的计数与corr_perc合同已有证据（恒等式失败0）。零对齐=定义未知，不得填实测零。与B1分开：本行不要求组已验收。启发式74nt≠DeepPrime
+    WT74，该入口required_missing是模型侧，不得回写为数据缺失，禁止hg38补侧翼。12445不是已验收分母。单基因。禁止共同MAE。
+  repair_action: S08–S09 生成实际资格与划分。本步不冻结 k/δ/划分/面板，不物化七表。可直接纳入 ≠ 基准已验收，也不是已开放主分析。
+  primary_blocker: none_eligibility_is_not_acceptance
+  layer_counts_note: 独立观察非已验收N：D16 R1行28674（含不在clean设计的455）；设计连接后construct≥2且入D16的组3740；aligned>0的组3054。unfiltered
+    R1零对齐6386。读深规则「至少两重复各≥100」留下12445是敏感性观察，不是已验收筛选分母，也不是已开放主分析N。位点重叠关系 unknown。单基因不支持全基因组代表性。独立来源=1。
+- eligibility_id: EL.TP.D16U.B3
+  source_family_id: SF.TP53.GOULD2024
+  source_asset_id: A.CACHE.045;A.CACHE.046;A.CACHE.047
+  asset_role: d16_unfiltered_counts
+  subexperiment_id: SE.TP53_SINGLE_GENE_SENSOR
+  scientific_task_id: S01.ST.B3.cross_cell_editor_source_regime
+  also_covers_task_ids: []
+  endpoint_contract_id: EC.TP53.D16.unfiltered_counts.v0
+  compatibility_view_id: unassigned_until_S07
+  requirement_id: REQ.R1.OBJECT_MEASUREMENT
+  match_state: 当前不合格
+  evidence_ref: S04 EC.TP53.D16.unfiltered_counts.v0; S04 BLK.TP53.ZERO; S05 任务合同/cross_source 例1; S05
+    snapshots tp53_b1_b2_shared_observations_2026-09-23.json / s05_a_independent_probe_2026-09-23.json;
+    S04 E1分层报告；可行性审计仅作风险约束
+  blocking_reason: D16未加Nutlin只有A549一背景，不能单独构成跨细胞/编辑器/来源轴。
+  repair_action: 保留资源及原因，改审其他科学用途。不得放宽身份或侧翼凑组。本步不执行。
+  primary_blocker: REQ.R1.OBJECT_MEASUREMENT
+  layer_counts_note: 独立观察非已验收N：D16 R1行28674（含不在clean设计的455）；设计连接后construct≥2且入D16的组3740；aligned>0的组3054。unfiltered
+    R1零对齐6386。读深规则「至少两重复各≥100」留下12445是敏感性观察，不是已验收筛选分母，也不是已开放主分析N。位点重叠关系 unknown。单基因不支持全基因组代表性。独立来源=1。
+- eligibility_id: EL.TP.D16U.B5
+  source_family_id: SF.TP53.GOULD2024
+  source_asset_id: A.CACHE.045;A.CACHE.046;A.CACHE.047
+  asset_role: d16_unfiltered_counts
+  subexperiment_id: SE.TP53_SINGLE_GENE_SENSOR
+  scientific_task_id: S01.ST.B5.sensor_to_endogenous_or_in_vivo_regime
+  also_covers_task_ids: []
+  endpoint_contract_id: EC.TP53.D16.unfiltered_counts.v0
+  compatibility_view_id: unassigned_until_S07
+  requirement_id: REQ.R1.OBJECT_MEASUREMENT
+  match_state: 当前不合格
+  evidence_ref: S04 EC.TP53.D16.unfiltered_counts.v0; S04 BLK.TP53.ZERO; S05 任务合同/cross_source 例1; S05
+    snapshots tp53_b1_b2_shared_observations_2026-09-23.json / s05_a_independent_probe_2026-09-23.json;
+    S04 E1分层报告；可行性审计仅作风险约束
+  blocking_reason: D16是sensor计数，不是已认证内源/原代配对。8行名称表与D3另审。
+  repair_action: 保留资源及原因，改审其他科学用途。不得放宽身份或侧翼凑组。本步不执行。
+  primary_blocker: REQ.R1.OBJECT_MEASUREMENT
+  layer_counts_note: 独立观察非已验收N：D16 R1行28674（含不在clean设计的455）；设计连接后construct≥2且入D16的组3740；aligned>0的组3054。unfiltered
+    R1零对齐6386。读深规则「至少两重复各≥100」留下12445是敏感性观察，不是已验收筛选分母，也不是已开放主分析N。位点重叠关系 unknown。单基因不支持全基因组代表性。独立来源=1。
+- eligibility_id: EL.TP.D16U.B6P
+  source_family_id: SF.TP53.GOULD2024
+  source_asset_id: A.CACHE.045;A.CACHE.046;A.CACHE.047
+  asset_role: d16_unfiltered_counts
+  subexperiment_id: SE.TP53_SINGLE_GENE_SENSOR
+  scientific_task_id: S01.ST.B6.product_purity
+  also_covers_task_ids: []
+  endpoint_contract_id: EC.TP53.D16.unfiltered_counts.v0
+  compatibility_view_id: unassigned_until_S07
+  requirement_id: REQ.R2.NECESSARY_FACTS
+  match_state: 需确定性恢复
+  evidence_ref: S04 EC.TP53.D16.unfiltered_counts.v0; S04 BLK.TP53.ZERO; S05 任务合同/cross_source 例1; S05
+    snapshots tp53_b1_b2_shared_observations_2026-09-23.json / s05_a_independent_probe_2026-09-23.json;
+    S04 E1分层报告；可行性审计仅作风险约束
+  blocking_reason: 三类计数可使纯度从本EC重建，故有候选资源；不建主任务。产物窗口/类别完备/检测范围尚未按任务冻结。不得与B2主指标互换。
+  repair_action: S07 写清来源转换与视图边界；S09 完成转换核验与 E1 后再生成资格。本步不执行桥接拟合，不物化七表。
+  primary_blocker: REQ.R2.NECESSARY_FACTS
+  layer_counts_note: 独立观察非已验收N：D16 R1行28674（含不在clean设计的455）；设计连接后construct≥2且入D16的组3740；aligned>0的组3054。unfiltered
+    R1零对齐6386。读深规则「至少两重复各≥100」留下12445是敏感性观察，不是已验收筛选分母，也不是已开放主分析N。位点重叠关系 unknown。单基因不支持全基因组代表性。独立来源=1。
+    纯度合格N unknown。
+- eligibility_id: EL.TP.D16U.B6O
+  source_family_id: SF.TP53.GOULD2024
+  source_asset_id: A.CACHE.045;A.CACHE.046;A.CACHE.047
+  asset_role: d16_unfiltered_counts
+  subexperiment_id: SE.TP53_SINGLE_GENE_SENSOR
+  scientific_task_id: S01.ST.B6.offtarget_risk
+  also_covers_task_ids: []
+  endpoint_contract_id: EC.TP53.D16.unfiltered_counts.v0
+  compatibility_view_id: unassigned_until_S07
+  requirement_id: REQ.R1.OBJECT_MEASUREMENT
+  match_state: 当前不合格
+  evidence_ref: S04 EC.TP53.D16.unfiltered_counts.v0; S04 BLK.TP53.ZERO; S05 任务合同/cross_source 例1; S05
+    snapshots tp53_b1_b2_shared_observations_2026-09-23.json / s05_a_independent_probe_2026-09-23.json;
+    S04 E1分层报告；可行性审计仅作风险约束
+  blocking_reason: 无已取PE脱靶频率。Cas9资源≠PE频率。
+  repair_action: 保留资源及原因，改审其他科学用途。不得放宽身份或侧翼凑组。本步不执行。
+  primary_blocker: REQ.R1.OBJECT_MEASUREMENT
+  layer_counts_note: 脱靶分母 unknown。
+- eligibility_id: EL.TP.D16U.B7
+  source_family_id: SF.TP53.GOULD2024
+  source_asset_id: A.CACHE.045;A.CACHE.046;A.CACHE.047
+  asset_role: d16_unfiltered_counts
+  subexperiment_id: SE.TP53_SINGLE_GENE_SENSOR
+  scientific_task_id: S01.ST.B7.scheme_or_ngRNA_selection
+  also_covers_task_ids: []
+  endpoint_contract_id: EC.TP53.D16.unfiltered_counts.v0
+  compatibility_view_id: unassigned_until_S07
+  requirement_id: REQ.R1.OBJECT_MEASUREMENT
+  match_state: 当前不合格
+  evidence_ref: S04 EC.TP53.D16.unfiltered_counts.v0; S04 BLK.TP53.ZERO; S05 任务合同/cross_source 例1; S05
+    snapshots tp53_b1_b2_shared_observations_2026-09-23.json / s05_a_independent_probe_2026-09-23.json;
+    S04 E1分层报告；可行性审计仅作风险约束
+  blocking_reason: 无ngRNA实测列。PE3是背景。可变的是PBS/RTT/spacer，属B1不是B7。
+  repair_action: 保留资源及原因，改审其他科学用途。不得放宽身份或侧翼凑组。本步不执行。
+  primary_blocker: REQ.R1.OBJECT_MEASUREMENT
+  layer_counts_note: 方案测量 unknown。
+- eligibility_id: EL.TP.D16U.INS
+  source_family_id: SF.TP53.GOULD2024
+  source_asset_id: A.CACHE.045;A.CACHE.046;A.CACHE.047
+  asset_role: d16_unfiltered_counts
+  subexperiment_id: SE.TP53_SINGLE_GENE_SENSOR
+  scientific_task_id: S01.ST.INS.relative_insertion_abundance
+  also_covers_task_ids: []
+  endpoint_contract_id: EC.TP53.D16.unfiltered_counts.v0
+  compatibility_view_id: unassigned_until_S07
+  requirement_id: REQ.R1.OBJECT_MEASUREMENT
+  match_state: 当前不合格
+  evidence_ref: S04 EC.TP53.D16.unfiltered_counts.v0; S04 BLK.TP53.ZERO; S05 任务合同/cross_source 例1; S05
+    snapshots tp53_b1_b2_shared_observations_2026-09-23.json / s05_a_independent_probe_2026-09-23.json;
+    S04 E1分层报告；可行性审计仅作风险约束
+  blocking_reason: 精确编辑计数不是相对插入丰度。
+  repair_action: 保留资源及原因，改审其他科学用途。不得放宽身份或侧翼凑组。本步不执行。
+  primary_blocker: REQ.R1.OBJECT_MEASUREMENT
+  layer_counts_note: 独立观察非已验收N：D16 R1行28674（含不在clean设计的455）；设计连接后construct≥2且入D16的组3740；aligned>0的组3054。unfiltered
+    R1零对齐6386。读深规则「至少两重复各≥100」留下12445是敏感性观察，不是已验收筛选分母，也不是已开放主分析N。位点重叠关系 unknown。单基因不支持全基因组代表性。独立来源=1。
+- eligibility_id: EL.TP.D16U.FUNC
+  source_family_id: SF.TP53.GOULD2024
+  source_asset_id: A.CACHE.045;A.CACHE.046;A.CACHE.047
+  asset_role: d16_unfiltered_counts
+  subexperiment_id: SE.TP53_SINGLE_GENE_SENSOR
+  scientific_task_id: S01.ST.FUNC.functional_recovery
+  also_covers_task_ids: []
+  endpoint_contract_id: EC.TP53.D16.unfiltered_counts.v0
+  compatibility_view_id: unassigned_until_S07
+  requirement_id: REQ.R3.LABEL_COMPARISON
+  match_state: 当前不合格
+  evidence_ref: S04 EC.TP53.D16.unfiltered_counts.v0; S04 BLK.TP53.ZERO; S05 任务合同/cross_source 例1; S05
+    snapshots tp53_b1_b2_shared_observations_2026-09-23.json / s05_a_independent_probe_2026-09-23.json;
+    S04 E1分层报告；可行性审计仅作风险约束
+  blocking_reason: 未选择D16编辑≠Nutlin功能。禁止用corr_perc填补FUNC。
+  repair_action: 保留资源及原因，改审其他科学用途。不得放宽身份或侧翼凑组。本步不执行。
+  primary_blocker: REQ.R3.LABEL_COMPARISON
+  layer_counts_note: 功能分母 unknown。
+- eligibility_id: EL.TP.D16U.SCREEN
+  source_family_id: SF.TP53.GOULD2024
+  source_asset_id: A.CACHE.045;A.CACHE.046;A.CACHE.047
+  asset_role: d16_unfiltered_counts
+  subexperiment_id: SE.TP53_SINGLE_GENE_SENSOR
+  scientific_task_id: S01.ST.SCREEN.enrichment_or_dropout
+  also_covers_task_ids: []
+  endpoint_contract_id: EC.TP53.D16.unfiltered_counts.v0
+  compatibility_view_id: unassigned_until_S07
+  requirement_id: REQ.R3.LABEL_COMPARISON
+  match_state: 当前不合格
+  evidence_ref: S04 EC.TP53.D16.unfiltered_counts.v0; S04 BLK.TP53.ZERO; S05 任务合同/cross_source 例1; S05
+    snapshots tp53_b1_b2_shared_observations_2026-09-23.json / s05_a_independent_probe_2026-09-23.json;
+    S04 E1分层报告；可行性审计仅作风险约束
+  blocking_reason: 未选择编辑不得写入筛选真值。
+  repair_action: 保留资源及原因，改审其他科学用途。不得放宽身份或侧翼凑组。本步不执行。
+  primary_blocker: REQ.R3.LABEL_COMPARISON
+  layer_counts_note: 筛选分母 unknown。
+- eligibility_id: EL.TP.D16U.CELL
+  source_family_id: SF.TP53.GOULD2024
+  source_asset_id: A.CACHE.045;A.CACHE.046;A.CACHE.047
+  asset_role: d16_unfiltered_counts
+  subexperiment_id: SE.TP53_SINGLE_GENE_SENSOR
+  scientific_task_id: S01.ST.CELL.edited_cell_fraction
+  also_covers_task_ids: []
+  endpoint_contract_id: EC.TP53.D16.unfiltered_counts.v0
+  compatibility_view_id: unassigned_until_S07
+  requirement_id: REQ.R1.OBJECT_MEASUREMENT
+  match_state: 当前不合格
+  evidence_ref: S04 EC.TP53.D16.unfiltered_counts.v0; S04 BLK.TP53.ZERO; S05 任务合同/cross_source 例1; S05
+    snapshots tp53_b1_b2_shared_observations_2026-09-23.json / s05_a_independent_probe_2026-09-23.json;
+    S04 E1分层报告；可行性审计仅作风险约束
+  blocking_reason: 读段比例≠编辑细胞比例。
+  repair_action: 保留资源及原因，改审其他科学用途。不得放宽身份或侧翼凑组。本步不执行。
+  primary_blocker: REQ.R1.OBJECT_MEASUREMENT
+  layer_counts_note: 细胞分母 unknown。
+- eligibility_id: EL.TP.D16U.R0
+  source_family_id: SF.TP53.GOULD2024
+  source_asset_id: A.CACHE.045;A.CACHE.046;A.CACHE.047
+  asset_role: d16_unfiltered_counts
+  subexperiment_id: SE.TP53_SINGLE_GENE_SENSOR
+  scientific_task_id: S01.ST.R0.native_replay_access_check
+  also_covers_task_ids: []
+  endpoint_contract_id: EC.TP53.D16.unfiltered_counts.v0
+  compatibility_view_id: unassigned_until_S07
+  requirement_id: REQ.R2.NECESSARY_FACTS
+  match_state: 需确定性恢复
+  evidence_ref: S04 EC.TP53.D16.unfiltered_counts.v0; S04 BLK.TP53.ZERO; S05 任务合同/cross_source 例1; S05
+    snapshots tp53_b1_b2_shared_observations_2026-09-23.json / s05_a_independent_probe_2026-09-23.json;
+    S04 E1分层报告；可行性审计仅作风险约束
+  blocking_reason: Gould原生计数可作来源内重放材料。DeepPrime 74nt产物未恢复，不得把启发式74mer写成WT74。adapter未写≠数据缺失。不宣称原生已复现。
+  repair_action: S07 写清来源转换与视图边界；S09 完成转换核验与 E1 后再生成资格。本步不执行桥接拟合，不物化七表。
+  primary_blocker: REQ.R2.NECESSARY_FACTS
+  layer_counts_note: 独立观察非已验收N：D16 R1行28674（含不在clean设计的455）；设计连接后construct≥2且入D16的组3740；aligned>0的组3054。unfiltered
+    R1零对齐6386。读深规则「至少两重复各≥100」留下12445是敏感性观察，不是已验收筛选分母，也不是已开放主分析N。位点重叠关系 unknown。单基因不支持全基因组代表性。独立来源=1。
+- eligibility_id: EL.TP.D16B.B1
+  source_family_id: SF.TP53.GOULD2024
+  source_asset_id: A.CACHE.042;A.CACHE.043;A.CACHE.044
+  asset_role: d16_backsub_requant_copy
+  subexperiment_id: SE.TP53_SINGLE_GENE_SENSOR
+  scientific_task_id: S01.ST.B1.exact_edit_candidate_selection
+  also_covers_task_ids: []
+  endpoint_contract_id: EC.TP53.D16.backsub.v0
+  compatibility_view_id: unassigned_until_S07
+  requirement_id: REQ.R4.QUALIFIED_UNITS
+  match_state: 需确定性恢复
+  evidence_ref: S04 EC.TP53.D16.backsub.v0 parent=unfiltered; S05 两EC可分别成组不可混组
+  blocking_reason: 可分别成组，不可与unfiltered混组。仍是候选版本：逐组核验/重叠位点/暴露/读深未冻。不是新湿实验，不增加独立来源。零对齐不得进真值池。
+  repair_action: S07 写清来源转换与视图边界；S09 完成转换核验与 E1 后再生成资格。本步不执行桥接拟合，不物化七表。
+  primary_blocker: REQ.R4.QUALIFIED_UNITS
+  layer_counts_note: requant_copy，不是新实验。设计键backsub公式失败0（独立观察28219×3）。backsub/设计子集R1 aligned=0且WT_perc_backsub=100
+    独立观察5934，不是unfiltered全表6386，也不是已验收N。
+- eligibility_id: EL.TP.D16B.B2
+  source_family_id: SF.TP53.GOULD2024
+  source_asset_id: A.CACHE.042;A.CACHE.043;A.CACHE.044
+  asset_role: d16_backsub_requant_copy
+  subexperiment_id: SE.TP53_SINGLE_GENE_SENSOR
+  scientific_task_id: S01.ST.B2.matched_endpoint_precise_edit_prediction
+  also_covers_task_ids: []
+  endpoint_contract_id: EC.TP53.D16.backsub.v0
+  compatibility_view_id: unassigned_until_S07
+  requirement_id: REQ.R2.NECESSARY_FACTS
+  match_state: 需确定性恢复
+  evidence_ref: S04 EC.TP53.D16.backsub.v0 parent=unfiltered; S05 两EC可分别成组不可混组
+  blocking_reason: 确定性重定量已有算术核回，仍须S07/S09把requant视图单独冻结。WT_perc_backsub=100不是实测全WT。禁止与unfiltered共同MAE。
+  repair_action: S07 写清来源转换与视图边界；S09 完成转换核验与 E1 后再生成资格。本步不执行桥接拟合，不物化七表。
+  primary_blocker: REQ.R2.NECESSARY_FACTS
+  layer_counts_note: requant_copy，不是新实验。设计键backsub公式失败0（独立观察28219×3）。backsub/设计子集R1 aligned=0且WT_perc_backsub=100
+    独立观察5934，不是unfiltered全表6386，也不是已验收N。
+- eligibility_id: EL.TP.D16B.OTHER
+  source_family_id: SF.TP53.GOULD2024
+  source_asset_id: A.CACHE.042;A.CACHE.043;A.CACHE.044
+  asset_role: d16_backsub_requant_copy
+  subexperiment_id: SE.TP53_SINGLE_GENE_SENSOR
+  scientific_task_id: S01.ST.B6.product_purity
+  also_covers_task_ids:
+  - S01.ST.B3.cross_cell_editor_source_regime
+  - S01.ST.B5.sensor_to_endogenous_or_in_vivo_regime
+  - S01.ST.B6.offtarget_risk
+  - S01.ST.B7.scheme_or_ngRNA_selection
+  - S01.ST.INS.relative_insertion_abundance
+  - S01.ST.FUNC.functional_recovery
+  - S01.ST.SCREEN.enrichment_or_dropout
+  - S01.ST.CELL.edited_cell_fraction
+  endpoint_contract_id: EC.TP53.D16.backsub.v0
+  compatibility_view_id: unassigned_until_S07
+  requirement_id: REQ.R3.LABEL_COMPARISON
+  match_state: 当前不合格
+  evidence_ref: S04 EC.TP53.D16.backsub.v0 parent=unfiltered; S05 两EC可分别成组不可混组
+  blocking_reason: 纯度应回父合同三类计数，不在backsub百分比上另建纯度。其余扩展同unfiltered不合格。
+  repair_action: 保留资源及原因，改审其他科学用途。不得放宽身份或侧翼凑组。本步不执行。
+  primary_blocker: REQ.R3.LABEL_COMPARISON
+  layer_counts_note: requant_copy，不是新实验。设计键backsub公式失败0（独立观察28219×3）。backsub/设计子集R1 aligned=0且WT_perc_backsub=100
+    独立观察5934，不是unfiltered全表6386，也不是已验收N。
+- eligibility_id: EL.TP.PLA.B2
+  source_family_id: SF.TP53.GOULD2024
+  source_asset_id: A.CACHE.048
+  asset_role: plasmid_library_composition
+  subexperiment_id: SE.TP53_SINGLE_GENE_SENSOR
+  scientific_task_id: S01.ST.B2.matched_endpoint_precise_edit_prediction
+  also_covers_task_ids:
+  - S01.ST.B1.exact_edit_candidate_selection
+  endpoint_contract_id: EC.TP53.PLASMID.library_composition.v0
+  compatibility_view_id: unassigned_until_S07
+  requirement_id: REQ.R1.OBJECT_MEASUREMENT
+  match_state: 当前不合格
+  evidence_ref: S04 EC.TP53.PLASMID.library_composition.v0; S05 forbidden plasmid EC
+  blocking_reason: 质粒库组成不是细胞编辑效率，不得进B1/B2真值。
+  repair_action: 保留资源及原因，改审其他科学用途。不得放宽身份或侧翼凑组。本步不执行。
+  primary_blocker: REQ.R1.OBJECT_MEASUREMENT
+  layer_counts_note: 质粒对齐行存在，但细胞效率N=不适用。
+- eligibility_id: EL.TP.PLA.R0
+  source_family_id: SF.TP53.GOULD2024
+  source_asset_id: A.CACHE.048
+  asset_role: plasmid_library_composition
+  subexperiment_id: SE.TP53_SINGLE_GENE_SENSOR
+  scientific_task_id: S01.ST.R0.native_replay_access_check
+  also_covers_task_ids: []
+  endpoint_contract_id: EC.TP53.PLASMID.library_composition.v0
+  compatibility_view_id: unassigned_until_S07
+  requirement_id: REQ.R5.INDEPENDENCE
+  match_state: 可直接纳入
+  evidence_ref: S04 质粒是backsub背景源
+  blocking_reason: 可作为backsub背景材料与工程核验，不是细胞效率重放真值。
+  repair_action: S08–S09 生成实际资格与划分。本步不冻结 k/δ/划分/面板，不物化七表。可直接纳入 ≠ 基准已验收，也不是已开放主分析。
+  primary_blocker: none_eligibility_is_not_acceptance
+  layer_counts_note: 背景组成表；不是新来源。
+- eligibility_id: EL.TP.D3.B2
+  source_family_id: SF.TP53.GOULD2024
+  source_asset_id: A.CACHE.050;A.CACHE.051
+  asset_role: d3_format_viewed_not_requantified
+  subexperiment_id: SE.TP53_SINGLE_GENE_SENSOR
+  scientific_task_id: S01.ST.B2.matched_endpoint_precise_edit_prediction
+  also_covers_task_ids:
+  - S01.ST.B1.exact_edit_candidate_selection
+  endpoint_contract_id: EC.TP53.D3.format_viewed_not_requantified.v0
+  compatibility_view_id: unassigned_until_S07
+  requirement_id: REQ.R2.NECESSARY_FACTS
+  match_state: 需桥接或补件
+  evidence_ref: S04 EC.TP53.D3.format_viewed_not_requantified.v0; S05 paused D3; AMB.D3.CLASS
+  blocking_reason: 格式已看未重定量，效率合同未恢复。缺重定量→需补件。不发明D3效率。大文件未复制进S04/S06。
+  repair_action: 指定补件；S07 仅在对象可联合后建桥接；S09 未通过前不进相关正式任务。本步不执行、不下载 SRA、不发明观测。
+  primary_blocker: REQ.R2.NECESSARY_FACTS
+  layer_counts_note: 行级分类存在但合格效率标签 unknown。D3≠D16。
+- eligibility_id: EL.TP.D3.B5
+  source_family_id: SF.TP53.GOULD2024
+  source_asset_id: A.CACHE.050;A.CACHE.051
+  asset_role: d3_format_viewed_not_requantified
+  subexperiment_id: SE.TP53_SINGLE_GENE_SENSOR
+  scientific_task_id: S01.ST.B5.sensor_to_endogenous_or_in_vivo_regime
+  also_covers_task_ids: []
+  endpoint_contract_id: EC.TP53.D3.format_viewed_not_requantified.v0
+  compatibility_view_id: unassigned_until_S07
+  requirement_id: REQ.R2.NECESSARY_FACTS
+  match_state: 需桥接或补件
+  evidence_ref: S04 D3; S05 B5 paused D3
+  blocking_reason: 时间点/内源线索在，guide级连接与重定量未做。不得用D16代替D3。
+  repair_action: 指定补件；S07 仅在对象可联合后建桥接；S09 未通过前不进相关正式任务。本步不执行、不下载 SRA、不发明观测。
+  primary_blocker: REQ.R2.NECESSARY_FACTS
+  layer_counts_note: 配对单位 unknown。
+- eligibility_id: EL.TP.SEN.B5
+  source_family_id: SF.TP53.GOULD2024
+  source_asset_id: A.CACHE.052
+  asset_role: name_level_sensor_endogenous
+  subexperiment_id: SE.TP53_SINGLE_GENE_SENSOR
+  scientific_task_id: S01.ST.B5.sensor_to_endogenous_or_in_vivo_regime
+  also_covers_task_ids: []
+  endpoint_contract_id: EC.TP53.SENSOR_ENDOGENOUS.pairing_no_peg_id.v0
+  compatibility_view_id: unassigned_until_S07
+  requirement_id: REQ.R2.NECESSARY_FACTS
+  match_state: 当前不合格
+  evidence_ref: S04 EC.TP53.SENSOR_ENDOGENOUS.pairing_no_peg_id.v0; S05 8行无peg_id; AMB.SENSOR.ENDO
+  blocking_reason: 8个变异名无peg_id，不能认证精确设计配对。名称级线索当前不合格于精确B5，不是缺下载能直接变成8条设计。
+  repair_action: 保留资源及原因，改审其他科学用途。不得放宽身份或侧翼凑组。本步不执行。
+  primary_blocker: REQ.R2.NECESSARY_FACTS
+  layer_counts_note: 独立观察8行名称，不是8条已认证设计，不是已验收N。
+- eligibility_id: EL.TP.NUT.FUNC
+  source_family_id: SF.TP53.GOULD2024
+  source_asset_id: files_not_fetched
+  asset_role: nutlin_mageck_missing
+  subexperiment_id: SE.TP53_NUTLIN3_SELECTION
+  scientific_task_id: S01.ST.FUNC.functional_recovery
+  also_covers_task_ids: []
+  endpoint_contract_id: EC.TP53.NUTLIN.unknown_missing_files.v0
+  compatibility_view_id: unassigned_until_S07
+  requirement_id: REQ.R2.NECESSARY_FACTS
+  match_state: 需桥接或补件
+  evidence_ref: S04 EC.TP53.NUTLIN.unknown_missing_files.v0; S04 BLK.TP53.NUTLIN; S03 误挂A.CACHE.058
+  blocking_reason: Nutlin目录未在58文件缓存。pe_screening_tree.html是错误仓库。禁止PEGG_score/D16填补。不发明观测。
+  repair_action: 指定补件；S07 仅在对象可联合后建桥接；S09 未通过前不进相关正式任务。本步不执行、不下载 SRA、不发明观测。
+  primary_blocker: REQ.R2.NECESSARY_FACTS
+  layer_counts_note: 功能测定行/重复/对照全部 unknown。
+- eligibility_id: EL.TP.NUT.SCREEN
+  source_family_id: SF.TP53.GOULD2024
+  source_asset_id: files_not_fetched
+  asset_role: nutlin_mageck_missing
+  subexperiment_id: SE.TP53_NUTLIN3_SELECTION
+  scientific_task_id: S01.ST.SCREEN.enrichment_or_dropout
+  also_covers_task_ids: []
+  endpoint_contract_id: EC.TP53.NUTLIN.unknown_missing_files.v0
+  compatibility_view_id: unassigned_until_S07
+  requirement_id: REQ.R2.NECESSARY_FACTS
+  match_state: 需桥接或补件
+  evidence_ref: S04 BLK.TP53.NUTLIN; S05 SCREEN收缩
+  blocking_reason: 筛选目录未缓存。不得写入B1/B2真值。
+  repair_action: 指定补件；S07 仅在对象可联合后建桥接；S09 未通过前不进相关正式任务。本步不执行、不下载 SRA、不发明观测。
+  primary_blocker: REQ.R2.NECESSARY_FACTS
+  layer_counts_note: 筛选样本 unknown。
+- eligibility_id: EL.TP.NUT.B1B2
+  source_family_id: SF.TP53.GOULD2024
+  source_asset_id: files_not_fetched
+  asset_role: nutlin_mageck_missing
+  subexperiment_id: SE.TP53_NUTLIN3_SELECTION
+  scientific_task_id: S01.ST.B2.matched_endpoint_precise_edit_prediction
+  also_covers_task_ids:
+  - S01.ST.B1.exact_edit_candidate_selection
+  endpoint_contract_id: EC.TP53.NUTLIN.unknown_missing_files.v0
+  compatibility_view_id: unassigned_until_S07
+  requirement_id: REQ.R1.OBJECT_MEASUREMENT
+  match_state: 当前不合格
+  evidence_ref: S05 forbidden Nutlin EC
+  blocking_reason: 即使补到筛选文件，筛选终点仍不是B1/B2。当前也无文件。
+  repair_action: 保留资源及原因，改审其他科学用途。不得放宽身份或侧翼凑组。本步不执行。
+  primary_blocker: REQ.R1.OBJECT_MEASUREMENT
+  layer_counts_note: unknown。
+- eligibility_id: EL.MP.RES.B1
+  source_family_id: SF.MINSEPIE.KOEPPEL2023
+  source_asset_id: A.CACHE.040
+  asset_role: relative_insertion_results
+  subexperiment_id: SE.FOUR_SITES_THREE_LINES_3604_INSERTS
+  scientific_task_id: S01.ST.B1.exact_edit_candidate_selection
+  also_covers_task_ids: []
+  endpoint_contract_id: EC.MINSEPIE.RESULTS.percIns.v0
+  compatibility_view_id: unassigned_until_S07
+  requirement_id: REQ.R1.OBJECT_MEASUREMENT
+  match_state: 当前不合格
+  evidence_ref: S04 EC.MINSEPIE.RESULTS.percIns.v0; S04 BLK.MINSEPIE.B2; S05 INS合同与minsepie_ins_not_b2_2026-09-23.json;
+    可行性审计缩放/Set1-Set2交集（风险约束，非已验收N）
+  blocking_reason: 不同插入常改产物，不能进固定精确编辑B1。同名Gly4可对应GGG与CCC。硬限制不是缺下载。
+  repair_action: 保留资源及原因，改审其他科学用途。不得放宽身份或侧翼凑组。本步不执行。
+  primary_blocker: REQ.R1.OBJECT_MEASUREMENT
+  layer_counts_note: 独立观察非已验收N：results约40436条实验—插入；插入序列约5627；实验名32；靶点名14。FANCF_293T_PE2_3 独特插入2529。不得与screendata行数相加。位点=四靶点级，不得外推长片段。独立来源=1。缩放拟合成员
+    unknown。
+- eligibility_id: EL.MP.RES.B2
+  source_family_id: SF.MINSEPIE.KOEPPEL2023
+  source_asset_id: A.CACHE.040
+  asset_role: relative_insertion_results
+  subexperiment_id: SE.FOUR_SITES_THREE_LINES_3604_INSERTS
+  scientific_task_id: S01.ST.B2.matched_endpoint_precise_edit_prediction
+  also_covers_task_ids: []
+  endpoint_contract_id: EC.MINSEPIE.RESULTS.percIns.v0
+  compatibility_view_id: unassigned_until_S07
+  requirement_id: REQ.R3.LABEL_COMPARISON
+  match_state: 当前不合格
+  evidence_ref: S04 EC.MINSEPIE.RESULTS.percIns.v0; S04 BLK.MINSEPIE.B2; S05 INS合同与minsepie_ins_not_b2_2026-09-23.json;
+    可行性审计缩放/Set1-Set2交集（风险约束，非已验收N）
+  blocking_reason: percIns是相对丰度，不可反演单候选绝对效率。B1与B2均当前不合格。INS可单独审查。
+  repair_action: 保留资源及原因，改审其他科学用途。不得放宽身份或侧翼凑组。本步不执行。
+  primary_blocker: REQ.R3.LABEL_COMPARISON
+  layer_counts_note: 独立观察非已验收N：results约40436条实验—插入；插入序列约5627；实验名32；靶点名14。FANCF_293T_PE2_3 独特插入2529。不得与screendata行数相加。位点=四靶点级，不得外推长片段。独立来源=1。缩放拟合成员
+    unknown。
+- eligibility_id: EL.MP.RES.INS.NATIVE
+  source_family_id: SF.MINSEPIE.KOEPPEL2023
+  source_asset_id: A.CACHE.040
+  asset_role: relative_insertion_results
+  subexperiment_id: SE.FOUR_SITES_THREE_LINES_3604_INSERTS
+  scientific_task_id: S01.ST.INS.relative_insertion_abundance
+  also_covers_task_ids: []
+  endpoint_contract_id: EC.MINSEPIE.RESULTS.percIns.v0
+  compatibility_view_id: unassigned_until_S07
+  requirement_id: REQ.R5.INDEPENDENCE
+  match_state: 可直接纳入
+  evidence_ref: S04 EC.MINSEPIE.RESULTS.percIns.v0; S04 BLK.MINSEPIE.B2; S05 INS合同与minsepie_ins_not_b2_2026-09-23.json;
+    可行性审计缩放/Set1-Set2交集（风险约束，非已验收N）
+  blocking_reason: 仅原生percIns相对标签：对象/相对分母source_explicit，组键=name×insertion×experiment可定义。cell_line=rc不是细胞系。percIns=0仍不是B2实测零。本行不冻结z-score或跨文库缩放标签。不得用绝对百分点语言。
+  repair_action: S08–S09 生成实际资格与划分。本步不冻结 k/δ/划分/面板，不物化七表。可直接纳入 ≠ 基准已验收，也不是已开放主分析。
+  primary_blocker: none_eligibility_is_not_acceptance
+  layer_counts_note: 独立观察非已验收N：results约40436条实验—插入；插入序列约5627；实验名32；靶点名14。FANCF_293T_PE2_3 独特插入2529。不得与screendata行数相加。位点=四靶点级，不得外推长片段。独立来源=1。缩放拟合成员
+    unknown。
+- eligibility_id: EL.MP.RES.INS.STD
+  source_family_id: SF.MINSEPIE.KOEPPEL2023
+  source_asset_id: A.CACHE.040
+  asset_role: relative_insertion_results
+  subexperiment_id: SE.FOUR_SITES_THREE_LINES_3604_INSERTS
+  scientific_task_id: S01.ST.INS.relative_insertion_abundance
+  also_covers_task_ids: []
+  endpoint_contract_id: EC.MINSEPIE.RESULTS.percIns.v0
+  compatibility_view_id: unassigned_until_S07
+  requirement_id: REQ.R2.NECESSARY_FACTS
+  match_state: 需桥接或补件
+  evidence_ref: S04 EC.MINSEPIE.RESULTS.percIns.v0; S04 BLK.MINSEPIE.B2; S05 INS合同与minsepie_ins_not_b2_2026-09-23.json;
+    可行性审计缩放/Set1-Set2交集（风险约束，非已验收N）
+  blocking_reason: 缩放成员、过滤与合并顺序未找回；过滤后交集不能完整复现原拟合系数。标准化标签不得标成可直接纳入，组与标签标准化不能冻结。
+  repair_action: 指定补件；S07 仅在对象可联合后建桥接；S09 未通过前不进相关正式任务。本步不执行、不下载 SRA、不发明观测。
+  primary_blocker: REQ.R2.NECESSARY_FACTS
+  layer_counts_note: 独立观察非已验收N：results约40436条实验—插入；插入序列约5627；实验名32；靶点名14。FANCF_293T_PE2_3 独特插入2529。不得与screendata行数相加。位点=四靶点级，不得外推长片段。独立来源=1。缩放拟合成员
+    unknown。 拟合成员 unknown。
+- eligibility_id: EL.MP.RES.B3
+  source_family_id: SF.MINSEPIE.KOEPPEL2023
+  source_asset_id: A.CACHE.040
+  asset_role: relative_insertion_results
+  subexperiment_id: SE.FOUR_SITES_THREE_LINES_3604_INSERTS
+  scientific_task_id: S01.ST.B3.cross_cell_editor_source_regime
+  also_covers_task_ids: []
+  endpoint_contract_id: EC.MINSEPIE.RESULTS.percIns.v0
+  compatibility_view_id: unassigned_until_S07
+  requirement_id: REQ.R2.NECESSARY_FACTS
+  match_state: 需确定性恢复
+  evidence_ref: S04 EC.MINSEPIE.RESULTS.percIns.v0; S04 BLK.MINSEPIE.B2; S05 INS合同与minsepie_ins_not_b2_2026-09-23.json;
+    可行性审计缩放/Set1-Set2交集（风险约束，非已验收N）
+  blocking_reason: HAP1 vs MLH1缺失可作INS上的修复背景叠加，不是B2，也不是原代T。可行性审计配对线索FANCF 3175 / HEK3 3319是独立观察，非已验收N。
+  repair_action: S07 写清来源转换与视图边界；S09 完成转换核验与 E1 后再生成资格。本步不执行桥接拟合，不物化七表。
+  primary_blocker: REQ.R2.NECESSARY_FACTS
+  layer_counts_note: 背景配对单位独立观察存在；合格冻结N unknown。
+- eligibility_id: EL.MP.RES.B7
+  source_family_id: SF.MINSEPIE.KOEPPEL2023
+  source_asset_id: A.CACHE.040
+  asset_role: relative_insertion_results
+  subexperiment_id: SE.FOUR_SITES_THREE_LINES_3604_INSERTS
+  scientific_task_id: S01.ST.B7.scheme_or_ngRNA_selection
+  also_covers_task_ids: []
+  endpoint_contract_id: EC.MINSEPIE.RESULTS.percIns.v0
+  compatibility_view_id: unassigned_until_S07
+  requirement_id: REQ.R3.LABEL_COMPARISON
+  match_state: 需桥接或补件
+  evidence_ref: S04 EC.MINSEPIE.RESULTS.percIns.v0; S04 BLK.MINSEPIE.B2; S05 INS合同与minsepie_ins_not_b2_2026-09-23.json;
+    可行性审计缩放/Set1-Set2交集（风险约束，非已验收N）
+  blocking_reason: 仅当任务明确允许插入产物变化时才审B7，且须有方案级整体测量。当前不得把插入集合假装成固定产物B1。
+  repair_action: 指定补件；S07 仅在对象可联合后建桥接；S09 未通过前不进相关正式任务。本步不执行、不下载 SRA、不发明观测。
+  primary_blocker: REQ.R3.LABEL_COMPARISON
+  layer_counts_note: 允许产物集合未冻；方案级测量 unknown。
+- eligibility_id: EL.MP.RES.EXT
+  source_family_id: SF.MINSEPIE.KOEPPEL2023
+  source_asset_id: A.CACHE.040
+  asset_role: relative_insertion_results
+  subexperiment_id: SE.FOUR_SITES_THREE_LINES_3604_INSERTS
+  scientific_task_id: S01.ST.B5.sensor_to_endogenous_or_in_vivo_regime
+  also_covers_task_ids:
+  - S01.ST.B6.product_purity
+  - S01.ST.B6.offtarget_risk
+  - S01.ST.FUNC.functional_recovery
+  - S01.ST.SCREEN.enrichment_or_dropout
+  - S01.ST.CELL.edited_cell_fraction
+  endpoint_contract_id: EC.MINSEPIE.RESULTS.percIns.v0
+  compatibility_view_id: unassigned_until_S07
+  requirement_id: REQ.R1.OBJECT_MEASUREMENT
+  match_state: 当前不合格
+  evidence_ref: S04 EC.MINSEPIE.RESULTS.percIns.v0; S04 BLK.MINSEPIE.B2; S05 INS合同与minsepie_ins_not_b2_2026-09-23.json;
+    可行性审计缩放/Set1-Set2交集（风险约束，非已验收N）
+  blocking_reason: 不是sensor→内源轴，也无纯度/脱靶/功能/筛选/细胞分母。
+  repair_action: 保留资源及原因，改审其他科学用途。不得放宽身份或侧翼凑组。本步不执行。
+  primary_blocker: REQ.R1.OBJECT_MEASUREMENT
+  layer_counts_note: 扩展终点 unknown。
+- eligibility_id: EL.MP.RES.R0
+  source_family_id: SF.MINSEPIE.KOEPPEL2023
+  source_asset_id: A.CACHE.040;A.CACHE.036;A.CACHE.037
+  asset_role: relative_insertion_results
+  subexperiment_id: SE.FOUR_SITES_THREE_LINES_3604_INSERTS
+  scientific_task_id: S01.ST.R0.native_replay_access_check
+  also_covers_task_ids: []
+  endpoint_contract_id: EC.MINSEPIE.RESULTS.percIns.v0
+  compatibility_view_id: unassigned_until_S07
+  requirement_id: REQ.R2.NECESSARY_FACTS
+  match_state: 需确定性恢复
+  evidence_ref: S04 EC.MINSEPIE.RESULTS.percIns.v0; S04 BLK.MINSEPIE.B2; S05 INS合同与minsepie_ins_not_b2_2026-09-23.json;
+    可行性审计缩放/Set1-Set2交集（风险约束，非已验收N）
+  blocking_reason: 脚本在缓存，缩放拟合成员未找回则不能验收标准化重放。官方函数blocked是工程问题。不宣称原生已复现。
+  repair_action: S07 写清来源转换与视图边界；S09 完成转换核验与 E1 后再生成资格。本步不执行桥接拟合，不物化七表。
+  primary_blocker: REQ.R2.NECESSARY_FACTS
+  layer_counts_note: 独立观察非已验收N：results约40436条实验—插入；插入序列约5627；实验名32；靶点名14。FANCF_293T_PE2_3 独特插入2529。不得与screendata行数相加。位点=四靶点级，不得外推长片段。独立来源=1。缩放拟合成员
+    unknown。
+- eligibility_id: EL.MP.SCR.B1
+  source_family_id: SF.MINSEPIE.KOEPPEL2023
+  source_asset_id: A.CACHE.041
+  asset_role: relative_insertion_screendata_view
+  subexperiment_id: SE.FOUR_SITES_THREE_LINES_3604_INSERTS
+  scientific_task_id: S01.ST.B1.exact_edit_candidate_selection
+  also_covers_task_ids: []
+  endpoint_contract_id: EC.MINSEPIE.SCREENDATA.percIns.v0
+  compatibility_view_id: unassigned_until_S07
+  requirement_id: REQ.R1.OBJECT_MEASUREMENT
+  match_state: 当前不合格
+  evidence_ref: S04 EC.MINSEPIE.SCREENDATA.percIns.v0; 作者主屏视图，不是新source_family
+  blocking_reason: 同results：不进B1。视图不增加来源族。
+  repair_action: 保留资源及原因，改审其他科学用途。不得放宽身份或侧翼凑组。本步不执行。
+  primary_blocker: REQ.R1.OBJECT_MEASUREMENT
+  layer_counts_note: 独立观察非已验收N：screendata约27362行；插入约3510；四靶点。是results的特定视图，禁止与40436相加。标准化链仍 unknown。
+- eligibility_id: EL.MP.SCR.B2
+  source_family_id: SF.MINSEPIE.KOEPPEL2023
+  source_asset_id: A.CACHE.041
+  asset_role: relative_insertion_screendata_view
+  subexperiment_id: SE.FOUR_SITES_THREE_LINES_3604_INSERTS
+  scientific_task_id: S01.ST.B2.matched_endpoint_precise_edit_prediction
+  also_covers_task_ids: []
+  endpoint_contract_id: EC.MINSEPIE.SCREENDATA.percIns.v0
+  compatibility_view_id: unassigned_until_S07
+  requirement_id: REQ.R3.LABEL_COMPARISON
+  match_state: 当前不合格
+  evidence_ref: S04 EC.MINSEPIE.SCREENDATA.percIns.v0; 作者主屏视图，不是新source_family
+  blocking_reason: 同results：percIns当前不合格于B2。
+  repair_action: 保留资源及原因，改审其他科学用途。不得放宽身份或侧翼凑组。本步不执行。
+  primary_blocker: REQ.R3.LABEL_COMPARISON
+  layer_counts_note: 独立观察非已验收N：screendata约27362行；插入约3510；四靶点。是results的特定视图，禁止与40436相加。标准化链仍 unknown。
+- eligibility_id: EL.MP.SCR.INS.NATIVE
+  source_family_id: SF.MINSEPIE.KOEPPEL2023
+  source_asset_id: A.CACHE.041
+  asset_role: relative_insertion_screendata_view
+  subexperiment_id: SE.FOUR_SITES_THREE_LINES_3604_INSERTS
+  scientific_task_id: S01.ST.INS.relative_insertion_abundance
+  also_covers_task_ids: []
+  endpoint_contract_id: EC.MINSEPIE.SCREENDATA.percIns.v0
+  compatibility_view_id: unassigned_until_S07
+  requirement_id: REQ.R5.INDEPENDENCE
+  match_state: 可直接纳入
+  evidence_ref: S04 EC.MINSEPIE.SCREENDATA.percIns.v0; 作者主屏视图，不是新source_family
+  blocking_reason: 原生percIns视图可分层容纳，禁止与results行数相加或共同当两个来源。
+  repair_action: S08–S09 生成实际资格与划分。本步不冻结 k/δ/划分/面板，不物化七表。可直接纳入 ≠ 基准已验收，也不是已开放主分析。
+  primary_blocker: none_eligibility_is_not_acceptance
+  layer_counts_note: 独立观察非已验收N：screendata约27362行；插入约3510；四靶点。是results的特定视图，禁止与40436相加。标准化链仍 unknown。
+- eligibility_id: EL.MP.SCR.INS.STD
+  source_family_id: SF.MINSEPIE.KOEPPEL2023
+  source_asset_id: A.CACHE.041
+  asset_role: relative_insertion_screendata_view
+  subexperiment_id: SE.FOUR_SITES_THREE_LINES_3604_INSERTS
+  scientific_task_id: S01.ST.INS.relative_insertion_abundance
+  also_covers_task_ids: []
+  endpoint_contract_id: EC.MINSEPIE.SCREENDATA.percIns.v0
+  compatibility_view_id: unassigned_until_S07
+  requirement_id: REQ.R2.NECESSARY_FACTS
+  match_state: 需桥接或补件
+  evidence_ref: S04 EC.MINSEPIE.SCREENDATA.percIns.v0; 作者主屏视图，不是新source_family
+  blocking_reason: axis_name用于后续percIns_z。拟合成员未找回则标准化标签不得可直接纳入。
+  repair_action: 指定补件；S07 仅在对象可联合后建桥接；S09 未通过前不进相关正式任务。本步不执行、不下载 SRA、不发明观测。
+  primary_blocker: REQ.R2.NECESSARY_FACTS
+  layer_counts_note: 独立观察非已验收N：screendata约27362行；插入约3510；四靶点。是results的特定视图，禁止与40436相加。标准化链仍 unknown。
+- eligibility_id: EL.MP.SCR.B3
+  source_family_id: SF.MINSEPIE.KOEPPEL2023
+  source_asset_id: A.CACHE.041
+  asset_role: relative_insertion_screendata_view
+  subexperiment_id: SE.FOUR_SITES_THREE_LINES_3604_INSERTS
+  scientific_task_id: S01.ST.B3.cross_cell_editor_source_regime
+  also_covers_task_ids: []
+  endpoint_contract_id: EC.MINSEPIE.SCREENDATA.percIns.v0
+  compatibility_view_id: unassigned_until_S07
+  requirement_id: REQ.R2.NECESSARY_FACTS
+  match_state: 需确定性恢复
+  evidence_ref: S04 EC.MINSEPIE.SCREENDATA.percIns.v0; 作者主屏视图，不是新source_family
+  blocking_reason: 背景叠加听results合同，不重复计来源。不是B2。
+  repair_action: S07 写清来源转换与视图边界；S09 完成转换核验与 E1 后再生成资格。本步不执行桥接拟合，不物化七表。
+  primary_blocker: REQ.R2.NECESSARY_FACTS
+  layer_counts_note: 独立观察非已验收N：screendata约27362行；插入约3510；四靶点。是results的特定视图，禁止与40436相加。标准化链仍 unknown。
+- eligibility_id: EL.MP.SCR.EXT
+  source_family_id: SF.MINSEPIE.KOEPPEL2023
+  source_asset_id: A.CACHE.041
+  asset_role: relative_insertion_screendata_view
+  subexperiment_id: SE.FOUR_SITES_THREE_LINES_3604_INSERTS
+  scientific_task_id: S01.ST.B5.sensor_to_endogenous_or_in_vivo_regime
+  also_covers_task_ids:
+  - S01.ST.B6.product_purity
+  - S01.ST.B6.offtarget_risk
+  - S01.ST.B7.scheme_or_ngRNA_selection
+  - S01.ST.FUNC.functional_recovery
+  - S01.ST.SCREEN.enrichment_or_dropout
+  - S01.ST.CELL.edited_cell_fraction
+  endpoint_contract_id: EC.MINSEPIE.SCREENDATA.percIns.v0
+  compatibility_view_id: unassigned_until_S07
+  requirement_id: REQ.R1.OBJECT_MEASUREMENT
+  match_state: 当前不合格
+  evidence_ref: S04 EC.MINSEPIE.SCREENDATA.percIns.v0; 作者主屏视图，不是新source_family
+  blocking_reason: 视图无sensor→内源、纯度、脱靶、功能、筛选、细胞分母。R0听results行。
+  repair_action: 保留资源及原因，改审其他科学用途。不得放宽身份或侧翼凑组。本步不执行。
+  primary_blocker: REQ.R1.OBJECT_MEASUREMENT
+  layer_counts_note: 扩展终点 unknown。
+- eligibility_id: EL.MP.SEQ.DESIGN
+  source_family_id: SF.MINSEPIE.KOEPPEL2023
+  source_asset_id: A.CACHE.039;A.CACHE.038
+  asset_role: design_only
+  subexperiment_id: SE.FOUR_SITES_THREE_LINES_3604_INSERTS
+  scientific_task_id: S01.ST.B2.matched_endpoint_precise_edit_prediction
+  also_covers_task_ids:
+  - S01.ST.B1.exact_edit_candidate_selection
+  - S01.ST.INS.relative_insertion_abundance
+  endpoint_contract_id: EC.MINSEPIE.RESULTS.percIns.v0
+  compatibility_view_id: unassigned_until_S07
+  requirement_id: REQ.R3.LABEL_COMPARISON
+  match_state: 当前不合格
+  evidence_ref: S03 A.CACHE.038/039 design_only
+  blocking_reason: sequences/guides是设计，不进离线真值。
+  repair_action: 保留资源及原因，改审其他科学用途。不得放宽身份或侧翼凑组。本步不执行。
+  primary_blocker: REQ.R3.LABEL_COMPARISON
+  layer_counts_note: 设计条目；测量N不适用。
+- eligibility_id: EL.P0.HER.FUNC
+  source_family_id: SF.HERGER2025
+  source_asset_id: files_not_fetched
+  asset_role: zenodo_processed_missing
+  subexperiment_id: SE.HERGER_HAP1_POOLED_UNFETCHED
+  scientific_task_id: S01.ST.FUNC.functional_recovery
+  also_covers_task_ids:
+  - S01.ST.SCREEN.enrichment_or_dropout
+  - S01.ST.B2.matched_endpoint_precise_edit_prediction
+  - S01.ST.R0.native_replay_access_check
+  endpoint_contract_id: EC.HERGER.unknown_missing_files.v0
+  compatibility_view_id: unassigned_until_S07
+  requirement_id: REQ.R2.NECESSARY_FACTS
+  match_state: 需桥接或补件
+  evidence_ref: S04 BLK.P0.MISSING; S03 missing_and_conflicts; S02 接入优先级 P0。登录号已冻≠文件齐。
+  blocking_reason: Zenodo processed未取。可覆盖FUNC/SCREEN候选，但当前无观测。HAP1≠原代T。
+  repair_action: 指定补件；S07 仅在对象可联合后建桥接；S09 未通过前不进相关正式任务。本步不执行、不下载 SRA、不发明观测。
+  primary_blocker: REQ.R2.NECESSARY_FACTS
+  layer_counts_note: 行/设计/组/位点/独立来源全部 unknown（文件未取）。不发明观测，不下载SRA。
+- eligibility_id: EL.P0.HER.PRIMARY_T
+  source_family_id: SF.HERGER2025
+  source_asset_id: files_not_fetched
+  asset_role: zenodo_processed_missing
+  subexperiment_id: SE.HERGER_HAP1_POOLED_UNFETCHED
+  scientific_task_id: S01.ST.B5.sensor_to_endogenous_or_in_vivo_regime
+  also_covers_task_ids: []
+  endpoint_contract_id: EC.HERGER.unknown_missing_files.v0
+  compatibility_view_id: unassigned_until_S07
+  requirement_id: REQ.R1.OBJECT_MEASUREMENT
+  match_state: 当前不合格
+  evidence_ref: S04 BLK.P0.MISSING; S03 missing_and_conflicts; S02 接入优先级 P0。登录号已冻≠文件齐。 硬限制HAP1_not_primary_T
+  blocking_reason: 即使补到HAP1表，也不能当原代T或PE7造血系统。硬限制不是缺下载。
+  repair_action: 保留资源及原因，改审其他科学用途。不得放宽身份或侧翼凑组。本步不执行。
+  primary_blocker: REQ.R1.OBJECT_MEASUREMENT
+  layer_counts_note: 行/设计/组/位点/独立来源全部 unknown（文件未取）。不发明观测，不下载SRA。
+- eligibility_id: EL.P0.PE7.FUNC
+  source_family_id: SF.PE7.YAN2024
+  source_asset_id: files_not_fetched
+  asset_role: processed_matrices_missing
+  subexperiment_id: SE.PE7_PRIMARY_T_HSPC_UNFETCHED
+  scientific_task_id: S01.ST.FUNC.functional_recovery
+  also_covers_task_ids:
+  - S01.ST.CELL.edited_cell_fraction
+  - S01.ST.B3.cross_cell_editor_source_regime
+  - S01.ST.B2.matched_endpoint_precise_edit_prediction
+  - S01.ST.R0.native_replay_access_check
+  endpoint_contract_id: EC.PE7.unknown_missing_files.v0
+  compatibility_view_id: unassigned_until_S07
+  requirement_id: REQ.R2.NECESSARY_FACTS
+  match_state: 需桥接或补件
+  evidence_ref: S04 BLK.P0.MISSING; S03 missing_and_conflicts; S02 接入优先级 P0。登录号已冻≠文件齐。
+  blocking_reason: 处理矩阵未取。GSE253424不是pegRNA HT。细胞比例vs等位基因效率未认证。DeepPrime7仓库≠PE7数据。
+  repair_action: 指定补件；S07 仅在对象可联合后建桥接；S09 未通过前不进相关正式任务。本步不执行、不下载 SRA、不发明观测。
+  primary_blocker: REQ.R2.NECESSARY_FACTS
+  layer_counts_note: 行/设计/组/位点/独立来源全部 unknown（文件未取）。不发明观测，不下载SRA。
+- eligibility_id: EL.P0.CFTR.FUNC
+  source_family_id: SF.CFTR.SOUSA2024
+  source_asset_id: files_not_fetched
+  asset_role: counts_missing
+  subexperiment_id: SE.CFTR_F508DEL_UNFETCHED
+  scientific_task_id: S01.ST.FUNC.functional_recovery
+  also_covers_task_ids:
+  - S01.ST.B2.matched_endpoint_precise_edit_prediction
+  - S01.ST.B5.sensor_to_endogenous_or_in_vivo_regime
+  - S01.ST.R0.native_replay_access_check
+  endpoint_contract_id: EC.CFTR.unknown_missing_files.v0
+  compatibility_view_id: unassigned_until_S07
+  requirement_id: REQ.R2.NECESSARY_FACTS
+  match_state: 需桥接或补件
+  evidence_ref: S04 BLK.P0.MISSING; S03 missing_and_conflicts; S02 接入优先级 P0。登录号已冻≠文件齐。
+  blocking_reason: counts未取。DNA精确编辑与功能纠正必须分列。OptiPrime再分析是派生，不增加原生。
+  repair_action: 指定补件；S07 仅在对象可联合后建桥接；S09 未通过前不进相关正式任务。本步不执行、不下载 SRA、不发明观测。
+  primary_blocker: REQ.R2.NECESSARY_FACTS
+  layer_counts_note: 行/设计/组/位点/独立来源全部 unknown（文件未取）。不发明观测，不下载SRA。
+- eligibility_id: EL.P0.UTPE.CELL
+  source_family_id: SF.UTPE.VU2026
+  source_asset_id: files_not_fetched
+  asset_role: source_xlsx_missing
+  subexperiment_id: SE.UTPE_TOMATO_UNFETCHED
+  scientific_task_id: S01.ST.CELL.edited_cell_fraction
+  also_covers_task_ids:
+  - S01.ST.B2.matched_endpoint_precise_edit_prediction
+  - S01.ST.R0.native_replay_access_check
+  endpoint_contract_id: EC.UTPE.unknown_missing_files.v0
+  compatibility_view_id: unassigned_until_S07
+  requirement_id: REQ.R2.NECESSARY_FACTS
+  match_state: 需桥接或补件
+  evidence_ref: S04 BLK.P0.MISSING; S03 missing_and_conflicts; S02 接入优先级 P0。登录号已冻≠文件齐。
+  blocking_reason: source XLSX未取。愈伤≠T0植株≠读段比例。不能顶替水稻/小麦。
+  repair_action: 指定补件；S07 仅在对象可联合后建桥接；S09 未通过前不进相关正式任务。本步不执行、不下载 SRA、不发明观测。
+  primary_blocker: REQ.R2.NECESSARY_FACTS
+  layer_counts_note: 行/设计/组/位点/独立来源全部 unknown（文件未取）。不发明观测，不下载SRA。
+- eligibility_id: EL.P0.FER.B3
+  source_family_id: SF.FERREIRA2022.MMR
+  source_asset_id: files_not_fetched
+  asset_role: source_data_missing
+  subexperiment_id: SE.FERREIRA_MMR_UNFETCHED
+  scientific_task_id: S01.ST.B3.cross_cell_editor_source_regime
+  also_covers_task_ids:
+  - S01.ST.B2.matched_endpoint_precise_edit_prediction
+  - S01.ST.R0.native_replay_access_check
+  endpoint_contract_id: EC.FERREIRA.unknown_missing_files.v0
+  compatibility_view_id: unassigned_until_S07
+  requirement_id: REQ.R2.NECESSARY_FACTS
+  match_state: 需桥接或补件
+  evidence_ref: S04 BLK.P0.MISSING; S03 missing_and_conflicts; S02 接入优先级 P0。登录号已冻≠文件齐。
+  blocking_reason: Source Data未取。不得与Chen合并成一个MMR文库。
+  repair_action: 指定补件；S07 仅在对象可联合后建桥接；S09 未通过前不进相关正式任务。本步不执行、不下载 SRA、不发明观测。
+  primary_blocker: REQ.R2.NECESSARY_FACTS
+  layer_counts_note: 行/设计/组/位点/独立来源全部 unknown（文件未取）。不发明观测，不下载SRA。
+- eligibility_id: EL.P0.LDEL.B6P
+  source_family_id: SF.LARGEDEL.2024
+  source_asset_id: files_not_fetched
+  asset_role: longread_pe_subset_missing
+  subexperiment_id: SE.LARGEDEL_MIXED_UNFETCHED
+  scientific_task_id: S01.ST.B6.product_purity
+  also_covers_task_ids: []
+  endpoint_contract_id: EC.LARGEDEL.unknown_missing_files.v0
+  compatibility_view_id: unassigned_until_S07
+  requirement_id: REQ.R2.NECESSARY_FACTS
+  match_state: 需桥接或补件
+  evidence_ref: S04 BLK.P0.MISSING; S03 missing_and_conflicts; S02 接入优先级 P0。登录号已冻≠文件齐。
+  blocking_reason: 长读长表未取，PE条件未抽出。Cas9/BE必须排除。不发明产物真值。
+  repair_action: 指定补件；S07 仅在对象可联合后建桥接；S09 未通过前不进相关正式任务。本步不执行、不下载 SRA、不发明观测。
+  primary_blocker: REQ.R2.NECESSARY_FACTS
+  layer_counts_note: 行/设计/组/位点/独立来源全部 unknown（文件未取）。不发明观测，不下载SRA。
+- eligibility_id: EL.P0.LDEL.B6O
+  source_family_id: SF.LARGEDEL.2024
+  source_asset_id: files_not_fetched
+  asset_role: longread_pe_subset_missing
+  subexperiment_id: SE.LARGEDEL_MIXED_UNFETCHED
+  scientific_task_id: S01.ST.B6.offtarget_risk
+  also_covers_task_ids:
+  - S01.ST.B2.matched_endpoint_precise_edit_prediction
+  endpoint_contract_id: EC.LARGEDEL.unknown_missing_files.v0
+  compatibility_view_id: unassigned_until_S07
+  requirement_id: REQ.R2.NECESSARY_FACTS
+  match_state: 需桥接或补件
+  evidence_ref: S04 BLK.P0.MISSING; S03 missing_and_conflicts; S02 接入优先级 P0。登录号已冻≠文件齐。
+  blocking_reason: 脱靶/大缺失风险轴空。指定位点≠全基因组发现。
+  repair_action: 指定补件；S07 仅在对象可联合后建桥接；S09 未通过前不进相关正式任务。本步不执行、不下载 SRA、不发明观测。
+  primary_blocker: REQ.R2.NECESSARY_FACTS
+  layer_counts_note: 行/设计/组/位点/独立来源全部 unknown（文件未取）。不发明观测，不下载SRA。
+- eligibility_id: EL.DES.PV.TRUTH
+  source_family_id: SF.PRIMEDESIGN.HSU2021
+  source_asset_id: files_not_fetched
+  asset_role: primevar_designed_unmeasured
+  subexperiment_id: SE.PRIMEVAR_DESIGNED_UNMEASURED
+  scientific_task_id: S01.ST.B2.matched_endpoint_precise_edit_prediction
+  also_covers_task_ids:
+  - S01.ST.B1.exact_edit_candidate_selection
+  - S01.ST.INS.relative_insertion_abundance
+  - S01.ST.FUNC.functional_recovery
+  endpoint_contract_id: designed_unmeasured_no_ec
+  compatibility_view_id: unassigned_until_S07
+  requirement_id: REQ.R3.LABEL_COMPARISON
+  match_state: 当前不合格
+  evidence_ref: S02 R046; S03 Design节点
+  blocking_reason: 设计库不进离线真值。网页动态≠跨版本承诺。 20变异实测是另一子实验。
+  repair_action: 保留资源及原因，改审其他科学用途。不得放宽身份或侧翼凑组。本步不执行。
+  primary_blocker: REQ.R3.LABEL_COMPARISON
+  layer_counts_note: 无湿实验行/组/位点；独立来源不因目录增加。
+- eligibility_id: EL.DES.PV.R0
+  source_family_id: SF.PRIMEDESIGN.HSU2021
+  source_asset_id: files_not_fetched
+  asset_role: primevar_designed_unmeasured
+  subexperiment_id: SE.PRIMEVAR_DESIGNED_UNMEASURED
+  scientific_task_id: S01.ST.R0.native_replay_access_check
+  also_covers_task_ids: []
+  endpoint_contract_id: designed_unmeasured_no_ec
+  compatibility_view_id: unassigned_until_S07
+  requirement_id: REQ.R2.NECESSARY_FACTS
+  match_state: 需桥接或补件
+  evidence_ref: S02 P5
+  blocking_reason: 可并行做R0入口核验，但本轮无冻结导出。缺件→需补件，仍不能进评测真值。
+  repair_action: 指定补件；S07 仅在对象可联合后建桥接；S09 未通过前不进相关正式任务。本步不执行、不下载 SRA、不发明观测。
+  primary_blocker: REQ.R2.NECESSARY_FACTS
+  layer_counts_note: 无湿实验行/组/位点；独立来源不因目录增加。
+- eligibility_id: EL.DES.PD20.B2
+  source_family_id: SF.PRIMEDESIGN.HSU2021
+  source_asset_id: files_not_fetched
+  asset_role: twenty_pathogenic_measured_unfetched
+  subexperiment_id: SE.TWENTY_PATHOGENIC_VARIANTS_MEASURED
+  scientific_task_id: S01.ST.B2.matched_endpoint_precise_edit_prediction
+  also_covers_task_ids:
+  - S01.ST.B6.product_purity
+  - S01.ST.B7.scheme_or_ngRNA_selection
+  - S01.ST.R0.native_replay_access_check
+  endpoint_contract_id: unknown_missing_files
+  compatibility_view_id: unassigned_until_S07
+  requirement_id: REQ.R2.NECESSARY_FACTS
+  match_state: 需桥接或补件
+  evidence_ref: S02 R047 PRJNA688137
+  blocking_reason: 小规模实测未取。n小，即使到达也不能当HT基准。与PrimeVar目录分列。
+  repair_action: 指定补件；S07 仅在对象可联合后建桥接；S09 未通过前不进相关正式任务。本步不执行、不下载 SRA、不发明观测。
+  primary_blocker: REQ.R2.NECESSARY_FACTS
+  layer_counts_note: 行/组 unknown；位点至多20，非已验收N。
+- eligibility_id: EL.DES.OPED.TRUTH
+  source_family_id: SF.DESIGN.OPEDVAR.LIU2023
+  source_asset_id: files_not_fetched
+  asset_role: opedvar_catalog
+  subexperiment_id: SE.OPEDVAR_CATALOG
+  scientific_task_id: S01.ST.B2.matched_endpoint_precise_edit_prediction
+  also_covers_task_ids:
+  - S01.ST.B1.exact_edit_candidate_selection
+  - S01.ST.INS.relative_insertion_abundance
+  endpoint_contract_id: EC.OPED.BED.parse_unknown_no_raw.v0
+  compatibility_view_id: unassigned_until_S07
+  requirement_id: REQ.R3.LABEL_COMPARISON
+  match_state: 当前不合格
+  evidence_ref: S04 EC.OPED.BED; BLK.OPED.RAW
+  blocking_reason: 无raw，不编行。网页EditingScore≠实测。不进离线真值。
+  repair_action: 保留资源及原因，改审其他科学用途。不得放宽身份或侧翼凑组。本步不执行。
+  primary_blocker: REQ.R3.LABEL_COMPARISON
+  layer_counts_note: 无湿实验行/组/位点；独立来源不因目录增加。
+- eligibility_id: EL.DES.OPED.R0
+  source_family_id: SF.DESIGN.OPEDVAR.LIU2023
+  source_asset_id: files_not_fetched
+  asset_role: opedvar_catalog
+  subexperiment_id: SE.OPEDVAR_CATALOG
+  scientific_task_id: S01.ST.R0.native_replay_access_check
+  also_covers_task_ids: []
+  endpoint_contract_id: EC.OPED.BED.parse_unknown_no_raw.v0
+  compatibility_view_id: unassigned_until_S07
+  requirement_id: REQ.R2.NECESSARY_FACTS
+  match_state: 需桥接或补件
+  evidence_ref: S04 BLK.OPED.RAW
+  blocking_reason: 解析规则已写，实例行unknown。缺raw→需补件。
+  repair_action: 指定补件；S07 仅在对象可联合后建桥接；S09 未通过前不进相关正式任务。本步不执行、不下载 SRA、不发明观测。
+  primary_blocker: REQ.R2.NECESSARY_FACTS
+  layer_counts_note: 无湿实验行/组/位点；独立来源不因目录增加。
+- eligibility_id: EL.DES.NYG.TRUTH
+  source_family_id: SF.DESIGN.NYGENOME
+  source_asset_id: files_not_fetched
+  asset_role: nygenome_design_catalog
+  subexperiment_id: SE.NYGENOME_DESIGN_CATALOG
+  scientific_task_id: S01.ST.B2.matched_endpoint_precise_edit_prediction
+  also_covers_task_ids:
+  - S01.ST.B1.exact_edit_candidate_selection
+  - S01.ST.B7.scheme_or_ngRNA_selection
+  endpoint_contract_id: designed_unmeasured_no_ec
+  compatibility_view_id: unassigned_until_S07
+  requirement_id: REQ.R3.LABEL_COMPARISON
+  match_state: 当前不合格
+  evidence_ref: S02 R051; 批量入口PBS=13,RTT=16,NGG
+  blocking_reason: 设计空间不是真值。PBS=13是设计约束，不能证明任意PBS优化。
+  repair_action: 保留资源及原因，改审其他科学用途。不得放宽身份或侧翼凑组。本步不执行。
+  primary_blocker: REQ.R3.LABEL_COMPARISON
+  layer_counts_note: 无湿实验行/组/位点；独立来源不因目录增加。 PBS空间固定13。
+- eligibility_id: EL.DES.NYG.R0
+  source_family_id: SF.DESIGN.NYGENOME
+  source_asset_id: files_not_fetched
+  asset_role: nygenome_design_catalog
+  subexperiment_id: SE.NYGENOME_DESIGN_CATALOG
+  scientific_task_id: S01.ST.R0.native_replay_access_check
+  also_covers_task_ids: []
+  endpoint_contract_id: designed_unmeasured_no_ec
+  compatibility_view_id: unassigned_until_S07
+  requirement_id: REQ.R2.NECESSARY_FACTS
+  match_state: 需桥接或补件
+  evidence_ref: S02 P5
+  blocking_reason: 动态网页未冻。缺稳定导出→需补件，仍不进真值。
+  repair_action: 指定补件；S07 仅在对象可联合后建桥接；S09 未通过前不进相关正式任务。本步不执行、不下载 SRA、不发明观测。
+  primary_blocker: REQ.R2.NECESSARY_FACTS
+  layer_counts_note: 无湿实验行/组/位点；独立来源不因目录增加。
+- eligibility_id: EL.DES.CVCAT.TRUTH
+  source_family_id: SF.DESIGN.CLINVAR.CATALOG
+  source_asset_id: files_not_fetched
+  asset_role: clinvar_variant_catalog
+  subexperiment_id: SE.CLINVAR_VARIANT_SNAPSHOTS
+  scientific_task_id: S01.ST.B2.matched_endpoint_precise_edit_prediction
+  also_covers_task_ids:
+  - S01.ST.B1.exact_edit_candidate_selection
+  - S01.ST.R0.native_replay_access_check
+  endpoint_contract_id: EC.CLINVAR.VCF.parse_unknown_no_raw.v0
+  compatibility_view_id: unassigned_until_S07
+  requirement_id: REQ.R3.LABEL_COMPARISON
+  match_state: 当前不合格
+  evidence_ref: S04 EC.CLINVAR.VCF; S03 基础设施穿透
+  blocking_reason: ClinVar目录无pegRNA测量。Feat8不回填ClinVar ID。不同快照不是多个PE来源。不能当PRIDICT2 holdout。
+  repair_action: 保留资源及原因，改审其他科学用途。不得放宽身份或侧翼凑组。本步不执行。
+  primary_blocker: REQ.R3.LABEL_COMPARISON
+  layer_counts_note: 无湿实验行/组/位点；独立来源不因目录增加。
+- eligibility_id: EL.DES.EP.RAWX
+  source_family_id: SF.EASYPRIME.LI2021
+  source_asset_id: files_not_fetched
+  asset_role: easyprime_rawx_missing
+  subexperiment_id: SE.EASYPRIME_DESIGN_CATALOG
+  scientific_task_id: S01.ST.B7.scheme_or_ngRNA_selection
+  also_covers_task_ids:
+  - S01.ST.R0.native_replay_access_check
+  - S01.ST.B2.matched_endpoint_precise_edit_prediction
+  endpoint_contract_id: EC.EASYPRIME.rawX.parse_unknown_no_raw.v0
+  compatibility_view_id: unassigned_until_S07
+  requirement_id: REQ.R2.NECESSARY_FACTS
+  match_state: 需桥接或补件
+  evidence_ref: S04 EC.EASYPRIME; S03 P1.5
+  blocking_reason: rawX未取。四组件行≠四条候选。GSE175955新测vs Anzalone复分析未拆。不发明观测。
+  repair_action: 指定补件；S07 仅在对象可联合后建桥接；S09 未通过前不进相关正式任务。本步不执行、不下载 SRA、不发明观测。
+  primary_blocker: REQ.R2.NECESSARY_FACTS
+  layer_counts_note: 候选/方案单位 unknown。
+- eligibility_id: EL.UF.ANZ
+  source_family_id: SF.ANZALONE2019
+  source_asset_id: files_not_fetched
+  asset_role: registered_unfetched_or_adjacent
+  subexperiment_id: SE.HEK293T_PE1_PE2_PE3
+  scientific_task_id: S01.ST.B2.matched_endpoint_precise_edit_prediction
+  also_covers_task_ids:
+  - S01.ST.B7.scheme_or_ngRNA_selection
+  - S01.ST.R0.native_replay_access_check
+  endpoint_contract_id: unknown_missing_files
+  compatibility_view_id: unassigned_until_S07
+  requirement_id: REQ.R2.NECESSARY_FACTS
+  match_state: 需桥接或补件
+  evidence_ref: S02 resource_registry; S03 native_reuse_graph; S04 未取则unknown_missing_files
+  blocking_reason: B7/R0/B2：奠基性阵列式内源。被广泛复用，独立holdout弱。 接入优先级不是资格。
+  repair_action: 指定补件；S07 仅在对象可联合后建桥接；S09 未通过前不进相关正式任务。本步不执行、不下载 SRA、不发明观测。
+  primary_blocker: REQ.R2.NECESSARY_FACTS
+  layer_counts_note: 材料未取：行/设计/组/位点 unknown。缺文件→需补件或当前不合格。不发明观测。
+- eligibility_id: EL.UF.DEEPPE
+  source_family_id: SF.DEEPPE.KIM2021
+  source_asset_id: files_not_fetched
+  asset_role: registered_unfetched_or_adjacent
+  subexperiment_id: SE.DEEPPE_HT_UNFETCHED
+  scientific_task_id: S01.ST.B2.matched_endpoint_precise_edit_prediction
+  also_covers_task_ids:
+  - S01.ST.R0.native_replay_access_check
+  endpoint_contract_id: unknown_missing_files
+  compatibility_view_id: unassigned_until_S07
+  requirement_id: REQ.R2.NECESSARY_FACTS
+  match_state: 需桥接或补件
+  evidence_ref: S02 resource_registry; S03 native_reuse_graph; S04 未取则unknown_missing_files
+  blocking_reason: 自身SRA unknown。不得用PrimeNet重训冒充原版。 接入优先级不是资格。
+  repair_action: 指定补件；S07 仅在对象可联合后建桥接；S09 未通过前不进相关正式任务。本步不执行、不下载 SRA、不发明观测。
+  primary_blocker: REQ.R2.NECESSARY_FACTS
+  layer_counts_note: 材料未取：行/设计/组/位点 unknown。缺文件→需补件或当前不合格。不发明观测。
+- eligibility_id: EL.UF.PRID1
+  source_family_id: SF.PRIDICT.MATHIS2023
+  source_asset_id: files_not_fetched
+  asset_role: registered_unfetched_or_adjacent
+  subexperiment_id: SE.PRIDICT1_HT_UNFETCHED
+  scientific_task_id: S01.ST.B2.matched_endpoint_precise_edit_prediction
+  also_covers_task_ids:
+  - S01.ST.R0.native_replay_access_check
+  endpoint_contract_id: unknown_missing_files
+  compatibility_view_id: unassigned_until_S07
+  requirement_id: REQ.R2.NECESSARY_FACTS
+  match_state: 需桥接或补件
+  evidence_ref: S02 resource_registry; S03 native_reuse_graph; S04 未取则unknown_missing_files
+  blocking_reason: PRIDICT2训练中的子集是派生，不增加独立来源。 接入优先级不是资格。
+  repair_action: 指定补件；S07 仅在对象可联合后建桥接；S09 未通过前不进相关正式任务。本步不执行、不下载 SRA、不发明观测。
+  primary_blocker: REQ.R2.NECESSARY_FACTS
+  layer_counts_note: 材料未取：行/设计/组/位点 unknown。缺文件→需补件或当前不合格。不发明观测。
+- eligibility_id: EL.UF.OPT
+  source_family_id: SF.OPTIPRIME.HSU2026
+  source_asset_id: files_not_fetched
+  asset_role: registered_unfetched_or_adjacent
+  subexperiment_id: SE.OPTIPRIME_LIB_UNFETCHED
+  scientific_task_id: S01.ST.B2.matched_endpoint_precise_edit_prediction
+  also_covers_task_ids:
+  - S01.ST.B3.cross_cell_editor_source_regime
+  - S01.ST.R0.native_replay_access_check
+  endpoint_contract_id: unknown_missing_files
+  compatibility_view_id: unassigned_until_S07
+  requirement_id: REQ.R2.NECESSARY_FACTS
+  match_state: 需桥接或补件
+  evidence_ref: S02 resource_registry; S03 native_reuse_graph; S04 未取则unknown_missing_files
+  blocking_reason: processed未取。复用Chen/CFTR/PRJNA1211588不是新原生。任意PBS的B7见EL.UF.OPT.B7.PBS13。 接入优先级不是资格。
+  repair_action: 指定补件；S07 仅在对象可联合后建桥接；S09 未通过前不进相关正式任务。本步不执行、不下载 SRA、不发明观测。
+  primary_blocker: REQ.R2.NECESSARY_FACTS
+  layer_counts_note: 材料未取：行/设计/组/位点 unknown。缺文件→需补件或当前不合格。不发明观测。
+- eligibility_id: EL.UF.CIR
+  source_family_id: SF.CIRINCIONE2024
+  source_asset_id: files_not_fetched
+  asset_role: registered_unfetched_or_adjacent
+  subexperiment_id: SE.CIRINCIONE_UNFETCHED
+  scientific_task_id: S01.ST.B2.matched_endpoint_precise_edit_prediction
+  also_covers_task_ids:
+  - S01.ST.SCREEN.enrichment_or_dropout
+  - S01.ST.B3.cross_cell_editor_source_regime
+  - S01.ST.R0.native_replay_access_check
+  endpoint_contract_id: unknown_missing_files
+  compatibility_view_id: unassigned_until_S07
+  requirement_id: REQ.R2.NECESSARY_FACTS
+  match_state: 需桥接或补件
+  evidence_ref: S02 resource_registry; S03 native_reuse_graph; S04 未取则unknown_missing_files
+  blocking_reason: sensor效率≠StopPR dropout。部分靶点复用Kim。 接入优先级不是资格。
+  repair_action: 指定补件；S07 仅在对象可联合后建桥接；S09 未通过前不进相关正式任务。本步不执行、不下载 SRA、不发明观测。
+  primary_blocker: REQ.R2.NECESSARY_FACTS
+  layer_counts_note: 材料未取：行/设计/组/位点 unknown。缺文件→需补件或当前不合格。不发明观测。
+- eligibility_id: EL.UF.CHEN
+  source_family_id: SF.CHEN2021.DETERMINANTS
+  source_asset_id: files_not_fetched
+  asset_role: registered_unfetched_or_adjacent
+  subexperiment_id: SE.CHEN_UNFETCHED
+  scientific_task_id: S01.ST.B2.matched_endpoint_precise_edit_prediction
+  also_covers_task_ids:
+  - S01.ST.B3.cross_cell_editor_source_regime
+  - S01.ST.R0.native_replay_access_check
+  endpoint_contract_id: unknown_missing_files
+  compatibility_view_id: unassigned_until_S07
+  requirement_id: REQ.R2.NECESSARY_FACTS
+  match_state: 需桥接或补件
+  evidence_ref: S02 resource_registry; S03 native_reuse_graph; S04 未取则unknown_missing_files
+  blocking_reason: 不得与Ferreira并成一个MMR文库。OptiPrime复用是派生。 接入优先级不是资格。
+  repair_action: 指定补件；S07 仅在对象可联合后建桥接；S09 未通过前不进相关正式任务。本步不执行、不下载 SRA、不发明观测。
+  primary_blocker: REQ.R2.NECESSARY_FACTS
+  layer_counts_note: 材料未取：行/设计/组/位点 unknown。缺文件→需补件或当前不合格。不发明观测。
+- eligibility_id: EL.UF.NEL
+  source_family_id: SF.NELSON2021.EPEGRNA
+  source_asset_id: files_not_fetched
+  asset_role: registered_unfetched_or_adjacent
+  subexperiment_id: SE.NELSON_UNFETCHED
+  scientific_task_id: S01.ST.B2.matched_endpoint_precise_edit_prediction
+  also_covers_task_ids:
+  - S01.ST.R0.native_replay_access_check
+  endpoint_contract_id: unknown_missing_files
+  compatibility_view_id: unassigned_until_S07
+  requirement_id: REQ.R2.NECESSARY_FACTS
+  match_state: 需桥接或补件
+  evidence_ref: S02 resource_registry; S03 native_reuse_graph; S04 未取则unknown_missing_files
+  blocking_reason: 早期epegRNA，规模小于后续HT。 接入优先级不是资格。
+  repair_action: 指定补件；S07 仅在对象可联合后建桥接；S09 未通过前不进相关正式任务。本步不执行、不下载 SRA、不发明观测。
+  primary_blocker: REQ.R2.NECESSARY_FACTS
+  layer_counts_note: 材料未取：行/设计/组/位点 unknown。缺文件→需补件或当前不合格。不发明观测。
+- eligibility_id: EL.UF.PE6
+  source_family_id: SF.PE6.DOMAN2023
+  source_asset_id: files_not_fetched
+  asset_role: registered_unfetched_or_adjacent
+  subexperiment_id: SE.PE6_UNFETCHED
+  scientific_task_id: S01.ST.B3.cross_cell_editor_source_regime
+  also_covers_task_ids:
+  - S01.ST.B2.matched_endpoint_precise_edit_prediction
+  - S01.ST.R0.native_replay_access_check
+  endpoint_contract_id: unknown_missing_files
+  compatibility_view_id: unassigned_until_S07
+  requirement_id: REQ.R2.NECESSARY_FACTS
+  match_state: 需桥接或补件
+  evidence_ref: S02 resource_registry; S03 native_reuse_graph; S04 未取则unknown_missing_files
+  blocking_reason: 编辑器代次表征，未证明是pegRNA选择HT前不进B1/B2主盘。 接入优先级不是资格。
+  repair_action: 指定补件；S07 仅在对象可联合后建桥接；S09 未通过前不进相关正式任务。本步不执行、不下载 SRA、不发明观测。
+  primary_blocker: REQ.R2.NECESSARY_FACTS
+  layer_counts_note: 材料未取：行/设计/组/位点 unknown。缺文件→需补件或当前不合格。不发明观测。
+- eligibility_id: EL.UF.PE8
+  source_family_id: SF.PE8.TAO2026
+  source_asset_id: files_not_fetched
+  asset_role: registered_unfetched_or_adjacent
+  subexperiment_id: SE.PE8_UNFETCHED
+  scientific_task_id: S01.ST.B3.cross_cell_editor_source_regime
+  also_covers_task_ids:
+  - S01.ST.B2.matched_endpoint_precise_edit_prediction
+  - S01.ST.R0.native_replay_access_check
+  endpoint_contract_id: unknown_missing_files
+  compatibility_view_id: unassigned_until_S07
+  requirement_id: REQ.R2.NECESSARY_FACTS
+  match_state: 需桥接或补件
+  evidence_ref: S02 resource_registry; S03 native_reuse_graph; S04 未取则unknown_missing_files
+  blocking_reason: 同PE6：缺文件，且不是已证明的B1/B2主盘。 接入优先级不是资格。
+  repair_action: 指定补件；S07 仅在对象可联合后建桥接；S09 未通过前不进相关正式任务。本步不执行、不下载 SRA、不发明观测。
+  primary_blocker: REQ.R2.NECESSARY_FACTS
+  layer_counts_note: 材料未取：行/设计/组/位点 unknown。缺文件→需补件或当前不合格。不发明观测。
+- eligibility_id: EL.UF.PDEL
+  source_family_id: SF.PRIMEDEL.CHOI2021
+  source_asset_id: files_not_fetched
+  asset_role: registered_unfetched_or_adjacent
+  subexperiment_id: SE.PRIMEDEL_UNFETCHED
+  scientific_task_id: S01.ST.B7.scheme_or_ngRNA_selection
+  also_covers_task_ids:
+  - S01.ST.B2.matched_endpoint_precise_edit_prediction
+  - S01.ST.R0.native_replay_access_check
+  endpoint_contract_id: unknown_missing_files
+  compatibility_view_id: unassigned_until_S07
+  requirement_id: REQ.R2.NECESSARY_FACTS
+  match_state: 需桥接或补件
+  evidence_ref: S02 resource_registry; S03 native_reuse_graph; S04 未取则unknown_missing_files
+  blocking_reason: 程序化删除，不能拆成两条单guide真值。 接入优先级不是资格。
+  repair_action: 指定补件；S07 仅在对象可联合后建桥接；S09 未通过前不进相关正式任务。本步不执行、不下载 SRA、不发明观测。
+  primary_blocker: REQ.R2.NECESSARY_FACTS
+  layer_counts_note: 材料未取：行/设计/组/位点 unknown。缺文件→需补件或当前不合格。不发明观测。
+- eligibility_id: EL.UF.PETAG
+  source_family_id: SF.PETAG.LIANG2023
+  source_asset_id: files_not_fetched
+  asset_role: registered_unfetched_or_adjacent
+  subexperiment_id: SE.PETAG_UNFETCHED
+  scientific_task_id: S01.ST.B6.offtarget_risk
+  also_covers_task_ids:
+  - S01.ST.B2.matched_endpoint_precise_edit_prediction
+  - S01.ST.R0.native_replay_access_check
+  endpoint_contract_id: unknown_missing_files
+  compatibility_view_id: unassigned_until_S07
+  requirement_id: REQ.R2.NECESSARY_FACTS
+  match_state: 需桥接或补件
+  evidence_ref: S02 resource_registry; S03 native_reuse_graph; S04 未取则unknown_missing_files
+  blocking_reason: 标签/捕获与指定位点脱靶风格。CRA021006不得并入。指定位点≠发现。 接入优先级不是资格。
+  repair_action: 指定补件；S07 仅在对象可联合后建桥接；S09 未通过前不进相关正式任务。本步不执行、不下载 SRA、不发明观测。
+  primary_blocker: REQ.R2.NECESSARY_FACTS
+  layer_counts_note: 材料未取：行/设计/组/位点 unknown。缺文件→需补件或当前不合格。不发明观测。
+- eligibility_id: EL.UF.MCD
+  source_family_id: SF.MCDIARMID2025.PARTS
+  source_asset_id: files_not_fetched
+  asset_role: registered_unfetched_or_adjacent
+  subexperiment_id: SE.MCDIARMID_UNFETCHED
+  scientific_task_id: S01.ST.B2.matched_endpoint_precise_edit_prediction
+  also_covers_task_ids:
+  - S01.ST.R0.native_replay_access_check
+  endpoint_contract_id: unknown_missing_files
+  compatibility_view_id: unassigned_until_S07
+  requirement_id: REQ.R2.NECESSARY_FACTS
+  match_state: 需桥接或补件
+  evidence_ref: S02 resource_registry; S03 native_reuse_graph; S04 未取则unknown_missing_files
+  blocking_reason: 须保留barcode-normalized终点，不能为并进B2改名。 接入优先级不是资格。
+  repair_action: 指定补件；S07 仅在对象可联合后建桥接；S09 未通过前不进相关正式任务。本步不执行、不下载 SRA、不发明观测。
+  primary_blocker: REQ.R2.NECESSARY_FACTS
+  layer_counts_note: 材料未取：行/设计/组/位点 unknown。缺文件→需补件或当前不合格。不发明观测。
+- eligibility_id: EL.UF.PEDB
+  source_family_id: SF.PE_DB.UNVERIFIED
+  source_asset_id: files_not_fetched
+  asset_role: registered_unfetched_or_adjacent
+  subexperiment_id: SE.PEDB_UNVERIFIED
+  scientific_task_id: S01.ST.B2.matched_endpoint_precise_edit_prediction
+  also_covers_task_ids:
+  - S01.ST.R0.native_replay_access_check
+  endpoint_contract_id: adjacent_or_unverified_no_pe_truth
+  compatibility_view_id: unassigned_until_S07
+  requirement_id: REQ.R1.OBJECT_MEASUREMENT
+  match_state: 当前不合格
+  evidence_ref: S02 resource_registry; S03 native_reuse_graph; S04 未取则unknown_missing_files
+  blocking_reason: unverified，无资产版本。 接入优先级不是资格。
+  repair_action: 保留资源及原因，改审其他科学用途。不得放宽身份或侧翼凑组。本步不执行。
+  primary_blocker: REQ.R1.OBJECT_MEASUREMENT
+  layer_counts_note: 材料未取：行/设计/组/位点 unknown。缺文件→需补件或当前不合格。不发明观测。
+- eligibility_id: EL.UF.BEHIVE
+  source_family_id: SF.ADJACENT.BEDATAHIVE
+  source_asset_id: files_not_fetched
+  asset_role: registered_unfetched_or_adjacent
+  subexperiment_id: SE.BEDATAHIVE_ADJACENT
+  scientific_task_id: S01.ST.B2.matched_endpoint_precise_edit_prediction
+  also_covers_task_ids:
+  - S01.ST.B1.exact_edit_candidate_selection
+  - S01.ST.INS.relative_insertion_abundance
+  - S01.ST.R0.native_replay_access_check
+  endpoint_contract_id: adjacent_or_unverified_no_pe_truth
+  compatibility_view_id: unassigned_until_S07
+  requirement_id: REQ.R1.OBJECT_MEASUREMENT
+  match_state: 当前不合格
+  evidence_ref: S02 resource_registry; S03 native_reuse_graph; S04 未取则unknown_missing_files
+  blocking_reason: BE相邻，缺PBS/RTT。不是PE真值。当前不合格于PE任务。 接入优先级不是资格。
+  repair_action: 保留资源及原因，改审其他科学用途。不得放宽身份或侧翼凑组。本步不执行。
+  primary_blocker: REQ.R1.OBJECT_MEASUREMENT
+  layer_counts_note: 材料未取：行/设计/组/位点 unknown。缺文件→需补件或当前不合格。不发明观测。
+- eligibility_id: EL.UF.CHG
+  source_family_id: SF.ADJACENT.CHANGESEQ
+  source_asset_id: files_not_fetched
+  asset_role: registered_unfetched_or_adjacent
+  subexperiment_id: SE.CHANGESEQ_ADJACENT
+  scientific_task_id: S01.ST.B6.offtarget_risk
+  also_covers_task_ids:
+  - S01.ST.B2.matched_endpoint_precise_edit_prediction
+  - S01.ST.R0.native_replay_access_check
+  endpoint_contract_id: adjacent_or_unverified_no_pe_truth
+  compatibility_view_id: unassigned_until_S07
+  requirement_id: REQ.R1.OBJECT_MEASUREMENT
+  match_state: 当前不合格
+  evidence_ref: S02 resource_registry; S03 native_reuse_graph; S04 未取则unknown_missing_files
+  blocking_reason: 核酸酶生化脱靶，不能当PE频率真值。当前不合格。 接入优先级不是资格。
+  repair_action: 保留资源及原因，改审其他科学用途。不得放宽身份或侧翼凑组。本步不执行。
+  primary_blocker: REQ.R1.OBJECT_MEASUREMENT
+  layer_counts_note: 材料未取：行/设计/组/位点 unknown。缺文件→需补件或当前不合格。不发明观测。
+- eligibility_id: EL.UF.OPT.B7.PBS13
+  source_family_id: SF.OPTIPRIME.HSU2026
+  source_asset_id: files_not_fetched
+  asset_role: registered_unfetched_or_adjacent
+  subexperiment_id: SE.OPTIPRIME_LIB_UNFETCHED
+  scientific_task_id: S01.ST.B7.scheme_or_ngRNA_selection
+  also_covers_task_ids: []
+  endpoint_contract_id: unknown_missing_files
+  compatibility_view_id: unassigned_until_S07
+  requirement_id: REQ.R1.OBJECT_MEASUREMENT
+  match_state: 当前不合格
+  evidence_ref: S04 硬限制 OptiPrime PBS=13; S05 B7 contraction
+  blocking_reason: PBS=13是硬限制不是缺下载。即使补到Lib-MMR/Lib-CV，也不能用该子集证明任意PBS优化。
+  repair_action: 保留资源及原因，改审其他科学用途。不得放宽身份或侧翼凑组。本步不执行。
+  primary_blocker: REQ.R1.OBJECT_MEASUREMENT
+  layer_counts_note: PBS空间固定13；合格任意PBS方案N=0。

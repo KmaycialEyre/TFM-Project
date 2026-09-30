@@ -1,0 +1,107 @@
+{
+  "status": "exact_registries_and_bounded_raw_pilots_passed_full_recompute_not_run",
+  "harmonization_version": "raw_reads_v1",
+  "primary_label": "harmonized_editing_efficiency_fraction",
+  "raw_sources": {
+    "DeepPrime": {
+      "bioproject": "PRJNA906920",
+      "runs": 100,
+      "paired_fastq_bytes": 569434525024,
+      "reported_read_pairs": 4863259374,
+      "manifest_audit": "pass",
+      "background_controls_present": true,
+      "design_mapping": "Supplementary Table S1 exact Extended Barcode plus WT and intended alleles",
+      "design_mapping_status": "sheet3 exact: 6000 raw designs and 3916/3916 observations; remaining source conditions retain explicit run-set ambiguity where unresolved"
+    },
+    "PRIDICT2": {
+      "bioproject": "PRJNA1025026",
+      "runs": 3164,
+      "paired_fastq_bytes": 160532216480,
+      "reported_read_pairs": 1371670302,
+      "manifest_audit": "pass",
+      "background_controls_present": true,
+      "design_mapping": "Supplementary Tables 2, 7, and 12 plus SRA sample names",
+      "design_mapping_status": "Library-Diverse exact: 29803 raw designs and 83623/83623 observations; arrayed and TRIP retain explicit pending status"
+    }
+  },
+  "combined": {
+    "paired_fastq_bytes": 729966741504,
+    "paired_fastq_gib": 679.8345050811768,
+    "reported_read_pairs": 6234929676,
+    "local_available_gib_at_audit": 539.0,
+    "full_simultaneous_local_staging_possible": false,
+    "required_execution_mode": "bounded run batches with checksums and checkpoints"
+  },
+  "frozen_definition": {
+    "read_classes": [
+      "wt",
+      "intended",
+      "other"
+    ],
+    "denominator": "n_wt + n_intended + n_other",
+    "quantification_window": "nick-2 through edited RTT flap end+2",
+    "background_correction": "(p_treated - p_background) / (1 - p_background)",
+    "technical_replicates": "pool counts",
+    "biological_replicates": "correct separately, then unweighted arithmetic mean",
+    "failed_biological_replicates": "exclude from primary mean and retain failure-code audit; require at least one eligible replicate",
+    "control_matching_key": "control_match_id, never design_id alone",
+    "clipping": false,
+    "minimum_depth": 200,
+    "maximum_background_intended_fraction": 0.05
+  },
+  "verification": {
+    "unit_tests": {
+      "status": "pass",
+      "tests": 59
+    },
+    "run_and_design_registry": {
+      "status": "pass",
+      "total_runs": 3264,
+      "unclassified_runs": 0,
+      "deepprime_sheet3_linked_observations": 3916,
+      "pridict2_sheet2_linked_observations": 83623,
+      "source_label_values_used_for_mapping": false
+    },
+    "bounded_raw_head_pilots": {
+      "status": "pass_non_training_layout_evidence",
+      "DeepPrime": {
+        "treated_run": "SRR22699742",
+        "control_run": "SRR22728159",
+        "read_pairs_per_run": 10000,
+        "treated_linked_counts": {"wt": 3466, "intended": 212, "other": 399},
+        "control_linked_counts": {"wt": 3982, "intended": 12, "other": 443}
+      },
+      "PRIDICT2": {
+        "treated_run": "SRR26369189",
+        "control_run": "SRR26369186",
+        "read_pairs_per_run": 1000,
+        "treated_linked_counts": {"wt": 319, "intended": 130, "other": 54},
+        "control_linked_counts": {"wt": 426, "intended": 1, "other": 61}
+      },
+      "training_authorized": false,
+      "reason": "truncated FASTQ heads are not complete-byte or MD5 verified and are too shallow for per-design QC"
+    },
+    "workbook_full_regression": {
+      "status": "pass",
+      "checks": 204,
+      "pegRNA_on_target_rows": 465080,
+      "mismatch_off_target_rows": 29496,
+      "chromatin_context_rows": 1202,
+      "feature_widths": {
+        "F0_core_v1": 17,
+        "F1_sequence_v1": 73,
+        "F1_context_v1": 82
+      }
+    },
+    "full_raw_recomputation": {
+      "status": "not_run",
+      "reason": "requires approximately 680 GiB compressed input and multi-run batch execution"
+    }
+  },
+  "training_policy": {
+    "editing_efficiency_fraction": "audit_only",
+    "source_label_group_files": "audit_only_training_authorized_false",
+    "unified_training_label": "harmonized_editing_efficiency_fraction",
+    "source_dataset_feature": "forbidden"
+  }
+}

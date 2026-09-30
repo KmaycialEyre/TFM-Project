@@ -1,0 +1,575 @@
+meta:
+  document: endpoint_contracts
+  date: 2026-09-23
+  agent: S04-A
+  integrator: Agent_C
+  schema_version: S04_formal
+  status: S04_formal_unverified
+  decision: 提案
+  verification_status: 未验证
+  task_eligible: false
+  model_comparable: false
+  native_reproduction_claimed: false
+  draft_source: _drafts/A/endpoint_contracts.yaml
+  snapshot_refs:
+    - _drafts/A/snapshots/
+    - _drafts/B/snapshots/
+  companion_md: 测量合同.md
+  three_denominator_example:
+    valid_reads: 100
+    precise: 20
+    other: 20
+    WT: 60
+    precise_over_all: 0.2
+    precise_over_precise_plus_WT: 0.25
+    precise_over_edited: 0.5
+    note: "same ratio unit, different endpoints; cannot recover one from another by unit change alone"
+contracts:
+  - endpoint_contract_id: EC.PRIDICT2.DIVERSE.library_precise_edit.v0
+    source_family_id: SF.PRIDICT2.MATHIS2024
+    library_family_id: LIB.PRIDICT2.DIVERSE
+    subexperiment_id: SE.DIVERSE_HEK293T_K562_BACKGROUNDS
+    assets:
+      - A.CACHE.026 sheet2
+      - A.CACHE.025 splits
+    measurement_object: pooled reporter library; HEK293T/K562/K562-MLH1dn/AdV as condition columns
+    numerator: "*averageedited precise-edit-related percent (author)"
+    denominator: author processed valid-edit denominator; class counts absent
+    decision_window: physical wide_initial_target / wide_mutated_target 99nt; not wide_initial_train
+    background: library background-ratio correction described in paper; not invertible here
+    technical_processing: FASTQ not fetched; barcode demux unreproduced
+    replicate_and_unit: column says average; replicate hierarchy unknown; percent
+    measurement_limits: conservative full-window multicandidate groups observed 0; Name is not construct; HEK null=not measured
+    native_vs_derived: native_label percents; predictions isolated; splits are not a new experiment
+    s01_hanging_proposal_only:
+      - S01.ST.B2.matched_endpoint_precise_edit_prediction
+      - S01.ST.B3.cross_cell_editor_source_regime
+      - S01.ST.R0.native_replay_access_check
+    status: interpretable_partial
+    task_eligible: false
+    model_comparable: false
+    hard_limit: full_window_B1_groups_observed_0
+    observed_n_rows_not_baseline: 29803
+  - endpoint_contract_id: EC.PRIDICT2.SHEET7.reporter_endogenous_pairing.v0
+    source_family_id: SF.PRIDICT2.MATHIS2024
+    library_family_id: LIB.PRIDICT2.ENDOGENOUS
+    subexperiment_id: SE.REPORTER_ENDOGENOUS_PAIRING
+    assets:
+      - A.CACHE.026 sheet7
+    measurement_object: endogenous locus AND matched reporter; cells K562 HEK293T HepG2
+    numerator: edited_percentage_endogenous and _reporter as separate numerators
+    denominator: author percent; no reads
+    decision_window: endogenous chr/pos/hg38 in sheet; reporter window not 99nt here
+    background: CRISPResso2 plus control subtraction claimed in paper; FASTQ unreproduced
+    technical_processing: pairing completeness uncertified
+    replicate_and_unit: "cell columns are contexts not technical replicates; *_ratio is derived"
+    measurement_limits: do not sum cell pairs as new guides; isolate PRIDICT/ePRIDICT prediction columns
+    native_vs_derived: native percents; ratio reconstructed from two percents; predictions not measurements
+    s01_hanging_proposal_only:
+      - S01.ST.B5.sensor_to_endogenous_or_in_vivo_regime
+      - S01.ST.B2.matched_endpoint_precise_edit_prediction
+    status: interpretable_partial
+    task_eligible: false
+    model_comparable: false
+    observed_n_rows_not_baseline: 146
+  - endpoint_contract_id: EC.PRIDICT2.SHEET12.TRIP_unverified_LUT.v0
+    source_family_id: SF.PRIDICT2.MATHIS2024
+    library_family_id: LIB.PRIDICT2.TRIP
+    subexperiment_id: SE.TRIP_K562_ACTUAL_INTEGRATION
+    assets:
+      - A.CACHE.026 sheet12
+    measurement_object: claimed integrated reporters; actual-integration LUT uncertified
+    numerator: PE_editing_efficiency (ABE/BE/Cas9 columns are non-PE)
+    denominator: unknown processed proportion
+    decision_window: chromosome/position in table; MUST NOT be used as source-genome LUT
+    background: ENCODE window means are chromatin not edit background
+    technical_processing: conversion of locus/chromatin truth paused
+    replicate_and_unit: barcode-level rows; mixed editors
+    measurement_limits: 1182 PE non-null of 1202 observed; not a certified LUT
+    native_vs_derived: native_label efficiencies; ENCODE aggregates are external features
+    s01_hanging_proposal_only:
+      - S01.ST.B5.sensor_to_endogenous_or_in_vivo_regime
+    status: registered_conversion_paused
+    task_eligible: false
+    model_comparable: false
+    block_id: BLK.TRIP.LUT
+  - endpoint_contract_id: EC.PRIDICT2.SHEET8.nonPE_exclude.v0
+    source_family_id: SF.PRIDICT2.MATHIS2024
+    library_family_id: LIB.PRIDICT2.TABLE8_NONPE
+    subexperiment_id: SE.ABE_BE_CAS9_EXCLUDE_FROM_PE_TRUTH
+    assets:
+      - A.CACHE.026 sheet8
+    measurement_object: ABE8e/BE4max/Cas9 controls
+    numerator: non-PE edited_percentage
+    denominator: author percent
+    decision_window: endogenous/reporter columns present
+    background: not applicable to PE B2
+    technical_processing: exclude from PE truth
+    replicate_and_unit: 51 rows; 17 per editor observed
+    measurement_limits: must not enter PE B2/INS labels
+    native_vs_derived: native non-PE
+    s01_hanging_proposal_only:
+      - S01.ST.R0.native_replay_access_check
+    status: registered_excluded_from_pe_truth
+    task_eligible: false
+    model_comparable: false
+  - endpoint_contract_id: EC.PRIDICT2.INVIVO.unknown_missing_files.v0
+    source_family_id: SF.PRIDICT2.MATHIS2024
+    library_family_id: LIB.PRIDICT2.IN_VIVO
+    subexperiment_id: SE.PRIMARY_OR_IN_VIVO_INSTALL
+    assets: []
+    measurement_object: unknown
+    numerator: unknown
+    denominator: unknown
+    decision_window: unknown
+    background: unknown
+    technical_processing: unknown
+    replicate_and_unit: unknown
+    measurement_limits: dedicated in-vivo table not separately cached
+    native_vs_derived: no invented sequences or denominators
+    s01_hanging_proposal_only:
+      - S01.ST.B5.sensor_to_endogenous_or_in_vivo_regime
+    status: unknown_missing_files
+    task_eligible: false
+    model_comparable: false
+  - endpoint_contract_id: EC.DEEPPRIME.CLINVAR.measured_pe_efficiency.v0
+    source_family_id: SF.DEEPPRIME.YU2023
+    library_family_id: LIB.DEEPPRIME.CLINVAR
+    subexperiment_id: SE.HT_CLINVAR_LIBRARY
+    assets:
+      - A.CACHE.009 Feat8 not copied into S04
+    measurement_object: ClinVar-style HT reporter
+    numerator: Measured_PE_efficiency processed endpoint
+    denominator: author filtered/corrected; class counts absent
+    decision_window: WT74_On 74nt; Edited74_On is masked
+    background: paper-level; raw counts not recovered
+    technical_processing: FASTQ not fetched; publisher counts missing
+    replicate_and_unit: Fold is recipe membership not biology replicate; percent-like processed unit
+    measurement_limits: cannot be PRIDICT2 new N or joint unseen; zeros lack depth
+    native_vs_derived: native_label only; author_feature columns isolated
+    s01_hanging_proposal_only:
+      - S01.ST.B2.matched_endpoint_precise_edit_prediction
+      - S01.ST.R0.native_replay_access_check
+    status: interpretable_partial
+    task_eligible: false
+    model_comparable: false
+    reuse: R015 derived supervision in PRIDICT2
+  - endpoint_contract_id: EC.DEEPPRIME.SMALL.293T_PE2_Conv.v0
+    source_family_id: SF.DEEPPRIME.YU2023
+    library_family_id: LIB.DEEPPRIME.SMALL
+    subexperiment_id: SE.SMALL_HEK293T
+    assets:
+      - A.CACHE.010
+    measurement_object: same-study small library HEK293T PE2 Conv
+    numerator: Measured_PE_efficiency
+    denominator: "same as ClinVar processed endpoint, not interchangeable by unit"
+    decision_window: WT74
+    background: unreproduced
+    technical_processing: Test vs non-Test sequence-key overlap observed 11
+    replicate_and_unit: Fold membership; processed unit
+    measurement_limits: same study not new source_family
+    native_vs_derived: native_label
+    s01_hanging_proposal_only:
+      - S01.ST.B3.cross_cell_editor_source_regime
+      - S01.ST.B2.matched_endpoint_precise_edit_prediction
+    status: interpretable_partial
+    task_eligible: false
+    model_comparable: false
+  - endpoint_contract_id: EC.DEEPPRIME.SMALL.A549_PE2max_Opti.v0
+    source_family_id: SF.DEEPPRIME.YU2023
+    library_family_id: LIB.DEEPPRIME.SMALL
+    subexperiment_id: SE.SMALL_A549
+    assets:
+      - A.CACHE.011
+    measurement_object: same-study A549 PE2max Opti
+    numerator: Measured_PE_efficiency
+    denominator: processed; not OptiPrime Hsu2026
+    decision_window: WT74
+    background: unreproduced
+    technical_processing: filename Opti is not SF.OPTIPRIME
+    replicate_and_unit: Fold membership
+    measurement_limits: Test key overlap observed 11
+    native_vs_derived: native_label
+    s01_hanging_proposal_only:
+      - S01.ST.B3.cross_cell_editor_source_regime
+      - S01.ST.B2.matched_endpoint_precise_edit_prediction
+    status: interpretable_partial
+    task_eligible: false
+    model_comparable: false
+  - endpoint_contract_id: EC.DEEPPRIME.FINETUNE.unknown_missing_runmap.v0
+    source_family_id: SF.DEEPPRIME.YU2023
+    library_family_id: LIB.DEEPPRIME.FINETUNE_MULTI_CONDITION
+    subexperiment_id: SE.ADDITIONAL_CELL_EDITOR_CONDITIONS
+    assets: []
+    measurement_object: unknown
+    numerator: unknown
+    denominator: unknown
+    decision_window: unknown
+    background: unknown
+    technical_processing: unknown
+    replicate_and_unit: unknown
+    measurement_limits: condition-to-run map missing; pause covered-cross-cell claims
+    native_vs_derived: no invented denominators
+    s01_hanging_proposal_only:
+      - S01.ST.B3.cross_cell_editor_source_regime
+    status: unknown_missing_files
+    task_eligible: false
+    model_comparable: false
+  - endpoint_contract_id: EC.TP53.D16.unfiltered_counts.v0
+    source_family_id: SF.TP53.GOULD2024
+    library_family_id: LIB.TP53.SENSOR_D16
+    subexperiment_id: SE.TP53_SINGLE_GENE_SENSOR
+    assets:
+      - p53_D16_R1/R2/R3_unfiltered.csv
+    measurement_object: A549 TP53 sensor library D16 without Nutlin
+    numerator: correct_edit counts (precise); byproduct_all separate
+    denominator: Reads_aligned_all_amplicons; identity aligned=WT+correct+byproduct observed fail 0
+    decision_window: author CRISPResso amplicons; wt_qwc/edit_qwc often 5-55; FASTQ unreproduced
+    background: this contract does not subtract plasmid
+    technical_processing: unfiltered table includes 455 peg_id not in clean design
+    replicate_and_unit: R1 R2 R3 independent files; percent native from counts; three-denominator example applicable because class counts exist
+    measurement_limits: zero aligned is undefined_no_coverage not assayed zero edit; single gene
+    native_vs_derived: raw counts and native_label percents
+    s01_hanging_proposal_only:
+      - S01.ST.B2.matched_endpoint_precise_edit_prediction
+      - S01.ST.B1.exact_edit_candidate_selection
+    status: interpretable_partial
+    task_eligible: false
+    model_comparable: false
+    note_B1: multi-design constructs exist; B1 not approved in S04
+  - endpoint_contract_id: EC.TP53.D16.backsub.v0
+    source_family_id: SF.TP53.GOULD2024
+    library_family_id: LIB.TP53.SENSOR_D16
+    subexperiment_id: SE.TP53_SINGLE_GENE_SENSOR
+    assets:
+      - p53_D16_R1/R2/R3_backsub.csv
+    measurement_object: same measurements as unfiltered
+    numerator: corr_perc_backsub
+    denominator: "same aligned counts; formula max(0, corr_perc - plasmid_corr_perc) fail 0 on 28219 design keys"
+    decision_window: same windows
+    background: plasmid library composition as background
+    technical_processing: not a new experiment
+    replicate_and_unit: WT_perc_backsub=100 can coexist with aligned 0
+    measurement_limits: "backsub != new wet experiment"
+    native_vs_derived: reconstructed from parent unfiltered + plasmid
+    s01_hanging_proposal_only:
+      - S01.ST.B2.matched_endpoint_precise_edit_prediction
+    status: interpretable_partial
+    task_eligible: false
+    model_comparable: false
+    parent_contract_id: EC.TP53.D16.unfiltered_counts.v0
+  - endpoint_contract_id: EC.TP53.PLASMID.library_composition.v0
+    source_family_id: SF.TP53.GOULD2024
+    library_family_id: LIB.TP53.SENSOR_D16
+    subexperiment_id: SE.TP53_SINGLE_GENE_SENSOR
+    assets:
+      - p53_plasmid_unfiltered.csv
+    measurement_object: plasmid library composition not cellular editing
+    numerator: correct_edit-like counts in plasmid context
+    denominator: aligned reads of plasmid amplicons
+    decision_window: same schema as D16
+    background: this table IS the background source for backsub
+    technical_processing: not B2
+    replicate_and_unit: single table
+    measurement_limits: cannot be used as cellular efficiency
+    native_vs_derived: raw/native in plasmid context
+    s01_hanging_proposal_only:
+      - S01.ST.R0.native_replay_access_check
+    status: interpretable_partial
+    task_eligible: false
+    model_comparable: false
+  - endpoint_contract_id: EC.TP53.D3.format_viewed_not_requantified.v0
+    source_family_id: SF.TP53.GOULD2024
+    library_family_id: LIB.TP53.SENSOR_D16
+    subexperiment_id: SE.TP53_SINGLE_GENE_SENSOR
+    assets:
+      - p53_D3_A549_sensor.csv
+      - p53_D3_endogenous.csv
+    measurement_object: per-read classifications
+    numerator: not requantified
+    denominator: not requantified
+    decision_window: format only
+    background: n/a
+    technical_processing: large files not copied into S04
+    replicate_and_unit: n/a
+    measurement_limits: D3 efficiency contract not recovered
+    native_vs_derived: raw read classifications only
+    s01_hanging_proposal_only:
+      - S01.ST.B5.sensor_to_endogenous_or_in_vivo_regime
+    status: format_viewed_not_requantified
+    task_eligible: false
+    model_comparable: false
+  - endpoint_contract_id: EC.TP53.NUTLIN.unknown_missing_files.v0
+    source_family_id: SF.TP53.GOULD2024
+    library_family_id: LIB.TP53.SENSOR_D16
+    subexperiment_id: SE.TP53_NUTLIN3_SELECTION
+    assets: []
+    measurement_object: unknown
+    numerator: unknown
+    denominator: unknown
+    decision_window: unknown
+    background: unknown
+    technical_processing: unknown
+    replicate_and_unit: unknown
+    measurement_limits: Nutlin MAGeCK directories not in 58-file cache; pe_screening_tree.html is the wrong repo
+    native_vs_derived: do not fill with PEGG_score or D16 corr_perc
+    s01_hanging_proposal_only:
+      - S01.ST.FUNC.functional_recovery
+      - S01.ST.SCREEN.enrichment_or_dropout
+    status: unknown_missing_files
+    task_eligible: false
+    model_comparable: false
+  - endpoint_contract_id: EC.MINSEPIE.RESULTS.percIns.v0
+    source_family_id: SF.MINSEPIE.KOEPPEL2023
+    library_family_id: LIB.MINSEPIE.INSERTION
+    subexperiment_id: SE.FOUR_SITES_THREE_LINES_3604_INSERTS
+    assets:
+      - minsepie_results.tsv
+    measurement_object: pooled insertion screens at named loci
+    numerator: relative insertion abundance related quantity percIns
+    denominator: NOT single-guide absolute edited probability
+    decision_window: insertion content vs guide; not PE precise-edit amplicon window
+    background: library scaling on some experiments (fixed multipliers observed)
+    technical_processing: no SRA; cannot pretend FASTQ reproduced
+    replicate_and_unit: R1 R2 R3 plus percIns which may differ from mean; relative unit
+    measurement_limits: "hard limit: not B2; do not add to screendata row counts"
+    native_vs_derived: native percIns; z-score is later standardization not this contract
+    s01_hanging_proposal_only:
+      - S01.ST.INS.relative_insertion_abundance
+    status: interpretable_partial
+    task_eligible: false
+    model_comparable: false
+    hard_limit: relative_abundance_not_B2
+  - endpoint_contract_id: EC.MINSEPIE.SCREENDATA.percIns.v0
+    source_family_id: SF.MINSEPIE.KOEPPEL2023
+    library_family_id: LIB.MINSEPIE.INSERTION
+    subexperiment_id: SE.FOUR_SITES_THREE_LINES_3604_INSERTS
+    assets:
+      - minsepie_screendata.csv
+    measurement_object: author main-screen view four targets with HA/PBS/spacer
+    numerator: percIns
+    denominator: "same relative semantics as results view, fewer experiments"
+    decision_window: four targets CLYBL EMX1 FANCF HEK3
+    background: same family of processing
+    technical_processing: view not a new source_family
+    replicate_and_unit: axis_name used later for percIns_z
+    measurement_limits: cannot be added to results 40436
+    native_vs_derived: native percIns on a subset view
+    s01_hanging_proposal_only:
+      - S01.ST.INS.relative_insertion_abundance
+    status: interpretable_partial
+    task_eligible: false
+    model_comparable: false
+  - endpoint_contract_id: EC.HERGER.unknown_missing_files.v0
+    source_family_id: SF.HERGER2025
+    library_family_id: null
+    subexperiment_id: null
+    assets: []
+    measurement_object: unknown
+    numerator: unknown
+    denominator: unknown
+    decision_window: unknown
+    background: unknown
+    technical_processing: unknown
+    replicate_and_unit: unknown
+    measurement_limits: Zenodo processed not fetched; FASTQ intentionally not bulk-downloaded
+    native_vs_derived: HAP1 is not primary T cells
+    s01_hanging_proposal_only:
+      - S01.ST.FUNC.functional_recovery
+    status: unknown_missing_files
+    task_eligible: false
+    model_comparable: false
+    hard_limit: HAP1_not_primary_T
+  - endpoint_contract_id: EC.PE7.unknown_missing_files.v0
+    source_family_id: SF.PE7.YAN2024
+    library_family_id: null
+    subexperiment_id: null
+    assets: []
+    measurement_object: unknown
+    numerator: unknown
+    denominator: unknown
+    decision_window: unknown
+    background: unknown
+    technical_processing: unknown
+    replicate_and_unit: unknown
+    measurement_limits: processed matrices not fetched; GSE253424 is not pegRNA HT
+    native_vs_derived: cell fraction vs allele efficiency uncertified
+    s01_hanging_proposal_only:
+      - S01.ST.FUNC.functional_recovery
+    status: unknown_missing_files
+    task_eligible: false
+    model_comparable: false
+  - endpoint_contract_id: EC.CFTR.unknown_missing_files.v0
+    source_family_id: SF.CFTR.SOUSA2024
+    library_family_id: null
+    subexperiment_id: null
+    assets: []
+    measurement_object: unknown
+    numerator: unknown
+    denominator: unknown
+    decision_window: unknown
+    background: unknown
+    technical_processing: unknown
+    replicate_and_unit: unknown
+    measurement_limits: counts not fetched
+    native_vs_derived: DNA edit vs functional rescue must be split when files arrive
+    s01_hanging_proposal_only:
+      - S01.ST.FUNC.functional_recovery
+    status: unknown_missing_files
+    task_eligible: false
+    model_comparable: false
+  - endpoint_contract_id: EC.UTPE.unknown_missing_files.v0
+    source_family_id: SF.UTPE.VU2026
+    library_family_id: null
+    subexperiment_id: null
+    assets: []
+    measurement_object: unknown
+    numerator: unknown
+    denominator: unknown
+    decision_window: unknown
+    background: unknown
+    technical_processing: unknown
+    replicate_and_unit: unknown
+    measurement_limits: source XLSX not fetched
+    native_vs_derived: callus vs T0 denominators unknown
+    s01_hanging_proposal_only:
+      - S01.ST.CELL.edited_cell_fraction
+    status: unknown_missing_files
+    task_eligible: false
+    model_comparable: false
+  - endpoint_contract_id: EC.FERREIRA.unknown_missing_files.v0
+    source_family_id: SF.FERREIRA2022.MMR
+    library_family_id: null
+    subexperiment_id: null
+    assets: []
+    measurement_object: unknown
+    numerator: unknown
+    denominator: unknown
+    decision_window: unknown
+    background: unknown
+    technical_processing: unknown
+    replicate_and_unit: unknown
+    measurement_limits: Source Data not fetched
+    native_vs_derived: do not merge with Chen as one MMR library
+    s01_hanging_proposal_only:
+      - S01.ST.B3.cross_cell_editor_source_regime
+    status: unknown_missing_files
+    task_eligible: false
+    model_comparable: false
+  - endpoint_contract_id: EC.LARGEDEL.unknown_missing_files.v0
+    source_family_id: SF.LARGEDEL.2024
+    library_family_id: null
+    subexperiment_id: null
+    assets: []
+    measurement_object: unknown
+    numerator: unknown
+    denominator: unknown
+    decision_window: unknown
+    background: unknown
+    technical_processing: unknown
+    replicate_and_unit: unknown
+    measurement_limits: long-read tables not fetched; PE vs Cas9/BE not split
+    native_vs_derived: pause B6 large-deletion truth
+    s01_hanging_proposal_only:
+      - S01.ST.B6.product_purity
+      - S01.ST.B6.offtarget_risk
+    status: unknown_missing_files
+    task_eligible: false
+    model_comparable: false
+  - endpoint_contract_id: EC.OPED.BED.parse_unknown_no_raw.v0
+    source_family_id: SF.DESIGN.OPEDVAR.LIU2023
+    library_family_id: null
+    subexperiment_id: null
+    assets: []
+    measurement_object: no instance rows
+    numerator: n/a
+    denominator: n/a
+    decision_window: proprietary 5-column BED; EndLocation is edit; ignore StartLocation; A(/T) syntax
+    background: n/a
+    technical_processing: no runnable author example cached
+    replicate_and_unit: n/a
+    measurement_limits: do not invent rows
+    native_vs_derived: rule-only
+    s01_hanging_proposal_only:
+      - S01.ST.R0.native_replay_access_check
+    status: unknown_missing_files
+    task_eligible: false
+    model_comparable: false
+  - endpoint_contract_id: EC.CLINVAR.VCF.parse_unknown_no_raw.v0
+    source_family_id: SF.DESIGN.CLINVAR.CATALOG
+    library_family_id: null
+    subexperiment_id: null
+    assets: []
+    measurement_object: no frozen VCF rows
+    numerator: n/a
+    denominator: n/a
+    decision_window: "Variation ID vs ALLELEID; install REF->ALT vs repair ALT->REF"
+    background: n/a
+    technical_processing: no version-pinned VCF
+    replicate_and_unit: n/a
+    measurement_limits: Feat8 does not backfill ClinVar IDs
+    native_vs_derived: rule-only
+    s01_hanging_proposal_only:
+      - S01.ST.R0.native_replay_access_check
+    status: unknown_missing_files
+    task_eligible: false
+    model_comparable: false
+  - endpoint_contract_id: EC.EASYPRIME.rawX.parse_unknown_no_raw.v0
+    source_family_id: SF.EASYPRIME.LI2021
+    library_family_id: null
+    subexperiment_id: null
+    assets: []
+    measurement_object: no rawX rows
+    numerator: n/a
+    denominator: n/a
+    decision_window: four component rows per sample_ID equal one candidate
+    background: n/a
+    technical_processing: S03 README snapshot only
+    replicate_and_unit: n/a
+    measurement_limits: do not treat four rows as four candidates
+    native_vs_derived: rule-only
+    s01_hanging_proposal_only:
+      - S01.ST.R0.native_replay_access_check
+    status: unknown_missing_files
+    task_eligible: false
+    model_comparable: false
+  - endpoint_contract_id: EC.TP53.DESIGN.pegg_score_not_measurement.v0
+    source_family_id: SF.TP53.GOULD2024
+    library_family_id: LIB.TP53.SENSOR_D16
+    subexperiment_id: SE.TP53_SINGLE_GENE_SENSOR
+    assets:
+      - p53_design.csv
+    measurement_object: design table only
+    numerator: PEGG_score is not a numerator
+    denominator: n/a
+    decision_window: n/a
+    background: n/a
+    technical_processing: n/a
+    replicate_and_unit: n/a
+    measurement_limits: design score must not fill edit truth
+    native_vs_derived: author_feature
+    s01_hanging_proposal_only:
+      - S01.ST.B1.exact_edit_candidate_selection
+    status: design_only
+    task_eligible: false
+    model_comparable: false
+  - endpoint_contract_id: EC.TP53.SENSOR_ENDOGENOUS.pairing_no_peg_id.v0
+    source_family_id: SF.TP53.GOULD2024
+    library_family_id: LIB.TP53.SENSOR_D16
+    subexperiment_id: SE.TP53_SINGLE_GENE_SENSOR
+    assets:
+      - p53_sensor_endogenous.csv
+    measurement_object: eight mutation names sensor vs endogenous D3/D7
+    numerator: published percents
+    denominator: unknown at guide resolution
+    decision_window: no peg_id
+    background: unknown
+    technical_processing: cannot certify eight exact designs
+    replicate_and_unit: mutation-name rows
+    measurement_limits: pairing entry only
+    native_vs_derived: native_label without design key
+    s01_hanging_proposal_only:
+      - S01.ST.B5.sensor_to_endogenous_or_in_vivo_regime
+    status: interpretable_partial
+    task_eligible: false
+    model_comparable: false

@@ -9,7 +9,7 @@
 
 生产路径不会加载 PRIDICT2、DeepCas9、Torch 或 TensorFlow，也不运行编辑效率模型；
 候选表、nicking guide 表、primer 表和73列特征表均不含编辑效率 score、prediction、
-rank 或 percentile。`external/PRIDICT2` 仅作为许可和回归参照，不是运行时依赖。
+rank 或 percentile。`workspace/wangheyi/external/PRIDICT2` 仅作为许可和回归参照，不是运行时依赖。
 
 已实现：
 

@@ -1,0 +1,48 @@
+# S08 Agent B 草稿。日期 2026-09-26。decision 仅提案/未验证。
+# 第三层 S08.5 字段模板。scientific_task_id 用真实 S01.ST.*，不用指南短名。
+# track: A-native 仅为模板示例，不是已选中的部署。
+schema_version: S08_draft_B
+step_id: S08
+agent: B
+document_type: task_config_template
+status: S08_draft_unverified
+decision: 提案
+date: '2026-09-26'
+task_eligible: false
+template_not_selected_deployment: true
+note: >
+  指南 S08.5 示例写 scientific_task_id: exact_edit_candidate_selection，
+  那是短名示例，不得当新科学 ID。此处绑定 S01.ST.B1.exact_edit_candidate_selection。
+  track: A-native 是模板占位，不是已选中的 Track A 部署，也不封存 S13 清单。
+fields:
+  scientific_task_id: S01.ST.B1.exact_edit_candidate_selection
+  benchmark_id: null
+  benchmark_version: null
+  task_id: null
+  task_family: B1
+  regime: unseen_locus
+  information_budget_id: null
+  track: A-native
+  panel_id: unassigned
+  endpoint_contract_id: null
+  candidate_pool_policy: fixed_measured_pool
+  primary_metric: gain_over_random_at_k
+  budget_k:
+    - 1
+    - 3
+    - 5
+  tie_policy: uniform_expectation
+  failure_policy: required_outputs_complete
+  aggregation_spec_id: null
+  inference_population: null
+  resampling_spec_id: null
+  practical_effect_margin: null
+  split_manifest_digest: null
+  model_registry_digest: null
+  metric_version: null
+  analysis_plan_digest: null
+track_field_note: A-native 是模板示例，不是已选中的部署
+budget_k_note: 写 [1,3,5]，不偷偷选一个 k
+panel_id_note: unassigned；S10 才构建共同面板
+nulls_must_be_resolved_before_formal_run: true
+diverse_conservative_window_cannot_instantiate_this_template: true

@@ -1,0 +1,40 @@
+source_family_id,task_id,endpoint_contract_id,n_loci,n_decision_units,n_candidates,repeat_level,exposure_status,qualification_reason
+PRIDICT2_Diverse,B1,,,0,0,,unknown,保守规则下无多候选组。summary.json pridict2.rows=29803为原生表规模；panel_counts.csv四个背景的n_groups_ge2与n_candidates_in_ge2均为0（B1资格口径，不得与29803互相替代）。n_decision_units=0与n_candidates=0是该规则下可竞争组及组内候选的实算零值，不是未知。n_loci留空：locus_unit=author_similarity_component，n_verified_genomic_loci为空，不能把11863等proxy当独立基因组位点。按Name放宽须先核实sensor/barcode/侧翼。PRIDICT2.0公开编辑长度15bp（2024论文）与40bp（2025协议）并存，待步骤07按入口裁定。endpoint_contract_id留空：终点合同尚未批准。资格未冻结。
+PRIDICT2_Diverse,B2,,,,,,source_design_seen; target_label_use_depends_on_context,绝对标签存在但设计已见于PRIDICT2.0训练（source_model_task_matrix.csv）。n_loci/n_decision_units/n_candidates留空：四个背景label_present行数不同（panel_counts.csv：22619/22752/20477/17775），不能用单一家族数或0冒充。n_verified_genomic_loci为空。不能当作新位点共同未见B2。endpoint_contract_id留空：终点合同尚未批准。
+PRIDICT2_Diverse,B3,,,,,,source_design_seen; target_label_use_depends_on_context,同一原生研究族内的细胞/MMR/体内条件轴，不增加研究族数。数量因背景而异故n_*留空，分母见panel_counts.csv。无交叉实验时只能解释联合分布变化。dn/AdV是条件转移分析，不是全新研究族未见。资格未冻结。
+PRIDICT2_Diverse,B4,,,,,,unknown,B4不另造数据。B1保守规则下无多候选组，故同一目标候选内优化协议当前无决策单位。跨位点适配依附B2/B3查询集，查询集与支持预算待步骤07封存。n_*留空：不预填可支持独立位点数。
+PRIDICT2_Diverse,R0,,,,,,own_source_train_and_test_known,发布表含逐fold与五折平均分数（可比性审计第6节）。逐fold留出分数可用于R0；五折平均不能整体视为折外。n_*留空：R0成员按作者fold计，可行性审计结果未给出与B1同口径的决策组计数。权重与推理未做。
+PRIDICT2_Table7,B5,,,,146,,published_validation_and_model_combination_evidence,summary.json pridict2_table7：rows=146、unique_guides=146、coordinate_sites=41。paired_evidence.csv：K562/HEK293T/HepG2配对数56/56/54，各19个reported_genomic_coordinate，cross_lab_measurement_bridge=False。n_loci留空：41与19是不同定义，不能择一冒充已核独立位点。n_decision_units留空：配对读出不是B1决策组。不能把三细胞配对数相加当新guide数。不能当成跨实验室去偏已完成。1bp与4bp模型支持不同（source_model_task_matrix.csv）。endpoint_contract_id留空。
+PRIDICT2_Table8,B5,,,,,,not_PE_observations,summary.json pridict2_table8：51行属ABE8e/BE4max/Cas9（审计写明各17行），排除PE计数。n_loci/n_decision_units/n_candidates留空：不用0冒充PE可评测数，也不把51写入PE分母。
+PRIDICT2_Table12,B5,,,,,,pending_chromatin_column_audit,summary.json pridict2_table12：1202行，PE_editing_efficiency非空1182。1182条PE标签不等于1182种guide，是同一reporter/设计在不同整合环境。n_*留空：不能用标签非空数冒充位点或决策单位。完整染色质输入尚未逐列验收。不能组成B1池。
+DP_ClinVar,B1,,,,,,all_ClinVar_used_in_P2_pretraining,panel_counts.csv虽给出n_groups_ge2=53689（all_label_rows），但locus_unit=WT74_window_not_genomic_locus，不能当作已批准的构建相等决策组，故n_decision_units/n_loci/n_candidates留空。对要求未见训练来源的共同B1/B2面板应排除（source_model_task_matrix.csv：n_strictly_unseen_rows=0）。可用于R0或已见条件分析。资格未冻结。
+DP_ClinVar,B2,,,,288765,,all_ClinVar_used_in_P2_pretraining,summary.json与panel_counts.csv：288793行、unique_input_candidates=288765。n_candidates取独特输入。n_loci留空：58217为WT74窗口而非基因组位点。n_decision_units留空：B2不以多候选组为决策单位。不能称PRIDICT2.0的独立未见测试。NGG_core与all_label_rows均为288793（panel_counts.csv）。
+DP_ClinVar,R0,,,,288765,,own_source_train_and_test_known,exposure_audit.csv：recipe排除字面Test，train_rows=259910，author_test_rows=28883；两种精确关系下Test无与train重合。strictly_unseen_all_stages为空：权重哈希、其他训练源、近缘位点与选择历史未认证。n_loci/n_decision_units留空。未做推理。
+DP_A549_PE2max,B2,,,,,,published_external_benchmark; full_asset_history_pending,summary.json：4107行、4073种输入、3547种WT74。n_*留空：NGG_core仅2208行（panel_counts.csv），74nt原生表不能单独证明PRIDICT2.0有效窗口。曾作论文外部benchmark，监督训练/公开评价/模型选择暴露须分列。Small Test与非Test有11条核心输入重合（exposure_audit.csv：671到660到517）。
+DP_A549_PE2max,R0,,,,4073,,own_source_train_and_test_known,exposure_audit.csv：train_rows=3436，author_test_rows=671。n_candidates取unique_input_candidates=4073（summary.json）。n_loci留空：WT74不是基因组位点。权重未核验。
+DP_293T_PE2,B2,,,,,,published_external_benchmark; full_asset_history_pending,summary.json：4064行、4031种输入、3512种WT74。n_*留空原因同DP_A549_PE2max。NGG_core=2181（panel_counts.csv）。exposure_audit.csv：Test 655到644到508。与A549子表共享3914个spacer/PBS/RTT键（exact_guide_overlap.csv），不是新原生研究。
+DP_293T_PE2,R0,,,,4031,,own_source_train_and_test_known,exposure_audit.csv：train_rows=3409，author_test_rows=655。n_candidates取unique_input_candidates=4031。n_loci/n_decision_units留空。权重未核验。
+TP53,B1,,,1858,12445,D16_3biol_reps_rule_atleast2_ge100,unknown,panel_counts.csv行TP53/A549_D16_no_nutlin/atleast2_reps_ge100：n_candidates=12445，n_groups_ge2=1858，n_candidates_in_ge2=12088，n_locus_proxy=672。n_loci留空：reported_chr_start_end可重叠，n_verified_genomic_loci为空；summary.json genes=1，不能用行数包装为全基因组。source_model_task_matrix.csv对DeepPrime/PRIDICT2/OptiPrime/PrimeNet/TFM的exposure均为unknown。测量与构建合同待批准。Nutlin-3功能选择另设任务。资格未冻结。
+TP53,B3,,,1858,12445,D16_3biol_reps_rule_atleast2_ge100,unknown,与B1同一读深规则盘点（panel_counts.csv）。仅一个基因、一个细胞时间点（A549 D16未加Nutlin），不能单独归因细胞或实验室。跨条件需要尚未审计的其他时间点或Nutlin臂。n_loci留空原因同B1。
+TP53,B4,,,1858,12445,D16_3biol_reps_rule_atleast2_ge100,unknown,依附B1决策组盘点。支持集/查询集/预算未封存，故这是对象盘点不是已开放少样本面板。单基因。n_loci留空原因同B1。
+TP53,B5,,,,,,pending_guide_id_linkage,paired_evidence.csv：sensor_to_endogenous_D3/D7各8对，site_unit=mutation_name_only，summary lacks exact guide IDs。n_*留空：8个变异名称不建立8个匹配设计。逐read表未重新定量，不能把下载量当可用真值。
+MinsePIE_screendata,B2,,,,0,,own_source_training_and_evaluation; deployed_membership_pending,相对插入终点不能进B2。panel_counts.csv：27362行relative_endpoint_only，n_groups_ge2=0。source_model_task_matrix.csv对supp表写incompatible_absolute_ground_truth。n_candidates=0表示绝对效率合格候选为实算零，不是未知。n_loci留空：4个named_target未核为独立基因组位点计数。
+MinsePIE_screendata,B3,,,,,,own_source_training_and_evaluation; deployed_membership_pending,paired_evidence.csv给出FANCF/HEK3的HAP1 vs dMLH1配对3175/3319，属同研究修复背景对照、相对终点、cross_lab=False。n_*留空：配对是相对插入，不是B2决策单位；4个named_target不能填进n_loci。不能把MMR效应当成实验室偏差。
+MinsePIE_screendata,B6,,,,,,pending_allowed_product_set,插入内容专项可能开放，但允许产物集合未批准。panel_counts.csv：27362行、13649种候选、4个named_target。n_*留空：不预填B6合格面板数。不得与绝对效率MAE合并。
+MinsePIE_screendata,B7,,,,13649,,own_source_training_and_evaluation; deployed_membership_pending,source_model_task_matrix.csv：B7、relative_insertion_endpoint_only，n_label_rows=27362。n_candidates取panel_counts.csv的13649（目标+插入+HA+PBS+spacer）。n_loci/n_decision_units留空：4个named_target、0个ge2效率组；方案单位待步骤07定义。须声明允许插入产物。
+MinsePIE_supp,B2,,,,0,,unknown,summary.json MinsePIE_supp：40436个非空相对标签对B2直接资格为零（可比性审计第3.3节）。n_candidates=0为合同不相容下的实算零。n_loci留空：14个target_names、32个experiments不是独立实验室数。不得与screendata 27362行相加。
+MinsePIE_supp,B3,,,,,,unknown,Set1/Set2文库桥接先例见paired_evidence.csv（CLYBL/EMX1/FANCF/HEK3现存共同设计107/104/136/142），cross_lab=False，发表拟合集尚未复现。n_*留空：不把当前交集悄悄当成历史拟合集，也不预填可评测桥接单位。
+OptiPrime_new_libraries,B1,,,,,,pending_audit,第三层07.3列优先核查B1/B3/B5/B7。作者2026论文写明Lib-MMR/Lib-CV全用PBS长度13，且训练合并了既有实验室数据。本项目可行性审计结果未纳入这些表，n_*留空，不预填论文中的文库规模。新采集与复用来源必须分开。
+OptiPrime_new_libraries,B3,,,,,,pending_audit,未完成逐表核查。n_*留空。PBS固定与protospacer分层五折是作者声明，不是本项目已执行的划分。
+OptiPrime_new_libraries,B5,,,,,,pending_audit,体内或原代验证未完成本项目审计。n_*留空。
+OptiPrime_new_libraries,B7,,,,,,pending_audit,ngRNA/twinPE/silent edit/换编辑器属B7候选对象，未审计。若B1固定单一最终产物，silent edit默认不进B1。n_*留空。
+DeepPrime_other_cell_editor_tables,B3,,,,,,pending_audit,可比性审计第1节：其他细胞/编辑器子表、完整oligo补表和部署权重待核查。n_*留空，不预填。
+PE6,B3,,,,,,pending_audit,第三层07.3：未完成逐表核查的资源标记pending_audit，不预填可评测数量。亦可涉及B5-B7，待审计后分卡。
+PE7,B3,,,,,,pending_audit,同上。DeepPrime7有命名手稿与GEM 2026投稿页，权重与数据表未见，不预填。
+PE8,B3,,,,,,pending_audit,同上。PE8max/c/d已正式发表（R底稿），本项目未逐表审计实验标签。
+CFTR,B5,,,,,,pending_audit,未完成逐表核查。n_*留空。
+plant,B6,,,,,,pending_audit,物种专项未审计。n_*留空。
+PE-tag,B7,,,,,,pending_audit,未完成逐表核查。n_*留空。
+DeepPrime6,B3,,,,,,pending_audit,公开入口仍在但2026-09-13仓库为空壳（R已核实，sources.json id 60）。无手稿/数据/权重可核。n_*留空，不与DeepPrime7写成同一成熟度。
+DeepPrime7,B3,,,,,,pending_audit,命名手稿与GEM 2026投稿页可见，README正文为空、权重未见（R已核实）。n_*留空。不得标为已正式发表或可直接排名。
+OPEDVar_PrimeVar_NYGenome_EasyPrime_designs,B7,,,,,,not_measured_labels,第三层07.3：计算设计与组件行/预测列不是来源明确的实测标签，不能组成离线B1池，也不能用预测补未测候选后算后悔值。生成资源仅可支持覆盖调查和B7待测方案。n_*留空：不把设计行数写成可评测决策单位。

@@ -1,0 +1,46 @@
+{
+  "experiments": [
+    "E09",
+    "E10"
+  ],
+  "figure": "G5",
+  "title": null,
+  "method": "target_only",
+  "display_name": "PrimeTab",
+  "target_domain": "PRIDICT2 HEK293T PE2",
+  "x": "target-labeled examples in context",
+  "x_scale": "log2",
+  "y_left": "Spearman correlation, dimensionless",
+  "y_right": "MAE in percentage points (fraction × 100)",
+  "point": "mean of five seeds",
+  "error_bar": "sample standard deviation (ddof=1)",
+  "seed_ids": [
+    42,
+    43,
+    44,
+    45,
+    46
+  ],
+  "fixed_test_count": 18199,
+  "validation": "All 24 plotted summary values independently recomputed from 30 method/k/seed rows.",
+  "zero_shot": "Not connected: source-only zero-shot uses a different context setup.",
+  "statistical_significance_annotations": null,
+  "png_pixels": [
+    4950,
+    2340
+  ],
+  "sources": [
+    {
+      "path": "results/G5_update_curve.csv",
+      "sha256": "7c4948be9ee9a80b235c077f669ecaec0972d85de9ab5ac44fc196c7398a0c43"
+    },
+    {
+      "path": "inputs/E09/calibration_metrics.csv",
+      "sha256": "456cc56f4dde242f3780e43681743a8ca0ee56cecb51ac9c2557649231bc0bcd"
+    },
+    {
+      "path": "inputs/E10/calibration_metrics.csv",
+      "sha256": "492e96ecce06671d1a8343e2c2154a5106c814ab2f8d8d9e2e11d54f6e43cdcd"
+    }
+  ]
+}

@@ -1,0 +1,327 @@
+# S05 Agent B 第三层评价任务卡（机读索引）。日期 2026-09-23。
+# decision: 提案/未验证。不改写已存在文件。未读 v1.0。未实现 adapter。
+# 未跑正式查询。未宣称原生已复现。未写 S06 资格表。未冻划分/母集。
+# 科学语义听 A 的 S05.TS.* / CO.*.v1。投影听同目录 projection_contracts.yaml。
+schema_version: S05_draft_B_eval_cards
+step_id: S05
+agent: B
+role: 评价侧任务卡
+date: '2026-09-23'
+decision: 提案
+verification_status: 未验证
+native_reproduction_claimed: false
+adapter_implemented: false
+formal_query_run: false
+s06_eligibility_table: false
+formal_model_mother_set: false
+k_delta_panel_frozen: false
+companion_md: evaluation_task_cards.md
+bind_to:
+  agent_a_task_specs: S05_任务CO与任务合同/_drafts/A/task_specs.yaml
+  projection: S05_任务CO与任务合同/_drafts/B/projection_contracts.yaml
+  legal_outputs: S05_任务CO与任务合同/_drafts/B/legal_output_targets.md
+  request_identity: S05_任务CO与任务合同/_drafts/B/request_identity.md
+  s04_eval_units: S04_科学对象与测量含义/evaluation_units.md
+  s04_status: S04_科学对象与测量含义/status_dictionary.md
+six_axes: [scientific_task, benchmark, regime, information_budget, track, panel]
+not_the_same_pk: [B1-B7/R0索引, TrackA/B, B-data/B-method/B-feature]
+hard_limits:
+  - Diverse 保守完整窗口 0 多候选组 → 该窗 B1 主指标无定义；随机闭式同样无定义
+  - MinsePIE percIns ≠ B2；只挂 INS
+  - ClinVar ≠ PRIDICT2 新监督/共同未见
+  - TP53 DeepPrime 74nt = required_missing；禁止 hg38
+  - 接口匹配 ≠ 科学兼容
+  - 输出归一化不能修分母错配
+  - 单头效率不得造 B6 纯度
+  - PRIDICT2 三维不继承 v1 头名
+  - PE3、联合 guide、B7 分开；两条 guide 分数相乘 ≠ 联合效率
+undefined_vs_missing_vs_engineering:
+  metric_undefined:
+    meaning: 任务对象不存在，主指标没有定义域
+    examples:
+      - Diverse保守完整99nt窗 B1
+      - SimpleFixed 随机闭式在该窗
+  required_missing_to_missing_input:
+    meaning: 此入口必需事实缺失；不填默认值
+    examples:
+      - TP53 DeepPrime兼容74nt
+      - ePRIDICT/PrimeNet 缺实际整合位置
+  engineering_not_s06:
+    meaning: 源事实充足但入口未接通
+    examples:
+      - Feat8 已有 WT74_On 但 adapter 未写
+      - 官方函数 blocked
+scoring_must_keep_on_existing_candidate:
+  - spacer
+  - PBS
+  - RTT
+  - scaffold
+  - coedits
+  - task_specified_ngRNA
+generator_alternative_is_not_original_request_success: true
+same_observation_not_two_independent_supports: true
+tensor_equivalence_must_not_drop_candidates: true
+efficiency_columns_default_scoring_only:
+  - F.DP.Measured_PE_efficiency
+  - F.TP53.corr_perc
+  - F.P2.HEKaverageedited
+  - F.MP.percIns
+  - F.TP53.PEGG_score
+  - sheet7 PRIDICT2_0_editing_Score_deep_HEK
+cards:
+  - task_spec_id: S05.TS.B1.exact_edit_candidate_selection
+    scientific_task_id: S01.ST.B1.exact_edit_candidate_selection
+    status: 主候选
+    co_view: CO.fixed_edit_candidate_group.v1
+    member_co_view: CO.precise_edit_result.v1
+    six_axes:
+      scientific_task: S01.ST.B1.exact_edit_candidate_selection
+      benchmark: 未冻；Diverse保守窗不得作为本卡材料
+      regime: 默认来源内；单基因不外推全基因组
+      information_budget: 默认零查询标签
+      track: Track A/B 可作用，不是主键
+      panel: 未冻
+    primary_metric: best_measured_at_k 相对等概率随机期望的收益；后悔值离已测池最优
+    metric_undefined_when:
+      - BLK.DIVERSE.B1.FULLWIN
+      - N_g < k（标不适用，禁止 min(k,N_g)）
+    applicable_output_head_types:
+      - same_endpoint_ranking_or_expected_fraction
+    forbidden_as_default_proxy:
+      - single_head_efficiency_as_purity
+      - ePRIDICT
+      - MinsePIE_percIns
+      - generator_alternative_design
+    worked_examples:
+      - peg_2 shared with B2
+      - peg_0 not pooled by HGVSp; BLK.TP53.ZERO
+      - deletion_0 two barcodes not one group
+    proposed_claim: 固定已测池与预算k下是否优于无信息随机/几何规则
+    decision: 提案
+
+  - task_spec_id: S05.TS.B2.matched_endpoint_precise_edit_prediction
+    scientific_task_id: S01.ST.B2.matched_endpoint_precise_edit_prediction
+    status: 主候选
+    co_view: CO.precise_edit_result.v1
+    six_axes:
+      scientific_task: S01.ST.B2.matched_endpoint_precise_edit_prediction
+      benchmark: 未冻；分层多来源禁止共同MAE
+      regime: 默认可从来源内按位点留出（划分未冻）
+      information_budget: 默认零查询标签
+      track: A-calibrated 低自由度同终点映射单列
+      panel: 未冻；不得按成功预测求交
+    primary_metric: 合同族内原生单位 MAE；禁止跨族共同 MAE
+    forbidden_endpoint_contracts:
+      - EC.MINSEPIE.RESULTS.percIns.v0
+      - EC.MINSEPIE.SCREENDATA.percIns.v0
+    compatibility_families_not_joint_mae:
+      - EC.TP53.D16.unfiltered_counts.v0
+      - EC.TP53.D16.backsub.v0
+      - EC.PRIDICT2.DIVERSE.library_precise_edit.v0
+      - EC.PRIDICT2.SHEET7.reporter_endogenous_pairing.v0
+      - EC.DEEPPRIME.CLINVAR.measured_pe_efficiency.v0
+    applicable_output_head_types:
+      - matched_expected_fraction_or_native_continuous
+    ranking_head_is_not_uncalibrated_absolute_rate: true
+    worked_examples:
+      - peg_2 corr_perc
+      - Diverse ACGGGCAG HEK/K562
+      - Feat8 No.1 not joint with D16; not PRIDICT2 new supervision
+      - MinsePIE Gly4 excluded
+    proposed_claim: 匹配终点原生单位误差是否小到改变实验取舍
+    decision: 提案
+
+  - task_spec_id: S05.TS.B3.cross_cell_editor_source_regime
+    scientific_task_id: S01.ST.B3.cross_cell_editor_source_regime
+    status: 轴情景
+    six_axes:
+      scientific_task: 沿用底层
+      benchmark: 未冻
+      regime: 本卡自身
+      information_budget: 沿用底层
+      track: 不继承未验证跨域保证
+      panel: 未冻
+    does_not_create_new_endpoint: true
+    hap1_is_not_primary_T: true
+    finetune_covered_paused: BLK.FINETUNE.RUNMAP
+    worked_examples:
+      - Diverse ACGGGCAG HEK vs K562
+    proposed_claim: HEK发布方法用于另一细胞是否仍有用（使用边界）
+    decision: 提案
+
+  - task_spec_id: S05.TS.B4.fixed_support_information_budget
+    scientific_task_id: S01.ST.B4.fixed_support_information_budget
+    status: 轴情景
+    not_a_third_track: true
+    no_frozen_support_members: true
+    six_axes:
+      scientific_task: 沿用底层
+      benchmark: 未冻
+      regime: 沿用底层
+      information_budget: 本卡自身
+      track: 新头/adapter 归 Track B
+      panel: 未冻
+    proposed_claim: 给定支持预算是否值得额外标签成本
+    decision: 提案
+
+  - task_spec_id: S05.TS.B5.sensor_to_endogenous_or_in_vivo_regime
+    scientific_task_id: S01.ST.B5.sensor_to_endogenous_or_in_vivo_regime
+    status: 轴情景
+    six_axes:
+      scientific_task: 沿用底层DNA精确编辑
+      benchmark: 未冻
+      regime: 本卡自身
+      information_budget: 沿用底层
+      track: 缺轨道 → unsupported_input
+      panel: 未冻
+    trip_location_paused: BLK.TRIP.LUT
+    name_level_tp53_not_exact_pairing: true
+    epridict_is_not_pegrna_efficiency: true
+    worked_examples:
+      - R175H sensor vs endogenous
+      - sheet7 reporter vs endogenous
+    proposed_claim: 文库高分推进原位验证是否仍有用
+    decision: 提案
+
+  - task_spec_id: S05.TS.B6.product_purity
+    scientific_task_id: S01.ST.B6.product_purity
+    status: 扩展登记
+    no_main_task: true
+    six_axes:
+      scientific_task: S01.ST.B6.product_purity
+      benchmark: 未冻
+      regime: 物种仅背景/迁移
+      information_budget: 默认零查询产物计数
+      track: 新产物头归 Track B
+      panel: 未冻
+    single_efficiency_head_cannot_create_purity: true
+    pridict2_w_mu_does_not_inherit_v1_names: true
+    feat8_no_class_counts: true
+    proposed_claim: 本步不提案正式纯度总榜
+    decision: 提案
+
+  - task_spec_id: S05.TS.B6.offtarget_risk
+    scientific_task_id: S01.ST.B6.offtarget_risk
+    status: 扩展登记
+    no_main_task: true
+    six_axes:
+      scientific_task: S01.ST.B6.offtarget_risk
+      benchmark: 未冻
+      regime: 检测体系范围
+      information_budget: 默认零查询脱靶读数
+      track: 专项窄面板
+      panel: 未冻
+    specified_site_is_not_discovery: true
+    two_guide_product_is_not_joint: false
+    proposed_claim: 本步不提案正式脱靶总榜
+    decision: 提案
+
+  - task_spec_id: S05.TS.B7.scheme_or_ngRNA_selection
+    scientific_task_id: S01.ST.B7.scheme_or_ngRNA_selection
+    status: 扩展登记
+    six_axes:
+      scientific_task: S01.ST.B7.scheme_or_ngRNA_selection
+      benchmark: 未冻
+      regime: 声明的组件空间
+      information_budget: 未测方案无离线真值
+      track: 生成策略评价 ≠ 效率模型评价
+      panel: 未冻
+    pe3_is_background_not_endpoint: true
+    two_guide_scores_product_is_not_joint_efficiency: true
+    generator_is_not_original_b1_success: true
+    optiprime_pbs13_not_arbitrary_pbs: true
+    proposed_claim: 本步不提案正式方案总榜
+    decision: 提案
+
+  - task_spec_id: S05.TS.INS.relative_insertion_abundance
+    scientific_task_id: S01.ST.INS.relative_insertion_abundance
+    status: 扩展登记
+    semantic_status: 科学语义定稿
+    co_view: CO.relative_insertion.v1
+    six_axes:
+      scientific_task: S01.ST.INS.relative_insertion_abundance
+      benchmark: 未冻；只 MinsePIE
+      regime: 修复背景可叠加，终点仍相对
+      information_budget: 标签标准化拟合计入预算
+      track: 目标标签拟合进入学习预算
+      panel: 未冻；不进入 B2 面板
+    primary_metric: 相对单位误差或组内排序；禁止绝对百分点语言
+    only_legal_head: MinsePIE.relative_insertion
+    never_b2: true
+    never_joint_mae_with_absolute_rate: true
+    results_and_screendata_not_row_additive: true
+    cell_line_rc_is_not_cell_line: true
+    worked_examples:
+      - Gly4 percIns=1.875458
+    proposed_claim: 相对插入丰度是否可在声明轴上预测/排序
+    decision: 提案
+
+  - task_spec_id: S05.TS.FUNC.functional_recovery
+    scientific_task_id: S01.ST.FUNC.functional_recovery
+    status: 收缩为扩展登记
+    no_main_analysis: true
+    invent_observations: false
+    six_axes:
+      scientific_task: S01.ST.FUNC.functional_recovery
+      benchmark: 未冻；无可物化观测
+      regime: 供体/培养不可平均消失
+      information_budget: 不得用查询功能读数
+      track: 未来功能头归 Track B
+      panel: 未冻
+    decision: 提案
+
+  - task_spec_id: S05.TS.SCREEN.enrichment_or_dropout
+    scientific_task_id: S01.ST.SCREEN.enrichment_or_dropout
+    status: 收缩为扩展登记
+    no_main_analysis: true
+    invent_observations: false
+    must_not_write_into_b1_b2_truth: true
+    six_axes:
+      scientific_task: S01.ST.SCREEN.enrichment_or_dropout
+      benchmark: 未冻
+      regime: 筛选压力是终点一部分
+      information_budget: 设计分数须审查泄漏
+      track: 无默认
+      panel: 未冻
+    decision: 提案
+
+  - task_spec_id: S05.TS.CELL.edited_cell_fraction
+    scientific_task_id: S01.ST.CELL.edited_cell_fraction
+    status: 收缩为扩展登记
+    no_main_analysis: true
+    not_read_fraction: true
+    six_axes:
+      scientific_task: S01.ST.CELL.edited_cell_fraction
+      benchmark: 未冻
+      regime: 培养/再生阶段
+      information_budget: 默认零查询计数
+      track: 无默认分子效率头映射
+      panel: 未冻
+    decision: 提案
+
+  - task_spec_id: S05.TS.R0.native_replay_access_check
+    scientific_task_id: S01.ST.R0.native_replay_access_check
+    status: 扩展登记
+    native_reproduction_claimed: false
+    engineering_identity_only_for_public_tests: true
+    six_axes:
+      scientific_task: S01.ST.R0.native_replay_access_check
+      benchmark: 作者材料版本；平台benchmark未冻
+      regime: 按真实历史暴露，不混入新未见泛化
+      information_budget: 作者推理允许的信息
+      track: 仅 Track A 冻结方法
+      panel: 工程核验名单 ≠ 正式科学母集
+    primary_metric: 接入忠实性，不是新位点泛化
+    feat8_test_is_not_independent_science_test: true
+    pridict2_fit_window_unknown: true
+    keys_only_is_not_reproduction: true
+    worked_examples:
+      - Feat8 No.1 Fold=Test
+    proposed_claim: 平台入口是否忠实于作者流程
+    decision: 提案
+
+variant_x_task_coverage_source: projection_contracts.yaml scientific_task_attachments
+n_variants: 29
+tfm_u01_u12: unknown
+snapshots:
+  - snapshots/evaluation_card_examples_2026-09-23.tsv

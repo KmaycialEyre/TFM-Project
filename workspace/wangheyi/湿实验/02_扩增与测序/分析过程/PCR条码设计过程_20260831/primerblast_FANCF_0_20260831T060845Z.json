@@ -1,0 +1,630 @@
+{
+  "url": "https://www.ncbi.nlm.nih.gov/tools/primer-blast/primertool.cgi?ctg_time=1788156429&job_key=CQPWwOEw7JjLpvaj-8PSkYHYw6Osy9i-rQ",
+  "retrieved_utc": "20260831T060845Z",
+  "fields": [
+    {
+      "type": "hidden",
+      "id": "searchSpecPrimer",
+      "value": "on",
+      "name": "SEARCH_SPECIFIC_PRIMER"
+    },
+    {
+      "type": "hidden",
+      "id": "groupTarget",
+      "value": "",
+      "name": "GROUP_TARGET"
+    },
+    {
+      "name": "reanalysisform",
+      "id": "reanalysisform",
+      "action": "./primertool.cgi",
+      "method": "post"
+    },
+    {
+      "type": "hidden",
+      "name": "CMD",
+      "value": "request"
+    },
+    {
+      "type": "hidden",
+      "name": "CON_ANEAL_OLIGO",
+      "value": "50"
+    },
+    {
+      "type": "hidden",
+      "name": "CON_DNTPS",
+      "value": "0.6"
+    },
+    {
+      "type": "hidden",
+      "name": "DIVA_CATIONS",
+      "value": "1.5"
+    },
+    {
+      "type": "hidden",
+      "name": "EVALUE",
+      "value": "30000"
+    },
+    {
+      "type": "hidden",
+      "name": "HITSIZE",
+      "value": "50000"
+    },
+    {
+      "type": "hidden",
+      "name": "INPUT_SEQUENCE",
+      "value": "AGACGCTGGGAGATTGACATGCATTTCGACCAATAGCATTGCAGAGAGGCGTATCATTTCGCGGATGTTCCAATCAGTACGCAGAGAGTCGCCGTCTCCAAGGTGAAAGCGGAAGTAGGGCCTTCGCGCACCTCATGGAATCCCTTCTGCAGCACCTGGATCGCTTTTCCGAGCTTCTGGCGGTCTCAAGCACTACCTACGTCAGCACCTGGGACCCCGCCACCGTGCGCCGGGCCTTGCAGTGGGCGCGCTACCTGCGCCACATCCATCG"
+    },
+    {
+      "type": "hidden",
+      "name": "LOW_COMPLEXITY_FILTER",
+      "value": "on"
+    },
+    {
+      "type": "hidden",
+      "name": "MAX_CANDIDATE_PRIMER",
+      "value": "500"
+    },
+    {
+      "type": "hidden",
+      "name": "MAX_TARGET_SIZE",
+      "value": "3000"
+    },
+    {
+      "type": "hidden",
+      "name": "MISMATCH_REGION_LENGTH",
+      "value": "5"
+    },
+    {
+      "type": "hidden",
+      "name": "MONO_CATIONS",
+      "value": "50"
+    },
+    {
+      "type": "hidden",
+      "name": "MYNCBI_USER",
+      "value": "11324365558"
+    },
+    {
+      "type": "hidden",
+      "name": "MYNCBI_USER",
+      "value": "11324365558"
+    },
+    {
+      "type": "hidden",
+      "name": "ORGANISM",
+      "value": "Homo sapiens (taxid:9606)"
+    },
+    {
+      "type": "hidden",
+      "name": "PRIMER_3END_SPECIFICITY_MISMATCH",
+      "value": "2"
+    },
+    {
+      "type": "hidden",
+      "name": "PRIMER_LEFT_INPUT",
+      "value": "CGTATCATTTCGCGGATGTTCC"
+    },
+    {
+      "type": "hidden",
+      "name": "PRIMER_NUM_RETURN",
+      "value": "1"
+    },
+    {
+      "type": "hidden",
+      "name": "PRIMER_PRODUCT_MAX",
+      "value": "400"
+    },
+    {
+      "type": "hidden",
+      "name": "PRIMER_PRODUCT_MIN",
+      "value": "150"
+    },
+    {
+      "type": "hidden",
+      "name": "PRIMER_RIGHT_INPUT",
+      "value": "ATGGATGTGGCGCAGGTAG"
+    },
+    {
+      "type": "hidden",
+      "name": "PRIMER_SPECIFICITY_DATABASE",
+      "value": "refseq_representative_genomes"
+    },
+    {
+      "type": "hidden",
+      "name": "SALT_FORMULAR",
+      "value": "1"
+    },
+    {
+      "type": "hidden",
+      "name": "SEARCH_SPECIFIC_PRIMER",
+      "value": "on"
+    },
+    {
+      "type": "hidden",
+      "name": "SEARCHMODE",
+      "value": "0"
+    },
+    {
+      "type": "hidden",
+      "name": "TM_METHOD",
+      "value": "1"
+    },
+    {
+      "type": "hidden",
+      "name": "TOTAL_MISMATCH_IGNORE",
+      "value": "6"
+    },
+    {
+      "type": "hidden",
+      "name": "TOTAL_PRIMER_SPECIFICITY_MISMATCH",
+      "value": "2"
+    },
+    {
+      "type": "hidden",
+      "name": "UNGAPPED_BLAST",
+      "value": "on"
+    },
+    {
+      "type": "hidden",
+      "name": "USER_TYPE",
+      "value": "2"
+    },
+    {
+      "type": "hidden",
+      "name": "USER_TYPE",
+      "value": "2"
+    },
+    {
+      "type": "hidden",
+      "name": "WORD_SIZE",
+      "value": "7"
+    },
+    {
+      "type": "hidden",
+      "name": "FIRST_USER_RID",
+      "value": ""
+    },
+    {
+      "type": "submit",
+      "id": "submReanl1",
+      "class": "submReanl",
+      "value": "Submit",
+      "disabled": "disabled"
+    },
+    {
+      "id": "alignmentsform",
+      "action": "./primertool.cgi",
+      "method": "post"
+    },
+    {
+      "type": "hidden",
+      "value": "",
+      "name": "PCR_TEMPLATE"
+    },
+    {
+      "type": "hidden",
+      "value": "1",
+      "name": "RANGE_FROM"
+    },
+    {
+      "type": "hidden",
+      "value": "271",
+      "name": "RANGE_TO"
+    },
+    {
+      "type": "hidden",
+      "value": "Primers may not be specific to the input PCR template as targets were found in selected database:RefSeq Reference Genome Database (Organism limited to Homo sapiens)",
+      "name": "PRIMER_RESULTS_INFO"
+    },
+    {
+      "type": "hidden",
+      "value": "1",
+      "name": "PRIMER_PAIRS_NUMBER"
+    },
+    {
+      "type": "hidden",
+      "value": "PRIMER_PAIR",
+      "name": "PRIMER_PAIRS_TEMPLATE"
+    },
+    {
+      "type": "hidden",
+      "value": "",
+      "id": "prPairsFmtType",
+      "name": "PRIMER_PAIRS_FORMAT_TYPE"
+    },
+    {
+      "type": "hidden",
+      "value": "lcl|Query_1",
+      "name": "TEMPLATE_ID"
+    },
+    {
+      "type": "hidden",
+      "name": "DOWNLOAD",
+      "value": "on"
+    },
+    {
+      "type": "hidden",
+      "value": "CGTATCATTTCGCGGATGTTCC",
+      "name": "FW_PRIMER_SEQ_0"
+    },
+    {
+      "type": "hidden",
+      "value": "Plus",
+      "name": "FW_STRAND_0"
+    },
+    {
+      "type": "hidden",
+      "value": "22",
+      "name": "FW_PRIMER_LEN_0"
+    },
+    {
+      "type": "hidden",
+      "value": "50",
+      "name": "FW_PRIMER_START_0"
+    },
+    {
+      "type": "hidden",
+      "value": "71",
+      "name": "FW_PRIMER_STOP_0"
+    },
+    {
+      "type": "hidden",
+      "value": "60.10",
+      "name": "FW_PRIMER_TM_0"
+    },
+    {
+      "type": "hidden",
+      "value": "50.00",
+      "name": "FW_PRIMER_GC_0"
+    },
+    {
+      "type": "hidden",
+      "value": "4.00",
+      "name": "FW_PRIMER_SFCM_0"
+    },
+    {
+      "type": "hidden",
+      "value": "4.00",
+      "name": "FW_PRIMER_SF3CM_0"
+    },
+    {
+      "type": "hidden",
+      "value": "ATGGATGTGGCGCAGGTAG",
+      "name": "RV_PRIMER_SEQ_0"
+    },
+    {
+      "type": "hidden",
+      "value": "Minus",
+      "name": "RV_STRAND_0"
+    },
+    {
+      "type": "hidden",
+      "value": "19",
+      "name": "RV_PRIMER_LEN_0"
+    },
+    {
+      "type": "hidden",
+      "value": "269",
+      "name": "RV_PRIMER_START_0"
+    },
+    {
+      "type": "hidden",
+      "value": "251",
+      "name": "RV_PRIMER_STOP_0"
+    },
+    {
+      "type": "hidden",
+      "value": "59.85",
+      "name": "RV_PRIMER_TM_0"
+    },
+    {
+      "type": "hidden",
+      "value": "57.89",
+      "name": "RV_PRIMER_GC_0"
+    },
+    {
+      "type": "hidden",
+      "value": "4.00",
+      "name": "RV_PRIMER_SFCM_0"
+    },
+    {
+      "type": "hidden",
+      "value": "0.00",
+      "name": "RV_PRIMER_SF3CM_0"
+    },
+    {
+      "type": "hidden",
+      "value": "220",
+      "name": "PRODUCT_LENGTH_0"
+    },
+    {
+      "type": "hidden",
+      "value": "",
+      "name": "INTERNAL_OLIGO_SHOWN_0"
+    },
+    {
+      "type": "hidden",
+      "value": "",
+      "name": "INTERNAL_OLIGO_SEQ_0"
+    },
+    {
+      "type": "hidden",
+      "value": "Plus",
+      "name": "INTERNAL_OLIGO_STRAND_0"
+    },
+    {
+      "type": "hidden",
+      "value": "",
+      "name": "INTERNAL_OLIGO_LEN_0"
+    },
+    {
+      "type": "hidden",
+      "value": "",
+      "name": "INTERNAL_OLIGO_START_0"
+    },
+    {
+      "type": "hidden",
+      "value": "",
+      "name": "INTERNAL_OLIGO_STOP_0"
+    },
+    {
+      "type": "hidden",
+      "value": "",
+      "name": "INTERNAL_OLIGO_TM_0"
+    },
+    {
+      "type": "hidden",
+      "value": "",
+      "name": "INTERNAL_OLIGO_GC_0"
+    },
+    {
+      "type": "submit",
+      "id": "submReanl2",
+      "class": "submReanl",
+      "value": "Submit",
+      "disabled": "disabled"
+    }
+  ],
+  "refresh": [],
+  "links": [
+    "#mainCont",
+    "https://www.ncbi.nlm.nih.gov/",
+    "https://www.ncbi.nlm.nih.gov/account/?back_url=https%3A%2F%2Fwww%2Encbi%2Enlm%2Enih%2Egov%2Ftools%2Fprimer%2Dblast%2Findex%2Ecgi",
+    "https://www.ncbi.nlm.nih.gov/myncbi/",
+    "https://www.ncbi.nlm.nih.gov/myncbi/collections/bibliography/",
+    "https://www.ncbi.nlm.nih.gov/account/settings/",
+    "https://www.ncbi.nlm.nih.gov/account/signout/?back_url=https%3A%2F%2Fwww%2Encbi%2Enlm%2Enih%2Egov%2Ftools%2Fprimer%2Dblast%2Findex%2Ecgi",
+    "https://www.ncbi.nlm.nih.gov/guide/browsers/#ncbi_accesskeys",
+    "https://www.ncbi.nlm.nih.gov",
+    "/myncbi/",
+    "#maincontent",
+    "#",
+    "index.cgi",
+    "#",
+    "https://github.com/primer3-org/primer3",
+    "https://www.ncbi.nlm.nih.gov/pubmed/?term=22708584",
+    "https://primer3.ut.ee/",
+    "#",
+    "https://www.ncbi.nlm.nih.gov/tools/primer-blast/search_tips.html",
+    "#",
+    "#0",
+    "#0",
+    "#0",
+    "#",
+    "#",
+    "#",
+    "#",
+    "https://www.ncbi.nlm.nih.gov/nucleotide/568815587?from=22625676&to=22625895&report=gbwithparts",
+    "https://www.ncbi.nlm.nih.gov/nucleotide/568815587?from=22624686&to=22625810&report=gbwithparts",
+    "#",
+    "https://twitter.com/ncbi",
+    "https://www.facebook.com/ncbi.nlm",
+    "https://www.linkedin.com/company/ncbinlm",
+    "https://github.com/ncbi",
+    "https://ncbiinsights.ncbi.nlm.nih.gov/",
+    "https://www.nlm.nih.gov/socialmedia/index.html",
+    "https://twitter.com/NLM_NIH",
+    "https://www.facebook.com/nationallibraryofmedicine",
+    "https://www.youtube.com/user/NLMNIH",
+    "https://www.google.com/maps/place/8600+Rockville+Pike,+Bethesda,+MD+20894/@38.9959508,-77.101021,17z/data=!3m1!4b1!4m5!3m4!1s0x89b7c95e25765ddb:0x19156f88b27635b8!8m2!3d38.9959508!4d-77.0988323",
+    "https://www.nlm.nih.gov/web_policies.html",
+    "https://www.nih.gov/institutes-nih/nih-office-director/office-communications-public-liaison/freedom-information-act-office",
+    "https://www.hhs.gov/vulnerability-disclosure-policy/index.html",
+    "https://support.nlm.nih.gov/",
+    "https://www.nlm.nih.gov/accessibility.html",
+    "https://www.nlm.nih.gov/careers/careers.html",
+    "//www.nlm.nih.gov/",
+    "https://www.nih.gov/",
+    "https://www.hhs.gov/",
+    "https://www.usa.gov/"
+  ],
+  "text": [
+    "﻿",
+    "Primer-Blast results",
+    "An official website of the United States government",
+    "Here's how you know",
+    "The .gov means it’s official.",
+    "Federal government websites often end in .gov or .mil. Before\n            sharing sensitive information, make sure you’re on a federal\n            government site.",
+    "The site is secure.",
+    "The",
+    "https://",
+    "ensures that you are connecting to the\n            official website and that any information you provide is encrypted\n            and transmitted securely.",
+    "Skip to main page content",
+    "Log in",
+    "Show account info",
+    "Close",
+    "Account",
+    "Logged in as:",
+    "username",
+    "Dashboard",
+    "(My NCBI)",
+    "Publications",
+    "(My Bibliography)",
+    "Account settings",
+    "Log out",
+    "Access keys",
+    "NCBI Homepage",
+    "MyNCBI Homepage",
+    "Main Content",
+    "Main Navigation",
+    "Primer-BLAST",
+    "»",
+    "JOB ID:CQPWwOEw7JjLpvaj-8PSkYHYw6Osy9i-rQ",
+    "Primer-BLAST Results",
+    "Help",
+    "Primer-BLAST was developed at NCBI to help users make primers that are specific\n            to intended PCR target.  It uses",
+    "Primer3",
+    "to design PCR primers and then uses \n            BLAST and global alignment algorithm to screen primers against user-selected database\n            in order to avoid primer pairs (all combinations including forward-reverse primer pair,\n            forward-forward as well as reverse-reverse pairs) that can cause non-specific amplifications. \n            To cite Primer-BLAST or look for more details, please consult our publication:",
+    "Ye J, Coulouris G, Zaretskaya I, Cutcutache I, Rozen S, Madden T (2012).\n            Primer-BLAST: A tool to design target-specific primers for polymerase chain reaction.\n            BMC Bioinformatics. 13:134.",
+    "Use of Primer3 itself is subject to the terms and conditions stated on",
+    "Primer3 web site",
+    ".",
+    "Explanations of fields in primer report.",
+    "Tm:\n\t   \n\t    This is the melting temperature for primers.",
+    "GC%:\n          \n            This is the percentage of G and C bases in a primer.",
+    "Self complementarity:\n            \n            This describes the tendency of a primer to bind to itself (therefore interfering with target sequence binding). It will score ANY binding (using local alignment) occurring within the entire primer sequence.  The lower this value is, the less likely the primer will bind itself, which is preferred.  Note that there are two options on Primer-BLAST interface to calculate this value (traditional secondary structure model or thermodynamic model).",
+    "Self 3' complementarity:\n        \n           This is similar to the above \"Self complementarity\" except this describes the tendency of a primer to bind to itself toward the 3' end.  Additionally, it is calculated using global alignment rather than local alignment.  The lower this value is, the less likely the primer will bind itself toward 3' end, which is preferred.  There are also two options to calculate this value (traditional secondary structure model or thermodynamic model).",
+    "Edit search",
+    "New",
+    "Input PCR template",
+    "lcl|Query_1",
+    "Range",
+    "1 - 271",
+    "Specificity of primers",
+    "Primers may",
+    "not",
+    "be specific to the input PCR template as targets were found in selected database:RefSeq Reference Genome Database (Organism limited to Homo sapiens)...",
+    "help on specific primers",
+    "Other reports",
+    "Search Summary",
+    "Search parameters and other details",
+    "Search parameter name",
+    "Search parameter value",
+    "Number of Blast hits analyzed",
+    "1620",
+    "Entrez query",
+    "Min total mismatches",
+    "3",
+    "Min 3' end mismatches",
+    "3",
+    "Defined 3' end region length",
+    "5",
+    "Mismatch threshold to ignore targets",
+    "6",
+    "Max target size",
+    "3000",
+    "Max number of Blast target sequences",
+    "50000",
+    "Blast E value",
+    "30000",
+    "Blast word size",
+    "7",
+    "Max candidate primer pairs",
+    "500",
+    "Min PCR product size",
+    "150",
+    "Max PCR product size",
+    "400",
+    "Min Primer size",
+    "15",
+    "Opt Primer size",
+    "-336116724",
+    "Max Primer size",
+    "27",
+    "Min Tm",
+    "6.08923e-316",
+    "Opt Tm",
+    "2.18186e+243",
+    "Max Tm",
+    "0",
+    "Max Tm difference",
+    "6.95291e-310",
+    "Repeat filter",
+    "Low complexity filter",
+    "Yes",
+    "Summary of primer pairs",
+    "Detailed primer reports",
+    "You can re-search for specific primers by accepting some of the unintended targets, check the box(es) next to the ones you accept and try again to re-search for specific primers",
+    "Help",
+    "Primer-BLAST can only find non-specific primers for your template since there are other targets that are similar or identical to your template.  You may choose to re-search for specific primers by allowing some of the highly similar off-targets if they are irrelevant to your PCR experiment.  For example, not all transcript variants are expressed in all tissues, or you are not concerned about the predicted transcripts (i.e., XM_ accessions), or there are redundant database entries.  Another example is, when you enter a raw sequence as PCR template rather than an accession, Primer-BLAST will likely report many off-targets.  However, some of these might be your intended target that you should choose to allow.  When Primer-BLAST does not need to avoid the highly similar off-targets in selecting unique primer regions, it typically has a much higher chance to find specific primers for your intended target.",
+    "Download primer pairs",
+    "Text",
+    "CSV",
+    "Tabular",
+    "Primer pair 1",
+    "Sequence (5'->3')",
+    "Template strand",
+    "Length",
+    "Start",
+    "Stop",
+    "Tm",
+    "GC%",
+    "Self complementarity",
+    "Self 3' complementarity",
+    "Forward primer",
+    "CGTATCATTTCGCGGATGTTCC",
+    "Plus",
+    "22",
+    "50",
+    "71",
+    "60.10",
+    "50.00",
+    "4.00",
+    "4.00",
+    "Reverse primer",
+    "ATGGATGTGGCGCAGGTAG",
+    "Minus",
+    "19",
+    "269",
+    "251",
+    "59.85",
+    "57.89",
+    "4.00",
+    "0.00",
+    "Internal oligo",
+    "Plus",
+    "Product length",
+    "220",
+    "Product Tm",
+    "Product Tm - min(OLIGO Tm)",
+    "Exon junction",
+    "Total intron size",
+    "Products on intended targets",
+    "Products on allowed targets",
+    "Products on allowed transcript variants",
+    "Products on potentially unintended templates",
+    ">",
+    "NC_000011.10",
+    "Homo sapiens chromosome 11, GRCh38.p14 Primary Assembly",
+    "product length = 220\nFeatures associated with this product:",
+    "fanconi anemia group f protein",
+    "Forward primer  1         CGTATCATTTCGCGGATGTTCC  22\nTemplate        22625895  ......................  22625874\n\nReverse primer  1         ATGGATGTGGCGCAGGTAG  19\nTemplate        22625676  ...................  22625694",
+    "Products on target templates",
+    "If you want to allow any of the unintended targets, check the box(es) next to the ones you accept and try again to re-search for specific primers",
+    "Help",
+    "Primer-BLAST can only find non-specific primers for your template since there are other targets that are similar or identical to your template.  You may choose to re-search for specific primers by allowing some of the highly similar off-targets if they are irrelevant to your PCR experiment.  For example, not all transcript variants are expressed in all tissues, or you are not concerned about the predicted transcripts (i.e., XM_ accessions), or there are redundant database entries.  Another example is, when you enter a raw sequence as PCR template rather than an accession, Primer-BLAST will likely report many off-targets.  However, some of these might be your intended target that you should choose to allow.  When Primer-BLAST does not need to avoid the highly similar off-targets in selecting unique primer regions, it typically has a much higher chance to find specific primers for your intended target.",
+    "Follow NCBI",
+    "Twitter",
+    "Facebook",
+    "LinkedIn",
+    "GitHub",
+    "Connect with NLM",
+    "SM-Twitter",
+    "SM-Facebook",
+    "SM-Youtube",
+    "National Library of Medicine",
+    "8600 Rockville Pike",
+    "Bethesda, MD 20894",
+    "Web Policies",
+    "FOIA",
+    "HHS Vulnerability Disclosure",
+    "Help",
+    "Accessibility",
+    "Careers",
+    "NLM",
+    "NIH",
+    "HHS",
+    "USA.gov"
+  ]
+}

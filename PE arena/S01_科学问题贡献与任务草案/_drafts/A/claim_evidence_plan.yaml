@@ -1,0 +1,359 @@
+# S01 贡献-证据计划草案。decision 只允许「提案」或「未验证」，禁止写成「支持」。
+# 本文件不把可行性审计数量或图片勾选当作已完成验证。
+meta:
+  document_role: S01_claim_evidence_plan_draft
+  scientific_question: "面对不同来源、测量条件和输入能力的 PE 数据与模型，我们能构建哪些可信的比较；新增数据何时带来真实学习收益；在具体实验预算和生物学场景下，哪些方法值得采用？"
+  claim_parents:
+    C1: "经验证的任务特异数据与基准构建"
+    C2: "能力范围内的多维评测与可信使用建议"
+  allowed_decisions:
+    - 提案
+    - 未验证
+  forbidden_decisions:
+    - 支持
+    - 部分支持
+    - 不支持
+  notes:
+    - "S01 是草案。主任务最终范围由 S06-S10 裁定。"
+    - "review_case_id 不是正式 task_id。"
+    - "k、delta 与质量门槛在 S08 才冻结。"
+    - "本文件中的 verification_steps 只列出拟执行步骤，不表示这些步骤已经完成。"
+
+claims:
+  - claim_id: C1.L1
+    claim_id_parent: C1
+    level_name: 表示正确
+    statement: "任务特异 CO 能够正确表达异质 PE 实验中的实际构建、完整设计、方向、产物窗口和终点合同，而不是按列名、编辑名称或图片字段对齐。"
+    direct_evidence: "来源独立参考核验、完整产物和关键字段恢复、歧义与信息损失账目；关键身份错误被隔离而不是被猜测填补。"
+    reference_comparator: "遵守原始字段说明的直接映射；已知链方向与作者原生输入。禁止故意忽略已知方向来制造劣质基线。"
+    residual_conclusion_if_fail: "仅保留已核查来源与字段的恢复范围；未恢复对象不进入相关正式任务，资源仍可追踪。"
+    verification_steps:
+      - "S04：逐来源恢复对象、方向、终点合同与原值/派生链"
+      - "S05：用真实观测定稿任务 CO，拒绝丢掉关键上下文才能成立的任务"
+      - "S09：按来源分层抽查 E1；关键测量不成立则阻断对应任务"
+      - "S13：汇总 E1 实际资格，确定正式数据资格"
+      - "S11：确认模型读取的是恢复后的合法对象，而不是错窗口或错方向"
+    decision: 提案
+    limitations: "可行性审计只覆盖指定代表性研究族的部分结构、序列和标签核查；全领域来源、原始 reads 与全部子实验尚未验收。E1 不能替代跨实验室测量等价性。"
+
+  - claim_id: C1.L1.1
+    claim_id_parent: C1
+    level_name: 表示正确
+    statement: "同名字段在不同语境下（例如 PRIDICT2.0 物理 reporter 窗口与训练输入窗口、TP53 的 PBS/RTT 方向）被拆开恢复，不按列名直接连接。"
+    direct_evidence: "逐来源字段语义证据、代表行映射、独立样例核回与歧义表。"
+    reference_comparator: "作者方法定义与原生设计/oligo 证据，而不是处理后表的列名约定。"
+    residual_conclusion_if_fail: "保留原生语义并限制用途；不把猜测转换计为新信息。"
+    verification_steps:
+      - "S04：同名字段语义核对"
+      - "S07：确定性恢复与非法默认值隔离"
+      - "S09：E1 抽查受影响字段"
+      - "S11：adapter 不得重新猜测方向或窗口"
+    decision: 未验证
+    limitations: "局部方向或窗口恢复的审计记录是约束，不是全库无错证明。参考集零错误不能外推总体错误率。"
+
+  - claim_id: C1.L1.2
+    claim_id_parent: C1
+    level_name: 表示正确
+    statement: "每个拟用子实验都有可回查的 endpoint_contract_id，分子、分母、产物窗口、背景扣除、时间点和聚合被显式记录；原生值与派生值分开。"
+    direct_evidence: "测量合同字典、原值/派生链、重复与缺失状态；禁止用显示格式或缓存值冒充合同。"
+    reference_comparator: "作者定量脚本与论文方法中的分母定义；必要时复现作者定量后再按任务核查窗口。"
+    residual_conclusion_if_fail: "终点不可识别的对象不进入匹配回归或选优真值；可保留设计资源身份。"
+    verification_steps:
+      - "S04：建立 endpoint_contract_id"
+      - "S07：区分可确定对应、需桥接与分别评价"
+      - "S09：必要测量不成立则阻断任务"
+      - "S12：评分器不自行修补标签"
+    decision: 提案
+    limitations: "相对丰度、绝对效率、纯度和功能读数可以共存于同一研究，但分母不同即不同合同。"
+
+  - claim_id: C1.L2
+    claim_id_parent: C1
+    level_name: 基准有效
+    statement: "分散测量被组织成对象明确、标签成立、候选组合法、独立性可审查的多个任务特异基准，而不是一张全场景效率总表。"
+    direct_evidence: "来源-任务资格表、合格观测/决策组数量（按原行到标签、设计、组、位点、独立来源递进）、来源分层或已获证据的联合、独立查询单位。"
+    reference_comparator: "各来源原生合法使用范围；未证明兼容时保持分层，不以全局 z-score 证明尺度一致。"
+    residual_conclusion_if_fail: "保留范围明确的专项任务或资源库；主分析收缩到有独立单位的问题，不靠放宽身份规则凑组数。"
+    verification_steps:
+      - "S05：定稿任务合同与跨任务共享身份"
+      - "S06：来源-任务匹配，先审计基准能否成立"
+      - "S07：兼容关系与桥接证据"
+      - "S08：冻结划分、暴露与分母规则"
+      - "S09：物化基准包并完成数据侧验收"
+      - "S13：封存正式基准版本"
+    decision: 提案
+    limitations: "S01 不承诺最终数据规模或全场景总榜。可行性审计的组数/行数不是已验收基准。主任务最终范围由 S06-S10 裁定。"
+
+  - claim_id: C1.L2.1
+    claim_id_parent: C1
+    level_name: 基准有效
+    statement: "B1 决策组只有在目标精确产物、实际构建、完整背景和终点合同均固定，且候选为真实已测完整设计时才成立；不得按编辑名称自动并池。"
+    direct_evidence: "decision_unit_id 生成规则、逐组构建/侧翼/整合位置证据、真实多候选池与重复关系。"
+    reference_comparator: "单设计预测保留为 B2；名称级或短窗口重叠不得充当组键。"
+    residual_conclusion_if_fail: "无合格多候选组的来源不开放 B1 主分析；可保留单设计预测或其他任务。"
+    verification_steps:
+      - "S04：核实实际构建，禁止同名编辑直接组池"
+      - "S05：候选池特别检查"
+      - "S06：多候选组资格审计"
+      - "S09：物化候选组并核连接基数"
+      - "S12：B1 固定同一目标编辑、构建、背景和合同"
+    decision: 未验证
+    limitations: "审查案例 T02 显示，PRIDICT2.0 Diverse 在保守完整窗口规则下为 0 个多候选组；该数量是约束，不是正式基准计数。T01 的 TP53 多候选组尚待正式批准构建与终点。"
+
+  - claim_id: C1.L2.2
+    claim_id_parent: C1
+    level_name: 基准有效
+    statement: "B2 只接纳与合同匹配的绝对/比例终点；相对插入丰度、纯度、功能筛选和编辑细胞比例不得改写为同一绝对效率回归。"
+    direct_evidence: "终点合同相容性、原生单位、分母链；不相容来源保持独立任务。"
+    reference_comparator: "来源原生终点；MinsePIE 相对插入专项而不是仿射变换后的 B2。"
+    residual_conclusion_if_fail: "开放匹配终点的专项或分层面板；不声称已统一绝对尺度。"
+    verification_steps:
+      - "S04：终点与分母恢复"
+      - "S06：绝对终点资格判定"
+      - "S07：E2 仅对有配对问题的合同族执行"
+      - "S09：按合同族物化，不混池"
+      - "S12：跨研究读数不能直接混算 MAE"
+    decision: 未验证
+    limitations: "审查案例 T12 将 MinsePIE 直接绝对终点资格记为 0；T11 指向插入专项。这些是当前约束，不是已完成的专项基准。"
+
+  - claim_id: C1.L2.3
+    claim_id_parent: C1
+    level_name: 基准有效
+    statement: "同一科学任务可以包含不同来源的合同分层；只有已证明兼容的合同族才联合回归或训练，其余按原生合同分别评分。"
+    direct_evidence: "兼容性图、E2 配对验证、适用范围与失败子域；未支持来源保持分层。"
+    reference_comparator: "原生分层评分；简单联合仅在 E2 通过的合同族内启用。"
+    residual_conclusion_if_fail: "已验证的正确性与剩余敏感性；未连接来源继续分层。"
+    verification_steps:
+      - "S07：建立兼容关系并启动必要采集"
+      - "S08：冻结可联合合同族成员规则"
+      - "S09：E2 独立配对检验"
+      - "S13：冻结 E2 证据与未支持来源分层"
+      - "S16：合同与来源权重的敏感性"
+    decision: 提案
+    limitations: "已有部分 reporter/内源及修复背景配对，尚未证明跨实验室共同绝对尺度。相关性高不足以证明绝对量一致。"
+
+  - claim_id: C1.L3
+    claim_id_parent: C1
+    level_name: 新增信息可用
+    statement: "相对各模型可核查的完整历史，新来源在至少一个信息轴（新设计、新位点、新背景、新终点、新独立重复、新特征或新 PE 监督标签）上构成合法可用信息，且逐模型账本可审查。"
+    direct_evidence: "穿透数据库与后续复用的原生来源图；逐模型「资源存在→相对历史新增→可编码→监督可用」账本；已见/确认未见/未知分类。"
+    reference_comparator: "各模型历史训练、微调、校准、上游模型与模型选择暴露；合法原生使用范围。"
+    residual_conclusion_if_fail: "可用信息潜力或评价覆盖扩展；镜像、已见文库和未消费字段分别收缩新增性主张。"
+    verification_steps:
+      - "S02：建立逐模型信息增量账本草表"
+      - "S04-S08：逐步核实前四项并冻结暴露"
+      - "S10：静态可用性不报告为已评覆盖"
+      - "S11：确认合法输入投影真正到达接口"
+      - "S13：未获得学习结果的模型明确标未验证"
+    decision: 提案
+    limitations: "无标签序列暴露与见过该序列的 PE 结果必须分轴。模型只读序列时，新条件字段存在不能自动解释成条件效应可学习。四个审计研究族不能概括全领域新增量。"
+
+  - claim_id: C1.L3.1
+    claim_id_parent: C1
+    level_name: 新增信息可用
+    statement: "DeepPrime ClinVar 不得计为 PRIDICT2.0 的新增 PE 监督，也不得计为二者共同未见查询；其他模型须按各自历史单独判定。"
+    direct_evidence: "训练成员与暴露审计；按模型定义 H/N/Q。"
+    reference_comparator: "PRIDICT2.0 已披露训练构成；ClinVar 对该模型属于历史 H，不是 N 或共同未见 Q。"
+    residual_conclusion_if_fail: "该集合可服务其他模型的逐历史审计、R0 或有条件监督，但不支持「共同独立 ClinVar 面板」或「PRIDICT2.0 新监督」主张。"
+    verification_steps:
+      - "S06：静态监督可用性预审"
+      - "S08：标记历史暴露"
+      - "S10：按具体权重历史生成资格"
+      - "S15：N_m 不得纳入该模型已见 ClinVar 标签"
+    decision: 未验证
+    limitations: "审查案例 T08 记录 DeepPrime ClinVar 约 288793 行同时用于 PRIDICT2.0 训练。该数字是暴露约束，不是已完成的正式划分。"
+
+  - claim_id: C1.L3.2
+    claim_id_parent: C1
+    level_name: 新增信息可用
+    statement: "TP53 单基因多候选可以补充模型论文以外的候选选择信息，但不能单独构成全基因组位点代表性，也不能在近缘位点与阶段暴露未认证前计为广泛未见。"
+    direct_evidence: "基因/位点身份、候选组资格、完整暴露与近缘隔离审查。"
+    reference_comparator: "多位点、多来源的独立查询集合；单基因大文库单独计量。"
+    residual_conclusion_if_fail: "把 TP53 限定为单基因选择或时间/背景专项；不外推全基因组泛化。"
+    verification_steps:
+      - "S04-S09：批准组与终点，审查重叠位点"
+      - "S08：近缘与阶段暴露"
+      - "S10：共同未见资格按模型分别判"
+      - "S16：不把已知小范围外推为全领域"
+    decision: 未验证
+    limitations: "审查案例 T01 给出读深规则下的 guide 与保守多候选组数量，对象/构建/定量窗口待正式批准。数量不得写成已验收 B1 基准。"
+
+  - claim_id: C1.L4
+    claim_id_parent: C1
+    level_name: 学习收益
+    statement: "在固定模型、起点、输入合同、预算和独立查询上，确认合格的新增数据或合法特征模块产生可解释的增益、无增益或负迁移；该结果不能由覆盖扩展或格式变化代替。"
+    direct_evidence: "实际训练成员、信息消费、H 与 H+N 配对、固定 Q、旧域保持、学习曲线与成本；未能训练的模型保留缺席原因。"
+    reference_comparator: "同一 checkpoint 或匹配初始化上的 H 对照；等规模组成对照（若可行）；冻结模型只评价覆盖时不得冒充学习收益。"
+    residual_conclusion_if_fail: "保留无增益或负迁移结果并收缩主张；仍可报告资源恢复与评测覆盖。不能通过挑选来源或模型使结果变正。"
+    verification_steps:
+      - "S08：冻结学习对照与预算"
+      - "S11：实际消费核查"
+      - "S13：预注册 E3/E4，查询封存"
+      - "S15：执行 B-data/B-method/B-feature"
+      - "S16：独立效应与负迁移解释"
+      - "S17：独立数据检验学习收益范围"
+    decision: 提案
+    limitations: "权重、原生推理与受控学习均尚未验收。S01 不得承诺多数模型获益。缺乏可信旧数据更新对照时，只能报告相对冻结模型的总更新效果。"
+
+  - claim_id: C1.L4.1
+    claim_id_parent: C1
+    level_name: 学习收益
+    statement: "B-data 的核心对照把 H_m、确认新增 N_m 和固定独立 Q_m 分开；复制旧行或仅增加可预测对象不构成学习收益。"
+    direct_evidence: "成员清单、划分摘要、配对指标与旧域表现。"
+    reference_comparator: "H_m 或同一 checkpoint 继续学习；无 H 对照时降级为相对冻结模型的净更新。"
+    residual_conclusion_if_fail: "只报告覆盖扩展或总更新效果；不归因于 CO 创新。"
+    verification_steps:
+      - "S08：冻结 H/N/Q 规则"
+      - "S13：开发资料锁定方案"
+      - "S15：执行配对学习"
+      - "S16-S17：独立解释与外部检验"
+    decision: 提案
+    limitations: "完整历史不可重建时结论强度下降。无标签序列与新 PE 标签不得混为同一信息轴。"
+
+  - claim_id: C1.L4.2
+    claim_id_parent: C1
+    level_name: 学习收益
+    statement: "某类合法特征可迁移的主张，必须在同样本、同预算、来源留出的模块实验上检验；来源内相关不足以支持跨来源迁移。"
+    direct_evidence: "B-feature 对照、诊断学习器或具备相应接口的已登记变体、来源留出结果。"
+    reference_comparator: "基本序列视图；作者原生特征作为完整方法保留，平台额外特征单列增强变体。"
+    residual_conclusion_if_fail: "来源内相关或特定学习器结果；不把新列硬塞进冻结模型。"
+    verification_steps:
+      - "S07：特征合同 F0-F4"
+      - "S08：拟合范围冻结"
+      - "S15：B-feature"
+      - "S16：捷径与负迁移检查"
+    decision: 提案
+    limitations: "原生方法自带的上游分数不算平台新增特征。染色质绑定实际位置；sensor 来源基因组坐标不能代替整合位置。"
+
+  - claim_id: C2.L1
+    claim_id_parent: C2
+    level_name: 合法可达
+    statement: "在预登记能力内，合格任务实例能够被忠实请求、产生合法输出并按任务语义计分；资产缺失、工程失败、原生弃权和真正能力限制分别记账，不靠伪造输出补齐。"
+    direct_evidence: "原生参考一致、输入/输出合同、预期请求完整性、六类执行状态、U_m到R_m到S_m 与阻断原因。"
+    reference_comparator: "作者原生调用与官方样例；简单固定参照与 TFM 使用同一接入规则，不用弱错误输入制造平台增益。"
+    residual_conclusion_if_fail: "指定入口的可达性结论或明确缺口；覆盖高但效用不足时先保留可达性，不宣布推荐有效。"
+    verification_steps:
+      - "S05：任务输入白名单与投影合同"
+      - "S10：生成 U/R 与缺口账目"
+      - "S11：原生运行与输出合同验收"
+      - "S12：小规模闭环，失败仍在分母"
+      - "S14：R0 之后运行独立任务，更新 S_m"
+    decision: 提案
+    limitations: "静态接口核查不等于原生运行验收。模型没有同名 API 不能成为排除依据；具体对象、输出与信息条件才决定可用性。"
+
+  - claim_id: C2.L1.1
+    claim_id_parent: C2
+    level_name: 合法可达
+    statement: "R0 只解释原作者流程重放与接入核验，按真实历史暴露记账；不得把 R0 成功写成新位点或共同未见泛化。"
+    direct_evidence: "作者划分/预处理版本、公开测试身份、暴露状态与数值容差内的一致性。"
+    reference_comparator: "官方参考输入输出；仅有论文总体相关系数不足以验收逐候选 adapter。"
+    residual_conclusion_if_fail: "接入未通过则该变体不进入对应正式比较；缺口保留在原本可执行分母。"
+    verification_steps:
+      - "S03：取得权重与参考资产"
+      - "S11：原生等价证据"
+      - "S14：先运行 R0 再运行独立任务"
+    decision: 提案
+    limitations: "原生公开测试可用于工程核验，但其身份及后续暴露必须保留。审查案例中的 B2/R0 混列提醒：同源任务候选仍须按模型资格分别判。"
+
+  - claim_id: C2.L1.2
+    claim_id_parent: C2
+    level_name: 合法可达
+    statement: "输出适配保留原始值、量纲和方向；排序分数服务合格选优，原生比例输出服务匹配回归，纯度与脱靶使用各自输出。分数变换不能制造比例、纯度或脱靶能力。"
+    direct_evidence: "output_kind/output_target 映射、单位/方向、失败状态；排序转绝对值须有合法支持标签与独立校准变体。"
+    reference_comparator: "原生输出头；低自由度同终点校准单列，不覆盖基础预测器。"
+    residual_conclusion_if_fail: "保留缺口；该任务对该输出头标不适用或未接通，不填数值零冒充预测。"
+    verification_steps:
+      - "S01-S05：预留输出语义字段"
+      - "S11-S12：输出合同与指标链验收"
+      - "S14：选择性预测按预定政策评价"
+    decision: 提案
+    limitations: "完整候选池、失败和并列处理须在运行前确定。第二层负责具体头映射，本草案只冻结科学含义。"
+
+  - claim_id: C2.L2
+    claim_id_parent: C2
+    level_name: 比较可信
+    statement: "正式比较在预冻结的共同合格对象、同一候选池、同一信息预算和足够强的参照上进行；双赛道分开解释；覆盖损失与条件性成功子集不得拼成公平总榜。"
+    direct_evidence: "预冻结面板、固定分母、配对效应与不确定性、失败仍在分母、来源/位点/决策组层级汇总。"
+    reference_comparator: "原生合法使用、来源分层、已获证据的简单联合、随机/简单设计规则、冻结模型；详见参照与失败后结论.md。"
+    residual_conclusion_if_fail: "分面板或条件性表现；设计差异或噪声超过模型差异时报告无法稳定区分。"
+    verification_steps:
+      - "S08：冻结面板、指标、缺失/并列政策与母集规则"
+      - "S10：共同面板取有科学资格的共同对象"
+      - "S12：人工参考与真实小面板"
+      - "S14：原生赛道"
+      - "S16：不确定性、规则敏感性与覆盖分母审查"
+    decision: 提案
+    limitations: "严格共同未见面板尚未认证。只按成功预测求交会改变人群，禁止当作预冻结资格。S01 不承诺全场景总榜。"
+
+  - claim_id: C2.L2.1
+    claim_id_parent: C2
+    level_name: 比较可信
+    statement: "能力内覆盖用预冻结 U_m/R_m/S_m 报告；「绝大多数已可评」需要 C_end 与广度共同支持，不得用实现失败事后缩小范围。"
+    direct_evidence: "C_task、C_end、数据就绪率、有效输出率、阻断原因表；未知能力单列。"
+    reference_comparator: "能力定义先于分数；原生入口可行性参考。"
+    residual_conclusion_if_fail: "结论限定为已就绪子集；零分母记不适用，未知单列，都不填 100%。"
+    verification_steps:
+      - "S08：固定 U 的认定规则"
+      - "S10：物化实例级资格"
+      - "S14：更新 S_m，失败归因"
+      - "S16：覆盖分母审查"
+    decision: 提案
+    limitations: "当前 U/R/S 尚未物化。架构评估明确禁止把审查表行数相加当作正式覆盖比例。"
+
+  - claim_id: C2.L2.2
+    claim_id_parent: C2
+    level_name: 比较可信
+    statement: "兼容规则若被主张改善了比较可信度，必须同时报告固定对象效应和覆盖变化；全局标准化或弱错误输入对照不能充当证明。"
+    direct_evidence: "E1/E2、合理规则对照、固定预测下的标签变化与固定参数下的输入重算。"
+    reference_comparator: "原生合同分层；合理替代规则预注册，正式胜负不得回选规则。"
+    residual_conclusion_if_fail: "已验证正确性与剩余敏感性；不宣称全局绝对尺度已统一。"
+    verification_steps:
+      - "S07-S09：E1/E2"
+      - "S13：冻结 E4 替代规则"
+      - "S14-S16：按预注册执行敏感性"
+    decision: 提案
+    limitations: "批次校正不能自动恢复可识别的细胞/实验室净效应。缺少交叉设计时只描述联合分布差异。"
+
+  - claim_id: C2.L3
+    claim_id_parent: C2
+    level_name: 建议有用
+    statement: "按开发场景形成的方法或数据使用建议，在独立情境和相同实验预算下能够改善决策，或被明确划定为不适用；看完每个测试场景后挑出的赢家不得当作已验证建议。"
+    direct_evidence: "预冻结推荐、同预算比较、独立回顾或前瞻结果、失败分析与成本；重叠推荐只测一次但归属完整。"
+    reference_comparator: "随机选择、简单设计规则、冻结原生方法和预先登记的回退策略。"
+    residual_conclusion_if_fail: "保留能力图谱与「当前证据不足以推荐替换」；前瞻暂不可行时保留严格审查的回顾性证据并限制应用主张。"
+    verification_steps:
+      - "S08：冻结主要指标、k/delta/tau 与成本边界"
+      - "S13：封存建议形成规则"
+      - "S14-S16：场景化效应与稳定性"
+      - "S17：独立验证建议"
+    decision: 提案
+    limitations: "k、delta、质量门槛在 S08 才证据化裁定。没有可靠差异阈值时报告效应与区间，暂缓二元「值得替换」。湿实验前瞻若不可行，不得把开发集表现写成外部有效。"
+
+  - claim_id: C2.L3.1
+    claim_id_parent: C2
+    level_name: 建议有用
+    statement: "少量目标支持标签是否值得其成本，必须在固定查询、明确支持用途（跨位点支持 vs 同目标继续优化）和原生/简单校准参照下检验；B4 不是第三条模型赛道。"
+    direct_evidence: "学习曲线、单位实验预算收益、支持集隔离与总成本。"
+    reference_comparator: "零支持原生方法；低自由度同终点校准；随机或简单规则在相同预算下的决策结果。"
+    residual_conclusion_if_fail: "报告标签-计算-决策关系及不确定区间；不把开发网格数字宣称为领域充分样本量。"
+    verification_steps:
+      - "S05/S08：登记支持用途与预算"
+      - "S15：受控适配"
+      - "S16：成本与收益"
+      - "S17：独立情境复核"
+    decision: 提案
+    limitations: "开发可考察的支持位点网格只是起点，正式预算由容量、用途和先导方差确定。轴情景不预承诺全开。"
+
+  - claim_id: C2.L3.2
+    claim_id_parent: C2
+    level_name: 建议有用
+    statement: "B3/B5 等分布情景下的使用建议，必须把已知位点迁移与新位点+新条件分开，并把功能恢复、筛选富集和编辑细胞比例排除在 DNA 精确编辑建议之外，除非另建合格任务。"
+    direct_evidence: "配对或自然分布身份、终点差异、暴露审查与独立验证范围。"
+    reference_comparator: "源条件内表现；同设计配对（若存在）；不把跨研究联合分布变化说成可识别细胞净效应。"
+    residual_conclusion_if_fail: "局部配对或来源内结论；不外推新实验室或全物种。"
+    verification_steps:
+      - "S05：轴与终点分字段登记"
+      - "S06：按主张分别开放"
+      - "S08：已知/未见位点隔离规则"
+      - "S14-S17：分情景评价与独立检验"
+    decision: 提案
+    limitations: "审查案例 T04/T05/T15 等仅为配对或跨背景线索，非正式迁移基准。功能恢复等当前不建主任务。"

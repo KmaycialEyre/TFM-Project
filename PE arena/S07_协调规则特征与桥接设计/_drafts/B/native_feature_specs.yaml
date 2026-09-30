@@ -1,0 +1,539 @@
+# S07 Agent B 草稿 · 原生特征合同（机读）
+# 日期 2026-09-26。decision：提案／未验证。
+# 第一层 _drafts/A/ 不存在。本草稿不替代第一层兼容图或公共 F0–F4 冻结参数。
+# 未实现 adapter。未跑官方函数。未宣称原生已复现。未拟合 b。未复制权重／Feat8／FASTQ。
+schema_version: S07_B_draft
+step_id: S07
+agent: B
+date: '2026-09-26'
+decision: 提案
+verification_status: 未验证
+native_reproduction_claimed: false
+adapter_implemented: false
+official_function_run_as_science_test: false
+formal_query_run: false
+formal_mother_set_claimed: false
+calibration_b_fitted: false
+splits_panels_frozen: false
+v1_0_read: false
+git_commit: false
+layer1_drafts_A_present: true
+layer1_drafts_A_present_when_B_first_wrote: false
+layer1_a_files_read_readonly:
+- _drafts/A/README.md
+- _drafts/A/compatibility_graph.md
+- _drafts/A/compatibility_graph.yaml
+- _drafts/A/harmonization_policies.yaml
+- _drafts/A/snapshots/README.md
+- _drafts/A/confounding_identifiability.md
+layer1_a_public_feature_contracts_present: false
+does_not_replace_layer1_compatibility_graph: true
+compatibility_view_id_authority_A: unassigned_until_S08
+public_tm_more_unified_must_not_replace_native: true
+same_name_mfe_not_same_algorithm: true
+viennarna_not_installed_is_not_accepted_numeric: true
+s03_keys_only_is_not_reproduction: true
+mean_csv_colnames_not_equal_mean_231124: true
+genet_expm1_not_equal_paper_softplus: true
+personal_clone_is_not_frozen_warehouse: true
+
+responsibility:
+  measurement_bridge: layer1
+  native_tm_structure_standardization: layer2_complete_method
+  platform_extra_public_features: not_injected_into_frozen_weights
+  same_endpoint_output_calibration: layer2_support_budget_not_bridge
+
+hard_limits:
+- HL.DIVERSE.B1.FULLWIN
+- HL.MINSEPIE.NOT_B2
+- HL.CLINVAR.NOT_PRIDICT2_NEW_N
+- HL.TP53.DP74.NO_HG38
+- HL.SINGLE_HEAD.NOT_B6_PURITY
+- HL.PRIDICT2.W_MU3.NOT_V1
+
+default_forbidden_in_model_input:
+- source_family_id
+- filename_or_paper_name
+- train_test_index
+- post_experiment_counts
+- label_standardization_as_feature
+- query_set_percentile_redefinition
+- unknown_epigenetics_filled_with_zero
+- failed_energy_filled_with_zero
+
+n_variants_expected: 29
+n_variants_written: 29
+registered_variants_s05_s06_aligned:
+- DeepPrime.GuideRNA_existing
+- DeepPrime.DeepPrime_generate
+- DeepPrime.base_and_FT_family
+- DeepPrime.Off_specified_site
+- PRIDICT.v1_intended_unintended_unedited
+- PRIDICT2.deeppridict_existing_candidate
+- PRIDICT2.pegRNA_design_generate
+- DeepPE.DeepPE_score
+- DeepPE.PE_type
+- DeepPE.PE_position
+- DeepPE.quantification_scripts
+- OptiPrime.PREDICT_PE
+- OptiPrime.DESIGN_PE
+- MinsePIE.relative_insertion
+- OPED.predict_core
+- OPED.design_or_web
+- EasyPrime.PE2_score
+- EasyPrime.PE3_combo_and_generate
+- PrimeNet.with_epigenetics
+- PrimeNet.no_epigenetics
+- ePRIDICT.light
+- ePRIDICT.full
+- PrimeDesign.rule_generate
+- SimpleFixed.R_random_equal_prob_without_replacement
+- SimpleFixed.R_public_hash_order
+- SimpleFixed.R_geometry_heuristic_v0
+- TFM.unpublished_ordinary_baseline
+- DeepPrime6.candidate
+- DeepPrime7.candidate
+
+deepprime_select_cols_column_map:
+  note: >
+    列顺序即 24 维对齐顺序。S03 观察两套 mean 文件 24 个数值相同、列名不同，
+    未用官方函数验收数值等价。用错文件名按列名对齐会错位。
+  genet_mean_231124:
+  - PBS_len
+  - RTT_len
+  - RT-PBS_len
+  - Edit_pos
+  - Edit_len
+  - RHA_len
+  - type_sub
+  - type_ins
+  - type_del
+  - Tm1_PBS
+  - Tm2_RTT_cTarget_sameLength
+  - Tm3_RTT_cTarget_replaced
+  - Tm4_cDNA_PAM-oppositeTarget
+  - Tm5_RTT_cDNA
+  - deltaTm_Tm4-Tm2
+  - GC_count_PBS
+  - GC_count_RTT
+  - GC_count_RT-PBS
+  - GC_contents_PBS
+  - GC_contents_RTT
+  - GC_contents_RT-PBS
+  - MFE_RT-PBS-polyT
+  - MFE_Spacer
+  - DeepSpCas9_score
+  train_mean_csv:
+  - PBSlen
+  - RTlen
+  - RT-PBSlen
+  - Edit_pos
+  - Edit_len
+  - RHA_len
+  - type_sub
+  - type_ins
+  - type_del
+  - Tm1
+  - Tm2
+  - Tm2new
+  - Tm3
+  - Tm4
+  - TmD
+  - nGCcnt1
+  - nGCcnt2
+  - nGCcnt3
+  - fGCcont1
+  - fGCcont2
+  - fGCcont3
+  - MFE3
+  - MFE4
+  - DeepSpCas9_score
+  critical_name_pairs:
+  - genet: Tm3_RTT_cTarget_replaced
+    train: Tm2new
+  - genet: Tm4_cDNA_PAM-oppositeTarget
+    train: Tm3
+  - genet: Tm5_RTT_cDNA
+    train: Tm4
+  - genet: deltaTm_Tm4-Tm2
+    train: TmD
+  - genet: MFE_RT-PBS-polyT
+    train: MFE3
+  - genet: MFE_Spacer
+    train: MFE4
+
+native_features:
+- feature_id: NF.DP.select_cols.24
+  owner_variants:
+  - DeepPrime.GuideRNA_existing
+  - DeepPrime.DeepPrime_generate
+  - DeepPrime.base_and_FT_family
+  - DeepPrime.Off_specified_site
+  object: pegRNA_plus_74nt_target_pair
+  fragment: 24 连续标量；另加 seq_concat(WT74, Edited74) 序列张量
+  unit: mixed_length_count_celsius_kcal_score
+  software_params_assets: >
+    Genet select_cols 读 mean_231124 列名；(x-mean)/std。
+    训练 dp_utils_data.select_cols 读 mean.csv 列名 PBSlen/Tm2new。
+    两套文件不得混用。
+  fit_range: unknown_until_official_function
+  uses_labels: false
+  uses_upstream_model: true
+  public_contract_diff: >
+    公共 F1「统一 Tm／MFE／GC」不得替换本 24 维。
+    公共 GC=(G+C)/len 对完整 A/C/G/T 片段，与 nGCcnt*/fGCcont* 分母／百分数合同不同名即不同量。
+  requiredness: complete_method_required
+  legal_missing: ViennaRNA 或 DeepSpCas9 缺则整束 required_missing；不得把缺失 Tm/MFE 填 0
+
+- feature_id: NF.DP.Tm1_PBS
+  owner_variants: [DeepPrime.GuideRNA_existing]
+  object: PBS_rna_dna_duplex_descriptor
+  fragment: transcribe(pbs)；Biopython Tm_NN nn_table=R_DNA_NN1
+  unit: celsius_computational_not_experimental
+  software_params_assets: Biopython MeltingTemp；浓度／盐默认值未在本步冻结为公共合同
+  fit_range: not_a_learned_scaler; 随后 (x-mean)/std 用所选 mean 文件
+  uses_labels: false
+  public_contract_diff: RNA/DNA 表 R_DNA_NN1。不得用公共 DNA/DNA 或「更统一」盐校正替换后仍称 DeepPrime 原生 Tm。
+
+- feature_id: NF.DP.Tm2_RTT_cTarget_sameLength
+  owner_variants: [DeepPrime.GuideRNA_existing]
+  object: RTT_length_window_on_target_dna_dna
+  fragment: target[21:21+len(rtt)]；Tm_NN DNA_NN3
+  unit: celsius_computational
+  software_params_assets: Biopython DNA_NN3
+  fit_range: unknown
+  uses_labels: false
+  public_contract_diff: 折叠对象是靶 DNA 切片，不是 PBS。同名 Tm2 在训练表 ≠ Genet 文件名。
+
+- feature_id: NF.DP.Tm3_RTT_cTarget_replaced
+  owner_variants: [DeepPrime.GuideRNA_existing]
+  object: edit_type_dependent_target_slice
+  fragment: sub/ins/del 各改切片长度；DNA_NN3
+  unit: celsius_computational
+  software_params_assets: Genet L311-318
+  fit_range: unknown
+  uses_labels: false
+  public_contract_diff: 训练列名 Tm2new。按名字对齐 mean.csv 会错位到错误物理量。
+
+- feature_id: NF.DP.Tm4_cDNA_PAM_opposite
+  owner_variants: [DeepPrime.GuideRNA_existing]
+  object: pairwise_cDNA_vs_anti_target
+  fragment: zip 两序列逐碱基 Tm_NN DNA_NN3 c_seq
+  unit: celsius_computational
+  software_params_assets: Genet L331-335
+  fit_range: unknown
+  uses_labels: false
+  native_author_exception: >
+    作者生成器 ValueError 时写 fTm4=0。这是历史原生行为，仅在逐字节重放 Genet 时继承。
+    平台独立重算或公共 F1：计算失败不得填零。ViennaRNA 失败同样不得填零能量。
+  public_contract_diff: 训练列名 Tm3。禁止把平台失败填 0 解释成「无结构」。
+
+- feature_id: NF.DP.Tm5_RTT_cDNA
+  owner_variants: [DeepPrime.GuideRNA_existing]
+  object: transcribed_RTT_rna_dna
+  fragment: transcribe(rtt)；R_DNA_NN1
+  unit: celsius_computational
+  software_params_assets: Genet L340
+  fit_range: unknown
+  uses_labels: false
+  public_contract_diff: 训练列名 Tm4。
+
+- feature_id: NF.DP.deltaTm_Tm4_minus_Tm2
+  owner_variants: [DeepPrime.GuideRNA_existing]
+  object: derived_delta
+  fragment: fTm4 - fTm2
+  unit: celsius_difference
+  software_params_assets: 派生；依赖 Tm4 失败语义
+  fit_range: unknown
+  uses_labels: false
+  public_contract_diff: 训练列名 TmD。
+
+- feature_id: NF.DP.MFE_RT-PBS-polyT
+  owner_variants: [DeepPrime.GuideRNA_existing]
+  object: extension_plus_polyT_ssRNA
+  fragment: "rtpbs + TTTTTT; ViennaRNA fold_compound.mfe(); round 1 decimal"
+  unit: kcal_per_mol_mfe
+  software_params_assets: ViennaRNA 提案 2.5.1 或 clone 2.5.0a5；本机未核。温度／dangles 未逐项验收
+  fit_range: unknown
+  uses_labels: false
+  public_contract_diff: >
+    折叠对象是 RT-PBS+polyT，不是 spacer、不是完整 pegRNA、不是 PRIDICT2 MFE_protospacer_scaffold。
+    同名 MFE 不得跨模型共用。未装 ViennaRNA ≠ 已验收该列。失败不填 0。
+  requiredness: complete_method_required
+
+- feature_id: NF.DP.MFE_Spacer
+  owner_variants: [DeepPrime.GuideRNA_existing]
+  object: spacer_with_leading_G
+  fragment: "G + spacer[1:]; fold_compound.mfe()"
+  unit: kcal_per_mol_mfe
+  software_params_assets: 同 ViennaRNA 2.5.x 提案
+  fit_range: unknown
+  uses_labels: false
+  public_contract_diff: 训练列名 MFE4。不是 MinsePIE RNA.cofold(scaffold&insert)。
+
+- feature_id: NF.DP.DeepSpCas9_score
+  owner_variants:
+  - DeepPrime.GuideRNA_existing
+  object: upstream_cas9_activity_on_30nt
+  fragment: target[:30] → SpCas9().predict
+  unit: DeepSpCas9_score_native
+  software_params_assets: tensorflow 2.8.0 提案；个人克隆 DeepSpCas9 目录；未 TF 装载
+  fit_range: unknown（预训练成员 unknown）
+  uses_labels: false
+  uses_upstream_model: true
+  public_contract_diff: >
+    属完整方法固有 F4，不是平台额外公共上游。
+    不得与 PRIDICT2 DeepCas9_Final 混用直至哈希证明相同。
+    EasyPrime 声明的 DeepSpCas9 上游同样分列直至哈希证明。
+  requiredness: complete_method_required
+  legal_missing: 未装载则 24 维缺列 required_missing；不得填 0
+
+- feature_id: NF.DP.meanstd.pair
+  owner_variants: [DeepPrime.GuideRNA_existing]
+  object: featurewise_zscore_assets
+  fragment: 24 列 mean 与 std
+  unit: same_as_parent_feature
+  software_params_assets: >
+    Genet 路径 mean_231124.csv / std_231124.csv（列名 PBS_len…）。
+    训练路径 mean.csv / std.csv（列名 PBSlen…）。
+    dp_mean/dp_std 是标签侧缩放，禁止与特征 mean/std 混用。
+  fit_range: 作者训练表成员；本步 unknown 是否含查询泄漏以外的标签统计（S05 未调查）
+  uses_labels: unknown_author_feature_tables_may_embed_label_stats
+  public_contract_diff: 不得用公共训练集重估 mean/std 后仍称原生权重输入。
+
+- feature_id: NF.P2.max_scale.fixed
+  owner_variants:
+  - PRIDICT2.deeppridict_existing_candidate
+  - PRIDICT2.pegRNA_design_generate
+  object: continuous_native_feature_max_normalization
+  fragment: >
+    length 组 /50；MFE 组 /120；Tm 组（含 mt_norm 与 Tm1–TmD addendum）/200；
+    basecount 组 /100。默认 normalize_opt='max'，不是本批 max。
+  unit: dimensionless_after_divide
+  software_params_assets: pridict2_dataset.py MinMaxNormalizer.normalizer_info_max
+  fit_range: 固定常数；不是查询集或 PE Arena 测试集统计
+  uses_labels: false
+  public_contract_diff: >
+    不同于 DeepPrime 的 (x-mean)/std。
+    不得在测试集上寻找最大值。include_MFE=false 会丢掉 MFE 组，属另一变体合同。
+  requiredness: complete_method_required
+
+- feature_id: NF.P2.MFE_bundle
+  owner_variants: [PRIDICT2.deeppridict_existing_candidate]
+  object: pridict2_ssRNA_mfe_set
+  fragment:
+  - MFE_protospacer
+  - MFE_protospacer_scaffold
+  - MFE_extension
+  - MFE_extension_scaffold
+  - MFE_protospacer_extension_scaffold
+  - MFE_rt
+  - MFE_pbs
+  unit: kcal_per_mol_mfe
+  software_params_assets: PRIDICT2 特征流水线 ViennaRNA／biopython；版本未逐项验收；本机未装
+  fit_range: unknown
+  uses_labels: false
+  public_contract_diff: >
+    折叠对象集合与 DeepPrime 的 RT-PBS-polyT／G+spacer[1:] 不同。
+    同名 MFE 不得替换。缩放除以 120，不是 z-score。
+  requiredness: complete_method_required
+  legal_missing: ViennaRNA 未核 → required_missing；失败不填 0
+
+- feature_id: NF.P2.Tm_bundle
+  owner_variants: [PRIDICT2.deeppridict_existing_candidate]
+  object: pridict2_tm_and_addendum
+  fragment: RTmt, RToverhangmt, PBSmt, protospacermt, extensionmt, original_base_mt, edited_base_mt, Tm1–TmD addendum
+  unit: celsius_computational
+  software_params_assets: 源码列名与 DeepPrime 训练表 Tm1/Tm2/Tm2new 同名；算法／片段未证明相同
+  fit_range: unknown
+  uses_labels: false
+  public_contract_diff: 同名 Tm1 不保证与 Genet Tm1_PBS 同一物理量。公共统一 Tm 不得替换。缩放 /200。
+
+- feature_id: NF.P2.DeepCas9_Final
+  owner_variants: [PRIDICT2.deeppridict_existing_candidate]
+  object: upstream_cas9_pridict2
+  fragment: DeepCas9_Final TF 检查点 PreTrain-Final-False-3-5-7-100-70-40-0.001-550-True-80-60
+  unit: DeepCas9_score_native
+  software_params_assets: tensorflow 2.13.1 提案；个人克隆 trained_models/DeepCas9_Final/；未 TF 装载
+  fit_range: unknown
+  uses_labels: false
+  uses_upstream_model: true
+  public_contract_diff: 完整方法固有上游，不是平台额外 F4。不得与 DeepSpCas9 混用直至哈希证明相同。
+  requiredness: complete_method_required
+
+- feature_id: NF.P2.percentile.diverse_20230913
+  owner_variants: [PRIDICT2.deeppridict_existing_candidate]
+  object: author_library_percentile_lookup
+  fragment: 20230913_Library_Diverse_Ranking_Percentile.csv；24135 行；sha256 07225b63…
+  unit: percent_rank_in_author_Diverse_pool
+  software_params_assets: 个人克隆探查；S03 未在推理中调用
+  fit_range: 绑定作者 Diverse 文库参考，禁止在 PE Arena 测试集重定义
+  uses_labels: true
+  uses_labels_note: 百分位来自作者库效率排序，属 display_only_derived／可选后处理，不是默认输入特征，也不是同终点校准
+  public_contract_diff: 不得把测试集 rank 写成该 CSV。不得当 y。
+
+- feature_id: NF.MP.feat_core
+  owner_variants: [MinsePIE.relative_insertion]
+  object: insertion_relative_abundance_core10
+  fragment: [length, VF_RTT_z, mmr, percC, pairedbases, Arun_maxlen, percA, percT, pos1compl, loop1_intact]
+  unit: mixed
+  software_params_assets: minsepie_modelling.py feat_core；部署 .sav missing
+  fit_range: 建模 test_size=0.3 seed=0，不是五折；部署成员 unknown
+  uses_labels: false
+  uses_labels_for_target_z: true
+  public_contract_diff: 不是 DeepPrime 24 维。mmr 未知不得填 0。禁止仿射进 B2。
+  requiredness: complete_method_required
+
+- feature_id: NF.MP.VF_RTT_z
+  owner_variants: [MinsePIE.relative_insertion]
+  object: vienna_fold_energy_of_RTT_zscored
+  fragment: RNA.fold(RTT) 能量；相对随机结构参照 mean/std 得 z；与标签 percIns z 的 mean/std 分列
+  unit: zscore_of_kcal
+  software_params_assets: ViennaRNA 2.4.18 提案；本机未装；随机参照表未取
+  fit_range: 随机序列参照，不是实验标签分布；禁止用查询集重算
+  uses_labels: false
+  public_contract_diff: >
+    折叠对象是 RTT，算法 RNA.fold，版本 2.4.18。
+    不是 DeepPrime fold_compound(rtpbs+TTTTTT)。
+    作者 get_vf 对 np.nan 的比较不可靠；平台失败仍不得填零能量。
+  requiredness: complete_method_required
+
+- feature_id: NF.MP.loop1_intact
+  owner_variants: [MinsePIE.relative_insertion]
+  object: scaffold_insert_cofold_loop1
+  fragment: >
+    固定 scaffold + 'NNN&' + reverse_complement(seq)；RNA.cofold；
+    brackets[0:30] 是否等于 (((((((.((((....))))...)))))))
+  unit: boolean
+  software_params_assets: ViennaRNA cofold；scaffold 字面量见 dataprep
+  fit_range: n/a
+  uses_labels: false
+  public_contract_diff: 折叠对象含 scaffold 与插入的双链相互作用，不能拿单链 MFE 代替。
+
+- feature_id: NF.MP.Tm_insert
+  owner_variants: [MinsePIE.relative_insertion]
+  object: insertion_sequence_tm
+  fragment: Biopython mt.Tm_NN(x) 未指定 nn_table（默认表）
+  unit: celsius_computational
+  software_params_assets: minsepie_dataprep.get_tm；随后可对随机长度基线做 Tm_insert_z
+  fit_range: 随机序列基线 unknown 成员
+  uses_labels: false
+  public_contract_diff: 默认 Tm_NN ≠ DeepPrime R_DNA_NN1／DNA_NN3 组合。公共统一 Tm 不得替换。feat_core 用的是结构／组成，Tm_insert 在更大特征集；核心 10 列不含 Tm_insert。
+
+- feature_id: NF.MP.pairedbases_pos1compl
+  owner_variants: [MinsePIE.relative_insertion]
+  object: pairing_descriptors
+  fragment: pairedbases, pos1compl（dataprep 配对函数）
+  unit: count_or_indicator
+  software_params_assets: 结构参照随机序列属于计算成本，不能记为额外实验标签
+  fit_range: n/a
+  uses_labels: false
+  public_contract_diff: 不是公共 F1 通用 MFE。
+
+pridict2_max_scale_groups:
+  length_div_50: [Correction_Length, Correction_Length_effective, RToverhangmatches, RToverhanglength, RTlength, PBSlength]
+  mfe_div_120: [MFE_protospacer, MFE_protospacer_scaffold, MFE_extension, MFE_extension_scaffold, MFE_protospacer_extension_scaffold, MFE_rt, MFE_pbs]
+  tm_div_200: [RTmt, RToverhangmt, PBSmt, protospacermt, extensionmt, original_base_mt, edited_base_mt, Tm1, Tm2, Tm2new, Tm3, Tm4, TmD]
+  basecount_div_100: [nGCcnt1, nGCcnt2, nGCcnt3, fGCcont1, fGCcont2, fGCcont3]
+
+output_transforms_not_features:
+  DeepPrime.GuideRNA_existing:
+    genet_checked: ensemble_mean_then_exp_minus_1
+    paper_other_entry: softplus
+    not_frozen: true
+    dp_mean_dp_std: label_side_not_feature
+  PRIDICT2.deeppridict_existing_candidate:
+    non_mlp: torch.exp(y_hat_logit)
+    mlp: expm1
+    default_run_ids: [0]
+    five_fold_mean: different_deployment
+    percentile_lookup: optional_display_only_bound_to_Diverse_csv
+
+variant_complete_method_one_liners:
+- model_variant_id: DeepPrime.GuideRNA_existing
+  native_bundle: NF.DP.select_cols.24 + DeepSpCas9 + ViennaRNA 2.5.x + mean/std 文件名对齐 + WT74 序列张量
+  complete_method_gap: ViennaRNA 未核；DeepSpCas9 未 TF 装载；mean.csv≠mean_231124 未官方验收；集成仅 model_0 keys-only；exp-1 vs softplus 未冻；adapter 未写；TP53 74nt required_missing。
+- model_variant_id: DeepPrime.DeepPrime_generate
+  native_bundle: 同 GuideRNA 24 维；生成后再评分
+  complete_method_gap: 同 GuideRNA 缺件；生成默认参数是否改变请求产物 unknown；B1 禁用生成替代已有候选。
+- model_variant_id: DeepPrime.base_and_FT_family
+  native_bundle: 同 24 维；context routing_only 选独立检查点
+  complete_method_gap: 各 FT 未逐文件装载；禁止混用 softplus 与 exp-1、禁止混 mean 文件名；FineTune 条件映射 unknown。
+- model_variant_id: DeepPrime.Off_specified_site
+  native_bundle: 在靶 24 维 + 指定 off 74 nt
+  complete_method_gap: Off 权重未 load；PE-tag 终点是否同合同 unknown。
+- model_variant_id: PRIDICT.v1_intended_unintended_unedited
+  native_bundle: 约 67 个预计算 pegRNA 特征（文献）；窗口文件级 unknown
+  complete_method_gap: v1 推理源码未缓存；特征函数缺；不得继承 PRIDICT2 99nt 或 max-scale 或三维头名。
+- model_variant_id: PRIDICT2.deeppridict_existing_candidate
+  native_bundle: 双窗之一 + 固定 max-scale Tm/MFE/长度/GC + DeepCas9_Final + 可选 Diverse 百分位 CSV
+  complete_method_gap: 官方函数未跑故拟合窗 unknown；DeepCas9/K562/Model B 未 load；ViennaRNA 未验收；百分位未接入推理；三维头名未冻。
+- model_variant_id: PRIDICT2.pegRNA_design_generate
+  native_bundle: 同评分特征栈
+  complete_method_gap: 同评分缺件；add-on 是否改变产物 unknown；B1 关闭生成替代。
+- model_variant_id: DeepPE.DeepPE_score
+  native_bundle: 文献 47 nt + 约 20 生物特征（文件级未核）
+  complete_method_gap: 权重 reconstructible_not_fetched；窗口不得借 74/99；deeppe.pth 禁止冒充。
+- model_variant_id: DeepPE.PE_type
+  native_bundle: 独立子模型特征 unknown_file_level
+  complete_method_gap: 同主模型缺件；不得与另两头拼同一 output_contract。
+- model_variant_id: DeepPE.PE_position
+  native_bundle: 独立位置特征 unknown
+  complete_method_gap: 同上。
+- model_variant_id: DeepPE.quantification_scripts
+  native_bundle: 无预测特征
+  complete_method_gap: 不是预测模型；不得当作 DeepPE_score。
+- model_variant_id: OptiPrime.PREDICT_PE
+  native_bundle: 序列 + 机制描述符；背景因子 routing
+  complete_method_gap: weights 与 pe_model.rx 未取；文件名路由 forbidden；PBS=13 硬限制。
+- model_variant_id: OptiPrime.DESIGN_PE
+  native_bundle: 生成入口序列合同
+  complete_method_gap: 同 PREDICT 资产缺；与 PREDICT 默认时间是否一致 unknown。
+- model_variant_id: MinsePIE.relative_insertion
+  native_bundle: feat_core 10；VF/Tm 随机参照 z；ViennaRNA 2.4.18 cofold/fold
+  complete_method_gap: .sav missing；ViennaRNA missing；结构参照种子 unknown；禁止进 B2。
+- model_variant_id: OPED.predict_core
+  native_bundle: k-mer 字典 + 分支 max-len／padding
+  complete_method_gap: 权重字典 max-len missing；不得全局默认 padding。
+- model_variant_id: OPED.design_or_web
+  native_bundle: 网页坐标 ≠ 核心 BED
+  complete_method_gap: 网页后端权重 missing。
+- model_variant_id: EasyPrime.PE2_score
+  native_bundle: 23 固定特征 + DeepSpCas9 上游（哈希未证与 DeepPrime 相同）
+  complete_method_gap: rawX blocked；模型文件缺；特征是否含标签统计 unknown。
+- model_variant_id: EasyPrime.PE3_combo_and_generate
+  native_bundle: 四角色组件；不得与 PE2 分数相乘
+  complete_method_gap: PE3 模型文件 missing。
+- model_variant_id: PrimeNet.with_epigenetics
+  native_bundle: 序列伪图像 + 实际整合位置上的 DNase／甲基化
+  complete_method_gap: pth zip 损坏；LUT 缺；未知表观不填 0；mutated 表观合法性 unknown。
+- model_variant_id: PrimeNet.no_epigenetics
+  native_bundle: 序列通道；表观 ignored
+  complete_method_gap: 未 load；不得借用含表观权重；头是否三类 unknown。
+- model_variant_id: ePRIDICT.light
+  native_bundle: hg38 实际位置多尺度 ENCODE 窗（约 6 轨）
+  complete_method_gap: json 与轨道未下载；TRIP LUT 缺；genome_percentile 不是测试池。
+- model_variant_id: ePRIDICT.full
+  native_bundle: 同 light，轨道集合更大
+  complete_method_gap: full 轨道／许可 missing；light 不得冒充 full。
+- model_variant_id: PrimeDesign.rule_generate
+  native_bundle: 规则；CFD 是 Cas9 特异性不是 PE 效率
+  complete_method_gap: 源码 reconstructible_not_fetched；无效率权重。
+- model_variant_id: SimpleFixed.R_random_equal_prob_without_replacement
+  native_bundle: 无原生 Tm/MFE；只读 N,k
+  complete_method_gap: Diverse 保守窗公式无定义（硬限制，不是缺下载）。
+- model_variant_id: SimpleFixed.R_public_hash_order
+  native_bundle: 身份键散列
+  complete_method_gap: 无拟合资产。
+- model_variant_id: SimpleFixed.R_geometry_heuristic_v0
+  native_bundle: 由已恢复序列确定性计算的几何／同聚物（公共 F0 派生，不是作者 Tm）
+  complete_method_gap: S08 长度区间未冻；禁止故意反转 TP53。
+- model_variant_id: TFM.unpublished_ordinary_baseline
+  native_bundle: unknown
+  complete_method_gap: U01–U12 仍 unknown；公开 unavailable；不得借用 74nt 或统一列。
+- model_variant_id: DeepPrime6.candidate
+  native_bundle: unknown；不等于原版 DeepPrime
+  complete_method_gap: weights.zip 未下载；不得填 74nt 默认。
+- model_variant_id: DeepPrime7.candidate
+  native_bundle: unknown；≠ PE7 原代来源
+  complete_method_gap: 权重未取回；不得继承 ClinVar 配方。

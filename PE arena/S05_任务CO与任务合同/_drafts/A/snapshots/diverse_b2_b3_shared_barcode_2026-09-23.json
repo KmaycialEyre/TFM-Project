@@ -1,0 +1,247 @@
+{
+  "date": "2026-09-23",
+  "agent": "S05-A",
+  "decision": "提案",
+  "verification_status": "未验证",
+  "not_accepted_N": true,
+  "task_eligible_not_claimed": true,
+  "note": "Single barcode rows from S04 Diverse sheet2. HEK vs K562 is a regime axis, not a new experiment. Not Feat8/FASTQ copy.",
+  "example_one_source_many_tasks_Diverse_B2_B3": {
+    "source_family_id": "SF.PRIDICT2.MATHIS2024",
+    "library_family_id": "LIB.PRIDICT2.DIVERSE",
+    "subexperiment_id": "SE.DIVERSE_HEK293T_K562_BACKGROUNDS",
+    "barcode": "ACGGGCAG",
+    "row": {
+      "barcode": "ACGGGCAG",
+      "Name": "2956_NM_000374.5(UROD):c.499G>A (p.Glu167Lys)_editonly",
+      "Mutation_Type": "1bpReplacement",
+      "Correction_Type": "Replacement",
+      "spacer": "GCTGATGACATACATGGTTA",
+      "PBS": "CCATGTATGTCAT",
+      "RTT": "CCACCACCCTCAA",
+      "PBSlength": 13.0,
+      "RTTlength": 13.0,
+      "wide_initial_target": "CCCGTGGACCCTGATGACATACATGGTTAAGGGTGGTGGCTCAAGCACCATGGCTCAGGCCAAGCGCTGGCTCTATCAGAGACAAAAAAATTCTAGTTG",
+      "wide_mutated_target": "CCCGTGGACCCTGATGACATACATGGTTGAGGGTGGTGGCTCAAGCACCATGGCTCAGGCCAAGCGCTGGCTCTATCAGAGACAAAAAAATTCTAGTTG",
+      "wide_initial_train": "CTAGTGGACCCTGATGACATACATGGTTAAGGGTGGTGGCTCAAGCACCATGGCTCAGGCCAAGCGCTGGCTCTATCAGAGACCTCAGGCTAGTCACCA",
+      "HEKaverageedited": 77.2001633717504,
+      "K562averageedited": 38.1319394447974,
+      "K562MLH1dnaverageedited": 48.0657703940917,
+      "AdVaverageedited": 3.16823162550673,
+      "wt_window_len": 99,
+      "train_window_len": 99,
+      "physical_equals_train": false,
+      "design_id": "des.P2.barcode.ACGGGCAG",
+      "construct_id": "con.P2.diverse.win.99nt.ACGGGCAG",
+      "observations": {
+        "HEK": {
+          "observation_id": "obs.P2.diverse.HEK.barcode.ACGGGCAG",
+          "context_id": "ctx.HEK293T.diverse_library",
+          "native_field": "HEKaverageedited",
+          "value": 77.2001633717504,
+          "missing_status": null
+        },
+        "K562": {
+          "observation_id": "obs.P2.diverse.K562.barcode.ACGGGCAG",
+          "context_id": "ctx.K562.diverse_library",
+          "native_field": "K562averageedited",
+          "value": 38.1319394447974,
+          "missing_status": null
+        }
+      },
+      "endpoint_contract_id": "EC.PRIDICT2.DIVERSE.library_precise_edit.v0",
+      "source_file": "可行性审计/原始资料/pridict2_supplement.xlsx#2",
+      "splits_are_not_new_experiment": true
+    },
+    "cited_by_scientific_task_id": [
+      "S01.ST.B2.matched_endpoint_precise_edit_prediction",
+      "S01.ST.B3.cross_cell_editor_source_regime"
+    ],
+    "why_identity_unchanged": "同一 barcode 的 HEK 观测与 K562 观测各有 observation_id，共享 design_id/construct_id。B2 分别预测各背景终点；B3 把 HEK vs K562 登记为情景轴，不把跨细胞引用写成新实验。更换任务不改 observation_id。",
+    "not_B1": "保守完整 99 nt 窗口对唯一，n_groups_ge2=0（S04 独立观察，硬限制）。不得按 Name 并池。"
+  },
+  "name_is_not_construct": {
+    "Name": "deletion_0",
+    "block": [
+      "BLK.DIVERSE.NAME",
+      "BLK.DIVERSE.B1.FULLWIN"
+    ],
+    "rows": [
+      {
+        "barcode": "ACGCCGCG",
+        "Name": "deletion_0",
+        "Mutation_Type": "Deletion",
+        "Correction_Type": "Deletion",
+        "spacer": "GAGTGGGTAATCCTACTTAT",
+        "PBS": "AGTAGGATTACCC",
+        "RTT": "AAAATA",
+        "PBSlength": 13.0,
+        "RTTlength": 6.0,
+        "wide_initial_target": "GGCGTTTACAAGTGGGTAATCCTACTTATTGGACTTTCCCACATTTTACATATACTTTCTCATATGCCTATCAGAAAGCTATCACTTAGTAAAAAAATT",
+        "wide_mutated_target": "GGCGTTTACAAGTGGGTAATCCTACTTATTTTCCCACATTTTACATATACTTTCTCATATGCCTATCAGAAAGCTATCACTTAGTAAAAAAATTCTAGT",
+        "wide_initial_train": "TCGTATTACAAGTGGGTAATCCTACTTATTGGACTTTCCCACATTTTACATATACTTTCTCATATGCCTATCAGAAAGCTATCACTTAGTAAGTAACTA",
+        "HEKaverageedited": null,
+        "K562averageedited": null,
+        "K562MLH1dnaverageedited": null,
+        "AdVaverageedited": null,
+        "wt_window_len": 99,
+        "train_window_len": 99,
+        "physical_equals_train": false,
+        "design_id": "des.P2.barcode.ACGCCGCG",
+        "construct_id": "con.P2.diverse.win.99nt.ACGCCGCG",
+        "observations": {
+          "HEK": {
+            "observation_id": "obs.P2.diverse.HEK.barcode.ACGCCGCG",
+            "context_id": "ctx.HEK293T.diverse_library",
+            "native_field": "HEKaverageedited",
+            "value": null,
+            "missing_status": "not_measured_in_HEK"
+          },
+          "K562": {
+            "observation_id": "obs.P2.diverse.K562.barcode.ACGCCGCG",
+            "context_id": "ctx.K562.diverse_library",
+            "native_field": "K562averageedited",
+            "value": null,
+            "missing_status": "not_measured_in_K562"
+          }
+        },
+        "endpoint_contract_id": "EC.PRIDICT2.DIVERSE.library_precise_edit.v0",
+        "source_file": "可行性审计/原始资料/pridict2_supplement.xlsx#2",
+        "splits_are_not_new_experiment": true
+      },
+      {
+        "barcode": "CCTCCAAA",
+        "Name": "deletion_0",
+        "Mutation_Type": "Deletion",
+        "Correction_Type": "Deletion",
+        "spacer": "GAGTGGGTAATCCTACTTAT",
+        "PBS": "AGTAGGATTACCC",
+        "RTT": "ATGTGGGAAAATA",
+        "PBSlength": 13.0,
+        "RTTlength": 13.0,
+        "wide_initial_target": "GGAGGTTACAAGTGGGTAATCCTACTTATTGGACTTTCCCACATTTTACATATACTTTCTCATATGCCTATCAGAAAGCTATCAAAAAAATTCTAGTTG",
+        "wide_mutated_target": "GGAGGTTACAAGTGGGTAATCCTACTTATTTTCCCACATTTTACATATACTTTCTCATATGCCTATCAGAAAGCTATCAAAAAAATTCTAGTTGGTTTA",
+        "wide_initial_train": "TCGTATTACAAGTGGGTAATCCTACTTATTGGACTTTCCCACATTTTACATATACTTTCTCATATGCCTATCAGAAAGCTATCACTTAGTAAGTAACTA",
+        "HEKaverageedited": null,
+        "K562averageedited": null,
+        "K562MLH1dnaverageedited": null,
+        "AdVaverageedited": null,
+        "wt_window_len": 99,
+        "train_window_len": 99,
+        "physical_equals_train": false,
+        "design_id": "des.P2.barcode.CCTCCAAA",
+        "construct_id": "con.P2.diverse.win.99nt.CCTCCAAA",
+        "observations": {
+          "HEK": {
+            "observation_id": "obs.P2.diverse.HEK.barcode.CCTCCAAA",
+            "context_id": "ctx.HEK293T.diverse_library",
+            "native_field": "HEKaverageedited",
+            "value": null,
+            "missing_status": "not_measured_in_HEK"
+          },
+          "K562": {
+            "observation_id": "obs.P2.diverse.K562.barcode.CCTCCAAA",
+            "context_id": "ctx.K562.diverse_library",
+            "native_field": "K562averageedited",
+            "value": null,
+            "missing_status": "not_measured_in_K562"
+          }
+        },
+        "endpoint_contract_id": "EC.PRIDICT2.DIVERSE.library_precise_edit.v0",
+        "source_file": "可行性审计/原始资料/pridict2_supplement.xlsx#2",
+        "splits_are_not_new_experiment": true
+      }
+    ]
+  },
+  "hek_null_is_not_measured_zero": [
+    {
+      "barcode": "TCTCTCTG",
+      "Name": "1267_NM_003227.4(TFR2):c.1870C>T (p.Gln624Ter)_editonly",
+      "Mutation_Type": "1bpReplacement",
+      "Correction_Type": "Replacement",
+      "spacer": "GCCCGCCGTGGCCCAGGCCG",
+      "PBS": "CCTGGGCCACGGC",
+      "RTT": "CCTGCGAGCTGGGCCACGG",
+      "PBSlength": 13.0,
+      "RTTlength": 19.0,
+      "wide_initial_target": "AGAGAGCCTGCCCGCCGTGGCCCAGGCCGTGGCCTAGCTCGCAGGGCAGCTCCTCATCCGGCTCAGCCACGATCGCCAAAAAAATTCTAGTTGGTTTAA",
+      "wide_mutated_target": "AGAGAGCCTGCCCGCCGTGGCCCAGGCCGTGGCCCAGCTCGCAGGGCAGCTCCTCATCCGGCTCAGCCACGATCGCCAAAAAAATTCTAGTTGGTTTAA",
+      "wide_initial_train": "AGGCCGCCTGCCCGCCGTGGCCCAGGCCGTGGCCTAGCTCGCAGGGCAGCTCCTCATCCGGCTCAGCCACGATCGCCTGCTGCCCCTCGACTTCGGCCG",
+      "HEKaverageedited": null,
+      "K562averageedited": null,
+      "K562MLH1dnaverageedited": null,
+      "AdVaverageedited": null,
+      "wt_window_len": 99,
+      "train_window_len": 99,
+      "physical_equals_train": false,
+      "design_id": "des.P2.barcode.TCTCTCTG",
+      "construct_id": "con.P2.diverse.win.99nt.TCTCTCTG",
+      "observations": {
+        "HEK": {
+          "observation_id": "obs.P2.diverse.HEK.barcode.TCTCTCTG",
+          "context_id": "ctx.HEK293T.diverse_library",
+          "native_field": "HEKaverageedited",
+          "value": null,
+          "missing_status": "not_measured_in_HEK"
+        },
+        "K562": {
+          "observation_id": "obs.P2.diverse.K562.barcode.TCTCTCTG",
+          "context_id": "ctx.K562.diverse_library",
+          "native_field": "K562averageedited",
+          "value": null,
+          "missing_status": "not_measured_in_K562"
+        }
+      },
+      "endpoint_contract_id": "EC.PRIDICT2.DIVERSE.library_precise_edit.v0",
+      "source_file": "可行性审计/原始资料/pridict2_supplement.xlsx#2",
+      "splits_are_not_new_experiment": true
+    },
+    {
+      "barcode": "CTGGGTCA",
+      "Name": "insertion_4663",
+      "Mutation_Type": "Insertion",
+      "Correction_Type": "Insertion",
+      "spacer": "GCCTGCAGACAGACCGCATT",
+      "PBS": "GCGGTCTGTCTGC",
+      "RTT": "AACACAAATTCTCTATTTCCCTAAT",
+      "PBSlength": 13.0,
+      "RTTlength": 25.0,
+      "wide_initial_target": "CCCAGTTCCTCCTGCAGACAGACCGCATTAGGGAGTTCAGGAATGGAATAGTCTGTATCAGGCATATTCTCAAAAAAATTCTAGTTGGTTTAACGCGTA",
+      "wide_mutated_target": "CCCAGTTCCTCCTGCAGACAGACCGCATTAGGGAAATAGAGAATTTGTGTTCAGGAATGGAATAGTCTGTATCAGGCATATTCTCAAAAAAATTCTAGT",
+      "wide_initial_train": "TCTGGTTCCTCCTGCAGACAGACCGCATTAGGGAGTTCAGGAATGGAATAGTCTGTATCAGGCATATTCTCACCTTGATTCTATTAGCCCATTTTCAAT",
+      "HEKaverageedited": 0.0,
+      "K562averageedited": 0.0770712909441233,
+      "K562MLH1dnaverageedited": 0.0,
+      "AdVaverageedited": 0.0,
+      "wt_window_len": 99,
+      "train_window_len": 99,
+      "physical_equals_train": false,
+      "design_id": "des.P2.barcode.CTGGGTCA",
+      "construct_id": "con.P2.diverse.win.99nt.CTGGGTCA",
+      "observations": {
+        "HEK": {
+          "observation_id": "obs.P2.diverse.HEK.barcode.CTGGGTCA",
+          "context_id": "ctx.HEK293T.diverse_library",
+          "native_field": "HEKaverageedited",
+          "value": 0.0,
+          "missing_status": null
+        },
+        "K562": {
+          "observation_id": "obs.P2.diverse.K562.barcode.CTGGGTCA",
+          "context_id": "ctx.K562.diverse_library",
+          "native_field": "K562averageedited",
+          "value": 0.0770712909441233,
+          "missing_status": null
+        }
+      },
+      "endpoint_contract_id": "EC.PRIDICT2.DIVERSE.library_precise_edit.v0",
+      "source_file": "可行性审计/原始资料/pridict2_supplement.xlsx#2",
+      "splits_are_not_new_experiment": true
+    }
+  ],
+  "census_independent_observation_not_N": {
+    "sheet2_rows": 29803,
+    "HEK_and_K562_both_nonnull": 22415,
+    "conservative_full_window_multicandidate_groups": 0
+  }
+}

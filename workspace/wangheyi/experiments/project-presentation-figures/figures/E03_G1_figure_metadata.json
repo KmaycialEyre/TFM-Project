@@ -1,0 +1,28 @@
+{
+  "experiment": "E03",
+  "metric": "Spearman rank correlation",
+  "unit": "dimensionless",
+  "aggregation": "equal-weight average of 8 cell conditions within each seed, then mean of 5 seeds",
+  "excluded_from_macro": "HepG2 (12 target samples)",
+  "target_samples_per_condition": 64,
+  "seed_ids": [
+    42,
+    43,
+    44,
+    45,
+    46
+  ],
+  "bar": "mean of seeds",
+  "dots": "individual seed averages",
+  "model_order": "alphabetical by display label",
+  "all_models_same_visual_style": true,
+  "title": null,
+  "png_pixels": [
+    4200,
+    2250
+  ],
+  "sources": [
+    "results/G1_retrained_overall.csv",
+    "results/G1_macro_by_seed.csv"
+  ]
+}

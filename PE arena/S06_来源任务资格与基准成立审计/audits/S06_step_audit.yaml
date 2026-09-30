@@ -1,0 +1,257 @@
+# S06 步审计正式记录。step_id=S06。
+# 覆盖本步对 C1/C2 的创新审计问题：两层状态分列；可直接纳入≠已验收。
+# decision 仅为 提案 或 未验证。
+schema_version: S06_formal
+step_id: S06
+language: zh-CN
+status: S06_formal_unverified
+evidence_level_this_step: feasibility
+integrator: Agent_C
+retrieval_date: '2026-09-26'
+decision_policy:
+  allowed:
+  - 提案
+  - 未验证
+  forbidden_at_S06:
+  - 支持
+  - 部分支持
+  - 不支持
+  note: >
+    S06 相关 claim 的 decision 只能是提案或未验证。
+    可直接纳入不等于基准已验收、主分析已开放或 task_eligible=true。
+    不宣称任务合格已验收、模型可比较或原生已复现。
+    见到 TP53 多候选组不等于 B1 基准已成立。
+c1_c2_questions_this_step:
+- 哪些分散观测现在能回答同一问题
+- 主任务缺独立单位时是否限定主张而不能靠放宽身份规则凑组
+- 新增信息是否有明确消费路径，还是只是镜像／已见文库
+- 两层状态是否分列，禁止压成一个 usable
+- adapter 未写是否被误写成数据不合格
+scientific_task_id_namespace: S01.ST.*
+task_spec_id_namespace: S05.TS.*
+s05_ts_is_not_new_scientific_problem_id: true
+benchmark_id: BM.S05.draft
+panel_id: unassigned
+compatibility_view_id: unassigned_until_S07
+k_delta_splits_panel_frozen: false
+feasibility_four_families_scope_unchanged: true
+census_counts_are_independent_observations_not_accepted_N: true
+direct_inclusion_is_not_accepted_baseline: true
+direct_inclusion_is_not_main_analysis_open: true
+direct_inclusion_is_not_task_eligible_true: true
+two_layer_vocabularies_not_collapsed: true
+layer1_match_state_authority: Agent_A
+layer2_static_input_state_authority: Agent_B
+b_drafting_note_preserved_as_historical: true
+cache_not_redistribution_permission: true
+personal_clone_not_pe_arena_frozen_warehouse: true
+engineering_trial_combo_not_formal_mother_set: true
+native_reproduction_not_claimed: true
+task_eligible: false
+model_comparable: false
+actual_evaluable_coverage_reported: false
+s07_compatibility_graph_written: false
+seven_tables_materialized: false
+interface_match_is_not_scientific_compatibility: true
+unimplemented_adapter_is_not_data_ineligible: true
+seeing_tp53_multi_candidate_groups_is_not_b1_established: true
+layer1_match_state_counts:
+  可直接纳入: 14
+  需确定性恢复: 13
+  需桥接或补件: 37
+  当前不合格: 50
+  n_rows: 114
+layer2_static_input_state_counts:
+  直接可用: 4
+  可确定性恢复: 3
+  待补证据: 19
+  当前不合格: 29
+  n_records: 55
+hard_limits:
+- Diverse conservative full-window 0 multi-candidate groups → B1 currently ineligible (random closed form also undefined)
+- MinsePIE relative abundance ≠ B1/B2; affine forbidden; results+screendata must not be added
+- DeepPrime ClinVar cannot be PRIDICT2.0 new supervision / joint unseen
+- TP53 single gene; 74 nt ≠ DeepPrime WT74; hg38 forbidden
+- TP53 B1 only 需确定性恢复
+- two zeros listed separately
+- interface match ≠ scientific compatibility
+- OptiPrime PBS=13
+- Herger HAP1 not primary T
+- adapter unwritten ≠ data ineligible
+artifact_inventory:
+- README.md
+- source_task_eligibility.yaml
+- source_task_eligibility.csv
+- source_task_eligibility.md
+- 首批可行基准.md
+- 逐层数量与缺口.md
+- 补数据计划.md
+- static_input_supervision.yaml
+- 静态输入与监督可用表.md
+- 恢复优先级.md
+- 新增信息候选账本.md
+- 可开发待补不成立.md
+- TFM普通模型登记.md
+- tfm_registry.yaml
+- 创新审计_S06.md
+- audits/S06_step_audit.yaml
+draft_path_refs:
+- _drafts/A/
+- _drafts/B/
+- _drafts/A/snapshots/
+- _drafts/B/snapshots/
+self_check:
+  delivery_complete: true
+  modified_any_preexisting_file_outside_s06_formal_new_files: false
+  modified_drafts_A_or_B: false
+  modified_s01_s02_s03_s04_or_s05: false
+  modified_four_guides: false
+  modified_feasibility_cache: false
+  modified_baselines: false
+  read_or_cited_v1_0_archive: false
+  copied_feat8_or_pt_pkl_sav_or_fastq_into_S06: false
+  copied_draft_snapshots_as_new_pack: false
+  treated_four_audit_families_as_full_domain: false
+  treated_census_counts_as_accepted_N: false
+  treated_tp53_multi_candidate_as_b1_established: false
+  upgraded_tp53_b1_to_direct_inclusion: false
+  treated_heuristic_74nt_as_deepprime_wt74: false
+  filled_tp53_flanks_from_hg38: false
+  merged_feat8_zero_with_d16_zero_alignment: false
+  treated_minsepie_as_b1_or_b2: false
+  treated_clinvar_as_pridict2_new_supervision: false
+  treated_hard_limits_as_missing_downloads: false
+  treated_adapter_gap_as_data_ineligible: false
+  treated_tp53_deepprime_ineligible_as_data_missing: false
+  treated_diverse_b3_as_cell_net_effect_proven: false
+  collapsed_two_layers_into_usable: false
+  claimed_native_reproduction: false
+  claimed_task_eligible_or_model_comparable: false
+  reported_actual_evaluable_coverage: false
+  wrote_s07_compatibility_graph: false
+  any_decision_written_as_support: false
+  yaml_safe_load_checked_after_write: true
+  git_commit_created: false
+  drafts_preserved: true
+  seven_tables_not_materialized: true
+  k_delta_panel_not_frozen: true
+  scientific_task_id_remains_S01_ST: true
+records:
+- claim_id: S06.C1.two_layers_not_collapsed
+  question: 第一层 match_state 与第二层 static_input_state 是否分列，有没有压成一个 usable？
+  evidence: >
+    README 第 5–6 节与 source_task_eligibility.yaml meta：
+    two_layer_vocabularies_must_not_collapse_to_usable=true。
+    第一层听 A（114 行 14/13/37/50）；第二层听 B（55 条 4/3/19/29）。
+    正式 YAML 为每条 EL 只追加 layer2_xref，不改 match_state。
+  decision: 提案
+  limitation: >
+    交叉引用不是一对一穷尽。空 xref 不得写成第二层已裁定。
+
+- claim_id: S06.C1.direct_inclusion_is_not_accepted_baseline
+  question: 可直接纳入是否被误写成基准已验收、主分析已开放或 task_eligible=true？
+  evidence: >
+    全部正式文件与 YAML meta：task_eligible=false；
+    direct_inclusion_is_not_accepted_baseline=true。
+    14 行可直接纳入名单写明仍留给 S08–S09。未物化七表。
+  decision: 提案
+  limitation: >
+    资格分层可审查，不等于观测已全部可解释，更不等于 S09 已生成合格对象。
+
+- claim_id: S06.C1.tp53_b1_only_deterministic_recovery
+  question: TP53 B1 是否只到需确定性恢复，有没有把见到多候选组写成 B1 基准已成立或升格为可直接纳入？
+  evidence: >
+    EL.TP.D16U.B1 match_state=需确定性恢复。3740/3054 标明不是已验收 N。
+    12445 只是敏感性观察。README 并置 2 与 首批可行基准.md 禁止开放主分析。
+    第三层「组键可审查＝可开发」不得回写第一层。
+  decision: 提案
+  limitation: >
+    组键可定义且本步见到多候选组，仍须 S09 逐组核验。k 未冻。单基因。
+
+- claim_id: S06.C1.diverse_b1_ineligible_b2_b3_developable
+  question: Diverse 保守窗 B1 是否保持当前不合格，同时 B2／B3 是否可开发且 B3 未写成净效应已证明？
+  evidence: >
+    EL.P2.DIV.B1 当前不合格（n_groups_ge2=0；随机闭式无定义；adapter_gap=false）。
+    EL.P2.DIV.B2／B3 可直接纳入且不依赖 B1 组池。
+    README 与 首批可行基准.md：B3 范围是轴可登记，不是净效应已证明。
+  decision: 未验证
+  limitation: >
+    改窗口必须另写科学定义。下载更多文件不能解除该硬限制。无交叉设计。
+
+- claim_id: S06.C1.minsepie_only_ins
+  question: MinsePIE 是否只挂 INS，有没有仿射进 B1／B2 或把 results 与 screendata 行数相加？
+  evidence: >
+    EL.MP.RES.B1／B2 当前不合格。EL.MP.RES.INS.NATIVE 可直接纳入。
+    EL.MP.RES.INS.STD 需桥接或补件。B 记录仿射禁止、禁止相加。
+  decision: 未验证
+  limitation: >
+    相对插入专项仍可能有价值。仿射/归一化不改变分母。无 SRA 是来源如此。
+
+- claim_id: S06.C1.clinvar_not_pridict2_new_supervision
+  question: ClinVar 是否被写成 PRIDICT2 新监督或共同未见？来源内 B2／R0 是否仍可直接纳入？
+  evidence: >
+    EL.DP.CV.B2.P2UNSEEN 当前不合格（R015）。
+    EL.DP.CV.B2.SOURCE 与 EL.DP.CV.R0 可直接纳入。
+    第二层 ClinVar×PRIDICT2 当前不合格；ClinVar×DeepPrime 直接可用+adapter_gap=true。
+  decision: 提案
+  limitation: >
+    来源内分层 ≠ 独立科学测试。Feat8 全表未复制进本目录。
+
+- claim_id: S06.C2.tp53_deepprime_ineligible_not_data_missing
+  question: TP53×DeepPrime 当前不合格是否被误写成数据缺失，或用 hg38 补侧翼？
+  evidence: >
+    R.HL.TP53.DP.B2／B1：static_input_state=当前不合格，adapter_gap=false，
+    74 nt required_missing。EL.TP.D16U.B2 仍为可直接纳入。
+    创新审计与 README：科学任务可开发 ≠ DeepPrime 能编码。禁止 hg38。
+  decision: 提案
+  limitation: >
+    若来源日后给出兼容 74 nt 产物，须重审第二层，不得自动用基因组补齐。
+
+- claim_id: S06.C2.adapter_gap_is_not_data_ineligible
+  question: adapter 未写是否被写成数据不合格？
+  evidence: >
+    硬默认与静态表第 7 节：Feat8 74 nt 已在表内则 ClinVar×DeepPrime B2
+    直接可用 + adapter_gap=true。Diverse PRIDICT2 B2 同。
+    A 的 match_state 不得因工程未接通回写为当前不合格。
+  decision: 提案
+  limitation: >
+    直接可用 ≠ 已经运行。官方函数仍 blocked。
+
+- claim_id: S06.C1.no_actual_evaluable_coverage
+  question: 本步是否报告了实际可评覆盖、U／R 或共同面板？
+  evidence: >
+    README 自检与 YAML actual_evaluable_coverage_reported=false。
+    第三层明确禁止本步报告覆盖。panel_id=unassigned。
+  decision: 提案
+  limitation: >
+    静态交集不是已经运行。覆盖留给 S10。
+
+- claim_id: S06.C2.tfm_ordinary_unpublished
+  question: TFM 在 S06 的公开包、研究内资产与 U01–U12 状态是什么？是否因缺席退出分母？
+  evidence: >
+    TFM普通模型登记.md 与 tfm_registry.yaml：ordinary unpublished；
+    公开 public_unavailable；研究内 unknown；new_internal_materials=false；
+    U01–U12 s06_status=unknown。P_m 全部 required_missing。
+    remains_in_denominator=true。不改 S01–S05。
+  decision: 未验证
+  limitation: >
+    公开 unavailable 不支持推断未公开结构，也不支持写成能力外。
+
+- claim_id: S06.C2.engineering_trial_not_mother_set
+  question: DeepPrime、PRIDICT2.0 与简单固定参照的工程试跑名单是否被升格为正式模型母集？
+  evidence: >
+    README 第 3 节与硬默认写明工程试跑 ≠ 正式母集。R0 官方函数对所有学习器仍 blocked。
+    作者公开测试未跑，且不得标为独立科学测试。
+  decision: 未验证
+  limitation: >
+    正式母集规则在看结果前由 S08 规定、S13 封存。本步不生成母集。
+
+- claim_id: S06.C1.s07_graph_not_written
+  question: 本步是否写了 S07 兼容图或桥接拟合，或把 compatibility_view_id 写成已分配？
+  evidence: >
+    README 第 7 节下一步边界：S07 才做兼容关系、协调规则与桥接设计。
+    compatibility_view_id=unassigned_until_S07。s07_compatibility_graph_written=false。
+    未拟合 MinsePIE 缩放或 reporter–内源桥接。
+  decision: 提案
+  limitation: >
+    不写兼容图意味着跨实验室尺度统一本步不能回答。分层容纳 ≠ 已桥接。

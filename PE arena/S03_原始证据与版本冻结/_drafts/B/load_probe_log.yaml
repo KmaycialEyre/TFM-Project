@@ -1,0 +1,250 @@
+# S03 Agent B 装载探查日志（机器可读）
+# 2026-09-17。未宣称原生已复现。未 load_state_dict。未 dummy forward（除注明外）。
+# 未为探查下载大权重或安装 CUDA/完整新 PyTorch 栈。
+schema_version: S03_draft_B
+step_id: S03
+agent: B
+document_type: load_probe_log
+decision: 提案
+probe_date: '2026-09-17'
+runtime:
+  system_python: '3.13 (no torch)'
+  keys_only_python: TFM Project/.venv-pridict2 Python 3.10.20 torch 2.0.1 cpu
+  viennarna_available: false
+  tensorflow_used: false
+  dummy_forward_run: false
+  official_query_run: false
+  strict_load_state_dict_run: false
+probes:
+  - model_variant_id: DeepPrime.GuideRNA_existing
+    load_status: state_dict_keys_read
+    source_inspected: true
+    weights_local: true
+    what_was_loaded: DeepPrime_base/model_0.pt keys-only OrderedDict n_keys=47
+    missing_keys_vs_architecture: not_tested_no_load_state_dict
+    tensor_shapes_sample:
+      c1.0.weight: [128, 4, 2, 3]
+      d.0.weight: [96, 24]
+      s.weight: [12, 256]
+      head.2.weight: [1, 140]
+    output_shape: unknown_no_forward
+    ensemble_members_probed: 1_of_5
+    complete_method_loaded: false
+    native_reproduction: false
+    notes: 静态键名与 GeneInteractionModel（24 特征、scalar head）相符观察。mean_231124 列名与训练 mean.csv 不同。ViennaRNA/DeepSpCas9 未接入。附件 snapshots/DeepPrime_base_model_0_state_dict_keys.txt
+
+  - model_variant_id: DeepPrime.DeepPrime_generate
+    load_status: source_inspected
+    source_inspected: true
+    weights_local: true
+    what_was_loaded: none
+    complete_method_loaded: false
+    native_reproduction: false
+    notes: 生成入口源码已读。权重与 GuideRNA 共用，未另装载。未枚举候选。
+
+  - model_variant_id: DeepPrime.base_and_FT_family
+    load_status: not_attempted_weights_present_no_member_load
+    source_inspected: true
+    weights_local: true
+    what_was_loaded: none
+    ensemble_members_probed: 0
+    complete_method_loaded: false
+    native_reproduction: false
+    notes: 列出 18 个 FT 目录；293T_PE2max_Opti_220428 含 final_model_0..19。未 torch.load。每组合须独立记录。
+
+  - model_variant_id: DeepPrime.Off_specified_site
+    load_status: not_attempted_weights_present_no_member_load
+    source_inspected: true
+    weights_local: true
+    sha256_recorded: true
+    what_was_loaded: none
+    complete_method_loaded: false
+    native_reproduction: false
+    notes: 五成员哈希已写入清单。未 keys-only。
+
+  - model_variant_id: PRIDICT.v1_intended_unintended_unedited
+    load_status: state_dict_keys_read
+    source_inspected: false
+    source_note: PE Arena 无 PRIDICT1 推理 py 缓存；权重在个人克隆
+    weights_local: true
+    what_was_loaded: run_0/decoder.pkl keys-only OrderedDict n_keys=10
+    tensor_shapes_sample:
+      We.weight: [72, 360]
+      W_mu.weight: [3, 72]
+    output_shape: unknown_no_forward
+    ensemble_members_probed: decoder_only_run0_of_5x11
+    complete_method_loaded: false
+    native_reproduction: false
+    notes: 其余 encoder/attn pkl 未读。config 未反序列化。
+
+  - model_variant_id: PRIDICT2.deeppridict_existing_candidate
+    load_status: state_dict_keys_read
+    source_inspected: true
+    weights_local: true
+    what_was_loaded: pridict1_1/exp_2023-08-25_20-55-53/train_val/run_0/decoder_HEK.pkl keys-only n_keys=10
+    tensor_shapes_sample:
+      We.weight: [72, 360]
+      W_mu.weight: [3, 72]
+    output_shape: unknown_no_forward
+    ensemble_members_probed: 1_pkl_of_17_in_run0_of_modelA
+    complete_method_loaded: false
+    native_reproduction: false
+    notes: 缓存 pridict2_predict.py 显示默认 run_ids=[0]。K562 头、Model B、run_1..4、DeepCas9_Final 未装载。百分位 CSV 未在推理中调用。
+
+  - model_variant_id: PRIDICT2.pegRNA_design_generate
+    load_status: source_inspected
+    source_inspected: true
+    weights_local: true
+    what_was_loaded: none
+    complete_method_loaded: false
+    native_reproduction: false
+    notes: 生成路径未执行。
+
+  - model_variant_id: DeepPE.DeepPE_score
+    load_status: not_attempted_missing_weights
+    source_inspected: false
+    reconstructible_entry: https://github.com/hyungbumkim/DeepPE
+    complete_method_loaded: false
+    native_reproduction: false
+    notes: PrimeNet/DeepPE/deeppe.pth 不得作为本变体装载对象。
+
+  - model_variant_id: DeepPE.PE_type
+    load_status: not_attempted_missing_weights
+    reconstructible_entry: unknown_file_level
+    complete_method_loaded: false
+    native_reproduction: false
+
+  - model_variant_id: DeepPE.PE_position
+    load_status: not_attempted_missing_weights
+    reconstructible_entry: unknown_file_level
+    complete_method_loaded: false
+    native_reproduction: false
+
+  - model_variant_id: DeepPE.quantification_scripts
+    load_status: not_applicable
+    notes: 非预测权重。
+
+  - model_variant_id: OptiPrime.PREDICT_PE
+    load_status: not_attempted_missing_weights
+    reconstructible_entry: 官方仓库 weights/* 与 graphs/pe_model.rx
+    complete_method_loaded: false
+    native_reproduction: false
+
+  - model_variant_id: OptiPrime.DESIGN_PE
+    load_status: not_attempted_missing_weights
+    reconstructible_entry: 同 PREDICT + DESIGN_PE.py
+    complete_method_loaded: false
+    native_reproduction: false
+
+  - model_variant_id: MinsePIE.relative_insertion
+    load_status: not_attempted_missing_weights
+    source_inspected: true
+    reconstructible_entry: MinsePIE v3.0.1 官方 release
+    complete_method_loaded: false
+    native_reproduction: false
+    notes: 缓存 minsepie_modelling.py 已读。本地无 xgboost 模型文件。
+
+  - model_variant_id: OPED.predict_core
+    load_status: not_attempted_missing_weights
+    reconstructible_entry: unknown
+    complete_method_loaded: false
+    native_reproduction: false
+
+  - model_variant_id: OPED.design_or_web
+    load_status: not_attempted_missing_weights
+    complete_method_loaded: false
+    native_reproduction: false
+
+  - model_variant_id: EasyPrime.PE2_score
+    load_status: not_attempted_missing_weights
+    reconstructible_entry: 官方 model/PE2_model_final.py
+    complete_method_loaded: false
+    native_reproduction: false
+
+  - model_variant_id: EasyPrime.PE3_combo_and_generate
+    load_status: not_attempted_missing_weights
+    reconstructible_entry: 官方 model/PE3_model_final.py
+    complete_method_loaded: false
+    native_reproduction: false
+
+  - model_variant_id: PrimeNet.with_epigenetics
+    load_status: attempted_state_dict_read_failed
+    source_inspected: false
+    weights_local: true
+    error: 'RuntimeError PytorchStreamReader failed reading zip archive: failed finding central directory'
+    header_observation: PrimeNet1/data.pkl
+    sha256: 0330a350faf201cfdedecf0b247a07c18cef2b4ee21aa57ffcbe01cf332cc67e
+    reconstructible_entry: GitHub PrimeNet 官方 .pth（勿用本损坏副本冒充）
+    complete_method_loaded: false
+    native_reproduction: false
+    chromatin_tracks_local: false
+
+  - model_variant_id: PrimeNet.no_epigenetics
+    load_status: not_attempted_weights_present_no_member_load
+    weights_local: true
+    sha256: 242bddcc34186fb4f909516026bce4caae3cdf73031ac768c539f06942508354
+    complete_method_loaded: false
+    native_reproduction: false
+    notes: 未 torch.load。with_epi 失败后未对 noEpi 做同样高风险读取。
+
+  - model_variant_id: PrimeNet.retrain_other_models_not_native
+    load_status: not_applicable_forbidden_standin
+    notes: 不得装载作为原版。
+
+  - model_variant_id: ePRIDICT.light
+    load_status: not_attempted_missing_weights
+    source_inspected: true
+    inspected_cache: epridict_supp_README.md
+    missing: xgboost json + 6 chromatin tracks
+    reconstructible_entry: uzh-dqbm-cmi/ePRIDICT
+    complete_method_loaded: false
+    native_reproduction: false
+
+  - model_variant_id: ePRIDICT.full
+    load_status: not_attempted_missing_weights
+    missing: xgboost json + ~455 ENCODE tracks
+    reconstructible_entry: uzh-dqbm-cmi/ePRIDICT
+    complete_method_loaded: false
+    native_reproduction: false
+    notes: 禁止为探查下载 624GB 轨道。
+
+  - model_variant_id: PrimeDesign.rule_generate
+    load_status: not_applicable
+    source_inspected: false
+    notes: 无拟合权重。规则源码未在本步取回。
+
+  - model_variant_id: SimpleFixed.R_random_equal_prob_without_replacement
+    load_status: not_applicable
+  - model_variant_id: SimpleFixed.R_public_hash_order
+    load_status: not_applicable
+  - model_variant_id: SimpleFixed.R_geometry_heuristic_v0
+    load_status: not_applicable
+
+  - model_variant_id: TFM.unpublished_ordinary_baseline
+    load_status: not_attempted_missing_weights
+    public_package: unavailable
+    research_internal: unknown
+    complete_method_loaded: false
+    native_reproduction: false
+
+  - model_variant_id: DeepPrime6.candidate
+    load_status: not_attempted_missing_weights
+    reconstructible_entry: 'https://github.com/SKKUGE/deepprime6 weights.zip sha256 ad16d3f267e73004310574982b1aefeec25456d513d654b410ec5d3b254e7e29; Zenodo 10.5281/zenodo.22719979'
+    complete_method_loaded: false
+    native_reproduction: false
+    notes: 未下载。不得冒充 Yu 2023 DeepPrime。
+
+  - model_variant_id: DeepPrime7.candidate
+    load_status: not_attempted_missing_weights
+    reconstructible_entry: 'https://github.com/yumin-c/DeepPrime7 models/deepprime7.pth + scaler'
+    complete_method_loaded: false
+    native_reproduction: false
+    notes: 未下载。≠ PE7 实验对象。
+
+  - model_variant_id: NYGenome.ClinVar_design_tool
+    load_status: not_attempted_missing_weights
+    notes: 本步未调查可执行包。
+  - model_variant_id: PrimeVar.design_database
+    load_status: not_attempted_missing_weights
+  - model_variant_id: PRIMEDel.paired_guide_generate
+    load_status: not_attempted_missing_weights

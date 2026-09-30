@@ -1,0 +1,174 @@
+{
+  "experiment": "E03",
+  "figure": "G4",
+  "title": null,
+  "unit": "dimensionless",
+  "difference": "PrimeTab Spearman minus maximum retrained-baseline Spearman, paired within cell and seed",
+  "baseline_models": [
+    "deepprime",
+    "mlp",
+    "oped",
+    "pridict2_74bp",
+    "xgboost"
+  ],
+  "seeds": [
+    42,
+    43,
+    44,
+    45,
+    46
+  ],
+  "boxes": "25th to 75th percentiles (linear interpolation)",
+  "central_line": "median",
+  "whiskers": "most extreme data values within 1.5 IQR of quartiles",
+  "points": "All 45 observations, including any boxplot outliers; fixed seed-based horizontal offsets",
+  "statistical_tests": null,
+  "png_pixels": [
+    5250,
+    2910
+  ],
+  "verification": "Recomputed all 45 paired differences and best-baseline identities from per-run metrics.",
+  "sources": [
+    {
+      "path": "workspace/wangheyi/experiments/project-presentation-figures/results/G4_repeat_comparisons.csv",
+      "sha256": "43e13af8d6a9f6a37ac1535fa1f60ba62c46a450aea31dfeddc7882195705f6d"
+    },
+    {
+      "path": "workspace/xudongran/experiments/hek293t_cross_cell_adaptation/reports/formal_v1/main_experiment/per_run_metrics.csv",
+      "sha256": "9957b6dd861f05ded10441f31f73ae93f2e2f95e92af5317b37d4f3fdc240880"
+    }
+  ],
+  "statistical_significance_annotations": {
+    "status": "unchanged",
+    "results": "全部统计检验结果.csv",
+    "correction": "Holm within documented family",
+    "tests": [
+      {
+        "family": "E03_repeat_9",
+        "figure": "G4",
+        "comparison": "A549",
+        "method": "Exact paired Wilcoxon against zero, two-sided",
+        "n": 5,
+        "statistic": 0.0,
+        "p_raw": 0.0625,
+        "effect": 0.04102194891819996,
+        "note": "",
+        "p_holm": 0.5625,
+        "family_size": 9,
+        "stars": ""
+      },
+      {
+        "family": "E03_repeat_9",
+        "figure": "G4",
+        "comparison": "HCT116",
+        "method": "Exact paired Wilcoxon against zero, two-sided",
+        "n": 5,
+        "statistic": 0.0,
+        "p_raw": 0.0625,
+        "effect": 0.055154779577599955,
+        "note": "",
+        "p_holm": 0.5625,
+        "family_size": 9,
+        "stars": ""
+      },
+      {
+        "family": "E03_repeat_9",
+        "figure": "G4",
+        "comparison": "HeLa",
+        "method": "Exact paired Wilcoxon against zero, two-sided",
+        "n": 5,
+        "statistic": 0.0,
+        "p_raw": 0.0625,
+        "effect": 0.07464716168159996,
+        "note": "",
+        "p_holm": 0.5625,
+        "family_size": 9,
+        "stars": ""
+      },
+      {
+        "family": "E03_repeat_9",
+        "figure": "G4",
+        "comparison": "HepG2",
+        "method": "Exact paired Wilcoxon against zero, two-sided",
+        "n": 5,
+        "statistic": 0.0,
+        "p_raw": 0.0625,
+        "effect": 0.07263539315219995,
+        "note": "",
+        "p_holm": 0.5625,
+        "family_size": 9,
+        "stars": ""
+      },
+      {
+        "family": "E03_repeat_9",
+        "figure": "G4",
+        "comparison": "K562",
+        "method": "Exact paired Wilcoxon against zero, two-sided",
+        "n": 5,
+        "statistic": 0.0,
+        "p_raw": 0.0625,
+        "effect": 0.02277675776819994,
+        "note": "",
+        "p_holm": 0.5625,
+        "family_size": 9,
+        "stars": ""
+      },
+      {
+        "family": "E03_repeat_9",
+        "figure": "G4",
+        "comparison": "K562-MLH1dn",
+        "method": "Exact paired Wilcoxon against zero, two-sided",
+        "n": 5,
+        "statistic": 0.0,
+        "p_raw": 0.0625,
+        "effect": 0.04714004194639992,
+        "note": "",
+        "p_holm": 0.5625,
+        "family_size": 9,
+        "stars": ""
+      },
+      {
+        "family": "E03_repeat_9",
+        "figure": "G4",
+        "comparison": "MDA-MB-231",
+        "method": "Exact paired Wilcoxon against zero, two-sided",
+        "n": 5,
+        "statistic": 0.0,
+        "p_raw": 0.0625,
+        "effect": 0.05705107402979994,
+        "note": "",
+        "p_holm": 0.5625,
+        "family_size": 9,
+        "stars": ""
+      },
+      {
+        "family": "E03_repeat_9",
+        "figure": "G4",
+        "comparison": "NIH3T3",
+        "method": "Exact paired Wilcoxon against zero, two-sided",
+        "n": 5,
+        "statistic": 0.0,
+        "p_raw": 0.0625,
+        "effect": 0.037684998817399964,
+        "note": "",
+        "p_holm": 0.5625,
+        "family_size": 9,
+        "stars": ""
+      },
+      {
+        "family": "E03_repeat_9",
+        "figure": "G4",
+        "comparison": "mouse_hepatocyte_in_vivo",
+        "method": "Exact paired Wilcoxon against zero, two-sided",
+        "n": 5,
+        "statistic": 0.0,
+        "p_raw": 0.0625,
+        "effect": 0.009150709218599961,
+        "note": "",
+        "p_holm": 0.5625,
+        "family_size": 9,
+        "stars": ""
+      }
+    ]
+  }
+}

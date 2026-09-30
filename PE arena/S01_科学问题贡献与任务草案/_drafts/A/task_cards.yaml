@@ -1,0 +1,671 @@
+# S01 任务卡草案。scientific_task_id 为草案号，不是审计 T01-T15，也不是正式 task_id。
+# k_proposal / delta_proposal / quality_threshold_proposal 均须在 S08 冻结。
+meta:
+  document_role: S01_task_cards_draft
+  status_vocabulary:
+    - 主候选
+    - 轴情景
+    - 扩展登记
+  freeze_note: "主任务最终范围由 S06-S10 裁定；本文件不承诺全场景总榜。"
+  review_case_id_policy: "review_case_id 只可写入 known_feasibility_constraints，不得当作 scientific_task_id 或 task_id。"
+
+task_cards:
+  - scientific_task_id: S01.ST.B1.exact_edit_candidate_selection
+    task_family: B1
+    status: 主候选
+    prediction_or_selection_target: "在固定同一精确产物、实际构建、背景和终点合同的已测候选池中，选择最多 k 条不同 pegRNA 设计。"
+    fixed_items:
+      - "目标精确产物及本任务允许产物集合"
+      - "实际靶构建 construct_id（含已知侧翼与整合信息；不含本任务允许变化的 pegRNA 设计字段）"
+      - "完整实验背景 context_id（细胞/克隆、编辑器与辅助因子、递送、采样、选择）"
+      - "endpoint_contract_id"
+      - "PE2/PE3 仅作为背景描述，不是本卡可变动作"
+    variable_items:
+      - "pegRNA 合法设计变量：spacer 细节、PBS、RTT、scaffold 或稳定结构"
+      - "不得改变最终等位基因状态、构建、细胞、编辑器或测量合同"
+      - "ngRNA 若被允许变化，该比较改走 S01.ST.B7.scheme_or_ngRNA_selection"
+    information_before_prediction:
+      - "任务白名单中的序列与完整设计字段"
+      - "合法背景元数据"
+      - "默认零查询标签；同目标已测候选继续优化须改挂 B4"
+      - "禁止使用查询组实测效率、未授权标签或跨任务泄漏的同一观测"
+    co_view_type: "候选决策组（引用多条编辑结果观测；共享原 observation_id）"
+    endpoint_meaning: "合同内的精确预期产物结果；组内候选必须使用同一终点合同才可比较 top-k。"
+    candidate_pool_and_statistical_unit:
+      pool: "固定已测完整设计池 C_g；未测设计保持未知，不得事后按隐藏效率筛掉低活性候选再宣称前瞻选择。"
+      decision_unit: "decision_unit_id = 目标/允许产物 × construct_id × 完整背景 × endpoint_contract_id"
+      candidate_unit: "candidate_id = 决策组内独特实际完整设计；同一设计多次测量不增加候选数"
+      independent_units: "预登记层级为候选→决策组→位点/目标编辑→来源族；高度相关 guide 不自动充当独立证据"
+    primary_metric_scientific_meaning: "固定预算 k 下所选不同设计的实测最佳精确编辑结果，及相对等概率、同成本、无额外组合约束的随机抽 k 条期望最佳结果的收益；后悔值说明离已测池最优的距离。组内相关仅为补充，不作为主决策指标。"
+    k_proposal:
+      values: [1, 3, 5]
+      comparison_rule: "只在 N_g >= k 的同一批组上比较；N_g < k 标不适用，禁止改成 min(k, N_g)；k = N_g 时所有完整评分方法都达观测最优，不得当作方法有效证据。"
+      freeze: S08
+    delta_proposal:
+      statement: "用于「值得替换随机或简单规则」的实际意义阈值；须结合用途与测量重复性确定。无可靠阈值时只报告效应与区间，暂缓二元判断。"
+      freeze: S08
+    quality_threshold_proposal:
+      label_entry: "标签进入基准的最低读深/重复/背景扣除规则，不等于成功阈值。"
+      success_tau: "若报告 success_at_k，tau 由场景需求与重复性确定，禁止用测试集百分位充当临床/实验成功阈值。"
+      freeze: S08
+    applicable_output_types:
+      - "越高越优的排序分数或同方向的精确编辑预测"
+      - "原生比例输出可用于组内排序，但本卡成功不要求绝对校准"
+      - "不得用纯度、脱靶或功能头冒充精确编辑选择分数，除非该头被预登记为合法代理并单独验收"
+    failure_and_missing_policy_draft: "主分析默认必需预测完整。点预测或必要输出缺失时该组对该模型标未完成，不得用成功行重造候选池。并列边界取均匀随机期望。常数预测应等于随机期望。未测候选保持未知。"
+    intended_claims:
+      - C1.L2
+      - C1.L2.1
+      - C2.L1
+      - C2.L2
+      - C2.L3
+    failure_exits:
+      - "无合格多候选组：不开放 B1 主分析，保留单设计 B2。"
+      - "仅为编辑名称或短窗口重叠：禁止并池，回到 S04 核实构建。"
+      - "PRIDICT2.0 Diverse 在保守完整 WT/产物窗口规则下没有多候选组：不得宣称已有 Diverse 选优基准；禁止为数量放宽窗口规则。"
+      - "TP53 即使形成合格组：结论限定单基因，不能支持全基因组代表性。"
+      - "MinsePIE 插入产物变化：不进入本卡；审查插入专项或 B7。"
+    known_feasibility_constraints:
+      - "引用审查记录 T01：读深规则下存在多候选组线索，但对象/构建/定量窗口待正式批准，非正式基准；近缘与阶段暴露未认证。"
+      - "引用审查记录 T02：Diverse 保守全窗规则下 0 个多候选窗口对组；B1 不能靠该规则成立。"
+      - "引用审查记录 T06：TRIP 整合记录不能当大量 guide 的 B1 池。"
+      - "上述数量均为约束，不是已验收组数。"
+    model_requirements_reserved_for_agent_b:
+      native_input_facts_needed: "完整 spacer/PBS/RTT/scaffold；实际构建序列或合格窗口；禁止用参考基因组为未知载体侧翼补碱基。"
+      output_contract_needed: "可排序的精确编辑相关头；并列与方向必须登记。"
+      tracks: "Track A 冻结完整方法；Track B 的数据增量不得泄漏查询组标签。"
+      r0_note: "作者公开测试若曾用于接入核验，不得再当作本卡独立泛化。"
+      forbidden_comparator: "不得用故意错方向或错窗口的弱错误输入制造平台增益。"
+
+  - scientific_task_id: S01.ST.B2.matched_endpoint_precise_edit_prediction
+    task_family: B2
+    status: 主候选
+    prediction_or_selection_target: "预测匹配终点合同下的精准编辑结果（绝对或比例含义以来源合同为准），通常可叠加新位点分布情景。"
+    fixed_items:
+      - "endpoint_contract_id（分子、分母、窗口、背景扣除、时间点、聚合）"
+      - "任务输入白名单与标签隔离"
+      - "查询相对训练的独立性规则（默认优先来源内按位点留出，IID 仅在有依据时使用）"
+    variable_items:
+      - "查询对象的设计与位点"
+      - "任务明确允许作为输入的背景字段"
+      - "分布情景作为轴叠加，不改变终点语义"
+    information_before_prediction:
+      - "白名单序列、设计与合法背景"
+      - "作为完整方法一部分且可追溯的原生特征"
+      - "禁止来源 ID、实验后计数、标签标准化或查询真值进入默认输入"
+    co_view_type: "编辑结果观测"
+    endpoint_meaning: "精确预期产物相对于声明分母的量。原始计数比例通常在 [0,1]；未截断背景校正可为负，按合同记录，不得统一裁剪真值。相对插入、纯度、功能筛选、编辑细胞比例都不是本终点。"
+    candidate_pool_and_statistical_unit:
+      pool: "有合格标签的单设计观测集合；不必组成 B1 决策组。"
+      statistical_unit: "observation 级误差先在决策组或位点内等权，再按位点与来源族预定层级汇总；技术重复不增加独立单位。"
+      independence: "同一原生文库跨论文复用不增加独立来源。"
+    primary_metric_scientific_meaning: "原生单位绝对误差。草案主指标为 MAE_g = 100 × mean_i |p_gi - y_gi|，单位百分点；RMSE、残差图与相关为补充。零效率附近不采用 MAPE。跨候选池或跨不相容合同不得直接混算 MAE。"
+    k_proposal:
+      values: []
+      comparison_rule: "本卡不以 top-k 为主指标。若同一观测另被 B1 引用，k 属于 B1 卡，不在本卡冻结另一套 k。"
+      freeze: S08
+    delta_proposal:
+      statement: "用于「绝对误差小到足以替换现成方法」的实际意义阈值。无可靠阈值则只报效应与区间。"
+      freeze: S08
+    quality_threshold_proposal:
+      label_entry: "最低读深、重复数与过滤规则，用于资格而不是把低效率当真零。"
+      success_tau: "本卡默认不把连续效率二值化为成功；若另报达到 tau 的概率，须独立定义事件 z=1(y>=tau)。"
+      freeze: S08
+    applicable_output_types:
+      - "与合同同终点的比例或绝对预测"
+      - "仅有排序含义的原生分数先参加匹配排序/B1，须经预登记低自由度同终点校准变体才进入本卡绝对误差面板"
+      - "不得把相对插入丰度仿射变换后当作本卡真值或预测"
+    failure_and_missing_policy_draft: "必需输出缺失保留失败，不填零效率。越界预测按合同承担真实误差并另报越界比例。主分析要求预定请求完整。跨研究读数不能直接混算 MAE。"
+    intended_claims:
+      - C1.L1.2
+      - C1.L2
+      - C1.L2.2
+      - C1.L3
+      - C2.L1
+      - C2.L2
+    failure_exits:
+      - "终点分母不匹配：改专项或分层，不进入本卡联合回归。"
+      - "MinsePIE 相对插入：改 S01.ST.INS.relative_insertion_abundance。"
+      - "DeepPrime ClinVar 对 PRIDICT2.0：不得作为共同未见 Q 或新监督 N；其他模型按各自历史另判。"
+      - "共同未见面板不足：收缩为来源内或按模型分别解释的查询，不宣称全模型独立总榜。"
+      - "跨实验室绝对尺度未证明：保持分层或局部配对迁移，不默认联合 MAE。"
+    known_feasibility_constraints:
+      - "引用 T03：Diverse HEK293T 有标签行可作为同源 B2/R0 线索，非正式基准；P2 原生已见，其他模型历史待核。"
+      - "引用 T08：DeepPrime ClinVar 约 288793 行被 PRIDICT2.0 使用，无统一共同未见资格。"
+      - "引用 T09/T10：Small 背景为候选，正式独立规模未知；部分 Test 与非 Test 同输入。"
+      - "引用 T12：MinsePIE 直接绝对终点资格为 0。"
+      - "模型权重与原生推理尚未验收。"
+    model_requirements_reserved_for_agent_b:
+      native_input_facts_needed: "按变体登记窗口、方向、编辑长度、PAM 与必需片段；74 nt 是所查 DeepPrime 入口的目标序列窗口，不能误读成 74 个特征。"
+      output_contract_needed: "训练目标、分子/分母、原生变换拟合范围、单位与后处理顺序。"
+      tracks: "A-native/A-calibrated 单列；学习头或内部背景参数归 Track B。"
+      r0_note: "同源重放与未见泛化分列。"
+      forbidden_comparator: "不得用错列名的高相关展示字段冒充匹配终点。"
+
+  - scientific_task_id: S01.ST.B3.cross_cell_editor_source_regime
+    task_family: B3
+    status: 轴情景
+    prediction_or_selection_target: "在已经合格的 B1 或 B2（或未来合格专项）上，评价跨细胞、编辑器或来源时的预测或选择表现。"
+    fixed_items:
+      - "底层科学任务的固定项与终点合同"
+      - "已知位点迁移与新位点+新条件的隔离规则（叠加本轴时必须显式选择其一）"
+    variable_items:
+      - "细胞、编辑器、研究来源或其声明组合"
+      - "不得把混杂的联合分布变化改名为单一细胞净效应"
+    information_before_prediction:
+      - "底层任务白名单；来源/细胞若被模型用作路由，必须是合法元数据而不是标签泄漏"
+      - "未见背景可成为外推，但不得伪称已按该背景建模"
+    co_view_type: "底层任务的 CO 视图；背景字段进入 context_id，不新建独立实验身份"
+    endpoint_meaning: "沿用底层任务终点；本轴不创造新终点。"
+    candidate_pool_and_statistical_unit:
+      pool: "须先有底层合格对象；四背景非空行数不可相加当作新 guide 或四个独立来源。"
+      pairing: "有共同设计配对时按配对单位；否则按自然分布分层。"
+    primary_metric_scientific_meaning: "底层主指标在源条件与目标条件上的配对差异或分层表现；同时报告覆盖损失。"
+    k_proposal:
+      values: ["沿用底层 B1 的 k 提案，若底层为 B2 则不适用"]
+      comparison_rule: "k 不在本轴单独冻结新科学含义。"
+      freeze: S08
+    delta_proposal:
+      statement: "迁移落差是否具有实际意义的阈值；无交叉设计时不把差异解释为可识别细胞效应。"
+      freeze: S08
+    quality_threshold_proposal:
+      label_entry: "沿用底层资格规则；另需背景身份完整。"
+      success_tau: "沿用底层（若有）。"
+      freeze: S08
+    applicable_output_types:
+      - "底层任务适用输出"
+    failure_and_missing_policy_draft: "缺配对或背景身份则本轴不适用，底层任务仍可按其自身范围开放。不因迁移困难把对象移出预冻结分母。"
+    intended_claims:
+      - C2.L2
+      - C2.L3.2
+    failure_exits:
+      - "不预承诺开放全部跨细胞/编辑器/来源组合。"
+      - "不能把审查记录中的四背景行数当作独立来源或已成立 B3 基准。"
+      - "无交叉设计：只描述联合分布外推。"
+    known_feasibility_constraints:
+      - "引用 T04：配对任务待构建；静态核心行不是配对数。"
+      - "引用 T09/T10：背景迁移候选，正式独立规模未知。"
+      - "引用 T14：MinsePIE HAP1/MLH1 缺失是相对终点下的局部修复背景候选，不能视作要消除的批次偏差。"
+    model_requirements_reserved_for_agent_b:
+      native_input_facts_needed: "模型是否将细胞/编辑器编码为输入、路由还是完全忽略；忽略不得被解释为已学习该效应。"
+      output_contract_needed: "沿用底层头；禁止为凑迁移编造输出。"
+      tracks: "源模型对新背景的预测不继承未经验证的跨域覆盖保证。"
+      r0_note: "作者内部多细胞测试暴露须登记。"
+      forbidden_comparator: "不得按测试来源挑有利背景因子。"
+
+  - scientific_task_id: S01.ST.B4.fixed_support_information_budget
+    task_family: B4
+    status: 轴情景
+    prediction_or_selection_target: "在合格任务与固定查询上，评价给定支持信息预算是否改善预测或选择。"
+    fixed_items:
+      - "查询集合 Q"
+      - "支持用途类型（跨位点支持/同目标继续优化/累计最好结果/主动选择）"
+      - "支持与查询的隔离规则"
+    variable_items:
+      - "支持集容量与采样规则"
+      - "适配或校准方法（归入相应 Track 变体，不把 B4 叫作第三条赛道）"
+    information_before_prediction:
+      - "仅揭示预算内支持标签；一次获得的标签不按复用次数增加实验数"
+      - "拟合、早停、校准全部计入允许用途"
+    co_view_type: "底层任务 CO 加 support_manifest 授权的标签视图"
+    endpoint_meaning: "沿用底层终点。"
+    candidate_pool_and_statistical_unit:
+      pool: "固定查询；支持对象按用途移出或隔离。"
+      cost_unit: "k 或支持位点数表示不同实测设计或位点，技术重复另计成本。"
+    primary_metric_scientific_meaning: "相对零支持原生方法及简单校准参照的决策收益或误差下降，并报告单位实验预算成本。"
+    k_proposal:
+      values: ["若与选择任务叠加，k 沿用 B1；支持容量网格不得冒充正式 k"]
+      comparison_rule: "支持容量与选择 k 分列记账。"
+      freeze: S08
+    delta_proposal:
+      statement: "增加支持标签所换取的收益是否超过其实验成本；开发网格 0/4/8/16/32 不是公认充分样本量。"
+      freeze: S08
+    quality_threshold_proposal:
+      label_entry: "支持与查询使用同一资格规则。"
+      success_tau: "沿用底层（若有）。"
+      freeze: S08
+    applicable_output_types:
+      - "底层任务输出；低自由度同终点校准单列"
+    failure_and_missing_policy_draft: "容量不足的来源单设预算面板，不把小来源从分母删去。支持标签不得进入最终查询。"
+    intended_claims:
+      - C2.L3
+      - C2.L3.1
+      - C1.L4
+    failure_exits:
+      - "不预承诺开放全部支持用途。"
+      - "同目标继续优化不得称为新位点泛化。"
+      - "无隔离证据则本轴不开放正式主张。"
+    known_feasibility_constraints:
+      - "当前无已冻结支持成员清单；正式预算待 S08。"
+      - "不得把作者论文内部微调暴露事后改称为本项目 B4 结果。"
+    model_requirements_reserved_for_agent_b:
+      native_input_facts_needed: "支持集如何进入上下文、校准或 adapter。"
+      output_contract_needed: "校准变体不覆盖冻结基础预测器。"
+      tracks: "输入 adapter、新任务头、内部参数拟合均属 Track B；A 中校准仅限预登记低自由度同终点映射。"
+      r0_note: "无。"
+      forbidden_comparator: "不得在看过查询标签后选择支持算法。"
+
+  - scientific_task_id: S01.ST.B5.sensor_to_endogenous_or_in_vivo_regime
+    task_family: B5
+    status: 轴情景
+    prediction_or_selection_target: "评价从 sensor/reporter 到内源、原代或体内时，匹配终点的预测或选择是否仍然有用。"
+    fixed_items:
+      - "可追溯的设计或配对关系"
+      - "各自测量位置与协议"
+      - "底层 DNA 精确编辑终点；功能恢复不得并入本卡"
+    variable_items:
+      - "实际物理位置、细胞/组织、递送与体内/原代条件"
+    information_before_prediction:
+      - "实际被编辑位置与合格背景资产；禁止用另一位置的染色质补齐"
+      - "sensor 来源基因组坐标不得代替整合位置"
+    co_view_type: "编辑结果观测或候选组，附加实际测量位置关系"
+    endpoint_meaning: "沿用底层 DNA 编辑合同。内源与 reporter 分母/窗口不同则视为不同合同，需桥接或分层。"
+    candidate_pool_and_statistical_unit:
+      pool: "有证据的同设计配对或明确的新对象集合；名称级变异匹配不足。"
+      pairing_unit: "完整 guide 配对，而不是变异名称。"
+    primary_metric_scientific_meaning: "配对迁移误差、排序保留或底层选择收益在目标环境中的保持程度。"
+    k_proposal:
+      values: ["沿用底层 B1（若适用）"]
+      comparison_rule: "本轴不单设科学 k。"
+      freeze: S08
+    delta_proposal:
+      statement: "迁移后是否仍值得采用源环境上选出的方法；局部配对不外推跨实验室。"
+      freeze: S08
+    quality_threshold_proposal:
+      label_entry: "两端各自的读深/检测限；未达则配对不合格。"
+      success_tau: "沿用底层（若有）。"
+      freeze: S08
+    applicable_output_types:
+      - "底层任务输出；位置/表观模型另需合格轨道资产"
+    failure_and_missing_policy_draft: "缺实际位置则位置模型返回缺输入；序列任务仍可能适用。不得用不相干轨道填补。"
+    intended_claims:
+      - C2.L3.2
+      - C1.L2.3
+    failure_exits:
+      - "不预承诺原代/体内全开。"
+      - "功能恢复另走 S01.ST.FUNC.functional_recovery。"
+      - "名称级 TP53 sensor/内源线索不能认证精确设计配对。"
+    known_feasibility_constraints:
+      - "引用 T05：补表 7 为局部配对候选，非跨实验室尺度证明。"
+      - "引用 T15：D3/D7 变异名称级线索，完整 guide 配对数未知。"
+      - "引用 T06：TRIP 是整合位置专项，完整表观特征未验收。"
+    model_requirements_reserved_for_agent_b:
+      native_input_facts_needed: "ePRIDICT 等位置模型的轨道、装配与细胞状态；缺失则 unsupported_input。"
+      output_contract_needed: "沿用底层头。"
+      tracks: "未知背景调用策略先核查。"
+      r0_note: "ePRIDICT 训练/评估暴露需分割，不得把训练成员当迁移成功。"
+      forbidden_comparator: "不得用错误物理位置的染色质作为对照来夸大正确位置的收益。"
+
+  - scientific_task_id: S01.ST.B6.product_purity
+    task_family: B6
+    status: 扩展登记
+    prediction_or_selection_target: "预测指定产物类别的比例、产物分布，或精确编辑纯度（精确产物相对于声明产物集合的分母）。"
+    fixed_items:
+      - "产物定义、窗口、共同分母与类别完备性规则"
+      - "测量体系检测范围"
+    variable_items:
+      - "设计或任务允许的背景"
+      - "物种仅作为背景/迁移轴，不改变产物合同"
+    information_before_prediction:
+      - "产物定义与设计序列；不得使用查询产物计数"
+    co_view_type: "产物与纯度视图"
+    endpoint_meaning: "各产物有各自分母。直接测得纯度可为标量；完整分布要求互斥类别与共同分母充分。不能与精确效率、WT 强行组成概率三元组。"
+    candidate_pool_and_statistical_unit:
+      pool: "具有相应产物头或纯度标签的观测；与 B1/B2 共享 observation_id 时不重复计独立证据。"
+    primary_metric_scientific_meaning: "匹配分母上的误差；完备分布可用逐类误差及总变差距离 0.5×Σ|p_c-y_c|。纯度单列。"
+    k_proposal:
+      values: []
+      comparison_rule: "若未来做产物约束下的选择，须新开 B7 或本族选择子任务，不复用 B1 的 k 而不改合同。"
+      freeze: S08
+    delta_proposal:
+      statement: "纯度或副产物误差的实际意义阈值待 S08；当前不设主任务承诺。"
+      freeze: S08
+    quality_threshold_proposal:
+      label_entry: "检测范围与扩增偏好必须记录；常规扩增子未见不得推出事件不存在。"
+      success_tau: "当前不设主任务成功阈值。"
+      freeze: S08
+    applicable_output_types:
+      - "原生产物头或纯度头"
+      - "已有精确编辑分数无法直接制造副产物预测"
+    failure_and_missing_policy_draft: "缺产物合同则本任务不开放。不得用评分变换隐藏终点更换。"
+    intended_claims:
+      - C1.L2
+      - C2.L1.2
+    failure_exits:
+      - "当前不建主任务；证据不足则保持资源登记。"
+      - "不得把图 Task C 勾选写成已成立能力。"
+    known_feasibility_constraints:
+      - "首批审计未把产物/纯度列为已合格基准；专项资源须逐表验收。"
+    model_requirements_reserved_for_agent_b:
+      native_input_facts_needed: "产物窗口与参考/预期序列。"
+      output_contract_needed: "逐产物头；与效率头分列。"
+      tracks: "新产物头学习归 Track B，不继承效率模型的已验收能力。"
+      r0_note: "作者产物头重放不等于纯度泛化。"
+      forbidden_comparator: "不得把效率变换当纯度真值。"
+
+  - scientific_task_id: S01.ST.B6.offtarget_risk
+    task_family: B6
+    status: 扩展登记
+    prediction_or_selection_target: "在声明的检测体系与搜索/验证预算下，预测候选脱靶位点的检出、排序或定量风险。"
+    fixed_items:
+      - "在靶设计"
+      - "检测方法、检测限与验证资格"
+      - "阴性搜索空间（若声称特异性或发现率）"
+    variable_items:
+      - "候选脱靶位置或序列"
+      - "定量与发现是不同终点，须在实例中二选一或分卡"
+    information_before_prediction:
+      - "在靶设计与候选位点序列；未测位点不得填零风险"
+    co_view_type: "脱靶观测"
+    endpoint_meaning: "tag 捕获、候选集合与自然编辑频率分合同。未检出受检测限影响；未经验证位点不能随意作阴性。"
+    candidate_pool_and_statistical_unit:
+      pool: "有验证资格的正/负位点；按 guide/靶点关系分组。"
+      discovery_space: "发现器须明示搜索空间与验证抽样；仅在预选已知位点评分不代表全基因组发现率。"
+    primary_metric_scientific_meaning: "验证资格集合上的 Average Precision 或预登记的 ROC-AUC，及固定验证预算下检出数。AP 与 PR-AUC 须写明实际采用者。全正/全负时指标按可定义性标记。"
+    k_proposal:
+      values: ["固定验证预算下的检出数可另报；不是 B1 的 k"]
+      comparison_rule: "与 B1 的 k 分列。"
+      freeze: S08
+    delta_proposal:
+      statement: "风险排序是否改变实验监测预算；当前不设主任务承诺。"
+      freeze: S08
+    quality_threshold_proposal:
+      label_entry: "检测限与验证状态；未检出不等于零风险。"
+      success_tau: "当前不设主任务成功阈值。"
+      freeze: S08
+    applicable_output_types:
+      - "指定位点定量或排序头"
+      - "发现器输出须带搜索空间合同"
+    failure_and_missing_policy_draft: "缺阴性空间则不构造全基因组特异性结论。CHANGE-seq 等 Cas9 资源不作为 PE 频率真值。"
+    intended_claims:
+      - C1.L2
+      - C2.L1.2
+    failure_exits:
+      - "当前不建主任务。"
+      - "不得把图 Task D 勾选写成能力证据。"
+    known_feasibility_constraints:
+      - "PE-tag 等为候选资源，捕获标签与原生 PE 脱靶频率分开；正式资格未建。"
+    model_requirements_reserved_for_agent_b:
+      native_input_facts_needed: "DeepPrime-Off 等入口的序列/位置；已知位点打分与位点发现分开。"
+      output_contract_needed: "脱靶头不得由在靶效率头变换得到。"
+      tracks: "专项模型窄面板，不得缩小 B1/B2 主面板。"
+      r0_note: "作者脱靶测试暴露单独记账。"
+      forbidden_comparator: "不得把未检测位点当真阴性来抬高判别分数。"
+
+  - scientific_task_id: S01.ST.B7.scheme_or_ngRNA_selection
+    task_family: B7
+    status: 扩展登记
+    prediction_or_selection_target: "在固定约束、允许产物集合和总实验预算下，选择或生成可改变规定组件的完整方案（可包括 ngRNA、联合 guide 或其他声明组件）。"
+    fixed_items:
+      - "允许产物集合与约束"
+      - "总预算与成本规则"
+      - "声明不可变的组件与背景"
+    variable_items:
+      - "任务明文列出的组件，例如 ngRNA、第二 pegRNA、辅助 dsgRNA、编辑系统组合"
+      - "PE3 本身只是背景；只有 ngRNA 被列为可变组件时才进入本卡"
+    information_before_prediction:
+      - "约束、允许产物、已测或可生成候选空间；未测建议保留资源状态，不产生离线真值"
+    co_view_type: "方案选择视图"
+    endpoint_meaning: "方案整体的实测结果。联合设计作为整体候选，不能把成对效率拆成两条单 guide 真值，也不能把两条 guide 分数相乘当作联合效率。"
+    candidate_pool_and_statistical_unit:
+      pool: "完整联合设计；Easy-Prime 等四组件行不算四条候选。"
+      generation_vs_scoring: "已测候选评分与方案生成分开；计算设计数量不计为实验量。"
+    primary_metric_scientific_meaning: "同预算下方案级实测收益，相对随机/简单设计规则。生成器产出另一个可实现同一编辑的设计，不算原请求成功。"
+    k_proposal:
+      values: ["方案级预算 k 或总实测次数；与 B1 的 pegRNA-only k 分列"]
+      comparison_rule: "B7 的 k 是方案预算，不是 B1 的 k。"
+      freeze: S08
+    delta_proposal:
+      statement: "改变额外组件是否值得其设计与实验成本。"
+      freeze: S08
+    quality_threshold_proposal:
+      label_entry: "联合方案必须有匹配的整体测量。"
+      success_tau: "当前不设主任务成功阈值。"
+      freeze: S08
+    applicable_output_types:
+      - "方案生成器输出加合法评分头"
+      - "不得伪造效率分数填入未测方案"
+    failure_and_missing_policy_draft: "未测方案不进入离线真值。图片 Task E 不构成本卡已经开放的证据。PBS 固定子文库不能证明任意 PBS 优化。"
+    intended_claims:
+      - C2.L3
+      - C1.L2
+    failure_exits:
+      - "当前不承诺为主任务。"
+      - "不得把 PE3 背景或图 Task E 写成独立科学终点。"
+      - "无整体测量则只保留设计空间资源。"
+    known_feasibility_constraints:
+      - "OPED/PrimeDesign/Easy-Prime 等以计算候选为主，须与论文实测子表分开。"
+      - "OptiPrime 部分文库 PBS 固定为 13 nt，不能用该子集证明任意 PBS 优化。"
+    model_requirements_reserved_for_agent_b:
+      native_input_facts_needed: "完整生成参数、角色化 guide 子表、组合身份。"
+      output_contract_needed: "生成与评分接口分别审计。"
+      tracks: "生成策略评价不等于效率模型评价。"
+      r0_note: "设计工具默认参数重放不是方案泛化。"
+      forbidden_comparator: "不得用打乱角色后的联合 guide 作为弱对照。"
+
+  - scientific_task_id: S01.ST.INS.relative_insertion_abundance
+    task_family: INS
+    status: 扩展登记
+    task_family_note: "插入专项索引，不为套进 B1 或 B2 而改变测量含义。正式套件中须明确标为插入专项。"
+    prediction_or_selection_target: "预测或排序来源合同下的相对插入丰度（例如目标插入占比与 guide 丰度之比及其标准化版本）。"
+    fixed_items:
+      - "相对插入终点合同、分母与标准化链"
+      - "靶点与文库尺度处理版本"
+    variable_items:
+      - "插入序列、长度、同源臂与 pegRNA 设计"
+      - "修复背景可作为 B3 式叠加，但仍使用相对终点"
+    information_before_prediction:
+      - "插入序列、HA/PBS/spacer 等来源字段；标签标准化的拟合范围计入预算"
+    co_view_type: "编辑结果观测（相对插入合同）或明确允许不同插入产物时的方案视图"
+    endpoint_meaning: "相对丰度，不是单候选绝对编辑概率。校准不改变测量分母，因此不能把本卡结果改写为 B2 绝对效率。"
+    candidate_pool_and_statistical_unit:
+      pool: "相对终点合格的设计组合；重叠视图不可相加。位点覆盖与候选数量分别计数。"
+      groups: "若做组内排序，组键不得假装成固定同一精确编辑的 B1，除非允许产物被明确改写并改走 B7。"
+    primary_metric_scientific_meaning: "相对单位上的误差或组内排序/选择收益；必须在原生或经声明的标准化单位上报告。"
+    k_proposal:
+      values: ["若做组内选择，k 在本专项内提案，不与 B1 混用同一已测池最优解释"]
+      comparison_rule: "插入专项 k 与 B1 分列。"
+      freeze: S08
+    delta_proposal:
+      statement: "相对丰度上的改进是否对应实验决策，待 S08；不得用绝对百分点语言报告。"
+      freeze: S08
+    quality_threshold_proposal:
+      label_entry: "分母与缩放完整链；批内尺度桥接成员须留出。"
+      success_tau: "当前不设与 B2 共用的成功阈值。"
+      freeze: S08
+    applicable_output_types:
+      - "MinsePIE 类相对输出"
+      - "不得把绝对效率模型输出未经合法重标定就当作本卡预测"
+    failure_and_missing_policy_draft: "直接 B2 用途不成立。结构参照及模型未验前不开放正式比较。缺失标准化链则阻断。"
+    intended_claims:
+      - C1.L2.2
+      - C1.L1.2
+    failure_exits:
+      - "需要绝对效率则另取实验数据，不在本卡内变换。"
+      - "插入内容变化不混入固定产物 B1。"
+    known_feasibility_constraints:
+      - "引用 T11：相对插入路径候选；分组/标准化/历史成员待冻结；非正式实例。"
+      - "引用 T12：直接绝对终点资格 0。"
+      - "引用 T13：局部文库尺度验证可启动，非跨实验室去偏。"
+    model_requirements_reserved_for_agent_b:
+      native_input_facts_needed: "插入序列、方向、结构参照与原生变换。"
+      output_contract_needed: "相对分数；后处理拟合范围入预算。"
+      tracks: "目标标签拟合范围进入学习预算。"
+      r0_note: "公开验证范围待完整核查，不得提前当未见。"
+      forbidden_comparator: "不得用绝对效率真值错位评价相对模型。"
+
+  - scientific_task_id: S01.ST.FUNC.functional_recovery
+    task_family: FUNC
+    status: 扩展登记
+    promotion_to_main_task: "当前不晋升。证据不足则不建主任务。"
+    prediction_or_selection_target: "预测或选择能改善声明功能测定读数的编辑方案。"
+    fixed_items:
+      - "功能测定合同、细胞/供体/培养条件"
+      - "与 DNA 精确编辑观测的关系（引用同一设计但不共享终点）"
+    variable_items:
+      - "被授权的方案组件"
+    information_before_prediction:
+      - "设计与合法背景；不得用查询功能读数"
+    co_view_type: "须新建功能观测类型；不得塞进精确编辑结果观测的标签字段"
+    endpoint_meaning: "功能恢复。DNA 编辑比例高不等于功能恢复。"
+    candidate_pool_and_statistical_unit:
+      pool: "具有功能测定的方案或设计；供体不可平均消失。"
+    primary_metric_scientific_meaning: "功能合同上的效应；与 DNA 指标相关性只作解释线索。"
+    k_proposal:
+      values: []
+      comparison_rule: "当前不开放主分析，不提案正式选择 k。"
+      freeze: S08
+    delta_proposal:
+      statement: "当前不设主任务，故不提案正式 delta。"
+      freeze: S08
+    quality_threshold_proposal:
+      label_entry: "功能测定重复与对照；当前资料不足以定稿。"
+      success_tau: "当前不定。"
+      freeze: S08
+    applicable_output_types:
+      - "当前多数 PE 效率模型不适用；不得用效率头冒充功能"
+    failure_and_missing_policy_draft: "缺功能真值则不建任务实例。CFTR 等资源先作调查对象。"
+    intended_claims: []
+    failure_exits:
+      - "不建主任务；不可用 DNA 精确编辑成功替代功能主张。"
+    known_feasibility_constraints:
+      - "总体路线将 CFTR 等列为候选资源，纳入前须检查单一核心突变与多组件优化；当前未验收。"
+    model_requirements_reserved_for_agent_b:
+      native_input_facts_needed: "未知；无默认功能头。"
+      output_contract_needed: "无默认映射。"
+      tracks: "若未来训练功能头，归 Track B 新变体。"
+      r0_note: "无。"
+      forbidden_comparator: "不得用随机功能标签制造可学性假象。"
+
+  - scientific_task_id: S01.ST.SCREEN.enrichment_or_dropout
+    task_family: SCREEN
+    status: 扩展登记
+    promotion_to_main_task: "当前不晋升。筛选富集与直接编辑测量必须分开。"
+    prediction_or_selection_target: "预测筛选条件下的富集、耗竭或 dropout 分数。"
+    fixed_items:
+      - "筛选压力、时间点与文库丰度分母"
+      - "与未受筛选影响的编辑测量的分离规则"
+    variable_items:
+      - "设计；不得把筛选效应解释为无压力编辑效率"
+    information_before_prediction:
+      - "设计序列；设计分数不得填入编辑真值，也须审查其是否泄漏"
+    co_view_type: "筛选观测；与编辑结果观测分身份"
+    endpoint_meaning: "选择后的丰度变化，不是精确编辑比例。"
+    candidate_pool_and_statistical_unit:
+      pool: "有筛选分析的样本；大筛选文库不全计作效率观测。"
+    primary_metric_scientific_meaning: "若未来开放，使用该筛选合同的排序或效应指标，不与 B2 MAE 互换。"
+    k_proposal:
+      values: []
+      comparison_rule: "当前不开放主分析。"
+      freeze: S08
+    delta_proposal:
+      statement: "当前不设主任务。"
+      freeze: S08
+    quality_threshold_proposal:
+      label_entry: "筛选与非筛选样本必须可区分。"
+      success_tau: "当前不定。"
+      freeze: S08
+    applicable_output_types:
+      - "无默认效率头映射"
+    failure_and_missing_policy_draft: "Nutlin-3 富集、StopPR dropout 等不得写入 B1/B2 真值。"
+    intended_claims: []
+    failure_exits:
+      - "不建主任务。"
+    known_feasibility_constraints:
+      - "TP53 设计分数、直接编辑与 Nutlin 选择结果须分别接入；当前编辑主候选只考虑未受功能筛选影响的测量。"
+    model_requirements_reserved_for_agent_b:
+      native_input_facts_needed: "无默认。"
+      output_contract_needed: "禁止把筛选列当作效率输出验收。"
+      tracks: "无。"
+      r0_note: "无。"
+      forbidden_comparator: "不得用筛选后文库丰度当效率对照。"
+
+  - scientific_task_id: S01.ST.CELL.edited_cell_fraction
+    task_family: CELL
+    status: 扩展登记
+    promotion_to_main_task: "当前不晋升。"
+    prediction_or_selection_target: "预测携带目标编辑的细胞、克隆或植株比例。"
+    fixed_items:
+      - "计数对象（细胞、愈伤、T0 植株等）与分母"
+      - "培养/再生阶段"
+    variable_items:
+      - "方案或设计，以任务声明为准"
+    information_before_prediction:
+      - "设计与合法组织/阶段背景"
+    co_view_type: "细胞或个体比例观测，与分子读段观测分开"
+    endpoint_meaning: "编辑细胞或植株比例。愈伤组织等位基因比例与携带编辑的 T0 植株比例不同；也不同于扩增子精确编辑读段比例。"
+    candidate_pool_and_statistical_unit:
+      pool: "具有相应分母的生物学单位，不是 reads。"
+    primary_metric_scientific_meaning: "该分母上的误差或达成阈值的方案选择；当前不开放主分析。"
+    k_proposal:
+      values: []
+      comparison_rule: "当前不开放主分析。"
+      freeze: S08
+    delta_proposal:
+      statement: "当前不设主任务。"
+      freeze: S08
+    quality_threshold_proposal:
+      label_entry: "阶段与分母必须齐全。"
+      success_tau: "当前不定。"
+      freeze: S08
+    applicable_output_types:
+      - "无默认分子效率头映射"
+    failure_and_missing_policy_draft: "缺细胞/植株分母则不适用。不得与 B2 读段比例联合 MAE。"
+    intended_claims: []
+    failure_exits:
+      - "不建主任务。"
+    known_feasibility_constraints:
+      - "植物等资源被总体路线列为物种专项候选；当前未验收，且观测单位与分子比例不同。"
+    model_requirements_reserved_for_agent_b:
+      native_input_facts_needed: "无默认。"
+      output_contract_needed: "无默认。"
+      tracks: "无。"
+      r0_note: "无。"
+      forbidden_comparator: "不得用读段比例冒充细胞比例对照。"
+
+  - scientific_task_id: S01.ST.R0.native_replay_access_check
+    task_family: R0
+    status: 扩展登记
+    prediction_or_selection_target: "在作者声明的输入、预处理、权重与输出头上重放原流程，核验平台接入是否忠实。"
+    fixed_items:
+      - "作者材料、划分或预处理版本"
+      - "真实历史暴露状态"
+    variable_items:
+      - "无科学可变项；任何输入结构或输出头改动都登记为新变体，不能继承原版已验收能力"
+    information_before_prediction:
+      - "作者推理所允许的信息；公开测试标签若用于核验，必须标记暴露，不得再称为独立科学测试"
+    co_view_type: "按作者原生视图，不要求等于本项目任务 CO"
+    endpoint_meaning: "作者原标签或原输出参考。成功含义是数值与排序在预登记容差内一致，不是新位点泛化。"
+    candidate_pool_and_statistical_unit:
+      pool: "作者参考案例与公开测试成员；成员身份保留。"
+      unit: "逐候选或逐作者声明单位的一致性，而不是本项目独立查询单位。"
+    primary_metric_scientific_meaning: "与作者参考的预测差异、排序/top-k 一致率、失败率。仅有论文总体相关系数不足以验收逐候选 adapter。"
+    k_proposal:
+      values: ["可报告与作者 top-k 的一致率，但这是工程核验，不是 B1 科学 k"]
+      comparison_rule: "R0 的一致率不是科学选择 k。"
+      freeze: S08
+    delta_proposal:
+      statement: "数值容差按各模型环境预登记，不是科学 delta。"
+      freeze: S08
+    quality_threshold_proposal:
+      label_entry: "参考资产完整性；缺权重则记资产不可得，不冒充原版。"
+      success_tau: "工程容差，不是实验成功阈值。"
+      freeze: S08
+    applicable_output_types:
+      - "作者原生各头"
+    failure_and_missing_policy_draft: "装载失败、缺键、strict=False 掩盖的新层均不得标原生已复现。R0 成功不写入泛化主张。"
+    intended_claims:
+      - C2.L1
+      - C2.L1.1
+    failure_exits:
+      - "接入失败：该变体不进入对应正式比较，缺口留在分母。"
+      - "不得把 R0 混入新的未见泛化结果。"
+    known_feasibility_constraints:
+      - "引用 T03/T08 等与原文重放有关的线索：各模型资格分别判；权重与原生推理尚未验收。"
+      - "静态输入可恢复不等于 R0 通过。"
+    model_requirements_reserved_for_agent_b:
+      native_input_facts_needed: "官方样例、集成成员、归一化参数、上游依赖。"
+      output_contract_needed: "逐头参考值与容差。"
+      tracks: "仅 Track A 冻结方法；改变输入结构的重训是新变体。"
+      r0_note: "本卡自身即 R0。"
+      forbidden_comparator: "不得以平台随机权重或第三方重训冒充原版；不得用弱错误输入证明 adapter 有增益。"

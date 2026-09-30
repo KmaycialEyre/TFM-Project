@@ -1,0 +1,457 @@
+# S01 步审计正式记录。step_id=S01。
+# 覆盖 C1 四级与 C2 三级；每条 claim_id 均出现。
+# decision 仅为 提案 或 未验证。evidence_level 本步为 feasibility。
+schema_version: S01_formal
+step_id: S01
+language: zh-CN
+status: S01_formal_unverified
+evidence_level_this_step: feasibility
+decision_policy:
+  allowed:
+  - 提案
+  - 未验证
+  forbidden_at_S01:
+  - 支持
+  - 部分支持
+  - 不支持
+  note: 指南模板在后续步骤才允许支持/部分支持/不支持。S01 与 claim_evidence_plan 一致，只用提案或未验证。
+c1_levels_covered:
+- 表示正确
+- 基准有效
+- 新增信息可用
+- 学习收益
+c2_levels_covered:
+- 合法可达
+- 比较可信
+- 建议有用
+scientific_task_id_namespace: S01.ST.*
+review_case_id_policy: T01–T15 只作约束引用，不是 task_id。
+known_constraints:
+- Diverse 保守完整窗口下无多候选组
+- MinsePIE 不能直接进 B2 绝对效率
+- DeepPrime ClinVar 不能当 PRIDICT2.0 新监督/共同未见
+- TP53 单基因不支持全基因组代表性
+artifact_inventory:
+- README.md
+- 科学问题与贡献边界.md
+- claim_evidence_plan.yaml
+- claim_evidence_plan.csv
+- 首批任务草案.md
+- task_cards.yaml
+- 预测前信息边界.md
+- 模型侧任务需求.md
+- TFM普通模型登记.md
+- tfm_registry.yaml
+- 参照与失败后结论.md
+- 简单固定参照.md
+- 模型侧贡献证据表.yaml
+- audits/S01_step_audit.yaml
+self_check:
+  delivery_six_classes_complete: true
+  delivery_six_classes:
+  - 科学问题与贡献边界（含 C1 四级 / C2 三级与主问题合同）
+  - 贡献—证据表（claim_evidence_plan.yaml/.csv 与模型侧贡献证据表.yaml）
+  - 首批任务草案与任务卡（S01.ST.*）
+  - 预测前信息边界（输入／结果边界）
+  - 模型侧任务需求 + TFM 普通模型登记（ordinary unpublished baseline，unknown，not_imported_from_figure）
+  - 参照与失败后结论 + 简单固定参照 + 本步审计
+  modified_files_outside_S01: false
+  read_or_cited_v1_0_archive: false
+  treated_figure_checkboxes_as_capabilities: false
+  treated_feasibility_audit_counts_as_accepted_benchmarks: false
+  any_decision_written_as_support: false
+  all_claim_ids_present_in_records: true
+  yaml_safe_load_checked_after_write: true
+records:
+- claim_id: C1.L1
+  evidence_level: feasibility
+  artifacts:
+  - 科学问题与贡献边界.md
+  - claim_evidence_plan.yaml
+  - 参照与失败后结论.md
+  - audits/S01_step_audit.yaml
+  - 首批任务草案.md
+  - task_cards.yaml
+  denominator: S01 只定义可失败检验与任务草案，不报告实际 U_m/R_m/S_m，也不把可行性审计数量或四个研究族当作已验收基准或全领域母集。
+  reference: 参照与失败后结论.md；简单固定参照.md（C2 选择/建议相关主张）；作者原生方法与官方样例（拟用，尚未在本步跑通）。
+  result: 已把该主张登记为可失败检验，并指定直接证据、参照、失败出口与后续 verification_steps。尚未用真实材料、原生推理或独立查询取证，因此结果不是支持。
+  limitations: S01 阶段 evidence_level=feasibility；不得把可行性审计行数/组数写成已验收基准。 不得把图片 Task A–E 或 TFM 勾选写成能力。 已知约束：Diverse 保守完整窗口下无多候选组；MinsePIE 不能直接进 B2 绝对效率；DeepPrime ClinVar 不能当 PRIDICT2.0 新监督/共同未见；TP53 单基因不支持全基因组代表性。 可行性审计只覆盖指定代表性研究族的部分结构、序列和标签核查；全领域来源、原始 reads 与全部子实验尚未验收。E1 不能替代跨实验室测量等价性。 S01已知约束：Diverse 保守完整窗口下无多候选组；MinsePIE 不能直接进 B2 绝对效率；DeepPrime ClinVar 不能当 PRIDICT2.0 新监督/共同未见；TP53 单基因不支持全基因组代表性。上述为约束登记，不是已验收基准。
+  decision: 提案
+  next_action: 按 claim_evidence_plan 的 verification_steps 执行，且不得在 S01 把 decision 改为支持。下一步检索与注册：S02。
+  level_name: 表示正确
+  claim_id_parent: C1
+- claim_id: C1.L1.1
+  evidence_level: feasibility
+  artifacts:
+  - 科学问题与贡献边界.md
+  - claim_evidence_plan.yaml
+  - 参照与失败后结论.md
+  - audits/S01_step_audit.yaml
+  - 首批任务草案.md
+  - task_cards.yaml
+  denominator: S01 只定义可失败检验与任务草案，不报告实际 U_m/R_m/S_m，也不把可行性审计数量或四个研究族当作已验收基准或全领域母集。
+  reference: 参照与失败后结论.md；简单固定参照.md（C2 选择/建议相关主张）；作者原生方法与官方样例（拟用，尚未在本步跑通）。
+  result: 已把该主张登记为可失败检验，并指定直接证据、参照、失败出口与后续 verification_steps。尚未用真实材料、原生推理或独立查询取证，因此结果不是支持。
+  limitations: S01 阶段 evidence_level=feasibility；不得把可行性审计行数/组数写成已验收基准。 不得把图片 Task A–E 或 TFM 勾选写成能力。 已知约束：Diverse 保守完整窗口下无多候选组；MinsePIE 不能直接进 B2 绝对效率；DeepPrime ClinVar 不能当 PRIDICT2.0 新监督/共同未见；TP53 单基因不支持全基因组代表性。 局部方向或窗口恢复的审计记录是约束，不是全库无错证明。参考集零错误不能外推总体错误率。 S01已知约束：Diverse 保守完整窗口下无多候选组；MinsePIE 不能直接进 B2 绝对效率；DeepPrime ClinVar 不能当 PRIDICT2.0 新监督/共同未见；TP53 单基因不支持全基因组代表性。上述为约束登记，不是已验收基准。
+  decision: 未验证
+  next_action: 按 claim_evidence_plan 的 verification_steps 执行，且不得在 S01 把 decision 改为支持。下一步检索与注册：S02。
+  level_name: 表示正确
+  claim_id_parent: C1
+- claim_id: C1.L1.2
+  evidence_level: feasibility
+  artifacts:
+  - 科学问题与贡献边界.md
+  - claim_evidence_plan.yaml
+  - 参照与失败后结论.md
+  - audits/S01_step_audit.yaml
+  - 首批任务草案.md
+  - task_cards.yaml
+  denominator: S01 只定义可失败检验与任务草案，不报告实际 U_m/R_m/S_m，也不把可行性审计数量或四个研究族当作已验收基准或全领域母集。
+  reference: 参照与失败后结论.md；简单固定参照.md（C2 选择/建议相关主张）；作者原生方法与官方样例（拟用，尚未在本步跑通）。
+  result: 已把该主张登记为可失败检验，并指定直接证据、参照、失败出口与后续 verification_steps。尚未用真实材料、原生推理或独立查询取证，因此结果不是支持。
+  limitations: S01 阶段 evidence_level=feasibility；不得把可行性审计行数/组数写成已验收基准。 不得把图片 Task A–E 或 TFM 勾选写成能力。 已知约束：Diverse 保守完整窗口下无多候选组；MinsePIE 不能直接进 B2 绝对效率；DeepPrime ClinVar 不能当 PRIDICT2.0 新监督/共同未见；TP53 单基因不支持全基因组代表性。 相对丰度、绝对效率、纯度和功能读数可以共存于同一研究，但分母不同即不同合同。 S01已知约束：Diverse 保守完整窗口下无多候选组；MinsePIE 不能直接进 B2 绝对效率；DeepPrime ClinVar 不能当 PRIDICT2.0 新监督/共同未见；TP53 单基因不支持全基因组代表性。上述为约束登记，不是已验收基准。
+  decision: 提案
+  next_action: 按 claim_evidence_plan 的 verification_steps 执行，且不得在 S01 把 decision 改为支持。下一步检索与注册：S02。
+  level_name: 表示正确
+  claim_id_parent: C1
+- claim_id: C1.L2
+  evidence_level: feasibility
+  artifacts:
+  - 科学问题与贡献边界.md
+  - claim_evidence_plan.yaml
+  - 参照与失败后结论.md
+  - audits/S01_step_audit.yaml
+  - 首批任务草案.md
+  - task_cards.yaml
+  denominator: S01 只定义可失败检验与任务草案，不报告实际 U_m/R_m/S_m，也不把可行性审计数量或四个研究族当作已验收基准或全领域母集。
+  reference: 参照与失败后结论.md；简单固定参照.md（C2 选择/建议相关主张）；作者原生方法与官方样例（拟用，尚未在本步跑通）。
+  result: 已把该主张登记为可失败检验，并指定直接证据、参照、失败出口与后续 verification_steps。尚未用真实材料、原生推理或独立查询取证，因此结果不是支持。
+  limitations: S01 阶段 evidence_level=feasibility；不得把可行性审计行数/组数写成已验收基准。 不得把图片 Task A–E 或 TFM 勾选写成能力。 已知约束：Diverse 保守完整窗口下无多候选组；MinsePIE 不能直接进 B2 绝对效率；DeepPrime ClinVar 不能当 PRIDICT2.0 新监督/共同未见；TP53 单基因不支持全基因组代表性。 S01 不承诺最终数据规模或全场景总榜。可行性审计的组数/行数不是已验收基准。主任务最终范围由 S06-S10 裁定。 S01已知约束：Diverse 保守完整窗口下无多候选组；MinsePIE 不能直接进 B2 绝对效率；DeepPrime ClinVar 不能当 PRIDICT2.0 新监督/共同未见；TP53 单基因不支持全基因组代表性。上述为约束登记，不是已验收基准。 Diverse 保守完整窗口下无多候选组：B1 不得据此宣称 Diverse 选优基准已存在。 MinsePIE 不能直接进 B2 绝对效率；相对插入走 S01.ST.INS.relative_insertion_abundance。
+  decision: 提案
+  next_action: 按 claim_evidence_plan 的 verification_steps 执行，且不得在 S01 把 decision 改为支持。下一步检索与注册：S02。
+  level_name: 基准有效
+  claim_id_parent: C1
+- claim_id: C1.L2.1
+  evidence_level: feasibility
+  artifacts:
+  - 科学问题与贡献边界.md
+  - claim_evidence_plan.yaml
+  - 参照与失败后结论.md
+  - audits/S01_step_audit.yaml
+  - 首批任务草案.md
+  - task_cards.yaml
+  denominator: S01 只定义可失败检验与任务草案，不报告实际 U_m/R_m/S_m，也不把可行性审计数量或四个研究族当作已验收基准或全领域母集。
+  reference: 参照与失败后结论.md；简单固定参照.md（C2 选择/建议相关主张）；作者原生方法与官方样例（拟用，尚未在本步跑通）。
+  result: 已把该主张登记为可失败检验，并指定直接证据、参照、失败出口与后续 verification_steps。尚未用真实材料、原生推理或独立查询取证，因此结果不是支持。
+  limitations: S01 阶段 evidence_level=feasibility；不得把可行性审计行数/组数写成已验收基准。 不得把图片 Task A–E 或 TFM 勾选写成能力。 已知约束：Diverse 保守完整窗口下无多候选组；MinsePIE 不能直接进 B2 绝对效率；DeepPrime ClinVar 不能当 PRIDICT2.0 新监督/共同未见；TP53 单基因不支持全基因组代表性。 审查案例 T02 显示，PRIDICT2.0 Diverse 在保守完整窗口规则下为 0 个多候选组；该数量是约束，不是正式基准计数。T01 的 TP53 多候选组尚待正式批准构建与终点。 S01已知约束：Diverse 保守完整窗口下无多候选组；MinsePIE 不能直接进 B2 绝对效率；DeepPrime ClinVar 不能当 PRIDICT2.0 新监督/共同未见；TP53 单基因不支持全基因组代表性。上述为约束登记，不是已验收基准。 Diverse 保守完整窗口下无多候选组：B1 不得据此宣称 Diverse 选优基准已存在。 TP53 单基因不支持全基因组代表性。
+  decision: 未验证
+  next_action: 按 claim_evidence_plan 的 verification_steps 执行，且不得在 S01 把 decision 改为支持。下一步检索与注册：S02。
+  level_name: 基准有效
+  claim_id_parent: C1
+- claim_id: C1.L2.2
+  evidence_level: feasibility
+  artifacts:
+  - 科学问题与贡献边界.md
+  - claim_evidence_plan.yaml
+  - 参照与失败后结论.md
+  - audits/S01_step_audit.yaml
+  - 首批任务草案.md
+  - task_cards.yaml
+  denominator: S01 只定义可失败检验与任务草案，不报告实际 U_m/R_m/S_m，也不把可行性审计数量或四个研究族当作已验收基准或全领域母集。
+  reference: 参照与失败后结论.md；简单固定参照.md（C2 选择/建议相关主张）；作者原生方法与官方样例（拟用，尚未在本步跑通）。
+  result: 已把该主张登记为可失败检验，并指定直接证据、参照、失败出口与后续 verification_steps。尚未用真实材料、原生推理或独立查询取证，因此结果不是支持。
+  limitations: S01 阶段 evidence_level=feasibility；不得把可行性审计行数/组数写成已验收基准。 不得把图片 Task A–E 或 TFM 勾选写成能力。 已知约束：Diverse 保守完整窗口下无多候选组；MinsePIE 不能直接进 B2 绝对效率；DeepPrime ClinVar 不能当 PRIDICT2.0 新监督/共同未见；TP53 单基因不支持全基因组代表性。 审查案例 T12 将 MinsePIE 直接绝对终点资格记为 0；T11 指向插入专项。这些是当前约束，不是已完成的专项基准。 S01已知约束：Diverse 保守完整窗口下无多候选组；MinsePIE 不能直接进 B2 绝对效率；DeepPrime ClinVar 不能当 PRIDICT2.0 新监督/共同未见；TP53 单基因不支持全基因组代表性。上述为约束登记，不是已验收基准。 MinsePIE 不能直接进 B2 绝对效率；相对插入走 S01.ST.INS.relative_insertion_abundance。
+  decision: 未验证
+  next_action: 按 claim_evidence_plan 的 verification_steps 执行，且不得在 S01 把 decision 改为支持。下一步检索与注册：S02。
+  level_name: 基准有效
+  claim_id_parent: C1
+- claim_id: C1.L2.3
+  evidence_level: feasibility
+  artifacts:
+  - 科学问题与贡献边界.md
+  - claim_evidence_plan.yaml
+  - 参照与失败后结论.md
+  - audits/S01_step_audit.yaml
+  - 首批任务草案.md
+  - task_cards.yaml
+  denominator: S01 只定义可失败检验与任务草案，不报告实际 U_m/R_m/S_m，也不把可行性审计数量或四个研究族当作已验收基准或全领域母集。
+  reference: 参照与失败后结论.md；简单固定参照.md（C2 选择/建议相关主张）；作者原生方法与官方样例（拟用，尚未在本步跑通）。
+  result: 已把该主张登记为可失败检验，并指定直接证据、参照、失败出口与后续 verification_steps。尚未用真实材料、原生推理或独立查询取证，因此结果不是支持。
+  limitations: S01 阶段 evidence_level=feasibility；不得把可行性审计行数/组数写成已验收基准。 不得把图片 Task A–E 或 TFM 勾选写成能力。 已知约束：Diverse 保守完整窗口下无多候选组；MinsePIE 不能直接进 B2 绝对效率；DeepPrime ClinVar 不能当 PRIDICT2.0 新监督/共同未见；TP53 单基因不支持全基因组代表性。 已有部分 reporter/内源及修复背景配对，尚未证明跨实验室共同绝对尺度。相关性高不足以证明绝对量一致。 S01已知约束：Diverse 保守完整窗口下无多候选组；MinsePIE 不能直接进 B2 绝对效率；DeepPrime ClinVar 不能当 PRIDICT2.0 新监督/共同未见；TP53 单基因不支持全基因组代表性。上述为约束登记，不是已验收基准。
+  decision: 提案
+  next_action: 按 claim_evidence_plan 的 verification_steps 执行，且不得在 S01 把 decision 改为支持。下一步检索与注册：S02。
+  level_name: 基准有效
+  claim_id_parent: C1
+- claim_id: C1.L3
+  evidence_level: feasibility
+  artifacts:
+  - 科学问题与贡献边界.md
+  - claim_evidence_plan.yaml
+  - 参照与失败后结论.md
+  - audits/S01_step_audit.yaml
+  - 模型侧任务需求.md
+  - 模型侧贡献证据表.yaml
+  denominator: S01 只定义可失败检验与任务草案，不报告实际 U_m/R_m/S_m，也不把可行性审计数量或四个研究族当作已验收基准或全领域母集。
+  reference: 参照与失败后结论.md；简单固定参照.md（C2 选择/建议相关主张）；作者原生方法与官方样例（拟用，尚未在本步跑通）。
+  result: 已把该主张登记为可失败检验，并指定直接证据、参照、失败出口与后续 verification_steps。尚未用真实材料、原生推理或独立查询取证，因此结果不是支持。
+  limitations: S01 阶段 evidence_level=feasibility；不得把可行性审计行数/组数写成已验收基准。 不得把图片 Task A–E 或 TFM 勾选写成能力。 已知约束：Diverse 保守完整窗口下无多候选组；MinsePIE 不能直接进 B2 绝对效率；DeepPrime ClinVar 不能当 PRIDICT2.0 新监督/共同未见；TP53 单基因不支持全基因组代表性。 无标签序列暴露与见过该序列的 PE 结果必须分轴。模型只读序列时，新条件字段存在不能自动解释成条件效应可学习。四个审计研究族不能概括全领域新增量。 S01已知约束：Diverse 保守完整窗口下无多候选组；MinsePIE 不能直接进 B2 绝对效率；DeepPrime ClinVar 不能当 PRIDICT2.0 新监督/共同未见；TP53 单基因不支持全基因组代表性。上述为约束登记，不是已验收基准。 DeepPrime ClinVar 不能当 PRIDICT2.0 新监督/共同未见。 TP53 单基因不支持全基因组代表性。
+  decision: 提案
+  next_action: 按 claim_evidence_plan 的 verification_steps 执行，且不得在 S01 把 decision 改为支持。下一步检索与注册：S02。
+  level_name: 新增信息可用
+  claim_id_parent: C1
+- claim_id: C1.L3.1
+  evidence_level: feasibility
+  artifacts:
+  - 科学问题与贡献边界.md
+  - claim_evidence_plan.yaml
+  - 参照与失败后结论.md
+  - audits/S01_step_audit.yaml
+  - 模型侧任务需求.md
+  - 模型侧贡献证据表.yaml
+  denominator: S01 只定义可失败检验与任务草案，不报告实际 U_m/R_m/S_m，也不把可行性审计数量或四个研究族当作已验收基准或全领域母集。
+  reference: 参照与失败后结论.md；简单固定参照.md（C2 选择/建议相关主张）；作者原生方法与官方样例（拟用，尚未在本步跑通）。
+  result: 已把该主张登记为可失败检验，并指定直接证据、参照、失败出口与后续 verification_steps。尚未用真实材料、原生推理或独立查询取证，因此结果不是支持。
+  limitations: S01 阶段 evidence_level=feasibility；不得把可行性审计行数/组数写成已验收基准。 不得把图片 Task A–E 或 TFM 勾选写成能力。 已知约束：Diverse 保守完整窗口下无多候选组；MinsePIE 不能直接进 B2 绝对效率；DeepPrime ClinVar 不能当 PRIDICT2.0 新监督/共同未见；TP53 单基因不支持全基因组代表性。 审查案例 T08 记录 DeepPrime ClinVar 约 288793 行同时用于 PRIDICT2.0 训练。该数字是暴露约束，不是已完成的正式划分。 S01已知约束：Diverse 保守完整窗口下无多候选组；MinsePIE 不能直接进 B2 绝对效率；DeepPrime ClinVar 不能当 PRIDICT2.0 新监督/共同未见；TP53 单基因不支持全基因组代表性。上述为约束登记，不是已验收基准。 DeepPrime ClinVar 不能当 PRIDICT2.0 新监督/共同未见。
+  decision: 未验证
+  next_action: 按 claim_evidence_plan 的 verification_steps 执行，且不得在 S01 把 decision 改为支持。下一步检索与注册：S02。
+  level_name: 新增信息可用
+  claim_id_parent: C1
+- claim_id: C1.L3.2
+  evidence_level: feasibility
+  artifacts:
+  - 科学问题与贡献边界.md
+  - claim_evidence_plan.yaml
+  - 参照与失败后结论.md
+  - audits/S01_step_audit.yaml
+  - 模型侧任务需求.md
+  - 模型侧贡献证据表.yaml
+  denominator: S01 只定义可失败检验与任务草案，不报告实际 U_m/R_m/S_m，也不把可行性审计数量或四个研究族当作已验收基准或全领域母集。
+  reference: 参照与失败后结论.md；简单固定参照.md（C2 选择/建议相关主张）；作者原生方法与官方样例（拟用，尚未在本步跑通）。
+  result: 已把该主张登记为可失败检验，并指定直接证据、参照、失败出口与后续 verification_steps。尚未用真实材料、原生推理或独立查询取证，因此结果不是支持。
+  limitations: S01 阶段 evidence_level=feasibility；不得把可行性审计行数/组数写成已验收基准。 不得把图片 Task A–E 或 TFM 勾选写成能力。 已知约束：Diverse 保守完整窗口下无多候选组；MinsePIE 不能直接进 B2 绝对效率；DeepPrime ClinVar 不能当 PRIDICT2.0 新监督/共同未见；TP53 单基因不支持全基因组代表性。 审查案例 T01 给出读深规则下的 guide 与保守多候选组数量，对象/构建/定量窗口待正式批准。数量不得写成已验收 B1 基准。 S01已知约束：Diverse 保守完整窗口下无多候选组；MinsePIE 不能直接进 B2 绝对效率；DeepPrime ClinVar 不能当 PRIDICT2.0 新监督/共同未见；TP53 单基因不支持全基因组代表性。上述为约束登记，不是已验收基准。 TP53 单基因不支持全基因组代表性。
+  decision: 未验证
+  next_action: 按 claim_evidence_plan 的 verification_steps 执行，且不得在 S01 把 decision 改为支持。下一步检索与注册：S02。
+  level_name: 新增信息可用
+  claim_id_parent: C1
+- claim_id: C1.L4
+  evidence_level: feasibility
+  artifacts:
+  - 科学问题与贡献边界.md
+  - claim_evidence_plan.yaml
+  - 参照与失败后结论.md
+  - audits/S01_step_audit.yaml
+  - 模型侧任务需求.md
+  - 模型侧贡献证据表.yaml
+  denominator: S01 只定义可失败检验与任务草案，不报告实际 U_m/R_m/S_m，也不把可行性审计数量或四个研究族当作已验收基准或全领域母集。
+  reference: 参照与失败后结论.md；简单固定参照.md（C2 选择/建议相关主张）；作者原生方法与官方样例（拟用，尚未在本步跑通）。
+  result: 已把该主张登记为可失败检验，并指定直接证据、参照、失败出口与后续 verification_steps。尚未用真实材料、原生推理或独立查询取证，因此结果不是支持。
+  limitations: S01 阶段 evidence_level=feasibility；不得把可行性审计行数/组数写成已验收基准。 不得把图片 Task A–E 或 TFM 勾选写成能力。 已知约束：Diverse 保守完整窗口下无多候选组；MinsePIE 不能直接进 B2 绝对效率；DeepPrime ClinVar 不能当 PRIDICT2.0 新监督/共同未见；TP53 单基因不支持全基因组代表性。 权重、原生推理与受控学习均尚未验收。S01 不得承诺多数模型获益。缺乏可信旧数据更新对照时，只能报告相对冻结模型的总更新效果。 S01已知约束：Diverse 保守完整窗口下无多候选组；MinsePIE 不能直接进 B2 绝对效率；DeepPrime ClinVar 不能当 PRIDICT2.0 新监督/共同未见；TP53 单基因不支持全基因组代表性。上述为约束登记，不是已验收基准。
+  decision: 提案
+  next_action: 按 claim_evidence_plan 的 verification_steps 执行，且不得在 S01 把 decision 改为支持。下一步检索与注册：S02。
+  level_name: 学习收益
+  claim_id_parent: C1
+- claim_id: C1.L4.1
+  evidence_level: feasibility
+  artifacts:
+  - 科学问题与贡献边界.md
+  - claim_evidence_plan.yaml
+  - 参照与失败后结论.md
+  - audits/S01_step_audit.yaml
+  - 模型侧任务需求.md
+  - 模型侧贡献证据表.yaml
+  denominator: S01 只定义可失败检验与任务草案，不报告实际 U_m/R_m/S_m，也不把可行性审计数量或四个研究族当作已验收基准或全领域母集。
+  reference: 参照与失败后结论.md；简单固定参照.md（C2 选择/建议相关主张）；作者原生方法与官方样例（拟用，尚未在本步跑通）。
+  result: 已把该主张登记为可失败检验，并指定直接证据、参照、失败出口与后续 verification_steps。尚未用真实材料、原生推理或独立查询取证，因此结果不是支持。
+  limitations: S01 阶段 evidence_level=feasibility；不得把可行性审计行数/组数写成已验收基准。 不得把图片 Task A–E 或 TFM 勾选写成能力。 已知约束：Diverse 保守完整窗口下无多候选组；MinsePIE 不能直接进 B2 绝对效率；DeepPrime ClinVar 不能当 PRIDICT2.0 新监督/共同未见；TP53 单基因不支持全基因组代表性。 完整历史不可重建时结论强度下降。无标签序列与新 PE 标签不得混为同一信息轴。 S01已知约束：Diverse 保守完整窗口下无多候选组；MinsePIE 不能直接进 B2 绝对效率；DeepPrime ClinVar 不能当 PRIDICT2.0 新监督/共同未见；TP53 单基因不支持全基因组代表性。上述为约束登记，不是已验收基准。
+  decision: 提案
+  next_action: 按 claim_evidence_plan 的 verification_steps 执行，且不得在 S01 把 decision 改为支持。下一步检索与注册：S02。
+  level_name: 学习收益
+  claim_id_parent: C1
+- claim_id: C1.L4.2
+  evidence_level: feasibility
+  artifacts:
+  - 科学问题与贡献边界.md
+  - claim_evidence_plan.yaml
+  - 参照与失败后结论.md
+  - audits/S01_step_audit.yaml
+  - 模型侧任务需求.md
+  - 模型侧贡献证据表.yaml
+  denominator: S01 只定义可失败检验与任务草案，不报告实际 U_m/R_m/S_m，也不把可行性审计数量或四个研究族当作已验收基准或全领域母集。
+  reference: 参照与失败后结论.md；简单固定参照.md（C2 选择/建议相关主张）；作者原生方法与官方样例（拟用，尚未在本步跑通）。
+  result: 已把该主张登记为可失败检验，并指定直接证据、参照、失败出口与后续 verification_steps。尚未用真实材料、原生推理或独立查询取证，因此结果不是支持。
+  limitations: S01 阶段 evidence_level=feasibility；不得把可行性审计行数/组数写成已验收基准。 不得把图片 Task A–E 或 TFM 勾选写成能力。 已知约束：Diverse 保守完整窗口下无多候选组；MinsePIE 不能直接进 B2 绝对效率；DeepPrime ClinVar 不能当 PRIDICT2.0 新监督/共同未见；TP53 单基因不支持全基因组代表性。 原生方法自带的上游分数不算平台新增特征。染色质绑定实际位置；sensor 来源基因组坐标不能代替整合位置。 S01已知约束：Diverse 保守完整窗口下无多候选组；MinsePIE 不能直接进 B2 绝对效率；DeepPrime ClinVar 不能当 PRIDICT2.0 新监督/共同未见；TP53 单基因不支持全基因组代表性。上述为约束登记，不是已验收基准。
+  decision: 提案
+  next_action: 按 claim_evidence_plan 的 verification_steps 执行，且不得在 S01 把 decision 改为支持。下一步检索与注册：S02。
+  level_name: 学习收益
+  claim_id_parent: C1
+- claim_id: C2.L1
+  evidence_level: feasibility
+  artifacts:
+  - 科学问题与贡献边界.md
+  - claim_evidence_plan.yaml
+  - 参照与失败后结论.md
+  - audits/S01_step_audit.yaml
+  - 模型侧任务需求.md
+  - TFM普通模型登记.md
+  - tfm_registry.yaml
+  - 预测前信息边界.md
+  denominator: S01 只定义可失败检验与任务草案，不报告实际 U_m/R_m/S_m，也不把可行性审计数量或四个研究族当作已验收基准或全领域母集。
+  reference: 参照与失败后结论.md；简单固定参照.md（C2 选择/建议相关主张）；作者原生方法与官方样例（拟用，尚未在本步跑通）。
+  result: 已把该主张登记为可失败检验，并指定直接证据、参照、失败出口与后续 verification_steps。尚未用真实材料、原生推理或独立查询取证，因此结果不是支持。
+  limitations: S01 阶段 evidence_level=feasibility；不得把可行性审计行数/组数写成已验收基准。 不得把图片 Task A–E 或 TFM 勾选写成能力。 已知约束：Diverse 保守完整窗口下无多候选组；MinsePIE 不能直接进 B2 绝对效率；DeepPrime ClinVar 不能当 PRIDICT2.0 新监督/共同未见；TP53 单基因不支持全基因组代表性。 静态接口核查不等于原生运行验收。模型没有同名 API 不能成为排除依据；具体对象、输出与信息条件才决定可用性。 S01已知约束：Diverse 保守完整窗口下无多候选组；MinsePIE 不能直接进 B2 绝对效率；DeepPrime ClinVar 不能当 PRIDICT2.0 新监督/共同未见；TP53 单基因不支持全基因组代表性。上述为约束登记，不是已验收基准。
+  decision: 提案
+  next_action: 按 claim_evidence_plan 的 verification_steps 执行，且不得在 S01 把 decision 改为支持。下一步检索与注册：S02。
+  level_name: 合法可达
+  claim_id_parent: C2
+- claim_id: C2.L1.1
+  evidence_level: feasibility
+  artifacts:
+  - 科学问题与贡献边界.md
+  - claim_evidence_plan.yaml
+  - 参照与失败后结论.md
+  - audits/S01_step_audit.yaml
+  - 模型侧任务需求.md
+  - TFM普通模型登记.md
+  - tfm_registry.yaml
+  - 预测前信息边界.md
+  denominator: S01 只定义可失败检验与任务草案，不报告实际 U_m/R_m/S_m，也不把可行性审计数量或四个研究族当作已验收基准或全领域母集。
+  reference: 参照与失败后结论.md；简单固定参照.md（C2 选择/建议相关主张）；作者原生方法与官方样例（拟用，尚未在本步跑通）。
+  result: 已把该主张登记为可失败检验，并指定直接证据、参照、失败出口与后续 verification_steps。尚未用真实材料、原生推理或独立查询取证，因此结果不是支持。
+  limitations: S01 阶段 evidence_level=feasibility；不得把可行性审计行数/组数写成已验收基准。 不得把图片 Task A–E 或 TFM 勾选写成能力。 已知约束：Diverse 保守完整窗口下无多候选组；MinsePIE 不能直接进 B2 绝对效率；DeepPrime ClinVar 不能当 PRIDICT2.0 新监督/共同未见；TP53 单基因不支持全基因组代表性。 原生公开测试可用于工程核验，但其身份及后续暴露必须保留。审查案例中的 B2/R0 混列提醒：同源任务候选仍须按模型资格分别判。 S01已知约束：Diverse 保守完整窗口下无多候选组；MinsePIE 不能直接进 B2 绝对效率；DeepPrime ClinVar 不能当 PRIDICT2.0 新监督/共同未见；TP53 单基因不支持全基因组代表性。上述为约束登记，不是已验收基准。
+  decision: 提案
+  next_action: 按 claim_evidence_plan 的 verification_steps 执行，且不得在 S01 把 decision 改为支持。下一步检索与注册：S02。
+  level_name: 合法可达
+  claim_id_parent: C2
+- claim_id: C2.L1.2
+  evidence_level: feasibility
+  artifacts:
+  - 科学问题与贡献边界.md
+  - claim_evidence_plan.yaml
+  - 参照与失败后结论.md
+  - audits/S01_step_audit.yaml
+  - 模型侧任务需求.md
+  - TFM普通模型登记.md
+  - tfm_registry.yaml
+  - 预测前信息边界.md
+  denominator: S01 只定义可失败检验与任务草案，不报告实际 U_m/R_m/S_m，也不把可行性审计数量或四个研究族当作已验收基准或全领域母集。
+  reference: 参照与失败后结论.md；简单固定参照.md（C2 选择/建议相关主张）；作者原生方法与官方样例（拟用，尚未在本步跑通）。
+  result: 已把该主张登记为可失败检验，并指定直接证据、参照、失败出口与后续 verification_steps。尚未用真实材料、原生推理或独立查询取证，因此结果不是支持。
+  limitations: S01 阶段 evidence_level=feasibility；不得把可行性审计行数/组数写成已验收基准。 不得把图片 Task A–E 或 TFM 勾选写成能力。 已知约束：Diverse 保守完整窗口下无多候选组；MinsePIE 不能直接进 B2 绝对效率；DeepPrime ClinVar 不能当 PRIDICT2.0 新监督/共同未见；TP53 单基因不支持全基因组代表性。 完整候选池、失败和并列处理须在运行前确定。第二层负责具体头映射，本草案只冻结科学含义。 S01已知约束：Diverse 保守完整窗口下无多候选组；MinsePIE 不能直接进 B2 绝对效率；DeepPrime ClinVar 不能当 PRIDICT2.0 新监督/共同未见；TP53 单基因不支持全基因组代表性。上述为约束登记，不是已验收基准。
+  decision: 提案
+  next_action: 按 claim_evidence_plan 的 verification_steps 执行，且不得在 S01 把 decision 改为支持。下一步检索与注册：S02。
+  level_name: 合法可达
+  claim_id_parent: C2
+- claim_id: C2.L2
+  evidence_level: feasibility
+  artifacts:
+  - 科学问题与贡献边界.md
+  - claim_evidence_plan.yaml
+  - 参照与失败后结论.md
+  - audits/S01_step_audit.yaml
+  - 简单固定参照.md
+  - 模型侧贡献证据表.yaml
+  - 首批任务草案.md
+  - task_cards.yaml
+  denominator: S01 只定义可失败检验与任务草案，不报告实际 U_m/R_m/S_m，也不把可行性审计数量或四个研究族当作已验收基准或全领域母集。
+  reference: 参照与失败后结论.md；简单固定参照.md（C2 选择/建议相关主张）；作者原生方法与官方样例（拟用，尚未在本步跑通）。
+  result: 已把该主张登记为可失败检验，并指定直接证据、参照、失败出口与后续 verification_steps。尚未用真实材料、原生推理或独立查询取证，因此结果不是支持。
+  limitations: S01 阶段 evidence_level=feasibility；不得把可行性审计行数/组数写成已验收基准。 不得把图片 Task A–E 或 TFM 勾选写成能力。 已知约束：Diverse 保守完整窗口下无多候选组；MinsePIE 不能直接进 B2 绝对效率；DeepPrime ClinVar 不能当 PRIDICT2.0 新监督/共同未见；TP53 单基因不支持全基因组代表性。 严格共同未见面板尚未认证。只按成功预测求交会改变人群，禁止当作预冻结资格。S01 不承诺全场景总榜。 S01已知约束：Diverse 保守完整窗口下无多候选组；MinsePIE 不能直接进 B2 绝对效率；DeepPrime ClinVar 不能当 PRIDICT2.0 新监督/共同未见；TP53 单基因不支持全基因组代表性。上述为约束登记，不是已验收基准。
+  decision: 提案
+  next_action: 按 claim_evidence_plan 的 verification_steps 执行，且不得在 S01 把 decision 改为支持。下一步检索与注册：S02。
+  level_name: 比较可信
+  claim_id_parent: C2
+- claim_id: C2.L2.1
+  evidence_level: feasibility
+  artifacts:
+  - 科学问题与贡献边界.md
+  - claim_evidence_plan.yaml
+  - 参照与失败后结论.md
+  - audits/S01_step_audit.yaml
+  - 简单固定参照.md
+  - 模型侧贡献证据表.yaml
+  - 首批任务草案.md
+  - task_cards.yaml
+  denominator: S01 只定义可失败检验与任务草案，不报告实际 U_m/R_m/S_m，也不把可行性审计数量或四个研究族当作已验收基准或全领域母集。
+  reference: 参照与失败后结论.md；简单固定参照.md（C2 选择/建议相关主张）；作者原生方法与官方样例（拟用，尚未在本步跑通）。
+  result: 已把该主张登记为可失败检验，并指定直接证据、参照、失败出口与后续 verification_steps。尚未用真实材料、原生推理或独立查询取证，因此结果不是支持。
+  limitations: S01 阶段 evidence_level=feasibility；不得把可行性审计行数/组数写成已验收基准。 不得把图片 Task A–E 或 TFM 勾选写成能力。 已知约束：Diverse 保守完整窗口下无多候选组；MinsePIE 不能直接进 B2 绝对效率；DeepPrime ClinVar 不能当 PRIDICT2.0 新监督/共同未见；TP53 单基因不支持全基因组代表性。 当前 U/R/S 尚未物化。架构评估明确禁止把审查表行数相加当作正式覆盖比例。 S01已知约束：Diverse 保守完整窗口下无多候选组；MinsePIE 不能直接进 B2 绝对效率；DeepPrime ClinVar 不能当 PRIDICT2.0 新监督/共同未见；TP53 单基因不支持全基因组代表性。上述为约束登记，不是已验收基准。
+  decision: 提案
+  next_action: 按 claim_evidence_plan 的 verification_steps 执行，且不得在 S01 把 decision 改为支持。下一步检索与注册：S02。
+  level_name: 比较可信
+  claim_id_parent: C2
+- claim_id: C2.L2.2
+  evidence_level: feasibility
+  artifacts:
+  - 科学问题与贡献边界.md
+  - claim_evidence_plan.yaml
+  - 参照与失败后结论.md
+  - audits/S01_step_audit.yaml
+  - 简单固定参照.md
+  - 模型侧贡献证据表.yaml
+  - 首批任务草案.md
+  - task_cards.yaml
+  denominator: S01 只定义可失败检验与任务草案，不报告实际 U_m/R_m/S_m，也不把可行性审计数量或四个研究族当作已验收基准或全领域母集。
+  reference: 参照与失败后结论.md；简单固定参照.md（C2 选择/建议相关主张）；作者原生方法与官方样例（拟用，尚未在本步跑通）。
+  result: 已把该主张登记为可失败检验，并指定直接证据、参照、失败出口与后续 verification_steps。尚未用真实材料、原生推理或独立查询取证，因此结果不是支持。
+  limitations: S01 阶段 evidence_level=feasibility；不得把可行性审计行数/组数写成已验收基准。 不得把图片 Task A–E 或 TFM 勾选写成能力。 已知约束：Diverse 保守完整窗口下无多候选组；MinsePIE 不能直接进 B2 绝对效率；DeepPrime ClinVar 不能当 PRIDICT2.0 新监督/共同未见；TP53 单基因不支持全基因组代表性。 批次校正不能自动恢复可识别的细胞/实验室净效应。缺少交叉设计时只描述联合分布差异。 S01已知约束：Diverse 保守完整窗口下无多候选组；MinsePIE 不能直接进 B2 绝对效率；DeepPrime ClinVar 不能当 PRIDICT2.0 新监督/共同未见；TP53 单基因不支持全基因组代表性。上述为约束登记，不是已验收基准。
+  decision: 提案
+  next_action: 按 claim_evidence_plan 的 verification_steps 执行，且不得在 S01 把 decision 改为支持。下一步检索与注册：S02。
+  level_name: 比较可信
+  claim_id_parent: C2
+- claim_id: C2.L3
+  evidence_level: feasibility
+  artifacts:
+  - 科学问题与贡献边界.md
+  - claim_evidence_plan.yaml
+  - 参照与失败后结论.md
+  - audits/S01_step_audit.yaml
+  - 简单固定参照.md
+  - 模型侧贡献证据表.yaml
+  - 首批任务草案.md
+  - task_cards.yaml
+  denominator: S01 只定义可失败检验与任务草案，不报告实际 U_m/R_m/S_m，也不把可行性审计数量或四个研究族当作已验收基准或全领域母集。
+  reference: 参照与失败后结论.md；简单固定参照.md（C2 选择/建议相关主张）；作者原生方法与官方样例（拟用，尚未在本步跑通）。
+  result: 已把该主张登记为可失败检验，并指定直接证据、参照、失败出口与后续 verification_steps。尚未用真实材料、原生推理或独立查询取证，因此结果不是支持。
+  limitations: S01 阶段 evidence_level=feasibility；不得把可行性审计行数/组数写成已验收基准。 不得把图片 Task A–E 或 TFM 勾选写成能力。 已知约束：Diverse 保守完整窗口下无多候选组；MinsePIE 不能直接进 B2 绝对效率；DeepPrime ClinVar 不能当 PRIDICT2.0 新监督/共同未见；TP53 单基因不支持全基因组代表性。 k、delta、质量门槛在 S08 才证据化裁定。没有可靠差异阈值时报告效应与区间，暂缓二元「值得替换」。湿实验前瞻若不可行，不得把开发集表现写成外部有效。 S01已知约束：Diverse 保守完整窗口下无多候选组；MinsePIE 不能直接进 B2 绝对效率；DeepPrime ClinVar 不能当 PRIDICT2.0 新监督/共同未见；TP53 单基因不支持全基因组代表性。上述为约束登记，不是已验收基准。
+  decision: 提案
+  next_action: 按 claim_evidence_plan 的 verification_steps 执行，且不得在 S01 把 decision 改为支持。下一步检索与注册：S02。
+  level_name: 建议有用
+  claim_id_parent: C2
+- claim_id: C2.L3.1
+  evidence_level: feasibility
+  artifacts:
+  - 科学问题与贡献边界.md
+  - claim_evidence_plan.yaml
+  - 参照与失败后结论.md
+  - audits/S01_step_audit.yaml
+  - 简单固定参照.md
+  - 模型侧贡献证据表.yaml
+  - 首批任务草案.md
+  - task_cards.yaml
+  denominator: S01 只定义可失败检验与任务草案，不报告实际 U_m/R_m/S_m，也不把可行性审计数量或四个研究族当作已验收基准或全领域母集。
+  reference: 参照与失败后结论.md；简单固定参照.md（C2 选择/建议相关主张）；作者原生方法与官方样例（拟用，尚未在本步跑通）。
+  result: 已把该主张登记为可失败检验，并指定直接证据、参照、失败出口与后续 verification_steps。尚未用真实材料、原生推理或独立查询取证，因此结果不是支持。
+  limitations: S01 阶段 evidence_level=feasibility；不得把可行性审计行数/组数写成已验收基准。 不得把图片 Task A–E 或 TFM 勾选写成能力。 已知约束：Diverse 保守完整窗口下无多候选组；MinsePIE 不能直接进 B2 绝对效率；DeepPrime ClinVar 不能当 PRIDICT2.0 新监督/共同未见；TP53 单基因不支持全基因组代表性。 开发可考察的支持位点网格只是起点，正式预算由容量、用途和先导方差确定。轴情景不预承诺全开。 S01已知约束：Diverse 保守完整窗口下无多候选组；MinsePIE 不能直接进 B2 绝对效率；DeepPrime ClinVar 不能当 PRIDICT2.0 新监督/共同未见；TP53 单基因不支持全基因组代表性。上述为约束登记，不是已验收基准。
+  decision: 提案
+  next_action: 按 claim_evidence_plan 的 verification_steps 执行，且不得在 S01 把 decision 改为支持。下一步检索与注册：S02。
+  level_name: 建议有用
+  claim_id_parent: C2
+- claim_id: C2.L3.2
+  evidence_level: feasibility
+  artifacts:
+  - 科学问题与贡献边界.md
+  - claim_evidence_plan.yaml
+  - 参照与失败后结论.md
+  - audits/S01_step_audit.yaml
+  - 简单固定参照.md
+  - 模型侧贡献证据表.yaml
+  - 首批任务草案.md
+  - task_cards.yaml
+  denominator: S01 只定义可失败检验与任务草案，不报告实际 U_m/R_m/S_m，也不把可行性审计数量或四个研究族当作已验收基准或全领域母集。
+  reference: 参照与失败后结论.md；简单固定参照.md（C2 选择/建议相关主张）；作者原生方法与官方样例（拟用，尚未在本步跑通）。
+  result: 已把该主张登记为可失败检验，并指定直接证据、参照、失败出口与后续 verification_steps。尚未用真实材料、原生推理或独立查询取证，因此结果不是支持。
+  limitations: S01 阶段 evidence_level=feasibility；不得把可行性审计行数/组数写成已验收基准。 不得把图片 Task A–E 或 TFM 勾选写成能力。 已知约束：Diverse 保守完整窗口下无多候选组；MinsePIE 不能直接进 B2 绝对效率；DeepPrime ClinVar 不能当 PRIDICT2.0 新监督/共同未见；TP53 单基因不支持全基因组代表性。 审查案例 T04/T05/T15 等仅为配对或跨背景线索，非正式迁移基准。功能恢复等当前不建主任务。 S01已知约束：Diverse 保守完整窗口下无多候选组；MinsePIE 不能直接进 B2 绝对效率；DeepPrime ClinVar 不能当 PRIDICT2.0 新监督/共同未见；TP53 单基因不支持全基因组代表性。上述为约束登记，不是已验收基准。
+  decision: 提案
+  next_action: 按 claim_evidence_plan 的 verification_steps 执行，且不得在 S01 把 decision 改为支持。下一步检索与注册：S02。
+  level_name: 建议有用
+  claim_id_parent: C2

@@ -1,0 +1,78 @@
+# S10 Agent A 数据侧预期信息账。日期 2026-09-30。
+# 静态预期 ≠ 实际验证。实际消费核回在 S11。本步不跑模型。
+schema_version: S10_draft_A
+document: model_information_ledger
+step: S10
+agent: A
+date: '2026-09-30'
+decision: 提案
+verification_status: 未验证
+actual_native_run_verified: false
+in_S: false
+in_S_status: not_yet_run
+fit_executed: false
+batch_corrected: false
+variant_list_authority: Agent_B
+entries:
+  - ledger_id: LED.S10.TP53.DeepPrime.wt74
+    snapshot_id: BM.S09.cand.TP53.D16/v0
+    model_family_id: DeepPrime
+    field: WT74
+    consumption_path: required_for_native_GuideRNA_existing_entry
+    static_expected: required_missing
+    actually_verified: false
+    encoded: false
+    ignored_by_model: false
+    note: 60 nt WT_sensor 被忽略 ≠ 74 nt 已恢复。禁止 hg38。不是 data_missing。
+  - ledger_id: LED.S10.TP53.DeepPrime.sensor60
+    snapshot_id: BM.S09.cand.TP53.D16/v0
+    model_family_id: DeepPrime
+    field: WT_sensor_60nt
+    consumption_path: none_for_DeepPrime_entry
+    static_expected: ignored_by_model
+    actually_verified: false
+  - ledger_id: LED.S10.TP53.public_Tm
+    snapshot_id: BM.S09.cand.TP53.D16/v0
+    model_family_id: DeepPrime
+    field: public_Tm
+    consumption_path: must_not_replace_native_Tm
+    public_Tm_injected: false
+    actually_verified: false
+  - ledger_id: LED.S10.TP53.heuristic74
+    snapshot_id: BM.S09.cand.TP53.D16/v0
+    model_family_id: DeepPrime
+    field: heuristic_74nt
+    heuristic_74nt_written: false
+    note: 启发式 74 nt ≠ DeepPrime WT74
+  - ledger_id: LED.S10.TP53.OptiPrime.pbs_rtt
+    snapshot_id: BM.S09.cand.TP53.D16/v0
+    model_family_id: OptiPrime
+    field: PBS_RTT_5to3_from_Gould_rules
+    consumption_path: 可确定性恢复
+    actually_verified: false
+    pbs_equals_13: true
+    missing_weight: asset_unavailable
+  - ledger_id: LED.S10.INS.MinsePIE.percIns
+    snapshot_id: BM.S09.cand.INS.MinsePIE/v0
+    model_family_id: MinsePIE
+    field: percIns_native
+    consumption_path: relative_insertion_head
+    static_expected: 直接可用
+    sav_asset: asset_unavailable
+    actually_verified: false
+    standardized_label: 待补证据
+  - ledger_id: LED.S10.Diverse.xlsx
+    snapshot_id: BM.S09.cand.Diverse.B1/v0
+    model_family_id: PRIDICT2
+    field: diverse_library_rows
+    consumption_path: not_reparsed_this_step
+    sequences_exported_from_xlsx: false
+    actually_verified: false
+  - ledger_id: LED.S10.HEK_K562.background
+    snapshot_id: BM.S09.cand.Diverse.B1/v0
+    model_family_id: PRIDICT2
+    field: cell_background
+    consumption_path: 分列观测；不得合并；不得校正掉细胞
+    batch_corrected: false
+    B3_net_effect_proven: false
+    actually_verified: false

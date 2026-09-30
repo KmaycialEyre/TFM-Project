@@ -1,0 +1,56 @@
+{
+  "generated_at": "2026-08-12T14:35:01+08:00",
+  "package": "data/prime_editing_unified/v1.1",
+  "read_only": true,
+  "on_target_training": {
+    "rows": 465067,
+    "unique_designs": 337399,
+    "unique_target_loci": 103015,
+    "label_mean": 0.047634,
+    "label_median": 0.002033,
+    "label_25th_percentile": 0.0,
+    "hek293t_rows": 360809,
+    "hek293t_share": 0.775814,
+    "deepprime_rows": 381023,
+    "deepprime_share": 0.819286,
+    "cell_distribution": {
+      "HEK293T": 360809,
+      "K562": 22954,
+      "K562-MLH1dn": 20477,
+      "mouse_hepatocyte_in_vivo": 17775,
+      "A549": 15828,
+      "DLD1": 11369,
+      "HeLa": 4050,
+      "HCT116": 3985,
+      "NIH3T3": 3948,
+      "MDA-MB-231": 3765,
+      "HepG2": 107
+    }
+  },
+  "feature_tables": {
+    "f0_registered_width": 17,
+    "f1_sequence_registered_width": 73,
+    "f1_context_registered_width": 82,
+    "f1_design_rows": 343460,
+    "pam_length_unique_values": 1,
+    "tm_rtt_dna_dna_mismatch_null_rows": 170262,
+    "tm_rtt_dna_dna_mismatch_null_share": 0.495726
+  },
+  "chromatin_task": {
+    "rows": 1202,
+    "non_null_pe_labels": 1182,
+    "encode_tracks": 455,
+    "windows_bp": [100, 1000, 2000, 5000],
+    "track_window_features": 1820
+  },
+  "mismatch_task": {
+    "rows": 29496,
+    "source_target_groups": 347,
+    "canonical_sequence_available": false,
+    "canonical_f0_f1_join_allowed": false
+  },
+  "software": {
+    "pyarrow": "23.0.1",
+    "pandas": "2.3.3"
+  }
+}

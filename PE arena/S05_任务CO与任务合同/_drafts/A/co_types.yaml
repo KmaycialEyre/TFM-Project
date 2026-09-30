@@ -1,0 +1,175 @@
+# S05 CO 类型与版本。模型无关。资格留给 S06。
+meta:
+  document: co_types
+  date: 2026-09-23
+  agent: S05-A
+  status: S05_draft_unverified
+  decision: 提案
+  verification_status: 未验证
+  task_eligible: false
+  model_comparable: false
+  native_reproduction_claimed: false
+  companion_md: CO类型与版本.md
+  snapshot_refs:
+    - _drafts/A/snapshots/
+  version_policy: v1 定稿最小事实、允许缺项与用途边界；不冻结划分、k、panel 或来源资格
+co_types:
+  - co_type_version: CO.precise_edit_result.v1
+    name_zh: 精准编辑结果
+    scientific_task_ids:
+      - S01.ST.B2.matched_endpoint_precise_edit_prediction
+      - S01.ST.B3.cross_cell_editor_source_regime
+      - S01.ST.B4.fixed_support_information_budget
+      - S01.ST.B5.sensor_to_endogenous_or_in_vivo_regime
+    min_facts:
+      - 实际构建 construct_id
+      - 完整设计 design_id
+      - 背景 context_id
+      - 精确产物定义 target_edit_id / 允许产物集合
+      - 观测 observation_id 及重复关系
+      - 标签合同 endpoint_contract_id
+    allowed_missing:
+      - 基因组位置未知：可做有证据的来源内任务；新位点或染色质任务另需定位
+      - FASTQ 未复现：保留处理后终点，不得假装作者定量已复现
+      - 类别计数缺失：不得在三种分母间换算
+      - 模型窗口/Tm/列顺序：不是本类型必填
+    not_this_type:
+      - MinsePIE percIns（相对插入）
+      - 质粒文库组成
+      - Nutlin 筛选
+      - 功能恢复、细胞/植株比例
+    observation_granularity: 单设计 × 终点 × 处理版本 × 必要背景列
+    usage_boundary: B2 主视图；B1 组成员通过引用本类型 observation_id 接入，不复制实验
+    version_note: v1 定稿最小事实；不冻结划分或质量门槛
+
+  - co_type_version: CO.fixed_edit_candidate_group.v1
+    name_zh: 固定编辑候选组
+    scientific_task_ids:
+      - S01.ST.B1.exact_edit_candidate_selection
+    min_facts:
+      - 多个真实已测设计引用同一目标产物、同一 construct_id、同一 context_id、同一 endpoint_contract_id
+      - 组内每个成员有可引用的精准编辑结果 observation_id（共享，不复制）
+      - candidate_id = 组内独特完整设计；重复测量不增加候选数
+    allowed_missing:
+      - 无多候选组时保留单设计预测（B2），不把重复测量凑成候选数
+      - 质量门槛（读深/重复）仍是提案，S08 才冻；缺门槛时组键仍可定义、标签可标不适用
+    undefined_when:
+      - PRIDICT2 Diverse 保守完整 99 nt 窗口：本步独立观察 n_groups_ge2=0 → 该窗本类型无定义
+      - 仅按 Name / HGVSp / ClinVar ID / 时间点 / 短窗口重叠组池
+    not_this_type:
+      - 插入序列改变最终产物的 MinsePIE 全库
+      - ngRNA 可变的方案（改走方案选择）
+    version_note: v1 固定组键语义；k 仍是提案 freeze=S08
+    independent_observation_tp53: construct+A549+D16 unfiltered 下见到 ≥2 peg_id 组；非已验收 N
+
+  - co_type_version: CO.product_purity.v1
+    name_zh: 产物/纯度
+    scientific_task_ids:
+      - S01.ST.B6.product_purity
+    min_facts:
+      - 指定产物或产物集合
+      - 各自分母、窗口、状态
+      - 与精准编辑观测的关系（可共享 observation_id）
+    allowed_missing:
+      - 直接测得纯度可作为标量任务
+      - 完整分布要求类别互斥和共同分母充分；缺一类则不构造概率三元组
+      - LargeDel 等 P0 文件缺失：不发明观测，保持扩展登记
+    not_this_type: 不得由精确效率与 WT 强行凑分布
+    version_note: v1 类型存在；主任务不开放；扩展类型
+
+  - co_type_version: CO.offtarget.v1
+    name_zh: 脱靶
+    scientific_task_ids:
+      - S01.ST.B6.offtarget_risk
+    min_facts:
+      - 在靶设计
+      - 候选位点/序列
+      - 检测方法与范围
+      - 定量终点或检出状态
+    allowed_missing:
+      - 只有发现标签时限定为该检测体系
+      - 缺少阴性搜索空间时不构造全基因组特异性结论
+      - PE-tag / LargeDel PE 子集未取：不编造真值
+    not_this_type: CHANGE-seq 等 Cas9 资源不得当 PE 频率真值
+    version_note: v1 类型存在；主任务不开放；扩展类型
+
+  - co_type_version: CO.scheme_selection.v1
+    name_zh: 方案选择
+    scientific_task_ids:
+      - S01.ST.B7.scheme_or_ngRNA_selection
+    min_facts:
+      - 允许产物集合
+      - 明文可变组件（ngRNA / 联合 guide / 其他）
+      - 完整联合设计身份
+      - 约束与总预算
+      - 方案整体实测结果（已测者）
+    allowed_missing:
+      - 未测建议保留资源状态，不产生离线真值
+      - 四族实测无 ngRNA 列：本类型可登记，不得把 PE3 背景写成已测方案终点
+    not_this_type:
+      - PE3 仅作为编辑系统背景
+      - 两条 guide 分数相乘
+      - OptiPrime PBS=13 子集证明任意 PBS 优化
+    version_note: v1；扩展登记
+
+  - co_type_version: CO.relative_insertion.v1
+    name_zh: 相对插入
+    scientific_task_ids:
+      - S01.ST.INS.relative_insertion_abundance
+    min_facts:
+      - 插入序列与靶点构建
+      - 相对丰度终点合同（percIns 分母 ≠ 单候选绝对效率）
+      - 文库尺度/处理版本
+    allowed_missing:
+      - 绝对编辑概率不可反演：保持缺失，不得变换进 B2
+      - results 与 screendata 是同族不同视图，行数不可相加
+    not_this_type: 不得改名为精准编辑结果；不得把不同插入产物并进固定编辑 B1
+    hard_limit: percIns_neq_B2
+    version_note: v1 插入专项；不为套进 B1/B2 改测量含义；扩展类型
+
+  - co_type_version: CO.functional_recovery.v1
+    name_zh: 功能恢复
+    scientific_task_ids:
+      - S01.ST.FUNC.functional_recovery
+    min_facts:
+      - 功能测定合同、细胞/供体/培养
+      - 与 DNA 精确编辑观测的引用关系（同设计、不同终点）
+    allowed_missing: P0/Nutlin/CFTR/Herger/PE7 文件缺失则不发明观测
+    contraction: 收缩为扩展登记
+    version_note: v1 类型占位；无真值实例；扩展类型
+
+  - co_type_version: CO.screen_enrichment.v1
+    name_zh: 筛选富集/耗竭
+    scientific_task_ids:
+      - S01.ST.SCREEN.enrichment_or_dropout
+    min_facts:
+      - 筛选压力、时间点、文库丰度分母
+      - 与未受筛选影响的编辑测量分离
+    allowed_missing: Nutlin 目录未缓存则不发明观测
+    contraction: 收缩为扩展登记
+    version_note: v1 类型占位；扩展类型
+
+  - co_type_version: CO.edited_cell_fraction.v1
+    name_zh: 编辑细胞/个体比例
+    scientific_task_ids:
+      - S01.ST.CELL.edited_cell_fraction
+    min_facts:
+      - 计数对象（细胞、愈伤、T0 植株等）与分母
+      - 培养/再生阶段
+    allowed_missing: UtPE 等文件未取则不发明观测
+    contraction: 收缩为扩展登记
+    version_note: v1 类型占位；扩展类型
+
+  - co_type_version: CO.r0_native_replay.v1
+    name_zh: R0 作者流程重放
+    scientific_task_ids:
+      - S01.ST.R0.native_replay_access_check
+    min_facts:
+      - 作者材料、划分或预处理版本
+      - 真实历史暴露状态
+      - 原生输出头参考（若资产存在）
+    allowed_missing:
+      - 缺权重/官方函数：记资产不可得，不得标原生已复现
+      - 公开测试标签若用于核验必须标记暴露
+    not_this_type: 不是新的未见泛化任务；成功 ≠ 科学任务成立
+    version_note: v1 接入核验类型

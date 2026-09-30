@@ -1,0 +1,281 @@
+# S07 步审计正式记录。step_id=S07。
+# 覆盖本步对 C1/C2 的创新审计问题：兼容三词；需要桥接≠已桥接；公共听 A、原生听 B。
+# decision 仅为 提案 或 未验证。
+schema_version: S07_formal
+step_id: S07
+language: zh-CN
+status: S07_formal_unverified
+evidence_level_this_step: feasibility
+integrator: Agent_C
+retrieval_date: '2026-09-26'
+decision_policy:
+  allowed:
+  - 提案
+  - 未验证
+  forbidden_at_S07:
+  - 支持
+  - 部分支持
+  - 不支持
+  note: >
+    S07 相关 claim 的 decision 只能是提案或未验证。
+    需要桥接不等于已经桥接成功。可直接纳入不等于基准已验收。
+    不宣称任务合格已验收、模型可比较或原生已复现。
+    fit_executed 必须保持 false。禁止 batch_corrected=true。
+c1_c2_questions_this_step:
+- 协调增加了哪些合法监督或可检验特征，是否保留真实条件差异
+- 无法证明兼容时是否回到分层，而不能靠桥接凑组或声称尺度已统一
+- 新信息是否有合法消费路径，公共 Tm 是否被用来替换原生 Tm
+- 同终点校准是否被误写成测量桥接
+- HEK 两句、sheet7 比值、backsub 标签版本、TFM 未知读取是否被偷偷删改
+scientific_task_id_namespace: S01.ST.*
+task_spec_id_namespace: S05.TS.*
+benchmark_id: BM.S05.draft
+panel_id: unassigned
+compatibility_view_id: unassigned_until_S08
+k_delta_splits_panel_frozen: false
+census_counts_are_independent_observations_not_accepted_N: true
+audit_56_56_54_is_risk_index_not_accepted_pairs: true
+direct_inclusion_is_not_accepted_baseline: true
+need_bridge_is_not_already_bridged: true
+three_relation_words_only:
+- 可确定对应
+- 需要桥接
+- 分别评价
+no_global_batch_corrected_flag: true
+fit_executed: false
+combat_run: false
+global_zscore_used_as_scale_proof: false
+calibration_b_fitted: false
+e2_executed: false
+seven_tables_materialized: false
+native_reproduction_not_claimed: true
+task_eligible: false
+model_comparable: false
+actual_evaluable_coverage_reported: false
+public_tm_must_not_replace_native: true
+layer1_compatibility_authority: Agent_A
+layer1_public_feature_authority: Agent_A
+layer1_missingness_authority: Agent_A
+layer1_bridge_e2_authority: Agent_A
+layer2_native_feature_authority: Agent_B
+layer2_asset_whitelist_authority: Agent_B
+layer2_calibration_boundary_authority: Agent_B
+layer2_four_state_authority: Agent_B
+b_drafting_note_preserved_as_historical: true
+cache_not_redistribution_permission: true
+personal_clone_not_pe_arena_frozen_warehouse: true
+engineering_trial_combo_not_formal_mother_set: true
+interface_match_is_not_scientific_compatibility: true
+catalog_counts:
+  n_nodes: 35
+  n_edges: 38
+  可确定对应: 5
+  需要桥接: 5
+  分别评价: 28
+  note: 目录计数不是已验收 N，不是已认证配对数
+policy_counts:
+  n_harmonization_policies: 22
+  字段同义: 2
+  确定性重建: 3
+  经验桥接: 3
+  语义不可联合: 14
+n_e2_conditions: 13
+n_public_features: 16
+f3_open: false
+n_native_feature_records: 21
+n_variants_written: 29
+hard_limits:
+- Diverse conservative full-window B1 must not be rescued by bridging
+- MinsePIE percIns ≠ B1/B2; affine forbidden; results+screendata must not be added
+- ClinVar cannot be PRIDICT2 new supervision / joint unseen
+- two zeros listed separately
+- heuristic 74 nt ≠ DeepPrime WT74; hg38 forbidden
+- OptiPrime PBS=13
+- Herger HAP1 not primary T
+- public unified Tm must not replace native DeepPrime Tm
+- HEK↔K562 separately evaluated AND stackable as different observations
+- sheet7 ratio reconstruction ≠ reporter≡endogenous
+- backsub is same-measurement label version, not new experiment, not B1 upgrade
+artifact_inventory:
+- README.md
+- compatibility_graph.yaml
+- compatibility_graph.md
+- harmonization_policies.yaml
+- confounding_identifiability.md
+- bridge_design.md
+- e2_conditions.yaml
+- public_feature_contracts.yaml
+- public_feature_contracts.md
+- native_feature_specs.yaml
+- 原生特征合同.md
+- native_asset_whitelist.md
+- calibration_vs_bridge.md
+- public_feature_projection.md
+- missingness_ledger.md
+- TFM普通模型登记.md
+- tfm_registry.yaml
+- 创新审计_S07.md
+- audits/S07_step_audit.yaml
+draft_path_refs:
+- _drafts/A/
+- _drafts/B/
+- _drafts/A/snapshots/
+- _drafts/B/snapshots/
+self_check:
+  delivery_complete: true
+  modified_any_preexisting_file_outside_s07_formal_new_files: false
+  modified_drafts_A_or_B: false
+  modified_s01_s02_s03_s04_s05_or_s06: false
+  modified_four_guides: false
+  modified_feasibility_cache: false
+  modified_baselines: false
+  read_or_cited_v1_0_archive: false
+  copied_feat8_or_pt_pkl_sav_or_fastq_into_S07: false
+  copied_draft_snapshots_as_new_pack: false
+  treated_census_counts_as_accepted_N: false
+  treated_56_56_54_as_accepted_pairs: false
+  treated_need_bridge_as_already_bridged: false
+  treated_direct_inclusion_as_accepted_baseline: false
+  treated_heuristic_74nt_as_deepprime_wt74: false
+  filled_tp53_flanks_from_hg38: false
+  merged_feat8_zero_with_d16_zero_alignment: false
+  treated_minsepie_as_b1_or_b2: false
+  treated_clinvar_as_pridict2_new_supervision: false
+  rescued_diverse_b1_by_bridging: false
+  replaced_native_tm_with_public_tm: false
+  dropped_one_of_hek_k562_sentences: false
+  treated_sheet7_ratio_as_reporter_equals_endogenous: false
+  treated_backsub_as_new_experiment_or_b1_upgrade: false
+  wrote_tfm_unknown_read_as_ignored_by_model: false
+  used_relation_words_outside_three: false
+  set_batch_corrected_true: false
+  fit_executed_any: false
+  combat_run: false
+  calibration_b_fitted: false
+  claimed_native_reproduction: false
+  claimed_task_eligible_or_model_comparable: false
+  reported_actual_evaluable_coverage: false
+  froze_split_or_panel: false
+  materialized_seven_tables: false
+  any_decision_written_as_support: false
+  yaml_safe_load_checked_after_write: true
+  git_commit_created: false
+  drafts_preserved: true
+  scientific_task_id_remains_S01_ST: true
+  nested_agents_spawned: false
+records:
+- claim_id: S07.C1.three_relation_words
+  question: 兼容边是否只使用可确定对应／需要桥接／分别评价，有没有写成已校正或 batch_corrected=true？
+  evidence: >
+    compatibility_graph.yaml meta.three_relation_words_only 与 38 条边关系计数
+    5/5/28。no_global_batch_flag=true。fit_executed_any=false。
+  decision: 提案
+  limitation: >
+    目录边不是已认证科学等价。相关高仍不足以批准可互换。
+
+- claim_id: S07.C1.need_bridge_not_already_bridged
+  question: 「需要桥接」是否被写成已经桥接成功，或 56/56/54 被写成已验收 N？
+  evidence: >
+    五条需要桥接边全部 fit_executed=false。sheet7 配对完整性 uncertified。
+    README 与 bridge_design.md：56/56/54 是风险索引。
+    e2_conditions.yaml e2_executed=false。
+  decision: 提案
+  limitation: >
+    S08 才冻拟合成员；S09 才独立 E2。本步不开放 B5 主分析。
+
+- claim_id: S07.C1.hek_k562_both_sentences
+  question: HEK↔K562 是否同时保留「分别评价／不得校正掉」与「允许带背景堆叠」？
+  evidence: >
+    A 边 E.SEP.P2.DIV.HEK_K562 relation_type=分别评价，stacking.allowed=true。
+    正式 compatibility_graph.md 与 README 未决项 2 两句都保留。
+    B routing_only 不是 ComBat。
+  decision: 提案
+  limitation: >
+    轴可登记 ≠ 净效应已证明。无交叉设计。不得靠此给 Diverse B1 凑组。
+
+- claim_id: S07.C1.sheet7_ratio_not_equivalence
+  question: sheet7 比值列可确定重建是否被写成 reporter 与内源已等价？
+  evidence: >
+    E.DET.P2.S7.RATIO 可确定对应（derived_ratio_not_unification）。
+    E.BRG.P2.S7.*.REP_ENDO 需要桥接且未拟合。HP.DET.P2.S7.RATIO 失败域含比值=已完成测量桥接。
+  decision: 提案
+  limitation: >
+    三细胞分边，不得相加 56/56/54。
+
+- claim_id: S07.C1.backsub_same_measurement
+  question: backsub 是否被写成新实验或升格 B1？
+  evidence: >
+    E.DET.TP53.UNF_BACKSUB edge_class=requant_copy。HP.DET.TP53.BACKSUB：
+    parent_measurement_id 不变；不可与 unfiltered 混组。
+    正式 compatibility_graph.md：不升格 B1。
+  decision: 提案
+  limitation: >
+    公式失败行与零对齐仍须在 E2 清单闭合。S06 B1 仍只到需确定性恢复。
+
+- claim_id: S07.C1.hard_limits_unrescued
+  question: Diverse B1、MinsePIE≠B1/B2、ClinVar≠新监督、两种零、74nt≠WT74、Herger≠原代 T、PBS=13 是否被桥接放开？
+  evidence: >
+    HP.UNJ.DIVERSE_B1 / PERCINS_B2 / CLINVAR_P2_UNSEEN / TWO_ZEROS / 74NT_WT74 /
+    HERGER_T / PBS13 均为语义不可联合。E.SEP.CROSSLAB_ZERO 确认边 0。
+  decision: 提案
+  limitation: >
+    硬限制不靠下载或更复杂模型解除。
+
+- claim_id: S07.C1.public_vs_native_tm
+  question: 公共「更统一」Tm 是否替换了 DeepPrime 原生 Tm？B 起草时点是否保留？
+  evidence: >
+    公共合同听 A：PF.F1.TM_PUBLIC SantaLucia1998 Na 50 mM 引物 250 nM。
+    原生听 B：NF.DP.Tm* 不得被替换。public_feature_projection.md 绑定 A 的 feature_id。
+    native_feature_specs.yaml layer1_a_public_feature_contracts_present=false
+    （起草时点）且 layer1_a_public_feature_contracts_now_bound=true。
+    未改 B 草稿。
+  decision: 提案
+  limitation: >
+    公共合同可执行但未全库计算。ViennaRNA 未装 ≠ 已验收原生数值。
+
+- claim_id: S07.C2.calibration_not_bridge
+  question: 同终点输出校准是否被用来替代测量桥接或修分母？本步是否拟合 b？
+  evidence: >
+    calibration_vs_bridge.md：校准不能恢复缺失生物事实，也不能把分母不同的读数修成同一个真值。
+    calibration_b_fitted=false。MinsePIE 禁止借校准进 B2。
+  decision: 未验证
+  limitation: >
+    支持成员与 ε／损失在 S08 才冻。S14 才正式跑校准。
+
+- claim_id: S07.C2.four_state_consumption
+  question: 公共 F0–F4 是否被硬塞进冻结权重，或 TFM 未知读取被写成 ignored_by_model？
+  evidence: >
+    public_feature_projection.md：已训练模型 F1 ignored。TFM 全部 required_missing，
+    不得写 ignored。F3 不开放。F4 不是平台新特征。
+  decision: 提案
+  limitation: >
+    四态表不是已消费。S11 之前不得写实际消费。
+
+- claim_id: S07.C2.native_not_reproduced
+  question: keys-only、个人克隆或 ViennaRNA 未装是否被写成原生已复现？
+  evidence: >
+    native_asset_whitelist.md 三档分开。keys-only ≠ 复现。个人克隆 ≠ 冻结仓。
+    native_reproduction_claimed=false。官方函数仍 blocked。
+  decision: 未验证
+  limitation: >
+    列名合同可写进 feature_spec，不等于已验收数值。
+
+- claim_id: S07.C2.tfm_ordinary_unpublished
+  question: TFM 在 S07 的公开包、研究内资产与 U01–U12 状态是什么？未知读取是否写成 ignored？
+  evidence: >
+    TFM普通模型登记.md 与 tfm_registry.yaml：ordinary unpublished；
+    公开 public_unavailable；研究内 unknown；new_internal_materials=false；
+    U01–U12 s07_status=unknown。P_m 全部 required_missing。
+    remains_in_denominator=true。不改 S01–S06。
+  decision: 未验证
+  limitation: >
+    公开 unavailable 不支持推断未公开结构，也不支持写成能力外。
+
+- claim_id: S07.C1.no_fit_no_seven_tables
+  question: 本步是否拟合桥接／ComBat／全局 z-score，或冻结划分／面板、物化七表？
+  evidence: >
+    全部 YAML fit_executed=false；combat_run=false；e2_executed=false。
+    compatibility_view_id=unassigned_until_S08。七表未物化。
+  decision: 提案
+  limitation: >
+    不拟合意味着跨实验室尺度统一与 reporter–内源互换本步不能回答。分层容纳 ≠ 已桥接。

@@ -1,0 +1,1761 @@
+# S08 Agent B 草稿。日期 2026-09-26。decision 仅提案/未验证。
+# 族 ID 复用 S02。状态词仅 seen / verified_unseen / unknown。未知历史不算确认未见。
+# 可行性审计第6节数字是约束，不是已验收 N。本步不物化成员。
+schema_version: S08_draft_B
+step_id: S08
+agent: B
+document_type: model_exposure
+status: S08_draft_unverified
+decision: 提案
+date: '2026-09-26'
+task_eligible: false
+members_materialized: false
+fit_executed: false
+batch_corrected: false
+exposure_status_vocab:
+- seen
+- verified_unseen
+- unknown
+verified_unseen_used: false
+unknown_is_not_verified_unseen: true
+exact_sequence_nonoverlap_is_only_one_check: true
+family_ids_reused_from_s02: true
+stages:
+- id: unlabeled_pretrain
+  zh: 无标签预训练
+- id: PE_label_supervision
+  zh: PE 标签监督
+- id: continued_learning_finetune
+  zh: 继续学习/微调
+- id: hyperparameter_tuning
+  zh: 调参
+- id: early_stopping
+  zh: 早停
+- id: calibration
+  zh: 校准
+- id: upstream_predictor
+  zh: 上游预测器
+- id: public_test_feedback_or_model_selection
+  zh: 公开测试反馈/模型选择
+n_families: 18
+n_stages: 8
+n_family_stage_records: 144
+n_must_include_audit_constraints: 9
+n_exposure_records_total: 153
+family_notes:
+  DeepPrime: S02 DeepPrime；配方 b97a1b7 是公开训练脚本成员数，不等于部署权重已逐字节验证。
+  PRIDICT: S02 PRIDICT；Library-1 为论文训练域，成员哈希未核。
+  PRIDICT2: S02 PRIDICT2；ClinVar 全表含原 Test 为 seen；Diverse 为原生训练/调参。
+  DeepPE: S02 DeepPE；作者 HT 文库成员清单 unknown。
+  OptiPrime: S02 OptiPrime；新测与复用分列；拟用查询暴露 unknown。PBS=13。
+  MinsePIE: S02 MinsePIE；不能把 27362 或 40436 行等同于训练或未见规模。不等于 B1/B2。HAP1 不等于原代 T。
+  OPED: S02 OPED；成员级暴露 unknown。
+  EasyPrime: S02 EasyPrime；论文多来源扩增子，成员级 unknown。
+  PrimeNet: S02 PrimeNet；含 with/no epigenetics 与 retrain_other_models_not_native。重训不等于原版。
+  ePRIDICT: S02 ePRIDICT；染色质分数不是 pegRNA 效率监督。
+  PrimeDesign: S02 PrimeDesign；非监督学习器。
+  SimpleFixedReference: S02 SimpleFixedReference；非参数规则。
+  TFM: S02/S07 TFM；全部阶段 unknown。公开 unavailable。研究内 unknown。
+  DeepPrime6: S02 DeepPrime6；稀疏仓库。不等于 PE6 实验来源。
+  DeepPrime7: S02 DeepPrime7；空 README 手稿仓。不等于 PE7 实验来源。
+  NYGenomePrimeEdit: S02 NYGenomePrimeEdit；设计目录。PBS13/RTT16 是特定设计空间。
+  PrimeVar: S02 PrimeVar；计算目录不等于观测。
+  PRIMEDel: S02 PRIMEDel；入口稀疏。
+family_stage_records:
+- model_family_id: DeepPrime
+  stage: unlabeled_pretrain
+  stage_zh: 无标签预训练
+  status: unknown
+  object_scope: CNN 自身无标签基因组预训练成员未核。DeepSpCas9 另列上游阶段。
+  evidence: S02 未给出 DeepPrime 主干的无标签预训练成员。无标签序列见过不等于 PE 标签见过。
+  cannot_claim: 不得把上游 Cas9 预训练算作本族无标签 PE 预训练已验证。
+  unknown_history_is_not_verified_unseen: true
+  exact_sequence_nonoverlap_is_only_one_check: true
+  weights_byte_verified: false
+  static_input_available_is_not_participating: true
+- model_family_id: DeepPrime
+  stage: PE_label_supervision
+  stage_zh: PE 标签监督
+  status: seen
+  object_scope: 公开配方 b97a1b7：GeneFeatureDataset(mode='train') 排除字面 Test。主表非 Test 259910；A549 非 Test 3436；HEK293T 非 Test 3409。对象是处理后效率行，不是已核部署权重。
+  evidence: 可行性审计第6节；S02 model_registry / model_information_ledger。训练代码 yumin-c/DeepPrime b97a1b7 train_base.py 与 utils/data.py。
+  cannot_claim: 不得把 259910/28883 写成部署权重已逐字节验证；不得把 Test 列写成全部阶段 verified_unseen；精确序列不重合只是其中一种检查。
+  unknown_history_is_not_verified_unseen: true
+  exact_sequence_nonoverlap_is_only_one_check: true
+  weights_byte_verified: false
+  static_input_available_is_not_participating: true
+  recipe_counts:
+    ClinVar_nonTest: 259910
+    ClinVar_Test: 28883
+    A549_nonTest: 3436
+    A549_Test: 671
+    HEK293T_nonTest: 3409
+    HEK293T_Test: 655
+  equals_deployed_weight_byte_verification: false
+- model_family_id: DeepPrime
+  stage: continued_learning_finetune
+  stage_zh: 继续学习/微调
+  status: seen
+  object_scope: 训练代码指定 Small 背景表作 FineTune 配方：A549 3436/671，HEK293T 3409/655。Test 列只证明一次划分。
+  evidence: 可行性审计第6节 Small 到对应 DeepPrime-FT；S02 DeepPrime.base_and_FT_family。
+  cannot_claim: 状态不得写成 verified_unseen。还要查基础训练与其他背景重用。Small 子表之间共享 3914 个 spacer/PBS/RTT 键，并分别与 ClinVar 共享 1551、1529 个。
+  unknown_history_is_not_verified_unseen: true
+  exact_sequence_nonoverlap_is_only_one_check: true
+  weights_byte_verified: false
+  static_input_available_is_not_participating: true
+- model_family_id: DeepPrime
+  stage: hyperparameter_tuning
+  stage_zh: 调参
+  status: unknown
+  object_scope: 公开配方以外的调参成员、网格与是否使用 Test 未核。
+  evidence: S02 learning_status=training_code_seen_unverified；未复现训练。
+  cannot_claim: 不得用作者 Test 规模填调参未见。
+  unknown_history_is_not_verified_unseen: true
+  exact_sequence_nonoverlap_is_only_one_check: true
+  weights_byte_verified: false
+  static_input_available_is_not_participating: true
+- model_family_id: DeepPrime
+  stage: early_stopping
+  stage_zh: 早停
+  status: unknown
+  object_scope: 是否存在独立早停标签、是否偷用查询或 Test 未核。
+  evidence: 第二层 S08.2：缺少独立早停标签时用开发阶段固定步数，不能偷用查询。本步未见该账。
+  cannot_claim: 不得把 Test 列当已验证早停隔离。
+  unknown_history_is_not_verified_unseen: true
+  exact_sequence_nonoverlap_is_only_one_check: true
+  weights_byte_verified: false
+  static_input_available_is_not_participating: true
+- model_family_id: DeepPrime
+  stage: calibration
+  stage_zh: 校准
+  status: unknown
+  object_scope: 本步登记 A-calibrated 方案但不拟合。无已执行同终点校准成员。
+  evidence: S07 calibration_vs_bridge.md；本步 fit_executed=false。
+  cannot_claim: 不得把 dp_mean/dp_std 或百分位查找当成已拟合校准 b。
+  unknown_history_is_not_verified_unseen: true
+  exact_sequence_nonoverlap_is_only_one_check: true
+  weights_byte_verified: false
+  static_input_available_is_not_participating: true
+- model_family_id: DeepPrime
+  stage: upstream_predictor
+  stage_zh: 上游预测器
+  status: seen
+  object_scope: 完整方法声明 DeepSpCas9_score（target[:30]）。上游训练成员与检查点哈希 unknown。
+  evidence: S07 原生特征合同 NF.DP.DeepSpCas9_score；S02 required_native_assets。
+  cannot_claim: 不等于 PRIDICT2 DeepCas9_Final。未装载不等于已复现。不得把上游未见写成主干未见。
+  unknown_history_is_not_verified_unseen: true
+  exact_sequence_nonoverlap_is_only_one_check: true
+  weights_byte_verified: false
+  static_input_available_is_not_participating: true
+- model_family_id: DeepPrime
+  stage: public_test_feedback_or_model_selection
+  stage_zh: 公开测试反馈/模型选择
+  status: seen
+  object_scope: 作者主表 Test 28883、A549 Test 671、HEK293T Test 655 作为公开划分被报告。是否用 Test 做检查点选择 unknown。
+  evidence: 可行性审计第6节。两个 Small 子表各 11 条 Test 与非 Test 同核心输入；设计键排除后 Test 剩 660 与 644；再要求 WT74 在非 Test 未出现则剩 517 与 508。主表 28883
+    条 Test 在这两种精确关系下无重合。
+  cannot_claim: 精确不重合仍不证明近缘与全部阶段未见。不得把作者 Test 写成平台 verified_unseen 查询。
+  unknown_history_is_not_verified_unseen: true
+  exact_sequence_nonoverlap_is_only_one_check: true
+  weights_byte_verified: false
+  static_input_available_is_not_participating: true
+- model_family_id: PRIDICT
+  stage: unlabeled_pretrain
+  stage_zh: 无标签预训练
+  status: unknown
+  object_scope: 未核到该阶段的成员清单、哈希或用途账。未知历史单列，不算确认未见。
+  evidence: S02 注册表与 S07 原生合同未提供该阶段逐成员证据；本步不跑模型、不重划、不物化。
+  cannot_claim: 不得写成 verified_unseen；不得用发表较晚或精确序列不重合单独证明全部阶段未见。
+  unknown_history_is_not_verified_unseen: true
+  exact_sequence_nonoverlap_is_only_one_check: true
+  weights_byte_verified: false
+  static_input_available_is_not_participating: true
+- model_family_id: PRIDICT
+  stage: PE_label_supervision
+  stage_zh: PE 标签监督
+  status: seen
+  object_scope: 论文 Library-1 类致病突变文库（论文 n 约 92423 pegRNA；PRJNA825584）。成员清单未哈希。
+  evidence: S02 PRIDICT.v1_intended_unintended_unedited training_history_and_upstream。
+  cannot_claim: 不得继承 PRIDICT2 输出维度。论文 n 不是已验收训练哈希。
+  unknown_history_is_not_verified_unseen: true
+  exact_sequence_nonoverlap_is_only_one_check: true
+  weights_byte_verified: false
+  static_input_available_is_not_participating: true
+- model_family_id: PRIDICT
+  stage: continued_learning_finetune
+  stage_zh: 继续学习/微调
+  status: unknown
+  object_scope: 相对 PRIDICT2 的继续学习或是否共用检查点未核。
+  evidence: S02：与 PRIDICT2.0 训练窗口分列；完整训练入口是否公开 unknown。
+  cannot_claim: 不得把 v1 头名接到 PRIDICT2 三维。
+  unknown_history_is_not_verified_unseen: true
+  exact_sequence_nonoverlap_is_only_one_check: true
+  weights_byte_verified: false
+  static_input_available_is_not_participating: true
+- model_family_id: PRIDICT
+  stage: hyperparameter_tuning
+  stage_zh: 调参
+  status: unknown
+  object_scope: 未核到该阶段的成员清单、哈希或用途账。未知历史单列，不算确认未见。
+  evidence: S02 注册表与 S07 原生合同未提供该阶段逐成员证据；本步不跑模型、不重划、不物化。
+  cannot_claim: 不得写成 verified_unseen；不得用发表较晚或精确序列不重合单独证明全部阶段未见。
+  unknown_history_is_not_verified_unseen: true
+  exact_sequence_nonoverlap_is_only_one_check: true
+  weights_byte_verified: false
+  static_input_available_is_not_participating: true
+- model_family_id: PRIDICT
+  stage: early_stopping
+  stage_zh: 早停
+  status: unknown
+  object_scope: 未核到该阶段的成员清单、哈希或用途账。未知历史单列，不算确认未见。
+  evidence: S02 注册表与 S07 原生合同未提供该阶段逐成员证据；本步不跑模型、不重划、不物化。
+  cannot_claim: 不得写成 verified_unseen；不得用发表较晚或精确序列不重合单独证明全部阶段未见。
+  unknown_history_is_not_verified_unseen: true
+  exact_sequence_nonoverlap_is_only_one_check: true
+  weights_byte_verified: false
+  static_input_available_is_not_participating: true
+- model_family_id: PRIDICT
+  stage: calibration
+  stage_zh: 校准
+  status: unknown
+  object_scope: 论文声明跨实验绝对百分比需目标数据校准；本项目未拟合。
+  evidence: S02 edit_and_context_constraints；S07/S08 fit_executed=false。
+  cannot_claim: 不得把该声明写成已执行 A-calibrated。
+  unknown_history_is_not_verified_unseen: true
+  exact_sequence_nonoverlap_is_only_one_check: true
+  weights_byte_verified: false
+  static_input_available_is_not_participating: true
+- model_family_id: PRIDICT
+  stage: upstream_predictor
+  stage_zh: 上游预测器
+  status: unknown
+  object_scope: 未核到该阶段的成员清单、哈希或用途账。未知历史单列，不算确认未见。
+  evidence: S02 注册表与 S07 原生合同未提供该阶段逐成员证据；本步不跑模型、不重划、不物化。
+  cannot_claim: 不得写成 verified_unseen；不得用发表较晚或精确序列不重合单独证明全部阶段未见。
+  unknown_history_is_not_verified_unseen: true
+  exact_sequence_nonoverlap_is_only_one_check: true
+  weights_byte_verified: false
+  static_input_available_is_not_participating: true
+- model_family_id: PRIDICT
+  stage: public_test_feedback_or_model_selection
+  stage_zh: 公开测试反馈/模型选择
+  status: unknown
+  object_scope: 公开测试成员与选模用途未核到逐行账。
+  evidence: S02 unknown_items：训练成员清单与公开测试暴露。
+  cannot_claim: 不得把论文性能表当成 PE Arena 独立 Q。
+  unknown_history_is_not_verified_unseen: true
+  exact_sequence_nonoverlap_is_only_one_check: true
+  weights_byte_verified: false
+  static_input_available_is_not_participating: true
+- model_family_id: PRIDICT2
+  stage: unlabeled_pretrain
+  stage_zh: 无标签预训练
+  status: unknown
+  object_scope: 染色质/TRIP 无标签轨道是否进入主干预训练 unknown。ePRIDICT 是另一族。
+  evidence: S02 unknown_items；不得把 TRIP 位置缺失填 0。
+  cannot_claim: 无标签见过不等于 PE 标签未见。
+  unknown_history_is_not_verified_unseen: true
+  exact_sequence_nonoverlap_is_only_one_check: true
+  weights_byte_verified: false
+  static_input_available_is_not_participating: true
+- model_family_id: PRIDICT2
+  stage: PE_label_supervision
+  stage_zh: PE 标签监督
+  status: seen
+  object_scope: Diverse 为原生训练来源。ClinVar 到 Model B 使用全部 288793 条（含 DeepPrime 原 Test）。不得重划洗掉。
+  evidence: 可行性审计第6节；S02 training_history_and_upstream；S06 ClinVar 不得当 PRIDICT2 新监督。
+  cannot_claim: ClinVar 不得当 PRIDICT2 新监督或共同未见。Feat8 74 nt 不等于 99 nt 窗。
+  unknown_history_is_not_verified_unseen: true
+  exact_sequence_nonoverlap_is_only_one_check: true
+  weights_byte_verified: false
+  static_input_available_is_not_participating: true
+  clinvar_rows_including_original_test: 288793
+  must_not_resplit_away: true
+- model_family_id: PRIDICT2
+  stage: continued_learning_finetune
+  stage_zh: 继续学习/微调
+  status: unknown
+  object_scope: 缓存注释含 base_90k / base_390k（含 hyongbum 约 300k）/ base_23k 及微调名。哪些进入部署集成、成员哈希 unknown。
+  evidence: S02 PRIDICT2 unknown_items 与 PRIEML_Model 注释。
+  cannot_claim: 注释名不等于已验证 FineTune 成员。
+  unknown_history_is_not_verified_unseen: true
+  exact_sequence_nonoverlap_is_only_one_check: true
+  weights_byte_verified: false
+  static_input_available_is_not_participating: true
+- model_family_id: PRIDICT2
+  stage: hyperparameter_tuning
+  stage_zh: 调参
+  status: seen
+  object_scope: Diverse 为原生调参来源。逐 fold 用于 R0；五折平均不等于整体 OOF。
+  evidence: 可行性审计第6节 Diverse 到 PRIDICT2。
+  cannot_claim: 不得把五折平均分数整体视为折外预测。
+  unknown_history_is_not_verified_unseen: true
+  exact_sequence_nonoverlap_is_only_one_check: true
+  weights_byte_verified: false
+  static_input_available_is_not_participating: true
+- model_family_id: PRIDICT2
+  stage: early_stopping
+  stage_zh: 早停
+  status: unknown
+  object_scope: 早停是否使用 Diverse 查询或外部 Small 未核。
+  evidence: 无冻结早停标签账。
+  cannot_claim: 不得把 fold 平均当早停隔离证明。
+  unknown_history_is_not_verified_unseen: true
+  exact_sequence_nonoverlap_is_only_one_check: true
+  weights_byte_verified: false
+  static_input_available_is_not_participating: true
+- model_family_id: PRIDICT2
+  stage: calibration
+  stage_zh: 校准
+  status: unknown
+  object_scope: 作者百分位 CSV 是 display_only_derived，不是同终点校准。本步不拟合 b。
+  evidence: S07 calibration_vs_bridge.md。
+  cannot_claim: 不得在 PE Arena 测试集重定义百分位。
+  unknown_history_is_not_verified_unseen: true
+  exact_sequence_nonoverlap_is_only_one_check: true
+  weights_byte_verified: false
+  static_input_available_is_not_participating: true
+- model_family_id: PRIDICT2
+  stage: upstream_predictor
+  stage_zh: 上游预测器
+  status: seen
+  object_scope: 完整方法含 DeepCas9_Final（未装载）。不等于 DeepPrime DeepSpCas9。
+  evidence: S07 原生特征合同。
+  cannot_claim: 缺上游等于 required_missing，不得用 DeepSpCas9 顶替。
+  unknown_history_is_not_verified_unseen: true
+  exact_sequence_nonoverlap_is_only_one_check: true
+  weights_byte_verified: false
+  static_input_available_is_not_participating: true
+- model_family_id: PRIDICT2
+  stage: public_test_feedback_or_model_selection
+  stage_zh: 公开测试反馈/模型选择
+  status: seen
+  object_scope: Small 到 PRIDICT2 已作论文外部 benchmark。监督训练、公开评价与模型选择必须分开记。ClinVar 原 Test 对 Model B 不是外部未见。
+  evidence: 可行性审计第6节 Small 到 PRIDICT2。
+  cannot_claim: 外部 benchmark 不等于监督训练未见；严格独立结论须进一步核查。不得把 Small 写成 verified_unseen。
+  unknown_history_is_not_verified_unseen: true
+  exact_sequence_nonoverlap_is_only_one_check: true
+  weights_byte_verified: false
+  static_input_available_is_not_participating: true
+- model_family_id: DeepPE
+  stage: unlabeled_pretrain
+  stage_zh: 无标签预训练
+  status: unknown
+  object_scope: 未核到该阶段的成员清单、哈希或用途账。未知历史单列，不算确认未见。
+  evidence: S02 注册表与 S07 原生合同未提供该阶段逐成员证据；本步不跑模型、不重划、不物化。
+  cannot_claim: 不得写成 verified_unseen；不得用发表较晚或精确序列不重合单独证明全部阶段未见。
+  unknown_history_is_not_verified_unseen: true
+  exact_sequence_nonoverlap_is_only_one_check: true
+  weights_byte_verified: false
+  static_input_available_is_not_participating: true
+- model_family_id: DeepPE
+  stage: PE_label_supervision
+  stage_zh: PE 标签监督
+  status: seen
+  object_scope: 作者 HT 文库（Kim 2020/2021）。成员清单本步 unknown。
+  evidence: S02 DeepPE.DeepPE_score training_history_and_upstream。
+  cannot_claim: PrimeNet 重训目录不得冒充原版。定量脚本变体不是预测历史。
+  unknown_history_is_not_verified_unseen: true
+  exact_sequence_nonoverlap_is_only_one_check: true
+  weights_byte_verified: false
+  static_input_available_is_not_participating: true
+- model_family_id: DeepPE
+  stage: continued_learning_finetune
+  stage_zh: 继续学习/微调
+  status: unknown
+  object_scope: PrimeNet 仓库 Retrained DeepPE 是另一变体 PrimeNet.retrain_other_models_not_native。
+  evidence: S02 PrimeNet.retrain_other_models_not_native。
+  cannot_claim: 第三方重训不等于原作者发布。
+  unknown_history_is_not_verified_unseen: true
+  exact_sequence_nonoverlap_is_only_one_check: true
+  weights_byte_verified: false
+  static_input_available_is_not_participating: true
+- model_family_id: DeepPE
+  stage: hyperparameter_tuning
+  stage_zh: 调参
+  status: unknown
+  object_scope: 未核到该阶段的成员清单、哈希或用途账。未知历史单列，不算确认未见。
+  evidence: S02 注册表与 S07 原生合同未提供该阶段逐成员证据；本步不跑模型、不重划、不物化。
+  cannot_claim: 不得写成 verified_unseen；不得用发表较晚或精确序列不重合单独证明全部阶段未见。
+  unknown_history_is_not_verified_unseen: true
+  exact_sequence_nonoverlap_is_only_one_check: true
+  weights_byte_verified: false
+  static_input_available_is_not_participating: true
+- model_family_id: DeepPE
+  stage: early_stopping
+  stage_zh: 早停
+  status: unknown
+  object_scope: 未核到该阶段的成员清单、哈希或用途账。未知历史单列，不算确认未见。
+  evidence: S02 注册表与 S07 原生合同未提供该阶段逐成员证据；本步不跑模型、不重划、不物化。
+  cannot_claim: 不得写成 verified_unseen；不得用发表较晚或精确序列不重合单独证明全部阶段未见。
+  unknown_history_is_not_verified_unseen: true
+  exact_sequence_nonoverlap_is_only_one_check: true
+  weights_byte_verified: false
+  static_input_available_is_not_participating: true
+- model_family_id: DeepPE
+  stage: calibration
+  stage_zh: 校准
+  status: unknown
+  object_scope: 未核到该阶段的成员清单、哈希或用途账。未知历史单列，不算确认未见。
+  evidence: S02 注册表与 S07 原生合同未提供该阶段逐成员证据；本步不跑模型、不重划、不物化。
+  cannot_claim: 不得写成 verified_unseen；不得用发表较晚或精确序列不重合单独证明全部阶段未见。
+  unknown_history_is_not_verified_unseen: true
+  exact_sequence_nonoverlap_is_only_one_check: true
+  weights_byte_verified: false
+  static_input_available_is_not_participating: true
+- model_family_id: DeepPE
+  stage: upstream_predictor
+  stage_zh: 上游预测器
+  status: unknown
+  object_scope: 未核到该阶段的成员清单、哈希或用途账。未知历史单列，不算确认未见。
+  evidence: S02 注册表与 S07 原生合同未提供该阶段逐成员证据；本步不跑模型、不重划、不物化。
+  cannot_claim: 不得写成 verified_unseen；不得用发表较晚或精确序列不重合单独证明全部阶段未见。
+  unknown_history_is_not_verified_unseen: true
+  exact_sequence_nonoverlap_is_only_one_check: true
+  weights_byte_verified: false
+  static_input_available_is_not_participating: true
+- model_family_id: DeepPE
+  stage: public_test_feedback_or_model_selection
+  stage_zh: 公开测试反馈/模型选择
+  status: unknown
+  object_scope: 公开测试成员 unknown。无 SRA 是资产问题，不是已验证未见。
+  evidence: S02 DeepPE 资产 unknown。
+  cannot_claim: 不得把缺 SRA 写成 verified_unseen。
+  unknown_history_is_not_verified_unseen: true
+  exact_sequence_nonoverlap_is_only_one_check: true
+  weights_byte_verified: false
+  static_input_available_is_not_participating: true
+- model_family_id: OptiPrime
+  stage: unlabeled_pretrain
+  stage_zh: 无标签预训练
+  status: unknown
+  object_scope: 未核到该阶段的成员清单、哈希或用途账。未知历史单列，不算确认未见。
+  evidence: S02 注册表与 S07 原生合同未提供该阶段逐成员证据；本步不跑模型、不重划、不物化。
+  cannot_claim: 不得写成 verified_unseen；不得用发表较晚或精确序列不重合单独证明全部阶段未见。
+  unknown_history_is_not_verified_unseen: true
+  exact_sequence_nonoverlap_is_only_one_check: true
+  weights_byte_verified: false
+  static_input_available_is_not_participating: true
+- model_family_id: OptiPrime
+  stage: PE_label_supervision
+  stage_zh: PE 标签监督
+  status: seen
+  object_scope: 论文新实验与复用 Chen/CFTR/PRJNA1211588 必须分列。家族对该历史域为 seen；对 PE Arena 拟用查询仍 unknown。PBS=13。
+  evidence: S02 OptiPrime.PREDICT_PE training_history_and_upstream。
+  cannot_claim: 复用 BioProject 不是新原生。禁止文件名捷径。用查询标签估组别因子属 Track B。
+  unknown_history_is_not_verified_unseen: true
+  exact_sequence_nonoverlap_is_only_one_check: true
+  weights_byte_verified: false
+  static_input_available_is_not_participating: true
+- model_family_id: OptiPrime
+  stage: continued_learning_finetune
+  stage_zh: 继续学习/微调
+  status: unknown
+  object_scope: scripts/pe/0_pretrain_edit.py 与 1_train.py 可见；未跑、成员未核。
+  evidence: S02 learning_status=training_code_seen_unverified。
+  cannot_claim: 见到脚本不等于已验证微调成员。
+  unknown_history_is_not_verified_unseen: true
+  exact_sequence_nonoverlap_is_only_one_check: true
+  weights_byte_verified: false
+  static_input_available_is_not_participating: true
+- model_family_id: OptiPrime
+  stage: hyperparameter_tuning
+  stage_zh: 调参
+  status: unknown
+  object_scope: 未核到该阶段的成员清单、哈希或用途账。未知历史单列，不算确认未见。
+  evidence: S02 注册表与 S07 原生合同未提供该阶段逐成员证据；本步不跑模型、不重划、不物化。
+  cannot_claim: 不得写成 verified_unseen；不得用发表较晚或精确序列不重合单独证明全部阶段未见。
+  unknown_history_is_not_verified_unseen: true
+  exact_sequence_nonoverlap_is_only_one_check: true
+  weights_byte_verified: false
+  static_input_available_is_not_participating: true
+- model_family_id: OptiPrime
+  stage: early_stopping
+  stage_zh: 早停
+  status: unknown
+  object_scope: 未核到该阶段的成员清单、哈希或用途账。未知历史单列，不算确认未见。
+  evidence: S02 注册表与 S07 原生合同未提供该阶段逐成员证据；本步不跑模型、不重划、不物化。
+  cannot_claim: 不得写成 verified_unseen；不得用发表较晚或精确序列不重合单独证明全部阶段未见。
+  unknown_history_is_not_verified_unseen: true
+  exact_sequence_nonoverlap_is_only_one_check: true
+  weights_byte_verified: false
+  static_input_available_is_not_participating: true
+- model_family_id: OptiPrime
+  stage: calibration
+  stage_zh: 校准
+  status: unknown
+  object_scope: ODE 终点 100*c6(t) 不是同一读数分母上的 A-calibrated。本步不拟合。
+  evidence: S07 校准修不了分母。
+  cannot_claim: 不得把背景因子回退初始化当成已校准。
+  unknown_history_is_not_verified_unseen: true
+  exact_sequence_nonoverlap_is_only_one_check: true
+  weights_byte_verified: false
+  static_input_available_is_not_participating: true
+- model_family_id: OptiPrime
+  stage: upstream_predictor
+  stage_zh: 上游预测器
+  status: unknown
+  object_scope: 未核到该阶段的成员清单、哈希或用途账。未知历史单列，不算确认未见。
+  evidence: S02 注册表与 S07 原生合同未提供该阶段逐成员证据；本步不跑模型、不重划、不物化。
+  cannot_claim: 不得写成 verified_unseen；不得用发表较晚或精确序列不重合单独证明全部阶段未见。
+  unknown_history_is_not_verified_unseen: true
+  exact_sequence_nonoverlap_is_only_one_check: true
+  weights_byte_verified: false
+  static_input_available_is_not_participating: true
+- model_family_id: OptiPrime
+  stage: public_test_feedback_or_model_selection
+  stage_zh: 公开测试反馈/模型选择
+  status: unknown
+  object_scope: 对拟用查询的公开评价或选模暴露 unknown。
+  evidence: S02 exposure_status=unknown。
+  cannot_claim: 发表较晚（2026）不等于查询未见。
+  unknown_history_is_not_verified_unseen: true
+  exact_sequence_nonoverlap_is_only_one_check: true
+  weights_byte_verified: false
+  static_input_available_is_not_participating: true
+- model_family_id: MinsePIE
+  stage: unlabeled_pretrain
+  stage_zh: 无标签预训练
+  status: unknown
+  object_scope: 未核到该阶段的成员清单、哈希或用途账。未知历史单列，不算确认未见。
+  evidence: S02 注册表与 S07 原生合同未提供该阶段逐成员证据；本步不跑模型、不重划、不物化。
+  cannot_claim: 不得写成 verified_unseen；不得用发表较晚或精确序列不重合单独证明全部阶段未见。
+  unknown_history_is_not_verified_unseen: true
+  exact_sequence_nonoverlap_is_only_one_check: true
+  weights_byte_verified: false
+  static_input_available_is_not_participating: true
+- model_family_id: MinsePIE
+  stage: PE_label_supervision
+  stage_zh: PE 标签监督
+  status: seen
+  object_scope: 自身插入筛选的相对 percIns 监督。存在训练、插入序列划分、背景/外部验证流程。不能把 27362 或 40436 行直接等同于冻结模型训练规模或未见规模。
+  evidence: 可行性审计第6节；S02 ledger 40436 非空 percIns 是表规模线索。
+  cannot_claim: MinsePIE 不等于 B1/B2。相对输出不能当绝对效率。HAP1 不等于原代 T。cell_line=rc 不是细胞系。
+  unknown_history_is_not_verified_unseen: true
+  exact_sequence_nonoverlap_is_only_one_check: true
+  weights_byte_verified: false
+  static_input_available_is_not_participating: true
+- model_family_id: MinsePIE
+  stage: continued_learning_finetune
+  stage_zh: 继续学习/微调
+  status: unknown
+  object_scope: 部署 featset 与是否继续学习 unknown；.sav 缺。
+  evidence: S06/S07 工程缺口。
+  cannot_claim: 不得用仿射进 B2。
+  unknown_history_is_not_verified_unseen: true
+  exact_sequence_nonoverlap_is_only_one_check: true
+  weights_byte_verified: false
+  static_input_available_is_not_participating: true
+- model_family_id: MinsePIE
+  stage: hyperparameter_tuning
+  stage_zh: 调参
+  status: unknown
+  object_scope: 未核到该阶段的成员清单、哈希或用途账。未知历史单列，不算确认未见。
+  evidence: S02 注册表与 S07 原生合同未提供该阶段逐成员证据；本步不跑模型、不重划、不物化。
+  cannot_claim: 不得写成 verified_unseen；不得用发表较晚或精确序列不重合单独证明全部阶段未见。
+  unknown_history_is_not_verified_unseen: true
+  exact_sequence_nonoverlap_is_only_one_check: true
+  weights_byte_verified: false
+  static_input_available_is_not_participating: true
+- model_family_id: MinsePIE
+  stage: early_stopping
+  stage_zh: 早停
+  status: unknown
+  object_scope: 未核到该阶段的成员清单、哈希或用途账。未知历史单列，不算确认未见。
+  evidence: S02 注册表与 S07 原生合同未提供该阶段逐成员证据；本步不跑模型、不重划、不物化。
+  cannot_claim: 不得写成 verified_unseen；不得用发表较晚或精确序列不重合单独证明全部阶段未见。
+  unknown_history_is_not_verified_unseen: true
+  exact_sequence_nonoverlap_is_only_one_check: true
+  weights_byte_verified: false
+  static_input_available_is_not_participating: true
+- model_family_id: MinsePIE
+  stage: calibration
+  stage_zh: 校准
+  status: unknown
+  object_scope: 原生 mean/std 仍对应相对目标，不是把分母改成绝对率的校准。
+  evidence: S07 calibration_vs_bridge.md。
+  cannot_claim: 标签 z 不得用查询集重算仍称零样本。
+  unknown_history_is_not_verified_unseen: true
+  exact_sequence_nonoverlap_is_only_one_check: true
+  weights_byte_verified: false
+  static_input_available_is_not_participating: true
+- model_family_id: MinsePIE
+  stage: upstream_predictor
+  stage_zh: 上游预测器
+  status: unknown
+  object_scope: 未核到该阶段的成员清单、哈希或用途账。未知历史单列，不算确认未见。
+  evidence: S02 注册表与 S07 原生合同未提供该阶段逐成员证据；本步不跑模型、不重划、不物化。
+  cannot_claim: 不得写成 verified_unseen；不得用发表较晚或精确序列不重合单独证明全部阶段未见。
+  unknown_history_is_not_verified_unseen: true
+  exact_sequence_nonoverlap_is_only_one_check: true
+  weights_byte_verified: false
+  static_input_available_is_not_participating: true
+- model_family_id: MinsePIE
+  stage: public_test_feedback_or_model_selection
+  stage_zh: 公开测试反馈/模型选择
+  status: unknown
+  object_scope: 背景/外部验证流程存在，但行数不是未见规模。
+  evidence: 可行性审计第6节。
+  cannot_claim: 不得用 27362/40436 填 verified_unseen。
+  unknown_history_is_not_verified_unseen: true
+  exact_sequence_nonoverlap_is_only_one_check: true
+  weights_byte_verified: false
+  static_input_available_is_not_participating: true
+- model_family_id: OPED
+  stage: unlabeled_pretrain
+  stage_zh: 无标签预训练
+  status: unknown
+  object_scope: 未核到该阶段的成员清单、哈希或用途账。未知历史单列，不算确认未见。
+  evidence: S02 注册表与 S07 原生合同未提供该阶段逐成员证据；本步不跑模型、不重划、不物化。
+  cannot_claim: 不得写成 verified_unseen；不得用发表较晚或精确序列不重合单独证明全部阶段未见。
+  unknown_history_is_not_verified_unseen: true
+  exact_sequence_nonoverlap_is_only_one_check: true
+  weights_byte_verified: false
+  static_input_available_is_not_participating: true
+- model_family_id: OPED
+  stage: PE_label_supervision
+  stage_zh: PE 标签监督
+  status: seen
+  object_scope: 论文/工具声明有监督训练域；成员级暴露 unknown。
+  evidence: S02 OPED.predict_core；S06 相关入口当前不合格或待补证据。
+  cannot_claim: 设计/网页变体不得冒充已核监督成员。
+  unknown_history_is_not_verified_unseen: true
+  exact_sequence_nonoverlap_is_only_one_check: true
+  weights_byte_verified: false
+  static_input_available_is_not_participating: true
+- model_family_id: OPED
+  stage: continued_learning_finetune
+  stage_zh: 继续学习/微调
+  status: unknown
+  object_scope: 未核到该阶段的成员清单、哈希或用途账。未知历史单列，不算确认未见。
+  evidence: S02 注册表与 S07 原生合同未提供该阶段逐成员证据；本步不跑模型、不重划、不物化。
+  cannot_claim: 不得写成 verified_unseen；不得用发表较晚或精确序列不重合单独证明全部阶段未见。
+  unknown_history_is_not_verified_unseen: true
+  exact_sequence_nonoverlap_is_only_one_check: true
+  weights_byte_verified: false
+  static_input_available_is_not_participating: true
+- model_family_id: OPED
+  stage: hyperparameter_tuning
+  stage_zh: 调参
+  status: unknown
+  object_scope: 未核到该阶段的成员清单、哈希或用途账。未知历史单列，不算确认未见。
+  evidence: S02 注册表与 S07 原生合同未提供该阶段逐成员证据；本步不跑模型、不重划、不物化。
+  cannot_claim: 不得写成 verified_unseen；不得用发表较晚或精确序列不重合单独证明全部阶段未见。
+  unknown_history_is_not_verified_unseen: true
+  exact_sequence_nonoverlap_is_only_one_check: true
+  weights_byte_verified: false
+  static_input_available_is_not_participating: true
+- model_family_id: OPED
+  stage: early_stopping
+  stage_zh: 早停
+  status: unknown
+  object_scope: 未核到该阶段的成员清单、哈希或用途账。未知历史单列，不算确认未见。
+  evidence: S02 注册表与 S07 原生合同未提供该阶段逐成员证据；本步不跑模型、不重划、不物化。
+  cannot_claim: 不得写成 verified_unseen；不得用发表较晚或精确序列不重合单独证明全部阶段未见。
+  unknown_history_is_not_verified_unseen: true
+  exact_sequence_nonoverlap_is_only_one_check: true
+  weights_byte_verified: false
+  static_input_available_is_not_participating: true
+- model_family_id: OPED
+  stage: calibration
+  stage_zh: 校准
+  status: unknown
+  object_scope: 未核到该阶段的成员清单、哈希或用途账。未知历史单列，不算确认未见。
+  evidence: S02 注册表与 S07 原生合同未提供该阶段逐成员证据；本步不跑模型、不重划、不物化。
+  cannot_claim: 不得写成 verified_unseen；不得用发表较晚或精确序列不重合单独证明全部阶段未见。
+  unknown_history_is_not_verified_unseen: true
+  exact_sequence_nonoverlap_is_only_one_check: true
+  weights_byte_verified: false
+  static_input_available_is_not_participating: true
+- model_family_id: OPED
+  stage: upstream_predictor
+  stage_zh: 上游预测器
+  status: unknown
+  object_scope: 未核到该阶段的成员清单、哈希或用途账。未知历史单列，不算确认未见。
+  evidence: S02 注册表与 S07 原生合同未提供该阶段逐成员证据；本步不跑模型、不重划、不物化。
+  cannot_claim: 不得写成 verified_unseen；不得用发表较晚或精确序列不重合单独证明全部阶段未见。
+  unknown_history_is_not_verified_unseen: true
+  exact_sequence_nonoverlap_is_only_one_check: true
+  weights_byte_verified: false
+  static_input_available_is_not_participating: true
+- model_family_id: OPED
+  stage: public_test_feedback_or_model_selection
+  stage_zh: 公开测试反馈/模型选择
+  status: unknown
+  object_scope: 未核到该阶段的成员清单、哈希或用途账。未知历史单列，不算确认未见。
+  evidence: S02 注册表与 S07 原生合同未提供该阶段逐成员证据；本步不跑模型、不重划、不物化。
+  cannot_claim: 不得写成 verified_unseen；不得用发表较晚或精确序列不重合单独证明全部阶段未见。
+  unknown_history_is_not_verified_unseen: true
+  exact_sequence_nonoverlap_is_only_one_check: true
+  weights_byte_verified: false
+  static_input_available_is_not_participating: true
+- model_family_id: EasyPrime
+  stage: unlabeled_pretrain
+  stage_zh: 无标签预训练
+  status: unknown
+  object_scope: 未核到该阶段的成员清单、哈希或用途账。未知历史单列，不算确认未见。
+  evidence: S02 注册表与 S07 原生合同未提供该阶段逐成员证据；本步不跑模型、不重划、不物化。
+  cannot_claim: 不得写成 verified_unseen；不得用发表较晚或精确序列不重合单独证明全部阶段未见。
+  unknown_history_is_not_verified_unseen: true
+  exact_sequence_nonoverlap_is_only_one_check: true
+  weights_byte_verified: false
+  static_input_available_is_not_participating: true
+- model_family_id: EasyPrime
+  stage: PE_label_supervision
+  stage_zh: PE 标签监督
+  status: seen
+  object_scope: 论文多个已发表 PE 扩增子来源。GSE175955 新测 vs Anzalone 复分析必须拆开。成员级 unknown。
+  evidence: S02 EasyPrime.PE2_score training_history_and_upstream。
+  cannot_claim: topX 已截取不能替代完整 B1 池。特征是否含标签统计 unknown。
+  unknown_history_is_not_verified_unseen: true
+  exact_sequence_nonoverlap_is_only_one_check: true
+  weights_byte_verified: false
+  static_input_available_is_not_participating: true
+- model_family_id: EasyPrime
+  stage: continued_learning_finetune
+  stage_zh: 继续学习/微调
+  status: unknown
+  object_scope: 未核到该阶段的成员清单、哈希或用途账。未知历史单列，不算确认未见。
+  evidence: S02 注册表与 S07 原生合同未提供该阶段逐成员证据；本步不跑模型、不重划、不物化。
+  cannot_claim: 不得写成 verified_unseen；不得用发表较晚或精确序列不重合单独证明全部阶段未见。
+  unknown_history_is_not_verified_unseen: true
+  exact_sequence_nonoverlap_is_only_one_check: true
+  weights_byte_verified: false
+  static_input_available_is_not_participating: true
+- model_family_id: EasyPrime
+  stage: hyperparameter_tuning
+  stage_zh: 调参
+  status: unknown
+  object_scope: 未核到该阶段的成员清单、哈希或用途账。未知历史单列，不算确认未见。
+  evidence: S02 注册表与 S07 原生合同未提供该阶段逐成员证据；本步不跑模型、不重划、不物化。
+  cannot_claim: 不得写成 verified_unseen；不得用发表较晚或精确序列不重合单独证明全部阶段未见。
+  unknown_history_is_not_verified_unseen: true
+  exact_sequence_nonoverlap_is_only_one_check: true
+  weights_byte_verified: false
+  static_input_available_is_not_participating: true
+- model_family_id: EasyPrime
+  stage: early_stopping
+  stage_zh: 早停
+  status: unknown
+  object_scope: 未核到该阶段的成员清单、哈希或用途账。未知历史单列，不算确认未见。
+  evidence: S02 注册表与 S07 原生合同未提供该阶段逐成员证据；本步不跑模型、不重划、不物化。
+  cannot_claim: 不得写成 verified_unseen；不得用发表较晚或精确序列不重合单独证明全部阶段未见。
+  unknown_history_is_not_verified_unseen: true
+  exact_sequence_nonoverlap_is_only_one_check: true
+  weights_byte_verified: false
+  static_input_available_is_not_participating: true
+- model_family_id: EasyPrime
+  stage: calibration
+  stage_zh: 校准
+  status: unknown
+  object_scope: 未核到该阶段的成员清单、哈希或用途账。未知历史单列，不算确认未见。
+  evidence: S02 注册表与 S07 原生合同未提供该阶段逐成员证据；本步不跑模型、不重划、不物化。
+  cannot_claim: 不得写成 verified_unseen；不得用发表较晚或精确序列不重合单独证明全部阶段未见。
+  unknown_history_is_not_verified_unseen: true
+  exact_sequence_nonoverlap_is_only_one_check: true
+  weights_byte_verified: false
+  static_input_available_is_not_participating: true
+- model_family_id: EasyPrime
+  stage: upstream_predictor
+  stage_zh: 上游预测器
+  status: seen
+  object_scope: 完整方法声明 DeepSpCas9 上游。与 DeepPrime 是否同检查点 unknown。
+  evidence: S02 required_native_assets；S07 未调查范围。
+  cannot_claim: 未装载不等于已复现。
+  unknown_history_is_not_verified_unseen: true
+  exact_sequence_nonoverlap_is_only_one_check: true
+  weights_byte_verified: false
+  static_input_available_is_not_participating: true
+- model_family_id: EasyPrime
+  stage: public_test_feedback_or_model_selection
+  stage_zh: 公开测试反馈/模型选择
+  status: unknown
+  object_scope: 未核到该阶段的成员清单、哈希或用途账。未知历史单列，不算确认未见。
+  evidence: S02 注册表与 S07 原生合同未提供该阶段逐成员证据；本步不跑模型、不重划、不物化。
+  cannot_claim: 不得写成 verified_unseen；不得用发表较晚或精确序列不重合单独证明全部阶段未见。
+  unknown_history_is_not_verified_unseen: true
+  exact_sequence_nonoverlap_is_only_one_check: true
+  weights_byte_verified: false
+  static_input_available_is_not_participating: true
+- model_family_id: PrimeNet
+  stage: unlabeled_pretrain
+  stage_zh: 无标签预训练
+  status: unknown
+  object_scope: 表观/ENCODE 轨道是特征，不是已验证无标签预训练成员账。
+  evidence: S02 PrimeNet.with_epigenetics。
+  cannot_claim: 未知表观不填 0。内源 TP53 坐标不能替代未知 reporter 整合位点。
+  unknown_history_is_not_verified_unseen: true
+  exact_sequence_nonoverlap_is_only_one_check: true
+  weights_byte_verified: false
+  static_input_available_is_not_participating: true
+- model_family_id: PrimeNet
+  stage: PE_label_supervision
+  stage_zh: PE 标签监督
+  status: seen
+  object_scope: 自身论文监督域（成员 unknown）。retrain_other_models_not_native 的重训数据与划分 unknown，不得并入原版 seen。
+  evidence: S02 PrimeNet 变体分列。
+  cannot_claim: 重训目录不得冒充 DeepPE/PRIDICT/DeepPrime 原版。
+  unknown_history_is_not_verified_unseen: true
+  exact_sequence_nonoverlap_is_only_one_check: true
+  weights_byte_verified: false
+  static_input_available_is_not_participating: true
+- model_family_id: PrimeNet
+  stage: continued_learning_finetune
+  stage_zh: 继续学习/微调
+  status: unknown
+  object_scope: 仓库内他模型重训目录：学习史 unknown。
+  evidence: S02 PrimeNet.retrain_other_models_not_native。
+  cannot_claim: 不得继承原版已验收能力。
+  unknown_history_is_not_verified_unseen: true
+  exact_sequence_nonoverlap_is_only_one_check: true
+  weights_byte_verified: false
+  static_input_available_is_not_participating: true
+- model_family_id: PrimeNet
+  stage: hyperparameter_tuning
+  stage_zh: 调参
+  status: unknown
+  object_scope: 未核到该阶段的成员清单、哈希或用途账。未知历史单列，不算确认未见。
+  evidence: S02 注册表与 S07 原生合同未提供该阶段逐成员证据；本步不跑模型、不重划、不物化。
+  cannot_claim: 不得写成 verified_unseen；不得用发表较晚或精确序列不重合单独证明全部阶段未见。
+  unknown_history_is_not_verified_unseen: true
+  exact_sequence_nonoverlap_is_only_one_check: true
+  weights_byte_verified: false
+  static_input_available_is_not_participating: true
+- model_family_id: PrimeNet
+  stage: early_stopping
+  stage_zh: 早停
+  status: unknown
+  object_scope: 未核到该阶段的成员清单、哈希或用途账。未知历史单列，不算确认未见。
+  evidence: S02 注册表与 S07 原生合同未提供该阶段逐成员证据；本步不跑模型、不重划、不物化。
+  cannot_claim: 不得写成 verified_unseen；不得用发表较晚或精确序列不重合单独证明全部阶段未见。
+  unknown_history_is_not_verified_unseen: true
+  exact_sequence_nonoverlap_is_only_one_check: true
+  weights_byte_verified: false
+  static_input_available_is_not_participating: true
+- model_family_id: PrimeNet
+  stage: calibration
+  stage_zh: 校准
+  status: unknown
+  object_scope: 未核到该阶段的成员清单、哈希或用途账。未知历史单列，不算确认未见。
+  evidence: S02 注册表与 S07 原生合同未提供该阶段逐成员证据；本步不跑模型、不重划、不物化。
+  cannot_claim: 不得写成 verified_unseen；不得用发表较晚或精确序列不重合单独证明全部阶段未见。
+  unknown_history_is_not_verified_unseen: true
+  exact_sequence_nonoverlap_is_only_one_check: true
+  weights_byte_verified: false
+  static_input_available_is_not_participating: true
+- model_family_id: PrimeNet
+  stage: upstream_predictor
+  stage_zh: 上游预测器
+  status: unknown
+  object_scope: 未核到该阶段的成员清单、哈希或用途账。未知历史单列，不算确认未见。
+  evidence: S02 注册表与 S07 原生合同未提供该阶段逐成员证据；本步不跑模型、不重划、不物化。
+  cannot_claim: 不得写成 verified_unseen；不得用发表较晚或精确序列不重合单独证明全部阶段未见。
+  unknown_history_is_not_verified_unseen: true
+  exact_sequence_nonoverlap_is_only_one_check: true
+  weights_byte_verified: false
+  static_input_available_is_not_participating: true
+- model_family_id: PrimeNet
+  stage: public_test_feedback_or_model_selection
+  stage_zh: 公开测试反馈/模型选择
+  status: unknown
+  object_scope: 未核到该阶段的成员清单、哈希或用途账。未知历史单列，不算确认未见。
+  evidence: S02 注册表与 S07 原生合同未提供该阶段逐成员证据；本步不跑模型、不重划、不物化。
+  cannot_claim: 不得写成 verified_unseen；不得用发表较晚或精确序列不重合单独证明全部阶段未见。
+  unknown_history_is_not_verified_unseen: true
+  exact_sequence_nonoverlap_is_only_one_check: true
+  weights_byte_verified: false
+  static_input_available_is_not_participating: true
+- model_family_id: ePRIDICT
+  stage: unlabeled_pretrain
+  stage_zh: 无标签预训练
+  status: unknown
+  object_scope: K562 轨道/ENCODE 是否算本模型无标签预训练 unknown。
+  evidence: S02 ePRIDICT。
+  cannot_claim: 位置缺 LUT 等于 required_missing，不填 0。
+  unknown_history_is_not_verified_unseen: true
+  exact_sequence_nonoverlap_is_only_one_check: true
+  weights_byte_verified: false
+  static_input_available_is_not_participating: true
+- model_family_id: ePRIDICT
+  stage: PE_label_supervision
+  stage_zh: PE 标签监督
+  status: unknown
+  object_scope: 输出是染色质可编辑性，不是 pegRNA 效率 PE 标签。是否用 PE 效率标签训练 unknown。
+  evidence: S02 ledger：ePRIDICT 不输出 PE 效率。
+  cannot_claim: 不得与 PRIDICT2 相乘称原生。不得把 unknown 写成 verified_unseen。
+  unknown_history_is_not_verified_unseen: true
+  exact_sequence_nonoverlap_is_only_one_check: true
+  weights_byte_verified: false
+  static_input_available_is_not_participating: true
+- model_family_id: ePRIDICT
+  stage: continued_learning_finetune
+  stage_zh: 继续学习/微调
+  status: unknown
+  object_scope: 未核到该阶段的成员清单、哈希或用途账。未知历史单列，不算确认未见。
+  evidence: S02 注册表与 S07 原生合同未提供该阶段逐成员证据；本步不跑模型、不重划、不物化。
+  cannot_claim: 不得写成 verified_unseen；不得用发表较晚或精确序列不重合单独证明全部阶段未见。
+  unknown_history_is_not_verified_unseen: true
+  exact_sequence_nonoverlap_is_only_one_check: true
+  weights_byte_verified: false
+  static_input_available_is_not_participating: true
+- model_family_id: ePRIDICT
+  stage: hyperparameter_tuning
+  stage_zh: 调参
+  status: unknown
+  object_scope: 未核到该阶段的成员清单、哈希或用途账。未知历史单列，不算确认未见。
+  evidence: S02 注册表与 S07 原生合同未提供该阶段逐成员证据；本步不跑模型、不重划、不物化。
+  cannot_claim: 不得写成 verified_unseen；不得用发表较晚或精确序列不重合单独证明全部阶段未见。
+  unknown_history_is_not_verified_unseen: true
+  exact_sequence_nonoverlap_is_only_one_check: true
+  weights_byte_verified: false
+  static_input_available_is_not_participating: true
+- model_family_id: ePRIDICT
+  stage: early_stopping
+  stage_zh: 早停
+  status: unknown
+  object_scope: 未核到该阶段的成员清单、哈希或用途账。未知历史单列，不算确认未见。
+  evidence: S02 注册表与 S07 原生合同未提供该阶段逐成员证据；本步不跑模型、不重划、不物化。
+  cannot_claim: 不得写成 verified_unseen；不得用发表较晚或精确序列不重合单独证明全部阶段未见。
+  unknown_history_is_not_verified_unseen: true
+  exact_sequence_nonoverlap_is_only_one_check: true
+  weights_byte_verified: false
+  static_input_available_is_not_participating: true
+- model_family_id: ePRIDICT
+  stage: calibration
+  stage_zh: 校准
+  status: unknown
+  object_scope: 未核到该阶段的成员清单、哈希或用途账。未知历史单列，不算确认未见。
+  evidence: S02 注册表与 S07 原生合同未提供该阶段逐成员证据；本步不跑模型、不重划、不物化。
+  cannot_claim: 不得写成 verified_unseen；不得用发表较晚或精确序列不重合单独证明全部阶段未见。
+  unknown_history_is_not_verified_unseen: true
+  exact_sequence_nonoverlap_is_only_one_check: true
+  weights_byte_verified: false
+  static_input_available_is_not_participating: true
+- model_family_id: ePRIDICT
+  stage: upstream_predictor
+  stage_zh: 上游预测器
+  status: unknown
+  object_scope: 轨道资产未装载。
+  evidence: S07 native_asset_whitelist。
+  cannot_claim: 效率头乘轨道不等于原生。
+  unknown_history_is_not_verified_unseen: true
+  exact_sequence_nonoverlap_is_only_one_check: true
+  weights_byte_verified: false
+  static_input_available_is_not_participating: true
+- model_family_id: ePRIDICT
+  stage: public_test_feedback_or_model_selection
+  stage_zh: 公开测试反馈/模型选择
+  status: unknown
+  object_scope: 未核到该阶段的成员清单、哈希或用途账。未知历史单列，不算确认未见。
+  evidence: S02 注册表与 S07 原生合同未提供该阶段逐成员证据；本步不跑模型、不重划、不物化。
+  cannot_claim: 不得写成 verified_unseen；不得用发表较晚或精确序列不重合单独证明全部阶段未见。
+  unknown_history_is_not_verified_unseen: true
+  exact_sequence_nonoverlap_is_only_one_check: true
+  weights_byte_verified: false
+  static_input_available_is_not_participating: true
+- model_family_id: PrimeDesign
+  stage: unlabeled_pretrain
+  stage_zh: 无标签预训练
+  status: unknown
+  object_scope: 规则生成器；ClinVar 计算设计库 designed_unmeasured。不消费 PE 监督标签，但选模/参数是否见过公开测试 unknown。
+  evidence: S02 注册表；本步无新成员哈希。S02 若标 not_applicable，本账仍用 unknown，因未见阶段级核验。
+  cannot_claim: 不得把非参数或无权重写成 verified_unseen，也不得写成能力外而退出分母。
+  unknown_history_is_not_verified_unseen: true
+  exact_sequence_nonoverlap_is_only_one_check: true
+  weights_byte_verified: false
+  static_input_available_is_not_participating: true
+- model_family_id: PrimeDesign
+  stage: PE_label_supervision
+  stage_zh: PE 标签监督
+  status: unknown
+  object_scope: 规则生成器；ClinVar 计算设计库 designed_unmeasured。不消费 PE 监督标签，但选模/参数是否见过公开测试 unknown。
+  evidence: S02 注册表；本步无新成员哈希。S02 若标 not_applicable，本账仍用 unknown，因未见阶段级核验。
+  cannot_claim: 不得把非参数或无权重写成 verified_unseen，也不得写成能力外而退出分母。
+  unknown_history_is_not_verified_unseen: true
+  exact_sequence_nonoverlap_is_only_one_check: true
+  weights_byte_verified: false
+  static_input_available_is_not_participating: true
+- model_family_id: PrimeDesign
+  stage: continued_learning_finetune
+  stage_zh: 继续学习/微调
+  status: unknown
+  object_scope: 规则生成器；ClinVar 计算设计库 designed_unmeasured。不消费 PE 监督标签，但选模/参数是否见过公开测试 unknown。
+  evidence: S02 注册表；本步无新成员哈希。S02 若标 not_applicable，本账仍用 unknown，因未见阶段级核验。
+  cannot_claim: 不得把非参数或无权重写成 verified_unseen，也不得写成能力外而退出分母。
+  unknown_history_is_not_verified_unseen: true
+  exact_sequence_nonoverlap_is_only_one_check: true
+  weights_byte_verified: false
+  static_input_available_is_not_participating: true
+- model_family_id: PrimeDesign
+  stage: hyperparameter_tuning
+  stage_zh: 调参
+  status: unknown
+  object_scope: 规则生成器；ClinVar 计算设计库 designed_unmeasured。不消费 PE 监督标签，但选模/参数是否见过公开测试 unknown。
+  evidence: S02 注册表；本步无新成员哈希。S02 若标 not_applicable，本账仍用 unknown，因未见阶段级核验。
+  cannot_claim: 不得把非参数或无权重写成 verified_unseen，也不得写成能力外而退出分母。
+  unknown_history_is_not_verified_unseen: true
+  exact_sequence_nonoverlap_is_only_one_check: true
+  weights_byte_verified: false
+  static_input_available_is_not_participating: true
+- model_family_id: PrimeDesign
+  stage: early_stopping
+  stage_zh: 早停
+  status: unknown
+  object_scope: 规则生成器；ClinVar 计算设计库 designed_unmeasured。不消费 PE 监督标签，但选模/参数是否见过公开测试 unknown。
+  evidence: S02 注册表；本步无新成员哈希。S02 若标 not_applicable，本账仍用 unknown，因未见阶段级核验。
+  cannot_claim: 不得把非参数或无权重写成 verified_unseen，也不得写成能力外而退出分母。
+  unknown_history_is_not_verified_unseen: true
+  exact_sequence_nonoverlap_is_only_one_check: true
+  weights_byte_verified: false
+  static_input_available_is_not_participating: true
+- model_family_id: PrimeDesign
+  stage: calibration
+  stage_zh: 校准
+  status: unknown
+  object_scope: 规则生成器；ClinVar 计算设计库 designed_unmeasured。不消费 PE 监督标签，但选模/参数是否见过公开测试 unknown。
+  evidence: S02 注册表；本步无新成员哈希。S02 若标 not_applicable，本账仍用 unknown，因未见阶段级核验。
+  cannot_claim: 不得把非参数或无权重写成 verified_unseen，也不得写成能力外而退出分母。
+  unknown_history_is_not_verified_unseen: true
+  exact_sequence_nonoverlap_is_only_one_check: true
+  weights_byte_verified: false
+  static_input_available_is_not_participating: true
+- model_family_id: PrimeDesign
+  stage: upstream_predictor
+  stage_zh: 上游预测器
+  status: unknown
+  object_scope: 规则生成器；ClinVar 计算设计库 designed_unmeasured。不消费 PE 监督标签，但选模/参数是否见过公开测试 unknown。
+  evidence: S02 注册表；本步无新成员哈希。S02 若标 not_applicable，本账仍用 unknown，因未见阶段级核验。
+  cannot_claim: 不得把非参数或无权重写成 verified_unseen，也不得写成能力外而退出分母。
+  unknown_history_is_not_verified_unseen: true
+  exact_sequence_nonoverlap_is_only_one_check: true
+  weights_byte_verified: false
+  static_input_available_is_not_participating: true
+- model_family_id: PrimeDesign
+  stage: public_test_feedback_or_model_selection
+  stage_zh: 公开测试反馈/模型选择
+  status: unknown
+  object_scope: 规则生成器；ClinVar 计算设计库 designed_unmeasured。不消费 PE 监督标签，但选模/参数是否见过公开测试 unknown。
+  evidence: S02 注册表；本步无新成员哈希。S02 若标 not_applicable，本账仍用 unknown，因未见阶段级核验。
+  cannot_claim: 不得把非参数或无权重写成 verified_unseen，也不得写成能力外而退出分母。
+  unknown_history_is_not_verified_unseen: true
+  exact_sequence_nonoverlap_is_only_one_check: true
+  weights_byte_verified: false
+  static_input_available_is_not_participating: true
+- model_family_id: SimpleFixedReference
+  stage: unlabeled_pretrain
+  stage_zh: 无标签预训练
+  status: unknown
+  object_scope: R_random / R_public_hash / R_geometry_heuristic_v0。不拟合 PE 标签；几何启发式不是 WT74。
+  evidence: S02 注册表；本步无新成员哈希。S02 若标 not_applicable，本账仍用 unknown，因未见阶段级核验。
+  cannot_claim: 不得把非参数或无权重写成 verified_unseen，也不得写成能力外而退出分母。
+  unknown_history_is_not_verified_unseen: true
+  exact_sequence_nonoverlap_is_only_one_check: true
+  weights_byte_verified: false
+  static_input_available_is_not_participating: true
+- model_family_id: SimpleFixedReference
+  stage: PE_label_supervision
+  stage_zh: PE 标签监督
+  status: unknown
+  object_scope: R_random / R_public_hash / R_geometry_heuristic_v0。不拟合 PE 标签；几何启发式不是 WT74。
+  evidence: S02 注册表；本步无新成员哈希。S02 若标 not_applicable，本账仍用 unknown，因未见阶段级核验。
+  cannot_claim: 不得把非参数或无权重写成 verified_unseen，也不得写成能力外而退出分母。
+  unknown_history_is_not_verified_unseen: true
+  exact_sequence_nonoverlap_is_only_one_check: true
+  weights_byte_verified: false
+  static_input_available_is_not_participating: true
+- model_family_id: SimpleFixedReference
+  stage: continued_learning_finetune
+  stage_zh: 继续学习/微调
+  status: unknown
+  object_scope: R_random / R_public_hash / R_geometry_heuristic_v0。不拟合 PE 标签；几何启发式不是 WT74。
+  evidence: S02 注册表；本步无新成员哈希。S02 若标 not_applicable，本账仍用 unknown，因未见阶段级核验。
+  cannot_claim: 不得把非参数或无权重写成 verified_unseen，也不得写成能力外而退出分母。
+  unknown_history_is_not_verified_unseen: true
+  exact_sequence_nonoverlap_is_only_one_check: true
+  weights_byte_verified: false
+  static_input_available_is_not_participating: true
+- model_family_id: SimpleFixedReference
+  stage: hyperparameter_tuning
+  stage_zh: 调参
+  status: unknown
+  object_scope: R_random / R_public_hash / R_geometry_heuristic_v0。不拟合 PE 标签；几何启发式不是 WT74。
+  evidence: S02 注册表；本步无新成员哈希。S02 若标 not_applicable，本账仍用 unknown，因未见阶段级核验。
+  cannot_claim: 不得把非参数或无权重写成 verified_unseen，也不得写成能力外而退出分母。
+  unknown_history_is_not_verified_unseen: true
+  exact_sequence_nonoverlap_is_only_one_check: true
+  weights_byte_verified: false
+  static_input_available_is_not_participating: true
+- model_family_id: SimpleFixedReference
+  stage: early_stopping
+  stage_zh: 早停
+  status: unknown
+  object_scope: R_random / R_public_hash / R_geometry_heuristic_v0。不拟合 PE 标签；几何启发式不是 WT74。
+  evidence: S02 注册表；本步无新成员哈希。S02 若标 not_applicable，本账仍用 unknown，因未见阶段级核验。
+  cannot_claim: 不得把非参数或无权重写成 verified_unseen，也不得写成能力外而退出分母。
+  unknown_history_is_not_verified_unseen: true
+  exact_sequence_nonoverlap_is_only_one_check: true
+  weights_byte_verified: false
+  static_input_available_is_not_participating: true
+- model_family_id: SimpleFixedReference
+  stage: calibration
+  stage_zh: 校准
+  status: unknown
+  object_scope: R_random / R_public_hash / R_geometry_heuristic_v0。不拟合 PE 标签；几何启发式不是 WT74。
+  evidence: S02 注册表；本步无新成员哈希。S02 若标 not_applicable，本账仍用 unknown，因未见阶段级核验。
+  cannot_claim: 不得把非参数或无权重写成 verified_unseen，也不得写成能力外而退出分母。
+  unknown_history_is_not_verified_unseen: true
+  exact_sequence_nonoverlap_is_only_one_check: true
+  weights_byte_verified: false
+  static_input_available_is_not_participating: true
+- model_family_id: SimpleFixedReference
+  stage: upstream_predictor
+  stage_zh: 上游预测器
+  status: unknown
+  object_scope: R_random / R_public_hash / R_geometry_heuristic_v0。不拟合 PE 标签；几何启发式不是 WT74。
+  evidence: S02 注册表；本步无新成员哈希。S02 若标 not_applicable，本账仍用 unknown，因未见阶段级核验。
+  cannot_claim: 不得把非参数或无权重写成 verified_unseen，也不得写成能力外而退出分母。
+  unknown_history_is_not_verified_unseen: true
+  exact_sequence_nonoverlap_is_only_one_check: true
+  weights_byte_verified: false
+  static_input_available_is_not_participating: true
+- model_family_id: SimpleFixedReference
+  stage: public_test_feedback_or_model_selection
+  stage_zh: 公开测试反馈/模型选择
+  status: unknown
+  object_scope: R_random / R_public_hash / R_geometry_heuristic_v0。不拟合 PE 标签；几何启发式不是 WT74。
+  evidence: S02 注册表；本步无新成员哈希。S02 若标 not_applicable，本账仍用 unknown，因未见阶段级核验。
+  cannot_claim: 不得把非参数或无权重写成 verified_unseen，也不得写成能力外而退出分母。
+  unknown_history_is_not_verified_unseen: true
+  exact_sequence_nonoverlap_is_only_one_check: true
+  weights_byte_verified: false
+  static_input_available_is_not_participating: true
+- model_family_id: TFM
+  stage: unlabeled_pretrain
+  stage_zh: 无标签预训练
+  status: unknown
+  object_scope: ordinary unpublished。无训练成员清单。不得默认写入 ClinVar。
+  evidence: S02 注册表；本步无新成员哈希。S02 若标 not_applicable，本账仍用 unknown，因未见阶段级核验。
+  cannot_claim: TFM 全部阶段 unknown。未知是否读取不得写成 ignored_by_model。不因缺席退出分母。
+  unknown_history_is_not_verified_unseen: true
+  exact_sequence_nonoverlap_is_only_one_check: true
+  weights_byte_verified: false
+  static_input_available_is_not_participating: true
+- model_family_id: TFM
+  stage: PE_label_supervision
+  stage_zh: PE 标签监督
+  status: unknown
+  object_scope: ordinary unpublished。无训练成员清单。不得默认写入 ClinVar。
+  evidence: S02 注册表；本步无新成员哈希。S02 若标 not_applicable，本账仍用 unknown，因未见阶段级核验。
+  cannot_claim: TFM 全部阶段 unknown。未知是否读取不得写成 ignored_by_model。不因缺席退出分母。
+  unknown_history_is_not_verified_unseen: true
+  exact_sequence_nonoverlap_is_only_one_check: true
+  weights_byte_verified: false
+  static_input_available_is_not_participating: true
+- model_family_id: TFM
+  stage: continued_learning_finetune
+  stage_zh: 继续学习/微调
+  status: unknown
+  object_scope: ordinary unpublished。无训练成员清单。不得默认写入 ClinVar。
+  evidence: S02 注册表；本步无新成员哈希。S02 若标 not_applicable，本账仍用 unknown，因未见阶段级核验。
+  cannot_claim: TFM 全部阶段 unknown。未知是否读取不得写成 ignored_by_model。不因缺席退出分母。
+  unknown_history_is_not_verified_unseen: true
+  exact_sequence_nonoverlap_is_only_one_check: true
+  weights_byte_verified: false
+  static_input_available_is_not_participating: true
+- model_family_id: TFM
+  stage: hyperparameter_tuning
+  stage_zh: 调参
+  status: unknown
+  object_scope: ordinary unpublished。无训练成员清单。不得默认写入 ClinVar。
+  evidence: S02 注册表；本步无新成员哈希。S02 若标 not_applicable，本账仍用 unknown，因未见阶段级核验。
+  cannot_claim: TFM 全部阶段 unknown。未知是否读取不得写成 ignored_by_model。不因缺席退出分母。
+  unknown_history_is_not_verified_unseen: true
+  exact_sequence_nonoverlap_is_only_one_check: true
+  weights_byte_verified: false
+  static_input_available_is_not_participating: true
+- model_family_id: TFM
+  stage: early_stopping
+  stage_zh: 早停
+  status: unknown
+  object_scope: ordinary unpublished。无训练成员清单。不得默认写入 ClinVar。
+  evidence: S02 注册表；本步无新成员哈希。S02 若标 not_applicable，本账仍用 unknown，因未见阶段级核验。
+  cannot_claim: TFM 全部阶段 unknown。未知是否读取不得写成 ignored_by_model。不因缺席退出分母。
+  unknown_history_is_not_verified_unseen: true
+  exact_sequence_nonoverlap_is_only_one_check: true
+  weights_byte_verified: false
+  static_input_available_is_not_participating: true
+- model_family_id: TFM
+  stage: calibration
+  stage_zh: 校准
+  status: unknown
+  object_scope: ordinary unpublished。无训练成员清单。不得默认写入 ClinVar。
+  evidence: S02 注册表；本步无新成员哈希。S02 若标 not_applicable，本账仍用 unknown，因未见阶段级核验。
+  cannot_claim: TFM 全部阶段 unknown。未知是否读取不得写成 ignored_by_model。不因缺席退出分母。
+  unknown_history_is_not_verified_unseen: true
+  exact_sequence_nonoverlap_is_only_one_check: true
+  weights_byte_verified: false
+  static_input_available_is_not_participating: true
+- model_family_id: TFM
+  stage: upstream_predictor
+  stage_zh: 上游预测器
+  status: unknown
+  object_scope: ordinary unpublished。无训练成员清单。不得默认写入 ClinVar。
+  evidence: S02 注册表；本步无新成员哈希。S02 若标 not_applicable，本账仍用 unknown，因未见阶段级核验。
+  cannot_claim: TFM 全部阶段 unknown。未知是否读取不得写成 ignored_by_model。不因缺席退出分母。
+  unknown_history_is_not_verified_unseen: true
+  exact_sequence_nonoverlap_is_only_one_check: true
+  weights_byte_verified: false
+  static_input_available_is_not_participating: true
+- model_family_id: TFM
+  stage: public_test_feedback_or_model_selection
+  stage_zh: 公开测试反馈/模型选择
+  status: unknown
+  object_scope: ordinary unpublished。无训练成员清单。不得默认写入 ClinVar。
+  evidence: S02 注册表；本步无新成员哈希。S02 若标 not_applicable，本账仍用 unknown，因未见阶段级核验。
+  cannot_claim: TFM 全部阶段 unknown。未知是否读取不得写成 ignored_by_model。不因缺席退出分母。
+  unknown_history_is_not_verified_unseen: true
+  exact_sequence_nonoverlap_is_only_one_check: true
+  weights_byte_verified: false
+  static_input_available_is_not_participating: true
+- model_family_id: DeepPrime6
+  stage: unlabeled_pretrain
+  stage_zh: 无标签预训练
+  status: unknown
+  object_scope: 稀疏仓库；与 PE6 编辑器实验来源不是同一对象。
+  evidence: S02 注册表；本步无新成员哈希。S02 若标 not_applicable，本账仍用 unknown，因未见阶段级核验。
+  cannot_claim: 不得把非参数或无权重写成 verified_unseen，也不得写成能力外而退出分母。
+  unknown_history_is_not_verified_unseen: true
+  exact_sequence_nonoverlap_is_only_one_check: true
+  weights_byte_verified: false
+  static_input_available_is_not_participating: true
+- model_family_id: DeepPrime6
+  stage: PE_label_supervision
+  stage_zh: PE 标签监督
+  status: unknown
+  object_scope: 稀疏仓库；与 PE6 编辑器实验来源不是同一对象。
+  evidence: S02 注册表；本步无新成员哈希。S02 若标 not_applicable，本账仍用 unknown，因未见阶段级核验。
+  cannot_claim: 不得把非参数或无权重写成 verified_unseen，也不得写成能力外而退出分母。
+  unknown_history_is_not_verified_unseen: true
+  exact_sequence_nonoverlap_is_only_one_check: true
+  weights_byte_verified: false
+  static_input_available_is_not_participating: true
+- model_family_id: DeepPrime6
+  stage: continued_learning_finetune
+  stage_zh: 继续学习/微调
+  status: unknown
+  object_scope: 稀疏仓库；与 PE6 编辑器实验来源不是同一对象。
+  evidence: S02 注册表；本步无新成员哈希。S02 若标 not_applicable，本账仍用 unknown，因未见阶段级核验。
+  cannot_claim: 不得把非参数或无权重写成 verified_unseen，也不得写成能力外而退出分母。
+  unknown_history_is_not_verified_unseen: true
+  exact_sequence_nonoverlap_is_only_one_check: true
+  weights_byte_verified: false
+  static_input_available_is_not_participating: true
+- model_family_id: DeepPrime6
+  stage: hyperparameter_tuning
+  stage_zh: 调参
+  status: unknown
+  object_scope: 稀疏仓库；与 PE6 编辑器实验来源不是同一对象。
+  evidence: S02 注册表；本步无新成员哈希。S02 若标 not_applicable，本账仍用 unknown，因未见阶段级核验。
+  cannot_claim: 不得把非参数或无权重写成 verified_unseen，也不得写成能力外而退出分母。
+  unknown_history_is_not_verified_unseen: true
+  exact_sequence_nonoverlap_is_only_one_check: true
+  weights_byte_verified: false
+  static_input_available_is_not_participating: true
+- model_family_id: DeepPrime6
+  stage: early_stopping
+  stage_zh: 早停
+  status: unknown
+  object_scope: 稀疏仓库；与 PE6 编辑器实验来源不是同一对象。
+  evidence: S02 注册表；本步无新成员哈希。S02 若标 not_applicable，本账仍用 unknown，因未见阶段级核验。
+  cannot_claim: 不得把非参数或无权重写成 verified_unseen，也不得写成能力外而退出分母。
+  unknown_history_is_not_verified_unseen: true
+  exact_sequence_nonoverlap_is_only_one_check: true
+  weights_byte_verified: false
+  static_input_available_is_not_participating: true
+- model_family_id: DeepPrime6
+  stage: calibration
+  stage_zh: 校准
+  status: unknown
+  object_scope: 稀疏仓库；与 PE6 编辑器实验来源不是同一对象。
+  evidence: S02 注册表；本步无新成员哈希。S02 若标 not_applicable，本账仍用 unknown，因未见阶段级核验。
+  cannot_claim: 不得把非参数或无权重写成 verified_unseen，也不得写成能力外而退出分母。
+  unknown_history_is_not_verified_unseen: true
+  exact_sequence_nonoverlap_is_only_one_check: true
+  weights_byte_verified: false
+  static_input_available_is_not_participating: true
+- model_family_id: DeepPrime6
+  stage: upstream_predictor
+  stage_zh: 上游预测器
+  status: unknown
+  object_scope: 稀疏仓库；与 PE6 编辑器实验来源不是同一对象。
+  evidence: S02 注册表；本步无新成员哈希。S02 若标 not_applicable，本账仍用 unknown，因未见阶段级核验。
+  cannot_claim: 不得把非参数或无权重写成 verified_unseen，也不得写成能力外而退出分母。
+  unknown_history_is_not_verified_unseen: true
+  exact_sequence_nonoverlap_is_only_one_check: true
+  weights_byte_verified: false
+  static_input_available_is_not_participating: true
+- model_family_id: DeepPrime6
+  stage: public_test_feedback_or_model_selection
+  stage_zh: 公开测试反馈/模型选择
+  status: unknown
+  object_scope: 稀疏仓库；与 PE6 编辑器实验来源不是同一对象。
+  evidence: S02 注册表；本步无新成员哈希。S02 若标 not_applicable，本账仍用 unknown，因未见阶段级核验。
+  cannot_claim: 不得把非参数或无权重写成 verified_unseen，也不得写成能力外而退出分母。
+  unknown_history_is_not_verified_unseen: true
+  exact_sequence_nonoverlap_is_only_one_check: true
+  weights_byte_verified: false
+  static_input_available_is_not_participating: true
+- model_family_id: DeepPrime7
+  stage: unlabeled_pretrain
+  stage_zh: 无标签预训练
+  status: unknown
+  object_scope: 空 README 手稿仓；与 PE7 原代实验来源不是同一对象。
+  evidence: S02 注册表；本步无新成员哈希。S02 若标 not_applicable，本账仍用 unknown，因未见阶段级核验。
+  cannot_claim: 不得把非参数或无权重写成 verified_unseen，也不得写成能力外而退出分母。
+  unknown_history_is_not_verified_unseen: true
+  exact_sequence_nonoverlap_is_only_one_check: true
+  weights_byte_verified: false
+  static_input_available_is_not_participating: true
+- model_family_id: DeepPrime7
+  stage: PE_label_supervision
+  stage_zh: PE 标签监督
+  status: unknown
+  object_scope: 空 README 手稿仓；与 PE7 原代实验来源不是同一对象。
+  evidence: S02 注册表；本步无新成员哈希。S02 若标 not_applicable，本账仍用 unknown，因未见阶段级核验。
+  cannot_claim: 不得把非参数或无权重写成 verified_unseen，也不得写成能力外而退出分母。
+  unknown_history_is_not_verified_unseen: true
+  exact_sequence_nonoverlap_is_only_one_check: true
+  weights_byte_verified: false
+  static_input_available_is_not_participating: true
+- model_family_id: DeepPrime7
+  stage: continued_learning_finetune
+  stage_zh: 继续学习/微调
+  status: unknown
+  object_scope: 空 README 手稿仓；与 PE7 原代实验来源不是同一对象。
+  evidence: S02 注册表；本步无新成员哈希。S02 若标 not_applicable，本账仍用 unknown，因未见阶段级核验。
+  cannot_claim: 不得把非参数或无权重写成 verified_unseen，也不得写成能力外而退出分母。
+  unknown_history_is_not_verified_unseen: true
+  exact_sequence_nonoverlap_is_only_one_check: true
+  weights_byte_verified: false
+  static_input_available_is_not_participating: true
+- model_family_id: DeepPrime7
+  stage: hyperparameter_tuning
+  stage_zh: 调参
+  status: unknown
+  object_scope: 空 README 手稿仓；与 PE7 原代实验来源不是同一对象。
+  evidence: S02 注册表；本步无新成员哈希。S02 若标 not_applicable，本账仍用 unknown，因未见阶段级核验。
+  cannot_claim: 不得把非参数或无权重写成 verified_unseen，也不得写成能力外而退出分母。
+  unknown_history_is_not_verified_unseen: true
+  exact_sequence_nonoverlap_is_only_one_check: true
+  weights_byte_verified: false
+  static_input_available_is_not_participating: true
+- model_family_id: DeepPrime7
+  stage: early_stopping
+  stage_zh: 早停
+  status: unknown
+  object_scope: 空 README 手稿仓；与 PE7 原代实验来源不是同一对象。
+  evidence: S02 注册表；本步无新成员哈希。S02 若标 not_applicable，本账仍用 unknown，因未见阶段级核验。
+  cannot_claim: 不得把非参数或无权重写成 verified_unseen，也不得写成能力外而退出分母。
+  unknown_history_is_not_verified_unseen: true
+  exact_sequence_nonoverlap_is_only_one_check: true
+  weights_byte_verified: false
+  static_input_available_is_not_participating: true
+- model_family_id: DeepPrime7
+  stage: calibration
+  stage_zh: 校准
+  status: unknown
+  object_scope: 空 README 手稿仓；与 PE7 原代实验来源不是同一对象。
+  evidence: S02 注册表；本步无新成员哈希。S02 若标 not_applicable，本账仍用 unknown，因未见阶段级核验。
+  cannot_claim: 不得把非参数或无权重写成 verified_unseen，也不得写成能力外而退出分母。
+  unknown_history_is_not_verified_unseen: true
+  exact_sequence_nonoverlap_is_only_one_check: true
+  weights_byte_verified: false
+  static_input_available_is_not_participating: true
+- model_family_id: DeepPrime7
+  stage: upstream_predictor
+  stage_zh: 上游预测器
+  status: unknown
+  object_scope: 空 README 手稿仓；与 PE7 原代实验来源不是同一对象。
+  evidence: S02 注册表；本步无新成员哈希。S02 若标 not_applicable，本账仍用 unknown，因未见阶段级核验。
+  cannot_claim: 不得把非参数或无权重写成 verified_unseen，也不得写成能力外而退出分母。
+  unknown_history_is_not_verified_unseen: true
+  exact_sequence_nonoverlap_is_only_one_check: true
+  weights_byte_verified: false
+  static_input_available_is_not_participating: true
+- model_family_id: DeepPrime7
+  stage: public_test_feedback_or_model_selection
+  stage_zh: 公开测试反馈/模型选择
+  status: unknown
+  object_scope: 空 README 手稿仓；与 PE7 原代实验来源不是同一对象。
+  evidence: S02 注册表；本步无新成员哈希。S02 若标 not_applicable，本账仍用 unknown，因未见阶段级核验。
+  cannot_claim: 不得把非参数或无权重写成 verified_unseen，也不得写成能力外而退出分母。
+  unknown_history_is_not_verified_unseen: true
+  exact_sequence_nonoverlap_is_only_one_check: true
+  weights_byte_verified: false
+  static_input_available_is_not_participating: true
+- model_family_id: NYGenomePrimeEdit
+  stage: unlabeled_pretrain
+  stage_zh: 无标签预训练
+  status: unknown
+  object_scope: 网页/批量 ClinVar 设计。PBS13/RTT16/NGG 是特定设计空间。S02 exposure_status=not_applicable 在本账记 unknown，不算确认未见。
+  evidence: S02 注册表；本步无新成员哈希。S02 若标 not_applicable，本账仍用 unknown，因未见阶段级核验。
+  cannot_claim: 不得把非参数或无权重写成 verified_unseen，也不得写成能力外而退出分母。
+  unknown_history_is_not_verified_unseen: true
+  exact_sequence_nonoverlap_is_only_one_check: true
+  weights_byte_verified: false
+  static_input_available_is_not_participating: true
+- model_family_id: NYGenomePrimeEdit
+  stage: PE_label_supervision
+  stage_zh: PE 标签监督
+  status: unknown
+  object_scope: 网页/批量 ClinVar 设计。PBS13/RTT16/NGG 是特定设计空间。S02 exposure_status=not_applicable 在本账记 unknown，不算确认未见。
+  evidence: S02 注册表；本步无新成员哈希。S02 若标 not_applicable，本账仍用 unknown，因未见阶段级核验。
+  cannot_claim: 不得把非参数或无权重写成 verified_unseen，也不得写成能力外而退出分母。
+  unknown_history_is_not_verified_unseen: true
+  exact_sequence_nonoverlap_is_only_one_check: true
+  weights_byte_verified: false
+  static_input_available_is_not_participating: true
+- model_family_id: NYGenomePrimeEdit
+  stage: continued_learning_finetune
+  stage_zh: 继续学习/微调
+  status: unknown
+  object_scope: 网页/批量 ClinVar 设计。PBS13/RTT16/NGG 是特定设计空间。S02 exposure_status=not_applicable 在本账记 unknown，不算确认未见。
+  evidence: S02 注册表；本步无新成员哈希。S02 若标 not_applicable，本账仍用 unknown，因未见阶段级核验。
+  cannot_claim: 不得把非参数或无权重写成 verified_unseen，也不得写成能力外而退出分母。
+  unknown_history_is_not_verified_unseen: true
+  exact_sequence_nonoverlap_is_only_one_check: true
+  weights_byte_verified: false
+  static_input_available_is_not_participating: true
+- model_family_id: NYGenomePrimeEdit
+  stage: hyperparameter_tuning
+  stage_zh: 调参
+  status: unknown
+  object_scope: 网页/批量 ClinVar 设计。PBS13/RTT16/NGG 是特定设计空间。S02 exposure_status=not_applicable 在本账记 unknown，不算确认未见。
+  evidence: S02 注册表；本步无新成员哈希。S02 若标 not_applicable，本账仍用 unknown，因未见阶段级核验。
+  cannot_claim: 不得把非参数或无权重写成 verified_unseen，也不得写成能力外而退出分母。
+  unknown_history_is_not_verified_unseen: true
+  exact_sequence_nonoverlap_is_only_one_check: true
+  weights_byte_verified: false
+  static_input_available_is_not_participating: true
+- model_family_id: NYGenomePrimeEdit
+  stage: early_stopping
+  stage_zh: 早停
+  status: unknown
+  object_scope: 网页/批量 ClinVar 设计。PBS13/RTT16/NGG 是特定设计空间。S02 exposure_status=not_applicable 在本账记 unknown，不算确认未见。
+  evidence: S02 注册表；本步无新成员哈希。S02 若标 not_applicable，本账仍用 unknown，因未见阶段级核验。
+  cannot_claim: 不得把非参数或无权重写成 verified_unseen，也不得写成能力外而退出分母。
+  unknown_history_is_not_verified_unseen: true
+  exact_sequence_nonoverlap_is_only_one_check: true
+  weights_byte_verified: false
+  static_input_available_is_not_participating: true
+- model_family_id: NYGenomePrimeEdit
+  stage: calibration
+  stage_zh: 校准
+  status: unknown
+  object_scope: 网页/批量 ClinVar 设计。PBS13/RTT16/NGG 是特定设计空间。S02 exposure_status=not_applicable 在本账记 unknown，不算确认未见。
+  evidence: S02 注册表；本步无新成员哈希。S02 若标 not_applicable，本账仍用 unknown，因未见阶段级核验。
+  cannot_claim: 不得把非参数或无权重写成 verified_unseen，也不得写成能力外而退出分母。
+  unknown_history_is_not_verified_unseen: true
+  exact_sequence_nonoverlap_is_only_one_check: true
+  weights_byte_verified: false
+  static_input_available_is_not_participating: true
+- model_family_id: NYGenomePrimeEdit
+  stage: upstream_predictor
+  stage_zh: 上游预测器
+  status: unknown
+  object_scope: 网页/批量 ClinVar 设计。PBS13/RTT16/NGG 是特定设计空间。S02 exposure_status=not_applicable 在本账记 unknown，不算确认未见。
+  evidence: S02 注册表；本步无新成员哈希。S02 若标 not_applicable，本账仍用 unknown，因未见阶段级核验。
+  cannot_claim: 不得把非参数或无权重写成 verified_unseen，也不得写成能力外而退出分母。
+  unknown_history_is_not_verified_unseen: true
+  exact_sequence_nonoverlap_is_only_one_check: true
+  weights_byte_verified: false
+  static_input_available_is_not_participating: true
+- model_family_id: NYGenomePrimeEdit
+  stage: public_test_feedback_or_model_selection
+  stage_zh: 公开测试反馈/模型选择
+  status: unknown
+  object_scope: 网页/批量 ClinVar 设计。PBS13/RTT16/NGG 是特定设计空间。S02 exposure_status=not_applicable 在本账记 unknown，不算确认未见。
+  evidence: S02 注册表；本步无新成员哈希。S02 若标 not_applicable，本账仍用 unknown，因未见阶段级核验。
+  cannot_claim: 不得把非参数或无权重写成 verified_unseen，也不得写成能力外而退出分母。
+  unknown_history_is_not_verified_unseen: true
+  exact_sequence_nonoverlap_is_only_one_check: true
+  weights_byte_verified: false
+  static_input_available_is_not_participating: true
+- model_family_id: PrimeVar
+  stage: unlabeled_pretrain
+  stage_zh: 无标签预训练
+  status: unknown
+  object_scope: 计算变异目录。20 个致病变异实测是另一子实验。
+  evidence: S02 注册表；本步无新成员哈希。S02 若标 not_applicable，本账仍用 unknown，因未见阶段级核验。
+  cannot_claim: 不得把非参数或无权重写成 verified_unseen，也不得写成能力外而退出分母。
+  unknown_history_is_not_verified_unseen: true
+  exact_sequence_nonoverlap_is_only_one_check: true
+  weights_byte_verified: false
+  static_input_available_is_not_participating: true
+- model_family_id: PrimeVar
+  stage: PE_label_supervision
+  stage_zh: PE 标签监督
+  status: unknown
+  object_scope: 计算变异目录。20 个致病变异实测是另一子实验。
+  evidence: S02 注册表；本步无新成员哈希。S02 若标 not_applicable，本账仍用 unknown，因未见阶段级核验。
+  cannot_claim: 不得把非参数或无权重写成 verified_unseen，也不得写成能力外而退出分母。
+  unknown_history_is_not_verified_unseen: true
+  exact_sequence_nonoverlap_is_only_one_check: true
+  weights_byte_verified: false
+  static_input_available_is_not_participating: true
+- model_family_id: PrimeVar
+  stage: continued_learning_finetune
+  stage_zh: 继续学习/微调
+  status: unknown
+  object_scope: 计算变异目录。20 个致病变异实测是另一子实验。
+  evidence: S02 注册表；本步无新成员哈希。S02 若标 not_applicable，本账仍用 unknown，因未见阶段级核验。
+  cannot_claim: 不得把非参数或无权重写成 verified_unseen，也不得写成能力外而退出分母。
+  unknown_history_is_not_verified_unseen: true
+  exact_sequence_nonoverlap_is_only_one_check: true
+  weights_byte_verified: false
+  static_input_available_is_not_participating: true
+- model_family_id: PrimeVar
+  stage: hyperparameter_tuning
+  stage_zh: 调参
+  status: unknown
+  object_scope: 计算变异目录。20 个致病变异实测是另一子实验。
+  evidence: S02 注册表；本步无新成员哈希。S02 若标 not_applicable，本账仍用 unknown，因未见阶段级核验。
+  cannot_claim: 不得把非参数或无权重写成 verified_unseen，也不得写成能力外而退出分母。
+  unknown_history_is_not_verified_unseen: true
+  exact_sequence_nonoverlap_is_only_one_check: true
+  weights_byte_verified: false
+  static_input_available_is_not_participating: true
+- model_family_id: PrimeVar
+  stage: early_stopping
+  stage_zh: 早停
+  status: unknown
+  object_scope: 计算变异目录。20 个致病变异实测是另一子实验。
+  evidence: S02 注册表；本步无新成员哈希。S02 若标 not_applicable，本账仍用 unknown，因未见阶段级核验。
+  cannot_claim: 不得把非参数或无权重写成 verified_unseen，也不得写成能力外而退出分母。
+  unknown_history_is_not_verified_unseen: true
+  exact_sequence_nonoverlap_is_only_one_check: true
+  weights_byte_verified: false
+  static_input_available_is_not_participating: true
+- model_family_id: PrimeVar
+  stage: calibration
+  stage_zh: 校准
+  status: unknown
+  object_scope: 计算变异目录。20 个致病变异实测是另一子实验。
+  evidence: S02 注册表；本步无新成员哈希。S02 若标 not_applicable，本账仍用 unknown，因未见阶段级核验。
+  cannot_claim: 不得把非参数或无权重写成 verified_unseen，也不得写成能力外而退出分母。
+  unknown_history_is_not_verified_unseen: true
+  exact_sequence_nonoverlap_is_only_one_check: true
+  weights_byte_verified: false
+  static_input_available_is_not_participating: true
+- model_family_id: PrimeVar
+  stage: upstream_predictor
+  stage_zh: 上游预测器
+  status: unknown
+  object_scope: 计算变异目录。20 个致病变异实测是另一子实验。
+  evidence: S02 注册表；本步无新成员哈希。S02 若标 not_applicable，本账仍用 unknown，因未见阶段级核验。
+  cannot_claim: 不得把非参数或无权重写成 verified_unseen，也不得写成能力外而退出分母。
+  unknown_history_is_not_verified_unseen: true
+  exact_sequence_nonoverlap_is_only_one_check: true
+  weights_byte_verified: false
+  static_input_available_is_not_participating: true
+- model_family_id: PrimeVar
+  stage: public_test_feedback_or_model_selection
+  stage_zh: 公开测试反馈/模型选择
+  status: unknown
+  object_scope: 计算变异目录。20 个致病变异实测是另一子实验。
+  evidence: S02 注册表；本步无新成员哈希。S02 若标 not_applicable，本账仍用 unknown，因未见阶段级核验。
+  cannot_claim: 不得把非参数或无权重写成 verified_unseen，也不得写成能力外而退出分母。
+  unknown_history_is_not_verified_unseen: true
+  exact_sequence_nonoverlap_is_only_one_check: true
+  weights_byte_verified: false
+  static_input_available_is_not_participating: true
+- model_family_id: PRIMEDel
+  stage: unlabeled_pretrain
+  stage_zh: 无标签预训练
+  status: unknown
+  object_scope: 成对 guide 生成；2026-09-17 未深入 README/权重。
+  evidence: S02 注册表；本步无新成员哈希。S02 若标 not_applicable，本账仍用 unknown，因未见阶段级核验。
+  cannot_claim: 不得把非参数或无权重写成 verified_unseen，也不得写成能力外而退出分母。
+  unknown_history_is_not_verified_unseen: true
+  exact_sequence_nonoverlap_is_only_one_check: true
+  weights_byte_verified: false
+  static_input_available_is_not_participating: true
+- model_family_id: PRIMEDel
+  stage: PE_label_supervision
+  stage_zh: PE 标签监督
+  status: unknown
+  object_scope: 成对 guide 生成；2026-09-17 未深入 README/权重。
+  evidence: S02 注册表；本步无新成员哈希。S02 若标 not_applicable，本账仍用 unknown，因未见阶段级核验。
+  cannot_claim: 不得把非参数或无权重写成 verified_unseen，也不得写成能力外而退出分母。
+  unknown_history_is_not_verified_unseen: true
+  exact_sequence_nonoverlap_is_only_one_check: true
+  weights_byte_verified: false
+  static_input_available_is_not_participating: true
+- model_family_id: PRIMEDel
+  stage: continued_learning_finetune
+  stage_zh: 继续学习/微调
+  status: unknown
+  object_scope: 成对 guide 生成；2026-09-17 未深入 README/权重。
+  evidence: S02 注册表；本步无新成员哈希。S02 若标 not_applicable，本账仍用 unknown，因未见阶段级核验。
+  cannot_claim: 不得把非参数或无权重写成 verified_unseen，也不得写成能力外而退出分母。
+  unknown_history_is_not_verified_unseen: true
+  exact_sequence_nonoverlap_is_only_one_check: true
+  weights_byte_verified: false
+  static_input_available_is_not_participating: true
+- model_family_id: PRIMEDel
+  stage: hyperparameter_tuning
+  stage_zh: 调参
+  status: unknown
+  object_scope: 成对 guide 生成；2026-09-17 未深入 README/权重。
+  evidence: S02 注册表；本步无新成员哈希。S02 若标 not_applicable，本账仍用 unknown，因未见阶段级核验。
+  cannot_claim: 不得把非参数或无权重写成 verified_unseen，也不得写成能力外而退出分母。
+  unknown_history_is_not_verified_unseen: true
+  exact_sequence_nonoverlap_is_only_one_check: true
+  weights_byte_verified: false
+  static_input_available_is_not_participating: true
+- model_family_id: PRIMEDel
+  stage: early_stopping
+  stage_zh: 早停
+  status: unknown
+  object_scope: 成对 guide 生成；2026-09-17 未深入 README/权重。
+  evidence: S02 注册表；本步无新成员哈希。S02 若标 not_applicable，本账仍用 unknown，因未见阶段级核验。
+  cannot_claim: 不得把非参数或无权重写成 verified_unseen，也不得写成能力外而退出分母。
+  unknown_history_is_not_verified_unseen: true
+  exact_sequence_nonoverlap_is_only_one_check: true
+  weights_byte_verified: false
+  static_input_available_is_not_participating: true
+- model_family_id: PRIMEDel
+  stage: calibration
+  stage_zh: 校准
+  status: unknown
+  object_scope: 成对 guide 生成；2026-09-17 未深入 README/权重。
+  evidence: S02 注册表；本步无新成员哈希。S02 若标 not_applicable，本账仍用 unknown，因未见阶段级核验。
+  cannot_claim: 不得把非参数或无权重写成 verified_unseen，也不得写成能力外而退出分母。
+  unknown_history_is_not_verified_unseen: true
+  exact_sequence_nonoverlap_is_only_one_check: true
+  weights_byte_verified: false
+  static_input_available_is_not_participating: true
+- model_family_id: PRIMEDel
+  stage: upstream_predictor
+  stage_zh: 上游预测器
+  status: unknown
+  object_scope: 成对 guide 生成；2026-09-17 未深入 README/权重。
+  evidence: S02 注册表；本步无新成员哈希。S02 若标 not_applicable，本账仍用 unknown，因未见阶段级核验。
+  cannot_claim: 不得把非参数或无权重写成 verified_unseen，也不得写成能力外而退出分母。
+  unknown_history_is_not_verified_unseen: true
+  exact_sequence_nonoverlap_is_only_one_check: true
+  weights_byte_verified: false
+  static_input_available_is_not_participating: true
+- model_family_id: PRIMEDel
+  stage: public_test_feedback_or_model_selection
+  stage_zh: 公开测试反馈/模型选择
+  status: unknown
+  object_scope: 成对 guide 生成；2026-09-17 未深入 README/权重。
+  evidence: S02 注册表；本步无新成员哈希。S02 若标 not_applicable，本账仍用 unknown，因未见阶段级核验。
+  cannot_claim: 不得把非参数或无权重写成 verified_unseen，也不得写成能力外而退出分母。
+  unknown_history_is_not_verified_unseen: true
+  exact_sequence_nonoverlap_is_only_one_check: true
+  weights_byte_verified: false
+  static_input_available_is_not_participating: true
+must_include_audit_constraints:
+- constraint_id: AUD.DP.B97A1B7.TEST_LITERAL
+  model_family_id: DeepPrime
+  relation: ClinVar_and_Small_recipe_b97a1b7
+  status_note: 公开配方成员数，不等于部署权重已逐字节验证。
+  counts:
+    ClinVar_nonTest: 259910
+    ClinVar_Test: 28883
+    A549_nonTest: 3436
+    A549_Test: 671
+    HEK293T_nonTest: 3409
+    HEK293T_Test: 655
+  evidence: 可行性审计第6节；yumin-c/DeepPrime b97a1b7 train_base.py GeneFeatureDataset(mode='train') 排除字面 Test。
+  not_an_accepted_N: true
+- constraint_id: AUD.DP.SMALL.EXACT_OVERLAP_CHECKS
+  model_family_id: DeepPrime
+  relation: Small_Test_vs_nonTest_core_input
+  status_note: 精确序列不重合只是其中一种检查，仍不证明近缘与全部阶段未见。
+  counts:
+    Test_same_core_input_as_nonTest_per_small_table: 11
+    Test_remaining_after_design_key_exclusion:
+    - 660
+    - 644
+    Test_remaining_if_WT74_unseen_in_nonTest:
+    - 517
+    - 508
+    ClinVar_Test_28883_overlap_under_these_two_exact_relations: 0
+  evidence: 可行性审计第6节。
+  cannot_claim_verified_unseen: true
+- constraint_id: AUD.P2.CLINVAR.MODEL_B_288793
+  model_family_id: PRIDICT2
+  relation: ClinVar to PRIDICT2 Model B
+  status: seen
+  object_scope: 全部 288793 条，包括 DeepPrime 原 Test
+  must_not_resplit_away: true
+  cannot_be_new_supervision_or_shared_unseen: true
+  evidence: 可行性审计第6节；S06 EL.DP.CV.B2.P2UNSEEN。
+- constraint_id: AUD.P2.DIVERSE.TRAIN_TUNE_FOLDS
+  model_family_id: PRIDICT2
+  relation: Diverse to PRIDICT2
+  status: seen
+  native_train_or_tune: true
+  per_fold_for_R0: true
+  five_fold_mean_is_not_overall_OOF: true
+  evidence: 可行性审计第6节。
+- constraint_id: AUD.DP.SMALL.FT
+  model_family_id: DeepPrime
+  relation: Small to DeepPrime-FT
+  status: seen
+  cannot_write: verified_unseen
+  test_column_proves_one_split_only: true
+  must_also_check:
+  - 基础训练
+  - 其他背景重用
+  evidence: 可行性审计第6节。
+- constraint_id: AUD.P2.SMALL.EXTERNAL_BENCHMARK
+  model_family_id: PRIDICT2
+  relation: Small to PRIDICT2
+  public_eval_status: seen
+  supervision_training: 分开记；不自动等于新监督或未见
+  model_selection: 分开记；unknown 除非另有冻结证据
+  evidence: 可行性审计第6节。
+- constraint_id: AUD.TP53.EXISTING_MODELS
+  model_family_ids:
+  - DeepPrime
+  - PRIDICT2
+  - OptiPrime
+  - PrimeNet
+  relation: TP53 to existing models
+  status: unknown
+  seen_clue_not_family_wide_seen:
+    exact_spacer_pbs_rtt_keys_vs_ClinVar: 2
+    Diverse_HEK293T_vs_ClinVar_keys: 1
+  publication_later_is_not_unseen: true
+  heuristic_74nt_is_not_WT74: true
+  forbid_hg38_flank_fill: true
+  evidence: 可行性审计第6节；S06 TP53 对 DeepPrime 74 nt required_missing。
+  may_mark_seen_only_with_frozen_evidence: 本条保持 unknown；2 个精确键只是线索，不把 TP53 整库标成 seen。
+- constraint_id: AUD.MINSEPIE.ROWCOUNTS_NOT_N
+  model_family_id: MinsePIE
+  relation: MinsePIE 自身及验证集
+  status: unknown_as_train_or_unseen_N
+  cannot_equate_rows_to_train_or_unseen_size:
+  - 27362
+  - 40436
+  not_b1_b2: true
+  hap1_is_not_primary_T: true
+  evidence: 可行性审计第6节；S01/S06 硬限制。
+- constraint_id: AUD.TFM.ALL_STAGES_UNKNOWN
+  model_family_id: TFM
+  relation: TFM 全部阶段
+  status: unknown
+  unknown_read_is_not_ignored_by_model: true
+  does_not_exit_denominator: true
+  evidence: S07 TFM登记；本步无新内部材料。
+this_step_does_not:
+- 物化查询成员
+- 把静态可用升格为已参评
+- 计算 C_task/C_end
+- 下载 SRA
+- 物化 parquet 七表
+- 跑模型或拟合校准

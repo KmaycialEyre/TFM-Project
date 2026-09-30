@@ -149,4 +149,3 @@ class SplitPolicy:
         missing = [column for column in columns if column not in frame.columns]
         if missing:
             raise ValueError(f"Missing required columns: {missing}")
-

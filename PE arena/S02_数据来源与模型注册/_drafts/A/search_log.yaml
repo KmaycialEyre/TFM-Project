@@ -1,0 +1,362 @@
+# PE Arena S02 Agent A 检索日志（机器可读）
+# 检索日期固定为 2026-09-17。本文件只记录定向检索范围与纳入依据，不构成穷尽声明。
+
+meta:
+  retrieval_date: "2026-09-17"
+  agent: "S02-A"
+  timezone: "Asia/Shanghai"
+  methods:
+    - "只读仓库指南、S01 任务卡、可行性审计约束文件"
+    - "WebSearch / WebFetch 定向核对论文 Data availability、作者仓库、SRA/GEO/ENA 入口"
+  inclusion_rule: >
+    仅当资源属于第一层指南 S02.1 审计队列、总路线第六部分候选，或能被明确连到
+    「研究—原生文库—子实验—派生文件」时才纳入登记。数据库镜像、作者 processed table、
+    后续模型复用不增加原生 source_family 数。设计库无测量真值时标记 designed_unmeasured。
+    找不到许可、规模或登录号时写 unknown/unverified，不编造。
+  exclusion_rule: >
+    不打开、不引用 v1.0 旧版存档。不把缓存文件数、source_model_task_matrix.csv 的 27 行、
+    架构图勾选、可行性审计四个研究族当作全领域或独立测试来源。不下载全量数据、不定 SHA-256、
+    不定稿任务 CO、不物化七表。网页动态内容不构成跨版本承诺。
+  yaml_status_note: >
+    本检索日志只证明「查过什么」；资源四态见 resource_registry.yaml。
+
+coverage_axes:
+  - id: mechanism
+    label: "机制与编辑器代次"
+    description: "PE1–PE5、epegRNA、PE6/7/8、MMR 抑制、nickase 体系"
+  - id: sensor
+    label: "sensor / 整合报告"
+    description: "Gould TP53 sensor、TRIP 实际整合位点、reporter–内源配对"
+  - id: endogenous
+    label: "内源位点"
+    description: "阵列式内源编辑、疾病基因内源、ClinVar 内源对照"
+  - id: primary_in_vivo
+    label: "原代与体内"
+    description: "原代 T、HSPC、肝细胞、体内安装"
+  - id: plant
+    label: "植物"
+    description: "本轮仅定向核对番茄 UtPE；水稻、小麦及其他植物 PE 未做系统检索"
+  - id: long_edit_joint
+    label: "长编辑与联合设计"
+    description: "插入、大片段删除、PE-tag、PRIME-Del、TwinPE/PASTE 等"
+  - id: risk
+    label: "风险与纯度"
+    description: "非目标产物、大缺失、脱靶、稳定性"
+  - id: design_library
+    label: "设计库"
+    description: "无湿实验测量的 pegRNA/变异目录，designed_unmeasured"
+
+queries:
+  - id: Q01
+    date: "2026-09-17"
+    keywords: "PE6 Doman Cell 2023 data availability SRA PRJNA"
+    axis: [mechanism]
+    target_family: SF.PE6.DOMAN2023
+    inclusion: "总路线第六部分与 S02.1 编辑器代次候选"
+    result: "Cell 论文 deposited-data 表给出 SRA PRJNA916060；Addgene PE6a–g。不把无关 PRJNA624815 真菌/其他命中记为本研究。"
+    accession_or_entry: "PRJNA916060"
+    status: recorded
+
+  - id: Q02
+    date: "2026-09-17"
+    keywords: "PE7 Yan Nature 2024 GEO GSE T cells HSPC"
+    axis: [mechanism, primary_in_vivo]
+    target_family: SF.PE7.YAN2024
+    inclusion: "原代细胞与新编辑器代次"
+    result: "GEO GSE255003 / BioProject PRJNA1073019（T cells）；PRJNA1071146（HSPCs）；GSE253424 / PRJNA1065772（其他 HTS）。子实验映射待 S03 核验。"
+    accession_or_entry: "GSE255003; PRJNA1073019; PRJNA1071146; GSE253424; PRJNA1065772"
+    status: recorded
+
+  - id: Q03
+    date: "2026-09-17"
+    keywords: "PE8 Tao Nature Biotechnology 2026 SRA supplementary"
+    axis: [mechanism]
+    target_family: SF.PE8.TAO2026
+    inclusion: "最新编辑器代次候选"
+    result: "SRA PRJNA1369105；supplementary tables 1–5；Addgene PE8a 257698。网页动态内容不构成跨版本承诺。"
+    accession_or_entry: "PRJNA1369105"
+    status: recorded
+
+  - id: Q04
+    date: "2026-09-17"
+    keywords: "Sousa CFTR prime editing Nature BME 2024 PRJNA1055086"
+    axis: [endogenous]
+    target_family: SF.CFTR.SOUSA2024
+    inclusion: "真实应用/疾病基因内源"
+    result: "SRA PRJNA1055086。OptiPrime 后文复用该 BioProject，复用不增加原生 source_family。"
+    accession_or_entry: "PRJNA1055086"
+    status: recorded
+
+  - id: Q05
+    date: "2026-09-17"
+    keywords: "UtPE Vu Nature Communications 2026 PRJNA1308257"
+    axis: [mechanism, endogenous]
+    target_family: SF.UTPE.VU2026
+    inclusion: "S02.1 植物应用与总路线第六部分 UtPE 候选"
+    result: "番茄 UtPE；PRJNA1308257 与作者 source XLSX。愈伤与 T0 植株分母不同。许可与精确组数 unverified。其他植物 PE 未调查。"
+    accession_or_entry: "PRJNA1308257"
+    status: recorded
+
+  - id: Q06
+    date: "2026-09-17"
+    keywords: "PE-tag Liang Nature Methods 2023 PRJNA811252 GUIDE-seq"
+    axis: [long_edit_joint, risk]
+    target_family: SF.PETAG.LIANG2023
+    inclusion: "标记/捕获与脱靶相关测量"
+    result: "SRA PRJNA811252；分析代码 GS-Preprocess / GUIDEseq PEtagAnalysis。GSA CRA021006 属于更晚、不同数据集，不得并入本原生文库。"
+    accession_or_entry: "PRJNA811252"
+    status: recorded
+
+  - id: Q07
+    date: "2026-09-17"
+    keywords: "PRIME-Del Choi Nature Biotechnology 2021 PRJNA692623"
+    axis: [long_edit_joint]
+    target_family: SF.PRIMEDEL.CHOI2021
+    inclusion: "大片段删除编辑类型缺口"
+    result: "PRJNA692623 / SRP302319；github.com/shendurelab/Prime-del。"
+    accession_or_entry: "PRJNA692623"
+    status: recorded
+
+  - id: Q08
+    date: "2026-09-17"
+    keywords: "Cirincione Nature Methods 2024 Stable-PE sensor dropout PRJNA1159206"
+    axis: [mechanism, risk]
+    target_family: SF.CIRINCIONE2024
+    inclusion: "S02.1 审计队列：K562 稳定表达、MMR、时间、dropout"
+    result: "正式论文给出 processed supplementary tables 1–4 与 raw SRA PRJNA1159206；Addgene 227706–227708；github.com/anncir1/StablePE。科学对象是 Stable-PE sensor／tiled-edit 与 StopPR dropout，不是单独的 epegRNA 稳定性大文库。部分靶点复用 Kim。"
+    accession_or_entry: "PRJNA1159206"
+    status: recorded
+
+  - id: Q09
+    date: "2026-09-17"
+    keywords: "Herger Cell Genomics 2025 pooled prime editing HAP1 PRJEB85691"
+    axis: [sensor]
+    target_family: SF.HERGER2025
+    inclusion: "S02.1 HAP1 pooled PE／surrogate target"
+    result: "HAP1，不是原代 T。ENA PRJEB85691；Zenodo 10.5281/zenodo.14843845；github.com/FrancisCrickInstitute/PooledPEScreen。SMARCB1／MLH1 与 surrogate 终点需拆分。"
+    accession_or_entry: "PRJEB85691; 10.5281/zenodo.14843845"
+    status: recorded
+
+  - id: Q10
+    date: "2026-09-17"
+    keywords: "Anzalone 2019 prime editing PRJNA565979"
+    axis: [mechanism, endogenous]
+    target_family: SF.ANZALONE2019
+    inclusion: "领域奠基实验；后续多模型外源对照"
+    result: "SRA PRJNA565979。Easy-Prime 等复分析不增加原生 source_family。"
+    accession_or_entry: "PRJNA565979"
+    status: recorded
+
+  - id: Q11
+    date: "2026-09-17"
+    keywords: "Chen 2021 PE4 PE5 MLH1dn PRJNA735408"
+    axis: [mechanism]
+    target_family: SF.CHEN2021.DETERMINANTS
+    inclusion: "S02.1 MMR / 编辑器增强"
+    result: "SRA PRJNA735408。OptiPrime 复用该 BioProject，计为派生复用。"
+    accession_or_entry: "PRJNA735408"
+    status: recorded
+
+  - id: Q12
+    date: "2026-09-17"
+    keywords: "Nelson 2021 engineered pegRNA epegRNA PRJNA707486"
+    axis: [mechanism]
+    target_family: SF.NELSON2021.EPEGRNA
+    inclusion: "S02.1 epegRNA"
+    result: "SRA PRJNA707486。"
+    accession_or_entry: "PRJNA707486"
+    status: recorded
+
+  - id: Q13
+    date: "2026-09-17"
+    keywords: "Hsu OptiPrime 2026 PRJNA1314411 Lib-MMR Lib-CV"
+    axis: [mechanism, endogenous]
+    target_family: SF.OPTIPRIME.HSU2026
+    inclusion: "S02.1 审计队列"
+    result: "新实验 SRA PRJNA1314411。论文同时分析已有 PRJNA735408、PRJNA1055086、PRJNA1211588；后三者不是新原生文库。Lib-MMR 与 Lib-CV 的 PBS 固定 13 nt 不得写成任意 PBS 优化证据。"
+    accession_or_entry: "PRJNA1314411 (native); reused PRJNA735408, PRJNA1055086, PRJNA1211588"
+    status: recorded
+
+  - id: Q14
+    date: "2026-09-17"
+    keywords: "Large DNA deletions Nature Biomedical Engineering 2024 PRJNA1055687 prime editor"
+    axis: [risk]
+    target_family: SF.LARGEDEL.2024
+    inclusion: "总路线第六部分大缺失风险"
+    result: "SRA PRJNA1055687。该研究同时覆盖 Cas9/BE/PE，PE 不是唯一对象；不能把它当成 PE 专用大文库。"
+    accession_or_entry: "PRJNA1055687"
+    status: recorded
+
+  - id: Q15
+    date: "2026-09-17"
+    keywords: "McDiarmid 2025 promoter scaffold prime editing PRJNA1161643"
+    axis: [mechanism]
+    target_family: SF.MCDIARMID2025.PARTS
+    inclusion: "总路线第六部分启动子/scaffold"
+    result: "SRA PRJNA1161643。原生分数是 barcode-normalized，不是绝对效率。"
+    accession_or_entry: "PRJNA1161643"
+    status: recorded
+
+  - id: Q16
+    date: "2026-09-17"
+    keywords: "PRIDICT Mathis 2023 PRJNA825584 github uzh-dqbm-cmi"
+    axis: [mechanism, endogenous]
+    target_family: SF.PRIDICT.MATHIS2023
+    inclusion: "S02.1 审计队列"
+    result: "SRA PRJNA825584；supplementary tables 与 GitHub supplementary_files。约 92,423 pegRNA / 13,349 突变为论文陈述，不是已验收基准。"
+    accession_or_entry: "PRJNA825584"
+    status: recorded
+
+  - id: Q17
+    date: "2026-09-17"
+    keywords: "PRIDICT2.0 Mathis Nature Biotechnology Diverse TRIP PRJNA1025026"
+    axis: [sensor, endogenous, primary_in_vivo]
+    target_family: SF.PRIDICT2.MATHIS2024
+    inclusion: "S02.1 审计队列"
+    result: "论文参考文献给出 SRA PRJNA1025026。Diverse / TRIP / 内源 / 体内为同研究多条件，不拆成多个 source_family。DeepPrime ClinVar 被复用作监督，不是 PRIDICT2.0 新原生文库，也不能当共同未见。"
+    accession_or_entry: "PRJNA1025026"
+    status: recorded
+
+  - id: Q18
+    date: "2026-09-17"
+    keywords: "DeepPrime Yu Cell 2023 PRJNA868581 PRJNA906920 ClinVar"
+    axis: [mechanism, endogenous]
+    target_family: SF.DEEPPRIME.YU2023
+    inclusion: "S02.1 审计队列"
+    result: "STAR Methods 出现 PRJNA868581，Data availability 出现 PRJNA906920；二者同文，子实验对应关系本轮 unverified。ClinVar 文库约 288,793 行被 PRIDICT2.0 复用。"
+    accession_or_entry: "PRJNA868581; PRJNA906920"
+    status: recorded
+
+  - id: Q19
+    date: "2026-09-17"
+    keywords: "DeepPE Kim 2021 Nature Biotechnology 54836 SRA GEO"
+    axis: [mechanism]
+    target_family: SF.DEEPPE.KIM2021
+    inclusion: "S02.1 审计队列"
+    result: "论文与后续引用表明测量对象为 HEK293T 中 54,836 pegRNA–target pairs，processed 表在 Supplementary Tables 3–4 与 github.com/hkimlab-PE/PE_SupplementaryCode。本轮未核到该文自己的 SRA/GEO 登录号，记 unknown。PRJNA624815 标题相近但未与本文交叉验证，不记为 DeepPE。"
+    accession_or_entry: "unknown"
+    status: recorded
+
+  - id: Q20
+    date: "2026-09-17"
+    keywords: "Gould TP53 prime editing sensor PRJNA1014453"
+    axis: [sensor]
+    target_family: SF.TP53.GOULD2024
+    inclusion: "S02.1 审计队列"
+    result: "SRA PRJNA1014453 / SRP459303；github.com/samgould2/p53-prime-editing-sensor。单基因文库，不支持全基因组代表性。"
+    accession_or_entry: "PRJNA1014453"
+    status: recorded
+
+  - id: Q21
+    date: "2026-09-17"
+    keywords: "MinsePIE Koeppel 2023 insertion frequencies SRA ENA"
+    axis: [long_edit_joint]
+    target_family: SF.MINSEPIE.KOEPPEL2023
+    inclusion: "S02.1 审计队列"
+    result: "正式 Data availability 指向 Supplementary Data（Data_2_insertion_frequencies）与 GitHub/网站；未给出 SRA/ENA。终点是相对插入丰度，不得写成 B2 绝对效率。"
+    accession_or_entry: "unknown (supplementary counts only)"
+    status: recorded
+
+  - id: Q22
+    date: "2026-09-17"
+    keywords: "Ferreira da Silva 2022 MMR prime editing PRJEB47501"
+    axis: [mechanism]
+    target_family: SF.FERREIRA2022.MMR
+    inclusion: "S02.1 MMR"
+    result: "ENA PRJEB47501（Nature Communications Data availability）。"
+    accession_or_entry: "PRJEB47501"
+    status: recorded
+
+  - id: Q23
+    date: "2026-09-17"
+    keywords: "Easy-Prime GSE175955 Li 2021"
+    axis: [design_library, endogenous]
+    target_family: SF.EASYPRIME.LI2021
+    inclusion: "总路线设计工具与部分实测"
+    result: "GEO GSE175955 含设计与部分测量；同时复分析 Anzalone PRJNA565979，后者不计新原生。"
+    accession_or_entry: "GSE175955"
+    status: recorded
+
+  - id: Q24
+    date: "2026-09-17"
+    keywords: "PrimeDesign Hsu 2021 PRJNA688137 PrimeVar"
+    axis: [design_library, endogenous]
+    target_family: SF.PRIMEDESIGN.HSU2021
+    inclusion: "设计库 + 小规模实测"
+    result: "设计目录 PrimeVar 为 designed_unmeasured。20 个致病变异安装的 amplicon 测序在 PRJNA688137，属同研究小规模原生测量，不是 HT 文库。"
+    accession_or_entry: "PRJNA688137"
+    status: recorded
+
+  - id: Q25
+    date: "2026-09-17"
+    keywords: "OPED OPEDVar Liu 2023 prime editing database"
+    axis: [design_library]
+    target_family: SF.DESIGN.OPEDVAR.LIU2023
+    inclusion: "总路线设计库候选"
+    result: "设计/汇编数据库，无本轮核验过的湿实验真值包。标记 designed_unmeasured。规模与许可 unknown。"
+    accession_or_entry: "unknown"
+    status: recorded
+
+  - id: Q26
+    date: "2026-09-17"
+    keywords: "NYGenome prime editing design ClinVar"
+    axis: [design_library]
+    target_family: SF.DESIGN.NYGENOME
+    inclusion: "总路线设计库候选"
+    result: "公开设计资源线索存在；本轮未核到独立湿实验真值。designed_unmeasured。许可 unknown。"
+    accession_or_entry: "unknown"
+    status: recorded
+
+  - id: Q27
+    date: "2026-09-17"
+    keywords: "PE-Db prime editing database"
+    axis: [design_library]
+    target_family: SF.PE_DB.UNVERIFIED
+    inclusion: "名称出现在候选清单，需核实是否独立来源"
+    result: "本轮未能核实独立原生实验或稳定入口，整族标 unverified。"
+    accession_or_entry: "unknown"
+    status: unverified
+
+  - id: Q28
+    date: "2026-09-17"
+    keywords: "BE-dataHIVE CHANGE-seq Lazzarotto 2020"
+    axis: [risk]
+    target_family: [SF.ADJACENT.BEDATAHIVE, SF.ADJACENT.CHANGESEQ]
+    inclusion: "风险轴相邻资源，防止误当 PE 真值"
+    result: "二者不是 PE 效率真值。CHANGE-seq 主要服务核酸酶脱靶；BE-dataHIVE 服务碱基编辑。登记为 adjacent_non_pe。"
+    accession_or_entry: "not applicable as PE truth"
+    status: recorded_as_adjacent
+
+uninvestigated_scope:
+  - "除番茄 UtPE 外，植物 PE 文献族（含 Lin 2020 水稻/小麦及后续植物优化）未做系统检索"
+  - "TwinPE、PASTE、eePASSIGE、其他大片段写入系统未登记为独立 source_family"
+  - "小鼠胚胎/器官、类器官、iPSC 制造与临床级批次数据未检索"
+  - "细菌、酵母及其他非哺乳动物 PE 未检索"
+  - "除 PE-tag 与大缺失论文外，系统脱靶方法（GUIDE-seq 变体、CIRCLE-seq、CHANGE-seq-PE 等）未展开"
+  - "中文期刊、学位论文、医院内部文库、供应商 QC 未检索"
+  - "2026-09-17 之后才出现的预印本/版本不在范围内"
+  - "SRA run 级文件清单、fastq 完整性、SHA-256 留给 S03"
+  - "各 GitHub LICENSE 全文与再分发许可未逐条核读"
+  - "ClinVar 各日期快照、OPEDVar 全 schema、DeepPrime 全部 FineTune 子库映射未完成"
+  - "PE-Db 内容、镜像站点与是否重复 OPED/PrimeVar 未核实"
+  - "OptiPrime 复用的 PRJNA1211588 对应哪篇原生研究未核实"
+  - "DeepPrime 两个 BioProject 与子实验的一一对应未核实"
+  - "DeepPE 自身 SRA/GEO 未找到，未用标题相近的 PRJNA624815 顶替"
+  - "可行性审计缓存目录中的文件个数不作为来源调查对象"
+
+deliberately_downgraded_claims:
+  - "不声称检索穷尽"
+  - "可行性审计四个研究族不是全领域，也不是四个独立测试来源"
+  - "行数/组数只作论文或审计线索，不是已验收基准"
+  - "review_case_id T01–T15 不是 task_id"
+  - "source_model_task_matrix.csv 的 27 行不是正式注册表"
+  - "架构图勾选不是能力或覆盖证据"
+  - "MinsePIE 相对丰度不是 B2 绝对效率"
+  - "Diverse 保守完整窗口下无多候选组，不能支撑该窗口下的 B1 选择任务"
+  - "DeepPrime ClinVar 不能当 PRIDICT2.0 新监督或共同未见"
+  - "TP53 单基因不支持全基因组代表性"
+  - "OptiPrime Lib-MMR/Lib-CV 的 PBS=13 不能写成任意 PBS 优化"
+  - "缓存资料不等于再分发许可"
+  - "「任务合格」与「模型可比较」默认未认证"
+  - "McDiarmid barcode-normalized score 不是绝对效率"
+  - "同研究多条件不增加原生 source_family 数"

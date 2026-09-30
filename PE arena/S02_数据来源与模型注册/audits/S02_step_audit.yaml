@@ -1,0 +1,262 @@
+# S02 步审计正式记录。step_id=S02。
+# 覆盖本步对 C1/C2 的创新审计问题：新来源补缺口、复用 vs 新增、资产缺失 vs 能力限制、专门能力扩展任务。
+# decision 仅为 提案 或 未验证。evidence_level 本步为 feasibility。
+schema_version: S02_formal
+step_id: S02
+language: zh-CN
+status: S02_formal_unverified
+evidence_level_this_step: feasibility
+decision_policy:
+  allowed:
+  - 提案
+  - 未验证
+  forbidden_at_S02:
+  - 支持
+  - 部分支持
+  - 不支持
+  note: 指南模板在后续步骤才允许支持/部分支持/不支持。S02 只用提案或未验证。
+c1_c2_questions_this_step:
+- 新来源补了哪些模型历史之外的信息与独立场景
+- 哪些条目主要是复用旧文库而非新增
+- 资产缺失与天然能力限制是否分开
+- 哪些专门能力可能扩展可评任务
+scientific_task_id_namespace: S01.ST.*
+review_case_id_policy: T01–T15 只作约束引用，不是 task_id。
+feasibility_four_families_not_full_domain: true
+source_model_task_matrix_27_rows_not_this_registry: true
+engineering_trial_combo_not_formal_mother_set: true
+architecture_checkboxes_not_evidence: true
+known_constraints:
+- Diverse 保守完整窗口下无多候选组
+- MinsePIE 不能进 B2 绝对效率
+- DeepPrime ClinVar 不能当 PRIDICT2.0 新监督/共同未见
+- TP53 单基因不支持全基因组代表性
+artifact_inventory:
+- README.md
+- 检索日志.md
+- search_log.yaml
+- resource_registry.yaml
+- resource_registry.csv
+- 科学覆盖与缺口.md
+- coverage_matrix.csv
+- 接入优先级.md
+- model_registry.yaml
+- 模型能力草表.md
+- model_information_ledger.yaml
+- 模型信息账本说明.md
+- TFM普通模型登记.md
+- tfm_registry.yaml
+- 学习条件与缺件清单.md
+- 来源任务模型需求矩阵.md
+- source_task_model_matrix.yaml
+- source_task_model_matrix.csv
+- 创新审计_S02.md
+- audits/S02_step_audit.yaml
+self_check:
+  delivery_complete: true
+  modified_files_outside_S02: false
+  read_or_cited_v1_0_archive: false
+  treated_figure_checkboxes_as_capabilities: false
+  treated_four_audit_families_as_full_domain: false
+  treated_t01_as_task_id: false
+  treated_27_row_matrix_as_formal_registry: false
+  treated_engineering_trial_as_mother_set: false
+  any_decision_written_as_support: false
+  task_eligible_and_model_comparable_remain_false: true
+  yaml_safe_load_checked_after_write: true
+  drafts_preserved: true
+records:
+- claim_id: S02.C1.new_source_gap_fill
+  evidence_level: feasibility
+  artifacts:
+  - 创新审计_S02.md
+  - 科学覆盖与缺口.md
+  - resource_registry.yaml
+  - 接入优先级.md
+  - 来源任务模型需求矩阵.md
+  denominator: >
+    S02 只登记来源与候选挂接，不报告实际 U_m/R_m/S_m，也不把可行性审计四个研究族
+    或 30 个 source_family 写成全领域或已验收评测覆盖。
+  reference: >
+    第一层 S02.1 审计队列与总路线第六部分候选；S01 任务卡 S01.ST.*；
+    历史监督默认 DeepPE/PRIDICT/PRIDICT2.0/DeepPrime/OptiPrime/MinsePIE 公开训练来源。
+  result: >
+    登记表显示原代 T/HSPC、原代气道、HAP1 筛选、番茄 UtPE、相对插入、程序化删除、
+    PE-tag 捕获与大缺失风险相对历史 HEK293T PE2 HT 监督是稀疏轴，并提案为可能补缺口的方向。
+    尚未做观测解释、任务合同或独立查询取证，因此不是「已经补上」。
+  limitations: >
+    未调查水稻/小麦等其他植物、TwinPE/PASTE、类器官/临床批次。Herger 不是原代 T。
+    同研究多条件不增加独立来源数。模型对这些新来源的暴露多数 unknown。
+    已知约束：Diverse 无多候选组；MinsePIE 不能进 B2；ClinVar 不能当 P2 新监督/共同未见；TP53 非全基因组。
+  decision: 提案
+  next_action: S03 冻结 P0/P1 资产身份；S04 恢复终点后再审计是否仍构成缺口。不得把 decision 改为支持。
+
+- claim_id: S02.C1.reuse_vs_novel
+  evidence_level: feasibility
+  artifacts:
+  - 创新审计_S02.md
+  - resource_registry.yaml
+  - model_information_ledger.yaml
+  - 检索日志.md
+  denominator: >
+    原生 source_family 按研究级计数；派生复用不增加来源数。行数不是已验收基准。
+  reference: >
+    PRIDICT2.0 对 DeepPrime ClinVar 与 PRIDICT 2023 的复用陈述；OptiPrime 对 PRJNA735408/
+    PRJNA1055086/PRJNA1211588 的再分析；Easy-Prime 对 Anzalone 的复分析；PrimeNet 重训目录。
+  result: >
+    若干看起来很大的表追溯后是旧文库或旧 BioProject 复用。DeepPrime ClinVar 对 PRIDICT2.0
+    不能当新监督或共同未见。设计库与 PE-Db 不构成评测覆盖。这些「新增」主张在本步未被验证为成立，
+    并按约束登记为应失败的过强说法。
+  limitations: >
+    288,793 等数字只是线索。PRJNA1211588 原生身份仍 unverified。OptiPrime Lib-MMR/Lib-CV
+    新测与复用必须分列，不能把新测一笔勾销，也不能把复用写成新能力。
+  decision: 未验证
+  next_action: S03/S04 核清复用链与新测边界。禁止把 ClinVar 写入 P2 的新 N 或共同未见。
+
+- claim_id: S02.C1.asset_missing_vs_capability_limit
+  evidence_level: feasibility
+  artifacts:
+  - 创新审计_S02.md
+  - 学习条件与缺件清单.md
+  - 科学覆盖与缺口.md
+  - 接入优先级.md
+  denominator: >
+    资产缺失可在 S03 尝试恢复；天然限制由实验/窗口/终点定义给出，不因哈希消失。
+  reference: >
+    S01 已知约束；MinsePIE Data availability（补充 counts，无 SRA）；Diverse 保守完整窗口
+    0 多候选组线索（非正式基准）；OptiPrime PBS=13 设计；McDiarmid barcode-normalized 终点。
+  result: >
+    已把两类缺口分列：资产缺失包括 DeepPE 无 SRA、两个 DeepPrime BioProject 未映射、TRIP
+    查找表、权重未装载、TFM 公开包 unavailable；天然限制包括 Diverse 无 B1 组、MinsePIE
+    相对丰度、TP53 单基因、PBS=13、ClinVar 已见监督。本步只登记区分，未恢复任何资产。
+  limitations: >
+    恢复资产后仍须重新审计终点，不自动变任务合格。缺权重不得改称能力外。
+  decision: 提案
+  next_action: S03 按 P0/P1 优先装载探查与许可；天然限制写入后续任务卡 limitations，禁止改名绕过。
+
+- claim_id: S02.C2.specialized_capability_extends_tasks
+  evidence_level: feasibility
+  artifacts:
+  - 创新审计_S02.md
+  - model_registry.yaml
+  - 模型能力草表.md
+  - 来源任务模型需求矩阵.md
+  denominator: >
+    专门能力指已见到的输出头/对象类型，不是已接通评测。不声称所有模型。
+  reference: >
+    第二层 S02 入口表；S01 输出合同（B1 同终点排序、B2 匹配连续单位、B6 不得由效率头补造、B7 生成）。
+  result: >
+    提案：三类产物头可能服务 B6 纯度；DeepPrime-Off 可能服务指定位点脱靶；MinsePIE 服务 INS；
+    ePRIDICT 服务位置轴；生成器服务 B7；简单固定参照仅作 B1 对照。无一被认证为可评。
+  limitations: >
+    DeepPrime-Off ≠ 全基因组发现。MinsePIE ≠ B2。ePRIDICT 不是 pegRNA 效率，不得与 P2 相乘称原生。
+    PRIME-Del 模型入口稀疏。PE-tag 受益模型草稿曾指向效率族，正式 B6 优先 Off 变体（见 README 未决项）。
+  decision: 提案
+  next_action: S10/S11 按实际输出头生成 U_m 并验收合同。缺头则保留缺口，不补造。
+
+- claim_id: S02.C1.model_consume_beyond_history
+  evidence_level: feasibility
+  artifacts:
+  - 创新审计_S02.md
+  - model_information_ledger.yaml
+  - 学习条件与缺件清单.md
+  denominator: >
+    「有机会消费」= 相对历史可能新增且未被硬约束阻断。实际消费是 S11，独立效果是 S15。
+  reference: >
+    账本条目：ClinVar 对 DeepPrime/P2 为历史；Diverse 对 P2 为历史；MinsePIE 相对标签对绝对模型阻断；
+    TP53 精确重合线索极少但不得自动称未见。
+  result: >
+    提案列出 DeepPrime、PRIDICT2.0（非 ClinVar、非 Diverse 训练窗）、OptiPrime 新测、PrimeNet 无表观、
+    MinsePIE 插入专项等可能消费方向。ClinVar→P2 新 N 被阻断。TFM 无历史清单则不能声称新增。
+    账本全部 actual_consumption/independent_effect 为未验证。
+  limitations: >
+    Cirincione/Herger/CFTR/UtPE/PE-tag 对模型暴露未逐条核对，保持 unknown。
+    轴不可相加。无标签序列见过 ≠ PE 标签见过。
+  decision: 提案
+  next_action: S04–S10 核实合法输入与监督目标；S11 才确认消费。禁止把账本草登记写成已获益。
+
+- claim_id: S02.C2.not_four_families_not_all_models
+  evidence_level: feasibility
+  artifacts:
+  - 检索日志.md
+  - search_log.yaml
+  - README.md
+  - 来源任务模型需求矩阵.md
+  denominator: >
+    本步检索是定向名单，不是穷尽。工程试跑三模型不是正式母集。
+  reference: >
+    第三层 S02：「不能从四个局部审计研究族概括全领域」；第二层 S02：试跑组合与正式模型池分列。
+  result: >
+    未调查范围已写明（其他植物 PE、TwinPE/PASTE、商业设计器、全部版本/权重哈希、四族以外暴露等）。
+    静态预审矩阵显式标记 uninvestigated/excluded，并声明不是 27 行复制、不是 U/R/S。
+    「已经覆盖全领域／所有模型」这一主张未被验证且被主动降级。
+  limitations: >
+    未调查不等于不存在。矩阵行数不是覆盖证明。
+  decision: 未验证
+  next_action: 后续步骤按登记范围扩展，禁止用四族或试跑名单外推全领域结论。
+
+- claim_id: S02.C1.known_constraints_retained
+  evidence_level: feasibility
+  artifacts:
+  - README.md
+  - 科学覆盖与缺口.md
+  - source_task_model_matrix.yaml
+  - audits/S02_step_audit.yaml
+  denominator: S01 已登记的四条已知约束在 S02 全文件保留，不因新来源登记而解除。
+  reference: S01 任务卡 known_feasibility_constraints；可行性审计仅作约束。
+  result: >
+    Diverse 保守完整窗口无多候选组、MinsePIE 不能进 B2、ClinVar 不能当 P2 新监督/共同未见、
+    TP53 非全基因组，均写入覆盖矩阵 gap/blocked 行与步审计 limitations。
+  limitations: 约束登记不是已验收基准。改窗口必须另写科学定义。
+  decision: 未验证
+  next_action: 约束继续写入 S03–S06 产物。禁止用下载或改名解除。
+
+- claim_id: S02.C2.tfm_ordinary_baseline_unknown
+  evidence_level: feasibility
+  artifacts:
+  - TFM普通模型登记.md
+  - tfm_registry.yaml
+  - model_registry.yaml
+  denominator: TFM 与其他模型同一接入合同；公开检索不等于研究内资产审计。
+  reference: S01 TFM 登记；第二层「不推断未公开结构」。
+  result: >
+    公开包 unavailable；U01–U12 科学接口仍 unknown；图勾选 not_imported_from_figure。
+    无专属通道/特征/胜出要求。不预接入 B2 绝对率或 B6 纯度。
+  limitations: 公开 unavailable 不支持推断未公开结构，也不支持写成「不支持」。
+  decision: 未验证
+  next_action: 取得可审计执行包后再走 S03/S11。失败则保留 asset_unavailable，平台主结论不依赖 TFM。
+
+- claim_id: S02.C2.static_prescreen_matrix
+  evidence_level: feasibility
+  artifacts:
+  - 来源任务模型需求矩阵.md
+  - source_task_model_matrix.yaml
+  - source_task_model_matrix.csv
+  - resource_registry.yaml
+  - model_registry.yaml
+  denominator: >
+    静态预审草表；state_task_eligible 与 state_model_comparable 全 false。不是 U/R/S。
+  reference: 第三层 S02 交付验收「来源×科学问题×模型需求矩阵」。
+  result: >
+    已建立高优先级来源→模型变体、模型→所需数据事实的互指，并单列 blocked/excluded/uninvestigated。
+    这只证明预审登记存在，不证明任何比较可信或建议有用。
+  limitations: >
+    未列出组合 unknown。A/B 受益模型粒度差异与 PE-tag Off 映射见 README 未决项。
+  decision: 提案
+  next_action: S06 才做来源—任务匹配资格。禁止把本表当作已开放基准。
+
+- claim_id: S02.C1.registries_cross_referenced
+  evidence_level: feasibility
+  artifacts:
+  - resource_registry.yaml
+  - model_registry.yaml
+  - 接入优先级.md
+  - README.md
+  denominator: 两张注册表互相引用是 S02 交付条件，不是能力认证。
+  reference: 总体 S02「对每个来源预估可补缺口、候选任务和可能受益模型」；第二层「两张相互关联的注册表」。
+  result: >
+    资源记录含 possible_beneficiary_model_variant_ids；模型记录含 required_data_facts 与
+    candidate_source_family_ids。P0 来源在接入优先级中指向变体。任务合格/模型可比较仍为否。
+  limitations: 映射由 Agent C 按任务族规则生成，可能粒度粗于最终 adapter。暴露 unknown 的对子不得当成已见。
+  decision: 提案
+  next_action: S04 用真实行核对这些互指是否编码成立。

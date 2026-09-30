@@ -1,0 +1,35 @@
+model_variant_id	co_or_asset	four_state	source_override	note
+DeepPrime.GuideRNA_existing	DeepPrime_74nt_target	encoded	SF.TP53.GOULD2024=required_missing	禁止hg38；60nt sensor=ignored_by_model
+DeepPrime.GuideRNA_existing	CO.design.pbs_5to3_rna	encoded		Gould方向仅本源
+DeepPrime.GuideRNA_existing	CO.design.nicking_guide	ignored_by_model		PE2入口不得填距离0
+DeepPrime.GuideRNA_existing	CO.context.cell_editor_mmr_delivery	routing_only		
+DeepPrime.DeepPrime_generate	original_measured_pbs_rtt_for_b1_success	ignored_by_model		另出设计≠原请求成功
+DeepPrime.base_and_FT_family	CO.context.cell_editor_mmr_delivery	routing_only		独立检查点
+DeepPrime.Off_specified_site	off_context_74nt	encoded		缺序列=required_missing
+PRIDICT.v1_intended_unintended_unedited	wt_edited_sequence_pair	required_missing		不得继承99nt
+PRIDICT2.deeppridict_existing_candidate	CO.construct.physical_reporter_window	encoded		一次request只读声明窗
+PRIDICT2.deeppridict_existing_candidate	CO.construct.training_input_window	encoded		R0拟合窗unknown
+PRIDICT2.deeppridict_existing_candidate	CO.design.nicking_guide	ignored_by_model		评分入口
+PRIDICT2.pegRNA_design_generate	editseq	encoded		B1关闭
+DeepPE.DeepPE_score	DeepPrime_74nt_target	ignored_by_model		专用窗required_missing
+DeepPE.PE_type	native_feature_vector	required_missing		不得与主模型混输出
+DeepPE.PE_position	native_feature_vector	required_missing		
+DeepPE.quantification_scripts	CO.design.spacer	ignored_by_model		不是预测模型
+OptiPrime.PREDICT_PE	filename_stem	forbidden		PBS=13硬限制
+OptiPrime.DESIGN_PE	CO.target_edit.intended_allele	encoded		B1不得替换已测池
+MinsePIE.relative_insertion	insertion_sequence	encoded		禁止挂B2
+OPED.predict_core	BED_StartLocation	ignored_by_model		权重字典required_missing
+OPED.design_or_web	CO.design.spacer	required_missing		B7
+EasyPrime.PE2_score	CO.design.nicking_guide	ignored_by_model		rawX blocked故组件required_missing
+EasyPrime.PE3_combo_and_generate	CO.design.nicking_guide	required_missing		不得与PE2分数相乘
+PrimeNet.with_epigenetics	chromatin_track_values	required_missing		禁止填0；LUT blocked
+PrimeNet.no_epigenetics	chromatin_track_values	ignored_by_model		不得借用含表观权重
+ePRIDICT.light	CO.locus.actual_integration_coord	required_missing		PBS/RTT ignored_by_model
+ePRIDICT.full	chromatin_track_values	required_missing		light不得冒充full
+PrimeDesign.rule_generate	CFD_cas9_specificity	ignored_by_model		无PE效率头
+SimpleFixed.R_random_equal_prob_without_replacement	decision_unit_N_and_k	encoded		无多候选组则公式无定义
+SimpleFixed.R_public_hash_order	candidate_id	encoded		序列ignored_by_model
+SimpleFixed.R_geometry_heuristic_v0	CO.edit.type_len_pos	encoded		禁止故意反转TP53
+TFM.unpublished_ordinary_baseline	ALL_CO_FIELDS	required_missing		不得写ignored_by_model；U01-U12 unknown
+DeepPrime6.candidate	ALL_CO_FIELDS	required_missing		不得填74nt
+DeepPrime7.candidate	ALL_CO_FIELDS	required_missing		≠PE7来源

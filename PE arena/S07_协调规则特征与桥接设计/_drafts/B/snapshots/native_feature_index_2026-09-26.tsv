@@ -1,0 +1,22 @@
+feature_id	owner	object_short	vs_public	fit_range	uses_labels	complete_method_status
+NF.DP.select_cols.24	DeepPrime.GuideRNA_existing	24-dim plus WT74 tensor	public F1 must not replace	unknown_until_official_fn	false	required_missing_viennarna_deepspcas9
+NF.DP.Tm1_PBS	DeepPrime.GuideRNA_existing	transcribe(pbs) R_DNA_NN1	not unified DNA/DNA Tm	zscore_from_chosen_mean_file	false	native_replay_only
+NF.DP.Tm2_RTT_cTarget_sameLength	DeepPrime.GuideRNA_existing	target slice DNA_NN3	not PBS Tm	unknown	false	native_replay_only
+NF.DP.Tm3_RTT_cTarget_replaced	DeepPrime.GuideRNA_existing	edit-type slice; train name Tm2new	wrong mean filename misaligns	unknown	false	native_replay_only
+NF.DP.Tm4_cDNA_PAM_opposite	DeepPrime.GuideRNA_existing	pairwise Tm; author ValueError may write 0	platform must not fill 0 on failure	unknown	false	native_replay_only
+NF.DP.Tm5_RTT_cDNA	DeepPrime.GuideRNA_existing	transcribe(rtt) R_DNA_NN1	train name Tm4	unknown	false	native_replay_only
+NF.DP.deltaTm_Tm4_minus_Tm2	DeepPrime.GuideRNA_existing	fTm4-fTm2	train name TmD	unknown	false	native_replay_only
+NF.DP.MFE_RT-PBS-polyT	DeepPrime.GuideRNA_existing	rtpbs+TTTTTT fold_compound	not spacer; not PRIDICT2 scaffold MFE	unknown	false	viennarna_not_installed
+NF.DP.MFE_Spacer	DeepPrime.GuideRNA_existing	G+spacer[1:]	train name MFE4; not MinsePIE cofold	unknown	false	viennarna_not_installed
+NF.DP.DeepSpCas9_score	DeepPrime.GuideRNA_existing	target[:30] TF	not DeepCas9_Final; not platform extra F4	unknown	false	tf_not_loaded
+NF.DP.meanstd.pair	DeepPrime.GuideRNA_existing	mean.csv vs mean_231124 colnames	must not refit on public train	unknown_label_stats_in_author_table	unknown	colnames_not_officially_verified
+NF.P2.max_scale.fixed	PRIDICT2.deeppridict_existing_candidate	div 50/120/200/100	not batch max; not DeepPrime zscore	fixed_constants	false	not_run
+NF.P2.MFE_bundle	PRIDICT2.deeppridict_existing_candidate	seven fold objects	same name != DeepPrime MFE	unknown	false	viennarna_not_installed
+NF.P2.Tm_bundle	PRIDICT2.deeppridict_existing_candidate	mt plus Tm1-TmD addendum	same name != Genet Tm1_PBS	unknown	false	not_run
+NF.P2.DeepCas9_Final	PRIDICT2.deeppridict_existing_candidate	PRIDICT2 upstream TF	not DeepSpCas9 until hash match	unknown	false	tf_not_loaded
+NF.P2.percentile.diverse_20230913	PRIDICT2.deeppridict_existing_candidate	author Diverse CSV 24135 rows	must not redefine on PE Arena test set	bound_to_author_Diverse	true_display_only	personal_clone_not_in_forward
+NF.MP.feat_core	MinsePIE.relative_insertion	10 core columns	not DeepPrime 24; not B2	test_size_0.3_seed_0	false	sav_missing
+NF.MP.VF_RTT_z	MinsePIE.relative_insertion	RNA.fold(RTT) z vs random ref	ViennaRNA 2.4.18; no query-set z	random_structure_ref	false	viennarna_and_ref_missing
+NF.MP.loop1_intact	MinsePIE.relative_insertion	cofold scaffold and insert	not single-strand MFE	n/a	false	viennarna_missing
+NF.MP.Tm_insert	MinsePIE.relative_insertion	Tm_NN default table; not in core10	not Genet R_DNA_NN1	random_length_baseline_unknown	false	not_in_feat_core
+NF.MP.pairedbases_pos1compl	MinsePIE.relative_insertion	pairing descriptors	random seq != experimental label	n/a	false	sav_missing

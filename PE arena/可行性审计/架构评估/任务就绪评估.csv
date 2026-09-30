@@ -1,0 +1,16 @@
+review_case_id,source_scope,scientific_question,task_family_index,observed_count,count_grain_and_limits,static_input_evidence,data_qualification,native_execution,exposure,disposition,evidence_refs_relative_to_audit,next_action
+T01,TP53 D16 A549 no Nutlin,固定精确编辑候选选择,B1,12445,guide：至少2重复各>=100；1858个保守多候选组,DeepPrime核心12073 guide/1796组；共同99窗口保守8591/1141,对象/构建/定量窗口待正式批准,未验收,全部阶段/近缘位点未认证,候选；非正式基准,结果/panel_counts.csv,S04-S09批准组与终点；S10-S12原生与独立面板
+T02,PRIDICT2 Diverse 全设计,完整实际窗口固定的候选选择,B1,29767,有完整窗口的guide；0个多候选窗口对组,静态核心存在，不能替代决策组,保守全窗规则下不成立,未验收,原生训练/选择暴露,待科学分段裁定；其他任务可用,结果/summary.json; 结果/panel_counts.csv,S04-S06判定sensor核心与侧翼，禁止为数量放宽
+T03,PRIDICT2 Diverse HEK293T,匹配终点结果预测/原文重放,B2/R0,22619,有标签来源行；22603独特guide,DeepPrime静态10715行/10705guide,同源任务候选；跨源终点待验,未验收,P2原生已见；其他模型完整历史待核,候选；各模型资格分别判,结果/panel_counts.csv,S09数据包；S10暴露；S11原生入口
+T04,PRIDICT2 Diverse 多背景,相同对象跨背景结果,B3情景,待成员连接,四背景非空行22619/22752/20477/17775不可相加当新guide,静态DP核心10715/10761/9653/8609；非配对数,先恢复共同设计及背景终点关系,未验收,已知位点迁移与新位点迁移分别审查,配对任务待构建,结果/panel_counts.csv,S05/S08固定迁移轴与成员；不声称四独立来源
+T05,PRIDICT2 补表7,reporter到内源迁移,B5情景,146,全表独特guide/41坐标；各细胞56/56/54对及各19坐标,序列与实际位置/表观输入逐模型审查,配对证据存在；非跨实验室尺度证明,未验收,相应模型选择历史待核,局部配对候选,结果/paired_evidence.csv; 结果/summary.json,S07-S09验证迁移/桥接；保留细胞与协议
+T06,PRIDICT2 TRIP 补表12,实际整合位置上的结果预测,B2及位置专项,1182,1202整合记录中PE标签非空行；不是1182种guide,仅前7列量化，完整表观特征未验收,位置/终点记录存在；完整任务待构建,未验收,ePRIDICT训练/评估暴露需分割,候选；不能当大量guide B1池,结果/summary.json,S03/S04补全模型必需轨道；S08暴露
+T07,PRIDICT2 补表8,PE实验真值,不适用,0,51行均为ABE8e/BE4max/Cas9，各17,与输入格式无关,属于其他编辑器测量，不计PE真值,不适用,不适用,排除该PE用途，保留来源文件,结果/summary.json; 结果/pridict2_table8.csv.gz,保持编辑器/测量归类
+T08,DeepPrime ClinVar,原文重放/匹配终点监督,R0/B2,288793,来源行；288765种恢复输入；58217 WT窗口,主要静态输入可恢复；完整物理构建待核,原生监督可用性有依据；跨源关系待验,未验收,P2使用全部；不能作为其新增监督/未见B2,有条件用途；无统一共同未见资格,结果/summary.json; 结果/exposure_audit.csv,S10具体权重历史；按模型定义H/N/Q
+T09,DeepPrime Small A549,匹配终点/背景迁移,B2/B3情景,4107,来源行；4073种输入；原Test671,P2 NGG核心2208行/2174输入,任务终点/构建待验,未验收,11条Test与非Test同输入；WT未见517，仍非全阶段独立,候选；正式独立规模未知,结果/panel_counts.csv; 结果/exposure_audit.csv,S04/S08完整关系和历史；S11窗口实际读入
+T10,DeepPrime Small HEK293T,匹配终点/背景迁移,B2/B3情景,4064,来源行；4031种输入；原Test655,P2 NGG核心2181行/2148输入,任务终点/构建待验,未验收,11条Test与非Test同输入；WT未见508，仍非全阶段独立,候选；正式独立规模未知,结果/panel_counts.csv; 结果/exposure_audit.csv,S04/S08完整关系和历史；S11窗口实际读入
+T11,MinsePIE 正式结果/原生视图,相对插入结果预测或排序,插入专项：需具体注册,40436/27362,重叠视图，不能相加；原生视图13649设计组合/4靶点,插入/HA/PBS/spacer可查；结构参照及模型未验,终点适合专项；分组/标准化/历史成员待冻结,未验收,训练及公开验证范围待完整核查,明确专项路径；未建正式实例,结果/summary.json; 原始资料/minsepie_dataprep.py,S05定义不同产物任务；S07-S09标签/组；S11原生
+T12,MinsePIE 混池相对结果,单候选绝对编辑概率,B2,0,直接绝对终点资格；不是可恢复序列数为0,序列输入可用与绝对标签资格无关,当前观测分母不足，格式转换不能恢复,该直接用途不适用,不改变终点判断,直接用途不成立；改用合法专项,原始资料/minsepie_results.tsv; 可比性与独立评测可行性审计.md,保留相对任务；需要绝对终点则另取实验数据
+T13,MinsePIE Set1/Set2,同研究文库尺度验证,E2支撑,107/104/136/142,各靶点现存共同设计，不等同原文历史140成员,不涉及已通过模型推理,局部桥接先例；原拟合成员/顺序未复原,未验收,桥接拟合与检验需留出,可启动验证；非跨实验室去偏,结果/minsepie_batch_scaling.csv; 结果/paired_evidence.csv,S07-S09找成员并独立验证
+T14,MinsePIE HAP1/MLH1缺失,真实修复背景变化,B3情景/插入专项,3175/3319,FANCF/HEK3同设计背景配对,MMR等输入按模型实际合同,生物效应对比；不能视作要消除的批次偏差,未验收,具体训练/选择暴露待核,局部条件研究候选,结果/paired_evidence.csv,S05/S08固定相对终点和迁移轴
+T15,TP53 sensor/内源汇总,同设计跨测量环境比较,B5情景,未核定,D3/D7各8个变异名称；完整guide配对数未知,仍需逐guide和内源样本关系,名称级线索；不能认证精确设计配对,未验收,未核定,证据入口；非正式配对池,结果/paired_evidence.csv,S03-S05连接完整guide及样本

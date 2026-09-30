@@ -1,0 +1,1320 @@
+# S10 Agent B 草稿。日期 2026-09-30。decision 仅提案/未验证。
+# 只新建于 _drafts/B/。未改 S01–S09、指南、架构图、可行性审计、baselines、其他 workspace。
+# 未读目录名含 v1.0 的旧版。未 git commit。未跑模型、未下载权重、未数值拟合。
+# 未复制 Feat8 / FASTQ / xlsx / pt / pkl / sav，未把 S09 parquet 整包拷入。
+# 静态匹配 ≠ 原生运行已通过。S_m 本步不取得。task_eligible 不得 true。
+# C_task / C_end 未核定。k=[1,3,5]。delta=null。fit_executed=false。
+schema_version: S10_draft_B
+step_id: S10
+agent: B
+date: '2026-09-30'
+decision: 提案
+verification_status: 未验证
+document_type: capability_paths
+task_eligible: false
+accepted_benchmark: false
+fit_executed: false
+batch_corrected: false
+native_run_claimed: false
+C_task: 未核定
+C_end: 未核定
+k: &id001
+- 1
+- 3
+- 5
+delta: null
+purity_derived_policy:
+  formula: E/(E+I)
+  only_if:
+  - same_denominator
+  - exclusive_classes
+  - definition_matches_task
+  zero_denominator:
+    status: abstain
+    reason_code: derived_target_undefined
+    not_native_abstention: true
+  do_not_claim_already_emitted_unless_S02_or_native_docs_state_output: true
+  this_step_pretends_emitted: false
+  single_head_efficiency_cannot_mint_purity: true
+b3_b5_policy:
+  same_named_API_not_required: true
+  no_cell_input_still_legal_unconditioned_extrapolation: true
+  must_not_claim_that_background_was_modeled: true
+  poor_performance_does_not_exit_U: true
+generator_scorer_separation: true
+outer_generation_limits_are_not_scorer_incapability: true
+n_variants: 33
+paths:
+- model_family_id: DeepPrime
+  model_variant_id: DeepPrime.GuideRNA_existing
+  role: existing_scorer_efficiency
+  generator_vs_scorer: scorer_or_other
+  native_head: DeepPrimeGuideRNA_ensemble_score
+  output_kind: ranking_score
+  output_target: precise_edit_efficiency_score
+  unit: native_score_exp_mean_minus_1_or_softplus_unfrozen
+  derived: false
+  emitted_this_step: false
+  absolute_rate_without_calibration: false
+  paths:
+  - scientific_task_id: S01.ST.B1.exact_edit_candidate_selection
+    primary_metric: gain_over_random_at_k
+    also_report:
+    - best_measured_at_k
+    - observed_regret_at_k
+    k: *id001
+    legal: true
+    note: ranking_score_only_until_calibration; N_g<k not_applicable; forbid min(k,N)
+  - scientific_task_id: S01.ST.B2.matched_endpoint_precise_edit_prediction
+    primary_metric: MAE
+    display_unit: percentage_points
+    legal: true
+    requires_matched_endpoint: true
+    note: no_calibration_not_absolute_rate; different_denominators_not_interchangeable
+  - scientific_task_id: S01.ST.B3.cross_cell_editor_source_regime
+    primary_metric: same_as_underlying_B1_or_B2_on_scenario_slice
+    requires_same_named_API: false
+    unconditioned_cross_cell_ok: true
+    must_not_claim_background_was_modeled: false
+  - scientific_task_id: S01.ST.B4.fixed_support_information_budget
+    primary_metric: same_underlying_heads
+    requires_same_named_API: false
+    note: B4_is_not_a_third_track_or_new_head; no_frozen_support_members_this_step
+  - scientific_task_id: S01.ST.B5.sensor_to_endogenous_or_in_vivo_regime
+    primary_metric: scenario_not_automatic_pegRNA_MAE
+    requires_same_named_API: false
+    note: legal_unseen_cell_is_extrapolation; HAP1_not_primary_T
+  - scientific_task_id: S01.ST.R0.native_replay_access_check
+    primary_metric: native_replay_access_check
+    legal: true
+    this_step_does_not_pass_native_run: true
+  cannot:
+  - treat_ranking_score_as_absolute_rate_without_calibration
+  - swap_denominators
+  - count_seeds_heads_or_calibrated_copies_as_majority_models
+- model_family_id: DeepPrime
+  model_variant_id: DeepPrime.DeepPrime_generate
+  role: generator
+  generator_vs_scorer: generator
+  native_head: DeepPrime_generate_candidate_table
+  output_kind: design_proposals
+  output_target: pegRNA_design_space
+  unit: design_table_plus_optional_score
+  derived: false
+  emitted_this_step: false
+  absolute_rate_without_calibration: false
+  paths:
+  - scientific_task_id: S01.ST.B7.scheme_or_ngRNA_selection
+    primary_metric: design_constraint_and_budget_outputs
+    legal: true
+    note: generated_sequence_is_not_efficiency_truth; B1_original_request_not_satisfied_by_regeneration
+  - scientific_task_id: S01.ST.R0.native_replay_access_check
+    primary_metric: native_replay_access_check
+    legal: true
+    this_step_does_not_pass_native_run: true
+  cannot:
+  - treat_ranking_score_as_absolute_rate_without_calibration
+  - swap_denominators
+  - count_seeds_heads_or_calibrated_copies_as_majority_models
+- model_family_id: DeepPrime
+  model_variant_id: DeepPrime.base_and_FT_family
+  role: existing_scorer_efficiency
+  generator_vs_scorer: scorer_or_other
+  native_head: DeepPrime_base_or_FT_checkpoint_score
+  output_kind: ranking_score
+  output_target: precise_edit_efficiency_score
+  unit: native_score_transform_must_match_checkpoint
+  derived: false
+  emitted_this_step: false
+  absolute_rate_without_calibration: false
+  paths:
+  - scientific_task_id: S01.ST.B1.exact_edit_candidate_selection
+    primary_metric: gain_over_random_at_k
+    also_report:
+    - best_measured_at_k
+    - observed_regret_at_k
+    k: *id001
+    legal: true
+    note: ranking_score_only_until_calibration; N_g<k not_applicable; forbid min(k,N)
+  - scientific_task_id: S01.ST.B2.matched_endpoint_precise_edit_prediction
+    primary_metric: MAE
+    display_unit: percentage_points
+    legal: true
+    requires_matched_endpoint: true
+    note: no_calibration_not_absolute_rate; different_denominators_not_interchangeable
+  - scientific_task_id: S01.ST.B3.cross_cell_editor_source_regime
+    primary_metric: same_as_underlying_B1_or_B2_on_scenario_slice
+    requires_same_named_API: false
+    unconditioned_cross_cell_ok: true
+    must_not_claim_background_was_modeled: false
+  - scientific_task_id: S01.ST.B4.fixed_support_information_budget
+    primary_metric: same_underlying_heads
+    requires_same_named_API: false
+    note: B4_is_not_a_third_track_or_new_head; no_frozen_support_members_this_step
+  - scientific_task_id: S01.ST.B5.sensor_to_endogenous_or_in_vivo_regime
+    primary_metric: scenario_not_automatic_pegRNA_MAE
+    requires_same_named_API: false
+    note: legal_unseen_cell_is_extrapolation; HAP1_not_primary_T
+  - scientific_task_id: S01.ST.R0.native_replay_access_check
+    primary_metric: native_replay_access_check
+    legal: true
+    this_step_does_not_pass_native_run: true
+  cannot:
+  - treat_ranking_score_as_absolute_rate_without_calibration
+  - swap_denominators
+  - count_seeds_heads_or_calibrated_copies_as_majority_models
+- model_family_id: DeepPrime
+  model_variant_id: DeepPrime.Off_specified_site
+  role: offtarget_scorer
+  generator_vs_scorer: scorer_or_other
+  native_head: DeepPrimeOff_specified_site_score
+  output_kind: ranking_score
+  output_target: predicted_off_target_editing_efficiency
+  unit: native_offtarget_score
+  derived: false
+  emitted_this_step: false
+  absolute_rate_without_calibration: false
+  paths:
+  - scientific_task_id: S01.ST.B6.offtarget_risk
+    primary_metric: AP_or_PR_AUC_named_implementation
+    legal: true
+    note: specified_site_not_genomewide_discovery; unmeasured_not_true_negative
+  - scientific_task_id: S01.ST.R0.native_replay_access_check
+    primary_metric: native_replay_access_check
+    legal: true
+    this_step_does_not_pass_native_run: true
+  cannot:
+  - treat_ranking_score_as_absolute_rate_without_calibration
+  - swap_denominators
+  - count_seeds_heads_or_calibrated_copies_as_majority_models
+- model_family_id: PRIDICT
+  model_variant_id: PRIDICT.v1_intended_unintended_unedited
+  role: existing_scorer_three_class
+  generator_vs_scorer: scorer_or_other
+  native_head: p_intended
+  output_kind: class_probability
+  output_target: intended_product_fraction
+  unit: probability_not_accepted_absolute_percent
+  derived: false
+  emitted_this_step: false
+  absolute_rate_without_calibration: false
+  paths:
+  - scientific_task_id: S01.ST.B1.exact_edit_candidate_selection
+    primary_metric: gain_over_random_at_k
+    also_report:
+    - best_measured_at_k
+    - observed_regret_at_k
+    k: *id001
+    legal: true
+    note: ranking_score_only_until_calibration; N_g<k not_applicable; forbid min(k,N)
+  - scientific_task_id: S01.ST.B2.matched_endpoint_precise_edit_prediction
+    primary_metric: MAE
+    display_unit: percentage_points
+    legal: true
+    requires_matched_endpoint: true
+    note: no_calibration_not_absolute_rate; different_denominators_not_interchangeable
+  - scientific_task_id: S01.ST.B3.cross_cell_editor_source_regime
+    primary_metric: same_as_underlying_B1_or_B2_on_scenario_slice
+    requires_same_named_API: false
+    unconditioned_cross_cell_ok: true
+    must_not_claim_background_was_modeled: true
+  - scientific_task_id: S01.ST.B4.fixed_support_information_budget
+    primary_metric: same_underlying_heads
+    requires_same_named_API: false
+    note: B4_is_not_a_third_track_or_new_head; no_frozen_support_members_this_step
+  - scientific_task_id: S01.ST.B5.sensor_to_endogenous_or_in_vivo_regime
+    primary_metric: scenario_not_automatic_pegRNA_MAE
+    requires_same_named_API: false
+    note: legal_unseen_cell_is_extrapolation; HAP1_not_primary_T
+  - scientific_task_id: S01.ST.R0.native_replay_access_check
+    primary_metric: native_replay_access_check
+    legal: true
+    this_step_does_not_pass_native_run: true
+  cannot:
+  - treat_ranking_score_as_absolute_rate_without_calibration
+  - swap_denominators
+  - count_seeds_heads_or_calibrated_copies_as_majority_models
+- model_family_id: PRIDICT
+  model_variant_id: PRIDICT.v1_intended_unintended_unedited
+  role: existing_scorer_three_class
+  generator_vs_scorer: scorer_or_other
+  native_head: p_unintended
+  output_kind: class_probability
+  output_target: unintended_product_fraction
+  unit: probability
+  derived: false
+  emitted_this_step: false
+  absolute_rate_without_calibration: false
+  paths:
+  - scientific_task_id: S01.ST.B1.exact_edit_candidate_selection
+    primary_metric: gain_over_random_at_k
+    also_report:
+    - best_measured_at_k
+    - observed_regret_at_k
+    k: *id001
+    legal: true
+    note: ranking_score_only_until_calibration; N_g<k not_applicable; forbid min(k,N)
+  - scientific_task_id: S01.ST.B2.matched_endpoint_precise_edit_prediction
+    primary_metric: MAE
+    display_unit: percentage_points
+    legal: true
+    requires_matched_endpoint: true
+    note: no_calibration_not_absolute_rate; different_denominators_not_interchangeable
+  - scientific_task_id: S01.ST.B3.cross_cell_editor_source_regime
+    primary_metric: same_as_underlying_B1_or_B2_on_scenario_slice
+    requires_same_named_API: false
+    unconditioned_cross_cell_ok: true
+    must_not_claim_background_was_modeled: true
+  - scientific_task_id: S01.ST.B4.fixed_support_information_budget
+    primary_metric: same_underlying_heads
+    requires_same_named_API: false
+    note: B4_is_not_a_third_track_or_new_head; no_frozen_support_members_this_step
+  - scientific_task_id: S01.ST.B5.sensor_to_endogenous_or_in_vivo_regime
+    primary_metric: scenario_not_automatic_pegRNA_MAE
+    requires_same_named_API: false
+    note: legal_unseen_cell_is_extrapolation; HAP1_not_primary_T
+  - scientific_task_id: S01.ST.R0.native_replay_access_check
+    primary_metric: native_replay_access_check
+    legal: true
+    this_step_does_not_pass_native_run: true
+  cannot:
+  - treat_ranking_score_as_absolute_rate_without_calibration
+  - swap_denominators
+  - count_seeds_heads_or_calibrated_copies_as_majority_models
+- model_family_id: PRIDICT
+  model_variant_id: PRIDICT.v1_intended_unintended_unedited
+  role: existing_scorer_three_class
+  generator_vs_scorer: scorer_or_other
+  native_head: p_no_edit
+  output_kind: class_probability
+  output_target: unedited_fraction
+  unit: probability
+  derived: false
+  emitted_this_step: false
+  absolute_rate_without_calibration: false
+  paths:
+  - scientific_task_id: S01.ST.B1.exact_edit_candidate_selection
+    primary_metric: gain_over_random_at_k
+    also_report:
+    - best_measured_at_k
+    - observed_regret_at_k
+    k: *id001
+    legal: true
+    note: ranking_score_only_until_calibration; N_g<k not_applicable; forbid min(k,N)
+  - scientific_task_id: S01.ST.B2.matched_endpoint_precise_edit_prediction
+    primary_metric: MAE
+    display_unit: percentage_points
+    legal: true
+    requires_matched_endpoint: true
+    note: no_calibration_not_absolute_rate; different_denominators_not_interchangeable
+  - scientific_task_id: S01.ST.B3.cross_cell_editor_source_regime
+    primary_metric: same_as_underlying_B1_or_B2_on_scenario_slice
+    requires_same_named_API: false
+    unconditioned_cross_cell_ok: true
+    must_not_claim_background_was_modeled: true
+  - scientific_task_id: S01.ST.B4.fixed_support_information_budget
+    primary_metric: same_underlying_heads
+    requires_same_named_API: false
+    note: B4_is_not_a_third_track_or_new_head; no_frozen_support_members_this_step
+  - scientific_task_id: S01.ST.B5.sensor_to_endogenous_or_in_vivo_regime
+    primary_metric: scenario_not_automatic_pegRNA_MAE
+    requires_same_named_API: false
+    note: legal_unseen_cell_is_extrapolation; HAP1_not_primary_T
+  - scientific_task_id: S01.ST.R0.native_replay_access_check
+    primary_metric: native_replay_access_check
+    legal: true
+    this_step_does_not_pass_native_run: true
+  cannot:
+  - treat_ranking_score_as_absolute_rate_without_calibration
+  - swap_denominators
+  - count_seeds_heads_or_calibrated_copies_as_majority_models
+- model_family_id: PRIDICT
+  model_variant_id: PRIDICT.v1_intended_unintended_unedited
+  role: existing_scorer_three_class
+  generator_vs_scorer: scorer_or_other
+  native_head: derived_purity_E_over_E_plus_I
+  output_kind: expected_fraction
+  output_target: product_purity
+  unit: derived_ratio
+  derived: true
+  emitted_this_step: false
+  absolute_rate_without_calibration: false
+  paths:
+  - scientific_task_id: S01.ST.B6.product_purity
+    primary_metric: purity_error_on_E_over_E_plus_I
+    legal: conditional
+    conditions:
+    - same_read_denominator
+    - E_and_I_mutually_exclusive
+    - task_purity_defined_as_E_over_E_plus_I
+    zero_denominator:
+      status: abstain
+      reason_code: derived_target_undefined
+      not_native_abstention: true
+      parents_retained: true
+    emitted_this_step: false
+    note: S02 allows the formula; this step does not claim the model already emitted E and I on PE
+      Arena
+  - scientific_task_id: S01.ST.B3.cross_cell_editor_source_regime
+    primary_metric: same_as_underlying_B1_or_B2_on_scenario_slice
+    requires_same_named_API: false
+    unconditioned_cross_cell_ok: true
+    must_not_claim_background_was_modeled: true
+  - scientific_task_id: S01.ST.B4.fixed_support_information_budget
+    primary_metric: same_underlying_heads
+    requires_same_named_API: false
+    note: B4_is_not_a_third_track_or_new_head; no_frozen_support_members_this_step
+  - scientific_task_id: S01.ST.B5.sensor_to_endogenous_or_in_vivo_regime
+    primary_metric: scenario_not_automatic_pegRNA_MAE
+    requires_same_named_API: false
+    note: legal_unseen_cell_is_extrapolation; HAP1_not_primary_T
+  - scientific_task_id: S01.ST.R0.native_replay_access_check
+    primary_metric: native_replay_access_check
+    legal: true
+    this_step_does_not_pass_native_run: true
+  cannot:
+  - treat_ranking_score_as_absolute_rate_without_calibration
+  - swap_denominators
+  - count_seeds_heads_or_calibrated_copies_as_majority_models
+- model_family_id: PRIDICT2
+  model_variant_id: PRIDICT2.deeppridict_existing_candidate
+  role: existing_scorer_efficiency
+  generator_vs_scorer: scorer_or_other
+  native_head: HEK293T_MMRminus_relative_score
+  output_kind: ranking_score
+  output_target: library_relative_precise_edit
+  unit: relative_score_not_absolute_percent
+  derived: false
+  emitted_this_step: false
+  absolute_rate_without_calibration: false
+  paths:
+  - scientific_task_id: S01.ST.B1.exact_edit_candidate_selection
+    primary_metric: gain_over_random_at_k
+    also_report:
+    - best_measured_at_k
+    - observed_regret_at_k
+    k: *id001
+    legal: true
+    note: ranking_score_only_until_calibration; N_g<k not_applicable; forbid min(k,N)
+  - scientific_task_id: S01.ST.B2.matched_endpoint_precise_edit_prediction
+    primary_metric: MAE
+    display_unit: percentage_points
+    legal: true
+    requires_matched_endpoint: true
+    note: no_calibration_not_absolute_rate; different_denominators_not_interchangeable
+  - scientific_task_id: S01.ST.B3.cross_cell_editor_source_regime
+    primary_metric: same_as_underlying_B1_or_B2_on_scenario_slice
+    requires_same_named_API: false
+    unconditioned_cross_cell_ok: true
+    must_not_claim_background_was_modeled: false
+  - scientific_task_id: S01.ST.B4.fixed_support_information_budget
+    primary_metric: same_underlying_heads
+    requires_same_named_API: false
+    note: B4_is_not_a_third_track_or_new_head; no_frozen_support_members_this_step
+  - scientific_task_id: S01.ST.B5.sensor_to_endogenous_or_in_vivo_regime
+    primary_metric: scenario_not_automatic_pegRNA_MAE
+    requires_same_named_API: false
+    note: legal_unseen_cell_is_extrapolation; HAP1_not_primary_T
+  - scientific_task_id: S01.ST.R0.native_replay_access_check
+    primary_metric: native_replay_access_check
+    legal: true
+    this_step_does_not_pass_native_run: true
+  cannot:
+  - treat_ranking_score_as_absolute_rate_without_calibration
+  - swap_denominators
+  - count_seeds_heads_or_calibrated_copies_as_majority_models
+- model_family_id: PRIDICT2
+  model_variant_id: PRIDICT2.deeppridict_existing_candidate
+  role: existing_scorer_efficiency
+  generator_vs_scorer: scorer_or_other
+  native_head: K562_MMRplus_relative_score
+  output_kind: ranking_score
+  output_target: library_relative_precise_edit
+  unit: relative_score_not_absolute_percent
+  derived: false
+  emitted_this_step: false
+  absolute_rate_without_calibration: false
+  paths:
+  - scientific_task_id: S01.ST.B1.exact_edit_candidate_selection
+    primary_metric: gain_over_random_at_k
+    also_report:
+    - best_measured_at_k
+    - observed_regret_at_k
+    k: *id001
+    legal: true
+    note: ranking_score_only_until_calibration; N_g<k not_applicable; forbid min(k,N)
+  - scientific_task_id: S01.ST.B2.matched_endpoint_precise_edit_prediction
+    primary_metric: MAE
+    display_unit: percentage_points
+    legal: true
+    requires_matched_endpoint: true
+    note: no_calibration_not_absolute_rate; different_denominators_not_interchangeable
+  - scientific_task_id: S01.ST.B3.cross_cell_editor_source_regime
+    primary_metric: same_as_underlying_B1_or_B2_on_scenario_slice
+    requires_same_named_API: false
+    unconditioned_cross_cell_ok: true
+    must_not_claim_background_was_modeled: false
+  - scientific_task_id: S01.ST.B4.fixed_support_information_budget
+    primary_metric: same_underlying_heads
+    requires_same_named_API: false
+    note: B4_is_not_a_third_track_or_new_head; no_frozen_support_members_this_step
+  - scientific_task_id: S01.ST.B5.sensor_to_endogenous_or_in_vivo_regime
+    primary_metric: scenario_not_automatic_pegRNA_MAE
+    requires_same_named_API: false
+    note: legal_unseen_cell_is_extrapolation; HAP1_not_primary_T
+  - scientific_task_id: S01.ST.R0.native_replay_access_check
+    primary_metric: native_replay_access_check
+    legal: true
+    this_step_does_not_pass_native_run: true
+  cannot:
+  - treat_ranking_score_as_absolute_rate_without_calibration
+  - swap_denominators
+  - count_seeds_heads_or_calibrated_copies_as_majority_models
+- model_family_id: PRIDICT2
+  model_variant_id: PRIDICT2.pegRNA_design_generate
+  role: generator
+  generator_vs_scorer: generator
+  native_head: pegRNA_design_generate
+  output_kind: design_proposals
+  output_target: pegRNA_ngRNA_optional_oligos
+  unit: design_table
+  derived: false
+  emitted_this_step: false
+  absolute_rate_without_calibration: false
+  paths:
+  - scientific_task_id: S01.ST.B7.scheme_or_ngRNA_selection
+    primary_metric: design_constraint_and_budget_outputs
+    legal: true
+    note: generated_sequence_is_not_efficiency_truth; B1_original_request_not_satisfied_by_regeneration
+  - scientific_task_id: S01.ST.R0.native_replay_access_check
+    primary_metric: native_replay_access_check
+    legal: true
+    this_step_does_not_pass_native_run: true
+  cannot:
+  - treat_ranking_score_as_absolute_rate_without_calibration
+  - swap_denominators
+  - count_seeds_heads_or_calibrated_copies_as_majority_models
+- model_family_id: DeepPE
+  model_variant_id: DeepPE.quantification_scripts
+  role: not_predictor
+  generator_vs_scorer: scorer_or_other
+  native_head: quantification_scripts
+  output_kind: measurement_not_prediction
+  output_target: experimental_efficiency_quantification
+  unit: not_a_model_score
+  derived: false
+  emitted_this_step: false
+  absolute_rate_without_calibration: false
+  paths:
+  - scientific_task_id: S01.ST.R0.native_replay_access_check
+    primary_metric: native_replay_access_check
+    legal: true
+    this_step_does_not_pass_native_run: true
+  cannot:
+  - treat_ranking_score_as_absolute_rate_without_calibration
+  - swap_denominators
+  - count_seeds_heads_or_calibrated_copies_as_majority_models
+- model_family_id: DeepPE
+  model_variant_id: DeepPE.DeepPE_score
+  role: existing_scorer_efficiency
+  generator_vs_scorer: scorer_or_other
+  native_head: DeepPE_prediction_score
+  output_kind: ranking_score
+  output_target: PE2_efficiency_score
+  unit: native_score
+  derived: false
+  emitted_this_step: false
+  absolute_rate_without_calibration: false
+  paths:
+  - scientific_task_id: S01.ST.B1.exact_edit_candidate_selection
+    primary_metric: gain_over_random_at_k
+    also_report:
+    - best_measured_at_k
+    - observed_regret_at_k
+    k: *id001
+    legal: true
+    note: ranking_score_only_until_calibration; N_g<k not_applicable; forbid min(k,N)
+  - scientific_task_id: S01.ST.B2.matched_endpoint_precise_edit_prediction
+    primary_metric: MAE
+    display_unit: percentage_points
+    legal: true
+    requires_matched_endpoint: true
+    note: no_calibration_not_absolute_rate; different_denominators_not_interchangeable
+  - scientific_task_id: S01.ST.B3.cross_cell_editor_source_regime
+    primary_metric: same_as_underlying_B1_or_B2_on_scenario_slice
+    requires_same_named_API: false
+    unconditioned_cross_cell_ok: true
+    must_not_claim_background_was_modeled: true
+  - scientific_task_id: S01.ST.B4.fixed_support_information_budget
+    primary_metric: same_underlying_heads
+    requires_same_named_API: false
+    note: B4_is_not_a_third_track_or_new_head; no_frozen_support_members_this_step
+  - scientific_task_id: S01.ST.B5.sensor_to_endogenous_or_in_vivo_regime
+    primary_metric: scenario_not_automatic_pegRNA_MAE
+    requires_same_named_API: false
+    note: legal_unseen_cell_is_extrapolation; HAP1_not_primary_T
+  - scientific_task_id: S01.ST.R0.native_replay_access_check
+    primary_metric: native_replay_access_check
+    legal: true
+    this_step_does_not_pass_native_run: true
+  cannot:
+  - treat_ranking_score_as_absolute_rate_without_calibration
+  - swap_denominators
+  - count_seeds_heads_or_calibrated_copies_as_majority_models
+- model_family_id: DeepPE
+  model_variant_id: DeepPE.PE_type
+  role: existing_scorer_ranking
+  generator_vs_scorer: scorer_or_other
+  native_head: PE_type_prediction_score
+  output_kind: ranking_score
+  output_target: edit_type_ranking_score
+  unit: native_score
+  derived: false
+  emitted_this_step: false
+  absolute_rate_without_calibration: false
+  paths:
+  - scientific_task_id: S01.ST.B1.exact_edit_candidate_selection
+    primary_metric: gain_over_random_at_k
+    also_report:
+    - best_measured_at_k
+    - observed_regret_at_k
+    k: *id001
+    legal: true
+    note: ranking_score_only_until_calibration; N_g<k not_applicable; forbid min(k,N)
+  - scientific_task_id: S01.ST.B3.cross_cell_editor_source_regime
+    primary_metric: same_as_underlying_B1_or_B2_on_scenario_slice
+    requires_same_named_API: false
+    unconditioned_cross_cell_ok: true
+    must_not_claim_background_was_modeled: true
+  - scientific_task_id: S01.ST.B4.fixed_support_information_budget
+    primary_metric: same_underlying_heads
+    requires_same_named_API: false
+    note: B4_is_not_a_third_track_or_new_head; no_frozen_support_members_this_step
+  - scientific_task_id: S01.ST.B5.sensor_to_endogenous_or_in_vivo_regime
+    primary_metric: scenario_not_automatic_pegRNA_MAE
+    requires_same_named_API: false
+    note: legal_unseen_cell_is_extrapolation; HAP1_not_primary_T
+  - scientific_task_id: S01.ST.R0.native_replay_access_check
+    primary_metric: native_replay_access_check
+    legal: true
+    this_step_does_not_pass_native_run: true
+  cannot:
+  - treat_ranking_score_as_absolute_rate_without_calibration
+  - swap_denominators
+  - count_seeds_heads_or_calibrated_copies_as_majority_models
+- model_family_id: DeepPE
+  model_variant_id: DeepPE.PE_position
+  role: existing_scorer_ranking
+  generator_vs_scorer: scorer_or_other
+  native_head: PE_position_prediction_score
+  output_kind: ranking_score
+  output_target: edit_position_ranking_score
+  unit: native_score
+  derived: false
+  emitted_this_step: false
+  absolute_rate_without_calibration: false
+  paths:
+  - scientific_task_id: S01.ST.B1.exact_edit_candidate_selection
+    primary_metric: gain_over_random_at_k
+    also_report:
+    - best_measured_at_k
+    - observed_regret_at_k
+    k: *id001
+    legal: true
+    note: ranking_score_only_until_calibration; N_g<k not_applicable; forbid min(k,N)
+  - scientific_task_id: S01.ST.B3.cross_cell_editor_source_regime
+    primary_metric: same_as_underlying_B1_or_B2_on_scenario_slice
+    requires_same_named_API: false
+    unconditioned_cross_cell_ok: true
+    must_not_claim_background_was_modeled: true
+  - scientific_task_id: S01.ST.B4.fixed_support_information_budget
+    primary_metric: same_underlying_heads
+    requires_same_named_API: false
+    note: B4_is_not_a_third_track_or_new_head; no_frozen_support_members_this_step
+  - scientific_task_id: S01.ST.B5.sensor_to_endogenous_or_in_vivo_regime
+    primary_metric: scenario_not_automatic_pegRNA_MAE
+    requires_same_named_API: false
+    note: legal_unseen_cell_is_extrapolation; HAP1_not_primary_T
+  - scientific_task_id: S01.ST.R0.native_replay_access_check
+    primary_metric: native_replay_access_check
+    legal: true
+    this_step_does_not_pass_native_run: true
+  cannot:
+  - treat_ranking_score_as_absolute_rate_without_calibration
+  - swap_denominators
+  - count_seeds_heads_or_calibrated_copies_as_majority_models
+- model_family_id: OptiPrime
+  model_variant_id: OptiPrime.PREDICT_PE
+  role: existing_scorer_efficiency
+  generator_vs_scorer: scorer_or_other
+  native_head: predicted_editing_percent_100_c6_t
+  output_kind: expected_fraction
+  output_target: ode_endpoint_editing_percent
+  unit: percent_100_times_c6_t_not_corr_perc
+  derived: false
+  emitted_this_step: false
+  absolute_rate_without_calibration: false
+  paths:
+  - scientific_task_id: S01.ST.B1.exact_edit_candidate_selection
+    primary_metric: gain_over_random_at_k
+    also_report:
+    - best_measured_at_k
+    - observed_regret_at_k
+    k: *id001
+    legal: true
+    note: ranking_score_only_until_calibration; N_g<k not_applicable; forbid min(k,N)
+  - scientific_task_id: S01.ST.B2.matched_endpoint_precise_edit_prediction
+    primary_metric: MAE
+    display_unit: percentage_points
+    legal: true
+    requires_matched_endpoint: true
+    note: no_calibration_not_absolute_rate; different_denominators_not_interchangeable
+  - scientific_task_id: S01.ST.B3.cross_cell_editor_source_regime
+    primary_metric: same_as_underlying_B1_or_B2_on_scenario_slice
+    requires_same_named_API: false
+    unconditioned_cross_cell_ok: true
+    must_not_claim_background_was_modeled: false
+  - scientific_task_id: S01.ST.B4.fixed_support_information_budget
+    primary_metric: same_underlying_heads
+    requires_same_named_API: false
+    note: B4_is_not_a_third_track_or_new_head; no_frozen_support_members_this_step
+  - scientific_task_id: S01.ST.B5.sensor_to_endogenous_or_in_vivo_regime
+    primary_metric: scenario_not_automatic_pegRNA_MAE
+    requires_same_named_API: false
+    note: legal_unseen_cell_is_extrapolation; HAP1_not_primary_T
+  - scientific_task_id: S01.ST.R0.native_replay_access_check
+    primary_metric: native_replay_access_check
+    legal: true
+    this_step_does_not_pass_native_run: true
+  cannot:
+  - treat_ranking_score_as_absolute_rate_without_calibration
+  - swap_denominators
+  - count_seeds_heads_or_calibrated_copies_as_majority_models
+- model_family_id: OptiPrime
+  model_variant_id: OptiPrime.DESIGN_PE
+  role: generator
+  generator_vs_scorer: generator
+  native_head: DESIGN_PE_proposals
+  output_kind: design_proposals
+  output_target: scheme_proposals
+  unit: design_table_plus_predicted_percent
+  derived: false
+  emitted_this_step: false
+  absolute_rate_without_calibration: false
+  paths:
+  - scientific_task_id: S01.ST.B7.scheme_or_ngRNA_selection
+    primary_metric: design_constraint_and_budget_outputs
+    legal: true
+    note: generated_sequence_is_not_efficiency_truth; B1_original_request_not_satisfied_by_regeneration
+  - scientific_task_id: S01.ST.R0.native_replay_access_check
+    primary_metric: native_replay_access_check
+    legal: true
+    this_step_does_not_pass_native_run: true
+  cannot:
+  - treat_ranking_score_as_absolute_rate_without_calibration
+  - swap_denominators
+  - count_seeds_heads_or_calibrated_copies_as_majority_models
+- model_family_id: MinsePIE
+  model_variant_id: MinsePIE.relative_insertion
+  role: ins_only
+  generator_vs_scorer: scorer_or_other
+  native_head: zscore_relative_insertion
+  output_kind: ranking_score
+  output_target: relative_insertion_abundance
+  unit: zscore_not_absolute_efficiency
+  derived: false
+  emitted_this_step: false
+  absolute_rate_without_calibration: false
+  paths:
+  - scientific_task_id: S01.ST.INS.relative_insertion_abundance
+    primary_metric: native_relative_error_or_ranking_in_INS_unit
+    legal: true
+    forbidden:
+    - B2_absolute_efficiency
+    - affine_into_B2
+  - scientific_task_id: S01.ST.R0.native_replay_access_check
+    primary_metric: native_replay_access_check
+    legal: true
+    this_step_does_not_pass_native_run: true
+  cannot:
+  - treat_ranking_score_as_absolute_rate_without_calibration
+  - swap_denominators
+  - count_seeds_heads_or_calibrated_copies_as_majority_models
+- model_family_id: OPED
+  model_variant_id: OPED.predict_core
+  role: existing_scorer_ranking
+  generator_vs_scorer: scorer_or_other
+  native_head: oped_editing_score
+  output_kind: ranking_score
+  output_target: pegRNA_ranking_score
+  unit: native_score_ranking_only
+  derived: false
+  emitted_this_step: false
+  absolute_rate_without_calibration: false
+  paths:
+  - scientific_task_id: S01.ST.B1.exact_edit_candidate_selection
+    primary_metric: gain_over_random_at_k
+    also_report:
+    - best_measured_at_k
+    - observed_regret_at_k
+    k: *id001
+    legal: true
+    note: ranking_score_only_until_calibration; N_g<k not_applicable; forbid min(k,N)
+  - scientific_task_id: S01.ST.B3.cross_cell_editor_source_regime
+    primary_metric: same_as_underlying_B1_or_B2_on_scenario_slice
+    requires_same_named_API: false
+    unconditioned_cross_cell_ok: true
+    must_not_claim_background_was_modeled: true
+  - scientific_task_id: S01.ST.B4.fixed_support_information_budget
+    primary_metric: same_underlying_heads
+    requires_same_named_API: false
+    note: B4_is_not_a_third_track_or_new_head; no_frozen_support_members_this_step
+  - scientific_task_id: S01.ST.B5.sensor_to_endogenous_or_in_vivo_regime
+    primary_metric: scenario_not_automatic_pegRNA_MAE
+    requires_same_named_API: false
+    note: legal_unseen_cell_is_extrapolation; HAP1_not_primary_T
+  - scientific_task_id: S01.ST.R0.native_replay_access_check
+    primary_metric: native_replay_access_check
+    legal: true
+    this_step_does_not_pass_native_run: true
+  cannot:
+  - treat_ranking_score_as_absolute_rate_without_calibration
+  - swap_denominators
+  - count_seeds_heads_or_calibrated_copies_as_majority_models
+- model_family_id: OPED
+  model_variant_id: OPED.design_or_web
+  role: generator
+  generator_vs_scorer: generator
+  native_head: OPED_web_or_rule_designs
+  output_kind: design_proposals
+  output_target: ranked_pegRNA_combinations
+  unit: design_table
+  derived: false
+  emitted_this_step: false
+  absolute_rate_without_calibration: false
+  paths:
+  - scientific_task_id: S01.ST.B7.scheme_or_ngRNA_selection
+    primary_metric: design_constraint_and_budget_outputs
+    legal: true
+    note: generated_sequence_is_not_efficiency_truth; B1_original_request_not_satisfied_by_regeneration
+  - scientific_task_id: S01.ST.R0.native_replay_access_check
+    primary_metric: native_replay_access_check
+    legal: true
+    this_step_does_not_pass_native_run: true
+  cannot:
+  - treat_ranking_score_as_absolute_rate_without_calibration
+  - swap_denominators
+  - count_seeds_heads_or_calibrated_copies_as_majority_models
+- model_family_id: EasyPrime
+  model_variant_id: EasyPrime.PE2_score
+  role: existing_scorer_efficiency
+  generator_vs_scorer: scorer_or_other
+  native_head: predicted_PE2_efficiency
+  output_kind: ranking_score
+  output_target: PE2_efficiency
+  unit: native_predicted_efficiency
+  derived: false
+  emitted_this_step: false
+  absolute_rate_without_calibration: false
+  paths:
+  - scientific_task_id: S01.ST.B1.exact_edit_candidate_selection
+    primary_metric: gain_over_random_at_k
+    also_report:
+    - best_measured_at_k
+    - observed_regret_at_k
+    k: *id001
+    legal: true
+    note: ranking_score_only_until_calibration; N_g<k not_applicable; forbid min(k,N)
+  - scientific_task_id: S01.ST.B2.matched_endpoint_precise_edit_prediction
+    primary_metric: MAE
+    display_unit: percentage_points
+    legal: true
+    requires_matched_endpoint: true
+    note: no_calibration_not_absolute_rate; different_denominators_not_interchangeable
+  - scientific_task_id: S01.ST.B3.cross_cell_editor_source_regime
+    primary_metric: same_as_underlying_B1_or_B2_on_scenario_slice
+    requires_same_named_API: false
+    unconditioned_cross_cell_ok: true
+    must_not_claim_background_was_modeled: true
+  - scientific_task_id: S01.ST.B4.fixed_support_information_budget
+    primary_metric: same_underlying_heads
+    requires_same_named_API: false
+    note: B4_is_not_a_third_track_or_new_head; no_frozen_support_members_this_step
+  - scientific_task_id: S01.ST.B5.sensor_to_endogenous_or_in_vivo_regime
+    primary_metric: scenario_not_automatic_pegRNA_MAE
+    requires_same_named_API: false
+    note: legal_unseen_cell_is_extrapolation; HAP1_not_primary_T
+  - scientific_task_id: S01.ST.R0.native_replay_access_check
+    primary_metric: native_replay_access_check
+    legal: true
+    this_step_does_not_pass_native_run: true
+  cannot:
+  - treat_ranking_score_as_absolute_rate_without_calibration
+  - swap_denominators
+  - count_seeds_heads_or_calibrated_copies_as_majority_models
+- model_family_id: EasyPrime
+  model_variant_id: EasyPrime.PE3_combo_and_generate
+  role: pe3_combo
+  generator_vs_scorer: generator
+  native_head: predicted_PE3_combo_efficiency
+  output_kind: ranking_score
+  output_target: PE3_pegRNA_ngRNA_combo
+  unit: native_predicted_efficiency
+  derived: false
+  emitted_this_step: false
+  absolute_rate_without_calibration: false
+  paths:
+  - scientific_task_id: S01.ST.B7.scheme_or_ngRNA_selection
+    primary_metric: design_constraint_and_budget_outputs
+    legal: true
+    note: generated_sequence_is_not_efficiency_truth; B1_original_request_not_satisfied_by_regeneration
+  - scientific_task_id: S01.ST.R0.native_replay_access_check
+    primary_metric: native_replay_access_check
+    legal: true
+    this_step_does_not_pass_native_run: true
+  cannot:
+  - treat_ranking_score_as_absolute_rate_without_calibration
+  - swap_denominators
+  - count_seeds_heads_or_calibrated_copies_as_majority_models
+- model_family_id: PrimeNet
+  model_variant_id: PrimeNet.with_epigenetics
+  role: existing_scorer_three_class
+  generator_vs_scorer: scorer_or_other
+  native_head: valid_unedited_erroneous
+  output_kind: class_probability
+  output_target: three_class_editing_outcomes
+  unit: class_fractions_not_other_model_indices
+  derived: false
+  emitted_this_step: false
+  absolute_rate_without_calibration: false
+  paths:
+  - scientific_task_id: S01.ST.B1.exact_edit_candidate_selection
+    primary_metric: gain_over_random_at_k
+    also_report:
+    - best_measured_at_k
+    - observed_regret_at_k
+    k: *id001
+    legal: true
+    note: ranking_score_only_until_calibration; N_g<k not_applicable; forbid min(k,N)
+  - scientific_task_id: S01.ST.B2.matched_endpoint_precise_edit_prediction
+    primary_metric: MAE
+    display_unit: percentage_points
+    legal: true
+    requires_matched_endpoint: true
+    note: no_calibration_not_absolute_rate; different_denominators_not_interchangeable
+  - scientific_task_id: S01.ST.B3.cross_cell_editor_source_regime
+    primary_metric: same_as_underlying_B1_or_B2_on_scenario_slice
+    requires_same_named_API: false
+    unconditioned_cross_cell_ok: true
+    must_not_claim_background_was_modeled: false
+  - scientific_task_id: S01.ST.B4.fixed_support_information_budget
+    primary_metric: same_underlying_heads
+    requires_same_named_API: false
+    note: B4_is_not_a_third_track_or_new_head; no_frozen_support_members_this_step
+  - scientific_task_id: S01.ST.B5.sensor_to_endogenous_or_in_vivo_regime
+    primary_metric: scenario_not_automatic_pegRNA_MAE
+    requires_same_named_API: false
+    note: legal_unseen_cell_is_extrapolation; HAP1_not_primary_T
+  - scientific_task_id: S01.ST.R0.native_replay_access_check
+    primary_metric: native_replay_access_check
+    legal: true
+    this_step_does_not_pass_native_run: true
+  cannot:
+  - treat_ranking_score_as_absolute_rate_without_calibration
+  - swap_denominators
+  - count_seeds_heads_or_calibrated_copies_as_majority_models
+- model_family_id: PrimeNet
+  model_variant_id: PrimeNet.no_epigenetics
+  role: existing_scorer_efficiency
+  generator_vs_scorer: scorer_or_other
+  native_head: PrimeNet_no_epigenetics_head
+  output_kind: ranking_score
+  output_target: editing_score_contract_unverified_vs_three_class
+  unit: unknown_until_head_verified
+  derived: false
+  emitted_this_step: false
+  absolute_rate_without_calibration: false
+  paths:
+  - scientific_task_id: S01.ST.B1.exact_edit_candidate_selection
+    primary_metric: gain_over_random_at_k
+    also_report:
+    - best_measured_at_k
+    - observed_regret_at_k
+    k: *id001
+    legal: true
+    note: ranking_score_only_until_calibration; N_g<k not_applicable; forbid min(k,N)
+  - scientific_task_id: S01.ST.B2.matched_endpoint_precise_edit_prediction
+    primary_metric: MAE
+    display_unit: percentage_points
+    legal: true
+    requires_matched_endpoint: true
+    note: no_calibration_not_absolute_rate; different_denominators_not_interchangeable
+  - scientific_task_id: S01.ST.B3.cross_cell_editor_source_regime
+    primary_metric: same_as_underlying_B1_or_B2_on_scenario_slice
+    requires_same_named_API: false
+    unconditioned_cross_cell_ok: true
+    must_not_claim_background_was_modeled: false
+  - scientific_task_id: S01.ST.B4.fixed_support_information_budget
+    primary_metric: same_underlying_heads
+    requires_same_named_API: false
+    note: B4_is_not_a_third_track_or_new_head; no_frozen_support_members_this_step
+  - scientific_task_id: S01.ST.B5.sensor_to_endogenous_or_in_vivo_regime
+    primary_metric: scenario_not_automatic_pegRNA_MAE
+    requires_same_named_API: false
+    note: legal_unseen_cell_is_extrapolation; HAP1_not_primary_T
+  - scientific_task_id: S01.ST.R0.native_replay_access_check
+    primary_metric: native_replay_access_check
+    legal: true
+    this_step_does_not_pass_native_run: true
+  cannot:
+  - treat_ranking_score_as_absolute_rate_without_calibration
+  - swap_denominators
+  - count_seeds_heads_or_calibrated_copies_as_majority_models
+- model_family_id: ePRIDICT
+  model_variant_id: ePRIDICT.light
+  role: chromatin_scorer
+  generator_vs_scorer: scorer_or_other
+  native_head: epridict_score_light
+  output_kind: ranking_score
+  output_target: chromatin_editability
+  unit: epridict_score_and_genome_percentile
+  derived: false
+  emitted_this_step: false
+  absolute_rate_without_calibration: false
+  paths:
+  - scientific_task_id: S01.ST.B5.sensor_to_endogenous_or_in_vivo_regime
+    primary_metric: scenario_metrics_not_pegRNA_MAE
+    legal: true
+    note: not_a_pegRNA_efficiency_head; do_not_multiply_into_PRIDICT2
+  - scientific_task_id: S01.ST.R0.native_replay_access_check
+    primary_metric: native_replay_access_check
+    legal: true
+    this_step_does_not_pass_native_run: true
+  cannot:
+  - treat_ranking_score_as_absolute_rate_without_calibration
+  - swap_denominators
+  - count_seeds_heads_or_calibrated_copies_as_majority_models
+- model_family_id: ePRIDICT
+  model_variant_id: ePRIDICT.full
+  role: chromatin_scorer
+  generator_vs_scorer: scorer_or_other
+  native_head: epridict_score_full
+  output_kind: ranking_score
+  output_target: chromatin_editability
+  unit: epridict_score_full_tracks
+  derived: false
+  emitted_this_step: false
+  absolute_rate_without_calibration: false
+  paths:
+  - scientific_task_id: S01.ST.B5.sensor_to_endogenous_or_in_vivo_regime
+    primary_metric: scenario_metrics_not_pegRNA_MAE
+    legal: true
+    note: not_a_pegRNA_efficiency_head; do_not_multiply_into_PRIDICT2
+  - scientific_task_id: S01.ST.R0.native_replay_access_check
+    primary_metric: native_replay_access_check
+    legal: true
+    this_step_does_not_pass_native_run: true
+  cannot:
+  - treat_ranking_score_as_absolute_rate_without_calibration
+  - swap_denominators
+  - count_seeds_heads_or_calibrated_copies_as_majority_models
+- model_family_id: PrimeDesign
+  model_variant_id: PrimeDesign.rule_generate
+  role: generator
+  generator_vs_scorer: generator
+  native_head: PrimeDesign_rule_generate
+  output_kind: design_proposals
+  output_target: pegRNA_ngRNA_designs
+  unit: design_table_CFD_is_not_PE_efficiency
+  derived: false
+  emitted_this_step: false
+  absolute_rate_without_calibration: false
+  paths:
+  - scientific_task_id: S01.ST.B7.scheme_or_ngRNA_selection
+    primary_metric: design_constraint_and_budget_outputs
+    legal: true
+    note: generated_sequence_is_not_efficiency_truth; B1_original_request_not_satisfied_by_regeneration
+  - scientific_task_id: S01.ST.R0.native_replay_access_check
+    primary_metric: native_replay_access_check
+    legal: true
+    this_step_does_not_pass_native_run: true
+  cannot:
+  - treat_ranking_score_as_absolute_rate_without_calibration
+  - swap_denominators
+  - count_seeds_heads_or_calibrated_copies_as_majority_models
+- model_family_id: SimpleFixedReference
+  model_variant_id: SimpleFixed.R_random_equal_prob_without_replacement
+  role: baseline_b1
+  generator_vs_scorer: scorer_or_other
+  native_head: closed_form_random_best_at_k
+  output_kind: ranking_score
+  output_target: equal_probability_selection_reference
+  unit: analytic_expectation_not_PE_efficiency
+  derived: false
+  emitted_this_step: false
+  absolute_rate_without_calibration: false
+  paths:
+  - scientific_task_id: S01.ST.B1.exact_edit_candidate_selection
+    primary_metric: gain_over_random_at_k
+    also_report:
+    - best_measured_at_k
+    - observed_regret_at_k
+    k: *id001
+    legal: true
+    note: ranking_score_only_until_calibration; N_g<k not_applicable; forbid min(k,N)
+  - scientific_task_id: S01.ST.B3.cross_cell_editor_source_regime
+    primary_metric: same_as_underlying_B1_or_B2_on_scenario_slice
+    requires_same_named_API: false
+    unconditioned_cross_cell_ok: true
+    must_not_claim_background_was_modeled: true
+  - scientific_task_id: S01.ST.B4.fixed_support_information_budget
+    primary_metric: same_underlying_heads
+    requires_same_named_API: false
+    note: B4_is_not_a_third_track_or_new_head; no_frozen_support_members_this_step
+  - scientific_task_id: S01.ST.B5.sensor_to_endogenous_or_in_vivo_regime
+    primary_metric: scenario_not_automatic_pegRNA_MAE
+    requires_same_named_API: false
+    note: legal_unseen_cell_is_extrapolation; HAP1_not_primary_T
+  - scientific_task_id: S01.ST.R0.native_replay_access_check
+    primary_metric: native_replay_access_check
+    legal: true
+    this_step_does_not_pass_native_run: true
+  cannot:
+  - treat_ranking_score_as_absolute_rate_without_calibration
+  - swap_denominators
+  - count_seeds_heads_or_calibrated_copies_as_majority_models
+- model_family_id: SimpleFixedReference
+  model_variant_id: SimpleFixed.R_public_hash_order
+  role: baseline_b1
+  generator_vs_scorer: scorer_or_other
+  native_head: frozen_public_hash_order
+  output_kind: ranking_score
+  output_target: within_group_order
+  unit: deterministic_order
+  derived: false
+  emitted_this_step: false
+  absolute_rate_without_calibration: false
+  paths:
+  - scientific_task_id: S01.ST.B1.exact_edit_candidate_selection
+    primary_metric: gain_over_random_at_k
+    also_report:
+    - best_measured_at_k
+    - observed_regret_at_k
+    k: *id001
+    legal: true
+    note: ranking_score_only_until_calibration; N_g<k not_applicable; forbid min(k,N)
+  - scientific_task_id: S01.ST.B3.cross_cell_editor_source_regime
+    primary_metric: same_as_underlying_B1_or_B2_on_scenario_slice
+    requires_same_named_API: false
+    unconditioned_cross_cell_ok: true
+    must_not_claim_background_was_modeled: true
+  - scientific_task_id: S01.ST.B4.fixed_support_information_budget
+    primary_metric: same_underlying_heads
+    requires_same_named_API: false
+    note: B4_is_not_a_third_track_or_new_head; no_frozen_support_members_this_step
+  - scientific_task_id: S01.ST.B5.sensor_to_endogenous_or_in_vivo_regime
+    primary_metric: scenario_not_automatic_pegRNA_MAE
+    requires_same_named_API: false
+    note: legal_unseen_cell_is_extrapolation; HAP1_not_primary_T
+  - scientific_task_id: S01.ST.R0.native_replay_access_check
+    primary_metric: native_replay_access_check
+    legal: true
+    this_step_does_not_pass_native_run: true
+  cannot:
+  - treat_ranking_score_as_absolute_rate_without_calibration
+  - swap_denominators
+  - count_seeds_heads_or_calibrated_copies_as_majority_models
+- model_family_id: SimpleFixedReference
+  model_variant_id: SimpleFixed.R_geometry_heuristic_v0
+  role: baseline_b1
+  generator_vs_scorer: scorer_or_other
+  native_head: geometry_heuristic_v0
+  output_kind: ranking_score
+  output_target: within_group_geometry_score
+  unit: heuristic_score_interval_unfrozen
+  derived: false
+  emitted_this_step: false
+  absolute_rate_without_calibration: false
+  paths:
+  - scientific_task_id: S01.ST.B1.exact_edit_candidate_selection
+    primary_metric: gain_over_random_at_k
+    also_report:
+    - best_measured_at_k
+    - observed_regret_at_k
+    k: *id001
+    legal: true
+    note: ranking_score_only_until_calibration; N_g<k not_applicable; forbid min(k,N)
+  - scientific_task_id: S01.ST.B3.cross_cell_editor_source_regime
+    primary_metric: same_as_underlying_B1_or_B2_on_scenario_slice
+    requires_same_named_API: false
+    unconditioned_cross_cell_ok: true
+    must_not_claim_background_was_modeled: true
+  - scientific_task_id: S01.ST.B4.fixed_support_information_budget
+    primary_metric: same_underlying_heads
+    requires_same_named_API: false
+    note: B4_is_not_a_third_track_or_new_head; no_frozen_support_members_this_step
+  - scientific_task_id: S01.ST.B5.sensor_to_endogenous_or_in_vivo_regime
+    primary_metric: scenario_not_automatic_pegRNA_MAE
+    requires_same_named_API: false
+    note: legal_unseen_cell_is_extrapolation; HAP1_not_primary_T
+  - scientific_task_id: S01.ST.R0.native_replay_access_check
+    primary_metric: native_replay_access_check
+    legal: true
+    this_step_does_not_pass_native_run: true
+  cannot:
+  - treat_ranking_score_as_absolute_rate_without_calibration
+  - swap_denominators
+  - count_seeds_heads_or_calibrated_copies_as_majority_models
+- model_family_id: TFM
+  model_variant_id: TFM.unpublished_ordinary_baseline
+  role: unknown_capability
+  generator_vs_scorer: scorer_or_other
+  native_head: unknown
+  output_kind: unknown
+  output_target: unknown
+  unit: unknown
+  derived: false
+  emitted_this_step: false
+  absolute_rate_without_calibration: false
+  paths:
+  - scientific_task_id: S01.ST.R0.native_replay_access_check
+    primary_metric: native_replay_access_check
+    legal: true
+    this_step_does_not_pass_native_run: true
+  cannot:
+  - treat_ranking_score_as_absolute_rate_without_calibration
+  - swap_denominators
+  - count_seeds_heads_or_calibrated_copies_as_majority_models
+- model_family_id: DeepPrime6
+  model_variant_id: DeepPrime6.candidate
+  role: unknown_capability
+  generator_vs_scorer: scorer_or_other
+  native_head: unknown
+  output_kind: unknown
+  output_target: unknown
+  unit: unknown
+  derived: false
+  emitted_this_step: false
+  absolute_rate_without_calibration: false
+  paths:
+  - scientific_task_id: S01.ST.R0.native_replay_access_check
+    primary_metric: native_replay_access_check
+    legal: true
+    this_step_does_not_pass_native_run: true
+  cannot:
+  - treat_ranking_score_as_absolute_rate_without_calibration
+  - swap_denominators
+  - count_seeds_heads_or_calibrated_copies_as_majority_models
+- model_family_id: DeepPrime7
+  model_variant_id: DeepPrime7.candidate
+  role: unknown_capability
+  generator_vs_scorer: scorer_or_other
+  native_head: unknown
+  output_kind: unknown
+  output_target: unknown
+  unit: unknown
+  derived: false
+  emitted_this_step: false
+  absolute_rate_without_calibration: false
+  paths:
+  - scientific_task_id: S01.ST.R0.native_replay_access_check
+    primary_metric: native_replay_access_check
+    legal: true
+    this_step_does_not_pass_native_run: true
+  cannot:
+  - treat_ranking_score_as_absolute_rate_without_calibration
+  - swap_denominators
+  - count_seeds_heads_or_calibrated_copies_as_majority_models
+- model_family_id: NYGenomePrimeEdit
+  model_variant_id: NYGenome.ClinVar_design_tool
+  role: generator
+  generator_vs_scorer: generator
+  native_head: NYGenome_ClinVar_design_catalog
+  output_kind: design_proposals
+  output_target: designed_unmeasured_pegRNA
+  unit: design_table_PBS13_RTT16_NGG_space
+  derived: false
+  emitted_this_step: false
+  absolute_rate_without_calibration: false
+  paths:
+  - scientific_task_id: S01.ST.B7.scheme_or_ngRNA_selection
+    primary_metric: design_constraint_and_budget_outputs
+    legal: true
+    note: generated_sequence_is_not_efficiency_truth; B1_original_request_not_satisfied_by_regeneration
+  - scientific_task_id: S01.ST.R0.native_replay_access_check
+    primary_metric: native_replay_access_check
+    legal: true
+    this_step_does_not_pass_native_run: true
+  cannot:
+  - treat_ranking_score_as_absolute_rate_without_calibration
+  - swap_denominators
+  - count_seeds_heads_or_calibrated_copies_as_majority_models
+- model_family_id: PrimeVar
+  model_variant_id: PrimeVar.design_database
+  role: generator
+  generator_vs_scorer: generator
+  native_head: PrimeVar_design_database
+  output_kind: design_proposals
+  output_target: designed_unmeasured_catalog
+  unit: design_entries_not_observations
+  derived: false
+  emitted_this_step: false
+  absolute_rate_without_calibration: false
+  paths:
+  - scientific_task_id: S01.ST.B7.scheme_or_ngRNA_selection
+    primary_metric: design_constraint_and_budget_outputs
+    legal: true
+    note: generated_sequence_is_not_efficiency_truth; B1_original_request_not_satisfied_by_regeneration
+  - scientific_task_id: S01.ST.R0.native_replay_access_check
+    primary_metric: native_replay_access_check
+    legal: true
+    this_step_does_not_pass_native_run: true
+  cannot:
+  - treat_ranking_score_as_absolute_rate_without_calibration
+  - swap_denominators
+  - count_seeds_heads_or_calibrated_copies_as_majority_models
+- model_family_id: PRIMEDel
+  model_variant_id: PRIMEDel.paired_guide_generate
+  role: generator
+  generator_vs_scorer: generator
+  native_head: PRIMEDel_paired_design
+  output_kind: design_proposals
+  output_target: paired_prime_editing_design
+  unit: joint_design_not_two_single_guide_truths
+  derived: false
+  emitted_this_step: false
+  absolute_rate_without_calibration: false
+  paths:
+  - scientific_task_id: S01.ST.B7.scheme_or_ngRNA_selection
+    primary_metric: design_constraint_and_budget_outputs
+    legal: true
+    note: generated_sequence_is_not_efficiency_truth; B1_original_request_not_satisfied_by_regeneration
+  - scientific_task_id: S01.ST.R0.native_replay_access_check
+    primary_metric: native_replay_access_check
+    legal: true
+    this_step_does_not_pass_native_run: true
+  cannot:
+  - treat_ranking_score_as_absolute_rate_without_calibration
+  - swap_denominators
+  - count_seeds_heads_or_calibrated_copies_as_majority_models
+- model_family_id: PrimeNet
+  model_variant_id: PrimeNet.retrain_other_models_not_native
+  role: not_native_retrain
+  generator_vs_scorer: scorer_or_other
+  native_head: retrained_third_party_directories
+  output_kind: unknown
+  output_target: not_original_DeepPE_PRIDICT_DeepPrime
+  unit: unknown
+  derived: false
+  emitted_this_step: false
+  absolute_rate_without_calibration: false
+  paths:
+  - scientific_task_id: S01.ST.R0.native_replay_access_check
+    primary_metric: native_replay_access_check
+    legal: true
+    this_step_does_not_pass_native_run: true
+  cannot:
+  - treat_ranking_score_as_absolute_rate_without_calibration
+  - swap_denominators
+  - count_seeds_heads_or_calibrated_copies_as_majority_models
+eligibility_row_count_reference: 198

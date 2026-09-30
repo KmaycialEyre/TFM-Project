@@ -1,0 +1,105 @@
+meta:
+  document: e1_representation_audit
+  date: 2026-09-23
+  agent: S04-A
+  decision: 提案
+  companion_md: E1分层报告.md
+  do_not_merge_probability_and_stress_into_one_accuracy: true
+  reference_zero_error_is_not_full_library_error_free: true
+  parser_does_not_generate_reference: true
+  no_second_adjudicator: true
+splits:
+  dev:
+    seed: 7
+    n: 24
+    role: choose TP53 strand formula only
+    excluded_from_e1: true
+  probability:
+    seed: 20260923
+    n: 36
+    by_family:
+      TP53: 16
+      PRIDICT2: 8
+      MinsePIE: 6
+      DeepPrime: 6
+    files:
+      - snapshots/e1_probability_rows_2026-09-23.json
+  stress:
+    n: 8
+    files:
+      - snapshots/e1_stress_rows_2026-09-23.json
+  census_not_e1:
+    - PBS_RTT_5to3 full-table identity
+    - D16 count identities
+    - Diverse window uniqueness
+probability_results:
+  TP53:
+    n: 16
+    correct:
+      peg_id: 16
+      PBS_RTT_formula: 16
+      extension_in_oligo: 16
+      WT_neq_edit: 16
+    error: {}
+    ambiguous:
+      assembly_name: 16
+    omission:
+      full_CorrectEdit_not_substring_of_oligo: 16
+    mis_isolation: 0
+  PRIDICT2:
+    n: 8
+    correct:
+      barcode: 8
+      spacer20_extra_G: 8
+      length_fields: 8
+      wt_in_finaloligo: 8
+      HEK_null_as_not_measured: 1
+    error: {}
+    ambiguous: {}
+    omission: {}
+    mis_isolation: 0
+  MinsePIE:
+    n: 6
+    correct:
+      keys_readable: 6
+      percIns_equals_mean_in_this_sample_only: 6
+    error: {}
+    ambiguous: {}
+    omission:
+      does_not_estimate_scaling_prevalence: true
+    mis_isolation: 0
+    note: do not generalize percIns==mean; scaling lives in stress set
+  DeepPrime:
+    n: 6
+    correct:
+      WT74_len: 6
+      RTPBS_len_identity: 6
+      type_onehot: 6
+    error: {}
+    ambiguous:
+      processed_zero_denominator: 1
+    omission:
+      no_class_counts: 6
+    mis_isolation: 0
+stress_results:
+  n: 8
+  passed_identity_or_correct_isolation:
+    - TP53_plus_INS_formula
+    - TP53_minus_INS_formula
+    - peg_0_undefined_no_coverage
+    - peg_4_count_identity
+    - deletion_0_split_constructs
+    - spacer_extra_G
+    - percIns_ne_mean_keep_scaling
+    - feat8_masked_deletion_product_omission
+  errors: []
+  do_not_extrapolate_population_error_rate: true
+census_observations_not_e1_accuracy:
+  tp53_plus_formula: 14810/14810
+  tp53_minus_formula: 13409/13409
+  d16_aligned_identity_fail: 0
+  d16_backsub_fail_on_design_keys: 0
+  diverse_complete_window_pairs_with_gt1_row: 0
+  sheet2_physical_vs_splits_name_equal: 0
+  sheet2_train_vs_splits_name_equal: 22956/22956
+  not_accepted_baseline: true

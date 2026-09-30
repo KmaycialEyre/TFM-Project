@@ -1,0 +1,311 @@
+# S10 Agent B 草稿。日期 2026-09-30。decision 仅提案/未验证。
+# 只新建于 _drafts/B/。未改 S01–S09、指南、架构图、可行性审计、baselines、其他 workspace。
+# 未读目录名含 v1.0 的旧版。未 git commit。未跑模型、未下载权重、未数值拟合。
+# 未复制 Feat8 / FASTQ / xlsx / pt / pkl / sav，未把 S09 parquet 整包拷入。
+# 静态匹配 ≠ 原生运行已通过。S_m 本步不取得。task_eligible 不得 true。
+# C_task / C_end 未核定。k=[1,3,5]。delta=null。fit_executed=false。
+schema_version: S10_draft_B
+step_id: S10
+agent: B
+date: '2026-09-30'
+decision: 提案
+verification_status: 未验证
+document_type: task_access_plan
+task_eligible: false
+C_task: 未核定
+C_end: 未核定
+formal_run_steps:
+- S11
+- S12
+- S13
+- S14
+tasks:
+- task_plan_id: TAP.S10.BM.S09.cand.TP53.D16.exact_edit_candidate_selection
+  candidate_package_id: BM.S09.cand.TP53.D16
+  scientific_task_id: S01.ST.B1.exact_edit_candidate_selection
+  endpoint_contract_id: EC.TP53.D16.unfiltered_counts.v0
+  candidates_required: all_measured_candidates_in_the_package_decision_groups_or_B2_slice; do_not_materialize_full_library_sequences_in_this_draft
+  required_heads:
+  - ranking_score_on_existing_candidates
+  variants_in_U:
+  - DeepPrime.GuideRNA_existing
+  - DeepPrime.base_and_FT_family
+  - PRIDICT.v1_intended_unintended_unedited
+  - PRIDICT2.deeppridict_existing_candidate
+  - DeepPE.DeepPE_score
+  - DeepPE.PE_type
+  - DeepPE.PE_position
+  - OptiPrime.PREDICT_PE
+  - OPED.predict_core
+  - EasyPrime.PE2_score
+  - PrimeNet.with_epigenetics
+  - PrimeNet.no_epigenetics
+  - SimpleFixed.R_random_equal_prob_without_replacement
+  - SimpleFixed.R_public_hash_order
+  - SimpleFixed.R_geometry_heuristic_v0
+  variants_U_unknown:
+  - TFM.unpublished_ordinary_baseline
+  - DeepPrime6.candidate
+  - DeepPrime7.candidate
+  - PrimeNet.retrain_other_models_not_native
+  variants_in_R: []
+  variants_in_S: []
+  completeness: every_planned_key_for_all_candidates_in_each_decision_group_has_ok_or_preregistered_evaluable_abstain;
+    N_g<k remains not_applicable; do not drop groups after seeing scores
+  failure_policy:
+    status_vocab:
+    - ok
+    - unsupported_input
+    - missing_input
+    - runtime_error
+    - timeout
+    - abstain
+    score_on_failure: null
+    forbid_fill_zero_efficiency: true
+    primary_analysis: required_outputs_complete
+    failure_does_not_rewrite_R: true
+    derived_zero_denominator:
+      status: abstain
+      reason_code: derived_target_undefined
+      not_native_abstention: true
+  this_step_emits_real_prediction_rows: false
+  task_eligible: false
+  k: &id001
+  - 1
+  - 3
+  - 5
+  delta: null
+  tau: unset
+- task_plan_id: TAP.S10.BM.S09.cand.TP53.D16.matched_endpoint_precise_edit_prediction
+  candidate_package_id: BM.S09.cand.TP53.D16
+  scientific_task_id: S01.ST.B2.matched_endpoint_precise_edit_prediction
+  endpoint_contract_id: EC.TP53.D16.unfiltered_counts.v0
+  candidates_required: all_measured_candidates_in_the_package_decision_groups_or_B2_slice; do_not_materialize_full_library_sequences_in_this_draft
+  required_heads:
+  - matched_endpoint_score_or_expected_fraction
+  variants_in_U:
+  - DeepPrime.GuideRNA_existing
+  - DeepPrime.base_and_FT_family
+  - PRIDICT.v1_intended_unintended_unedited
+  - PRIDICT2.deeppridict_existing_candidate
+  - DeepPE.DeepPE_score
+  - OptiPrime.PREDICT_PE
+  - EasyPrime.PE2_score
+  - PrimeNet.with_epigenetics
+  - PrimeNet.no_epigenetics
+  variants_U_unknown:
+  - TFM.unpublished_ordinary_baseline
+  - DeepPrime6.candidate
+  - DeepPrime7.candidate
+  - PrimeNet.retrain_other_models_not_native
+  variants_in_R: []
+  variants_in_S: []
+  completeness: every_planned_key_for_all_candidates_on_the_frozen_B2_slice_has_ok_or_evaluable_abstain;
+    native_out_of_bounds_retained; NaN/Inf is failure not zero
+  failure_policy:
+    status_vocab:
+    - ok
+    - unsupported_input
+    - missing_input
+    - runtime_error
+    - timeout
+    - abstain
+    score_on_failure: null
+    forbid_fill_zero_efficiency: true
+    primary_analysis: required_outputs_complete
+    failure_does_not_rewrite_R: true
+    derived_zero_denominator:
+      status: abstain
+      reason_code: derived_target_undefined
+      not_native_abstention: true
+  this_step_emits_real_prediction_rows: false
+  task_eligible: false
+  k: null
+  delta: null
+  tau: unset
+- task_plan_id: TAP.S10.BM.S09.cand.INS.MinsePIE.relative_insertion_abundance
+  candidate_package_id: BM.S09.cand.INS.MinsePIE
+  scientific_task_id: S01.ST.INS.relative_insertion_abundance
+  endpoint_contract_id: EC.MINSEPIE.RESULTS.percIns.v0
+  candidates_required: all_measured_candidates_in_the_package_decision_groups_or_B2_slice; do_not_materialize_full_library_sequences_in_this_draft
+  required_heads:
+  - relative_insertion_z_or_percIns_native
+  variants_in_U:
+  - MinsePIE.relative_insertion
+  variants_U_unknown:
+  - TFM.unpublished_ordinary_baseline
+  - DeepPrime6.candidate
+  - DeepPrime7.candidate
+  - PrimeNet.retrain_other_models_not_native
+  variants_in_R:
+  - MinsePIE.relative_insertion
+  variants_in_S: []
+  completeness: every_planned_key_on_INS_native_percIns_slice_complete; results_and_screendata_must_not_be_added;
+    scaled_z_not_this_package
+  failure_policy:
+    status_vocab:
+    - ok
+    - unsupported_input
+    - missing_input
+    - runtime_error
+    - timeout
+    - abstain
+    score_on_failure: null
+    forbid_fill_zero_efficiency: true
+    primary_analysis: required_outputs_complete
+    failure_does_not_rewrite_R: true
+    derived_zero_denominator:
+      status: abstain
+      reason_code: derived_target_undefined
+      not_native_abstention: true
+  this_step_emits_real_prediction_rows: false
+  task_eligible: false
+  k: null
+  delta: null
+  tau: unset
+- task_plan_id: TAP.S10.BM.S09.cand.Diverse.B1.exact_edit_candidate_selection
+  candidate_package_id: BM.S09.cand.Diverse.B1
+  scientific_task_id: S01.ST.B1.exact_edit_candidate_selection
+  endpoint_contract_id: null
+  candidates_required: all_measured_candidates_in_the_package_decision_groups_or_B2_slice; do_not_materialize_full_library_sequences_in_this_draft
+  required_heads:
+  - ranking_score_on_existing_candidates
+  variants_in_U: []
+  variants_U_unknown:
+  - TFM.unpublished_ordinary_baseline
+  - DeepPrime6.candidate
+  - DeepPrime7.candidate
+  - PrimeNet.retrain_other_models_not_native
+  variants_in_R: []
+  variants_in_S: []
+  completeness: every_planned_key_for_all_candidates_in_each_decision_group_has_ok_or_preregistered_evaluable_abstain;
+    N_g<k remains not_applicable; do not drop groups after seeing scores
+  failure_policy:
+    status_vocab:
+    - ok
+    - unsupported_input
+    - missing_input
+    - runtime_error
+    - timeout
+    - abstain
+    score_on_failure: null
+    forbid_fill_zero_efficiency: true
+    primary_analysis: required_outputs_complete
+    failure_does_not_rewrite_R: true
+    derived_zero_denominator:
+      status: abstain
+      reason_code: derived_target_undefined
+      not_native_abstention: true
+  this_step_emits_real_prediction_rows: false
+  task_eligible: false
+  k: *id001
+  delta: null
+  tau: unset
+- task_plan_id: TAP.S10.SRC.S06.ClinVar.Feat8.exact_edit_candidate_selection
+  candidate_package_id: SRC.S06.ClinVar.Feat8
+  scientific_task_id: S01.ST.B1.exact_edit_candidate_selection
+  endpoint_contract_id: EC.DEEPPRIME.CLINVAR.measured_pe_efficiency.v0
+  candidates_required: all_measured_candidates_in_the_package_decision_groups_or_B2_slice; do_not_materialize_full_library_sequences_in_this_draft
+  required_heads:
+  - ranking_score_on_existing_candidates
+  variants_in_U:
+  - DeepPrime.GuideRNA_existing
+  - DeepPrime.base_and_FT_family
+  - PRIDICT.v1_intended_unintended_unedited
+  - DeepPE.DeepPE_score
+  - DeepPE.PE_type
+  - DeepPE.PE_position
+  - OptiPrime.PREDICT_PE
+  - OPED.predict_core
+  - EasyPrime.PE2_score
+  - PrimeNet.with_epigenetics
+  - PrimeNet.no_epigenetics
+  - SimpleFixed.R_random_equal_prob_without_replacement
+  - SimpleFixed.R_public_hash_order
+  - SimpleFixed.R_geometry_heuristic_v0
+  variants_U_unknown:
+  - TFM.unpublished_ordinary_baseline
+  - DeepPrime6.candidate
+  - DeepPrime7.candidate
+  - PrimeNet.retrain_other_models_not_native
+  variants_in_R: []
+  variants_in_S: []
+  completeness: every_planned_key_for_all_candidates_in_each_decision_group_has_ok_or_preregistered_evaluable_abstain;
+    N_g<k remains not_applicable; do not drop groups after seeing scores
+  failure_policy:
+    status_vocab:
+    - ok
+    - unsupported_input
+    - missing_input
+    - runtime_error
+    - timeout
+    - abstain
+    score_on_failure: null
+    forbid_fill_zero_efficiency: true
+    primary_analysis: required_outputs_complete
+    failure_does_not_rewrite_R: true
+    derived_zero_denominator:
+      status: abstain
+      reason_code: derived_target_undefined
+      not_native_abstention: true
+  this_step_emits_real_prediction_rows: false
+  task_eligible: false
+  k: *id001
+  delta: null
+  tau: unset
+- task_plan_id: TAP.S10.SRC.S06.ClinVar.Feat8.matched_endpoint_precise_edit_prediction
+  candidate_package_id: SRC.S06.ClinVar.Feat8
+  scientific_task_id: S01.ST.B2.matched_endpoint_precise_edit_prediction
+  endpoint_contract_id: EC.DEEPPRIME.CLINVAR.measured_pe_efficiency.v0
+  candidates_required: all_measured_candidates_in_the_package_decision_groups_or_B2_slice; do_not_materialize_full_library_sequences_in_this_draft
+  required_heads:
+  - matched_endpoint_score_or_expected_fraction
+  variants_in_U:
+  - DeepPrime.GuideRNA_existing
+  - DeepPrime.base_and_FT_family
+  - PRIDICT.v1_intended_unintended_unedited
+  - DeepPE.DeepPE_score
+  - OptiPrime.PREDICT_PE
+  - EasyPrime.PE2_score
+  - PrimeNet.with_epigenetics
+  - PrimeNet.no_epigenetics
+  variants_U_unknown:
+  - TFM.unpublished_ordinary_baseline
+  - DeepPrime6.candidate
+  - DeepPrime7.candidate
+  - PrimeNet.retrain_other_models_not_native
+  variants_in_R:
+  - DeepPrime.GuideRNA_existing
+  - DeepPrime.base_and_FT_family
+  variants_in_S: []
+  completeness: every_planned_key_for_all_candidates_on_the_frozen_B2_slice_has_ok_or_evaluable_abstain;
+    native_out_of_bounds_retained; NaN/Inf is failure not zero
+  failure_policy:
+    status_vocab:
+    - ok
+    - unsupported_input
+    - missing_input
+    - runtime_error
+    - timeout
+    - abstain
+    score_on_failure: null
+    forbid_fill_zero_efficiency: true
+    primary_analysis: required_outputs_complete
+    failure_does_not_rewrite_R: true
+    derived_zero_denominator:
+      status: abstain
+      reason_code: derived_target_undefined
+      not_native_abstention: true
+  this_step_emits_real_prediction_rows: false
+  task_eligible: false
+  k: null
+  delta: null
+  tau: unset
+common_panel:
+  panel_id: unassigned
+  members: []
+  empty: true
+  reason: no_fixed_model_set_shares_the_same_edit_construct_condition_pool_endpoint_and_joint_independence_on_materialized_packages;
+    in_R_rows_are_in_source_only_and_on_disjoint_endpoints
+  narrow_panel_must_not_extrapolate_to_full_domain: true
+  must_not_take_post_prediction_success_intersection: true

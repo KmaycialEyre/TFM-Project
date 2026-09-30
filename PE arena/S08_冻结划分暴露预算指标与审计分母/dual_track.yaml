@@ -1,0 +1,286 @@
+# S08 正式交付（Agent C）。日期 2026-09-26。
+# 开发期协议登记（提案），不是 S13 封存。草稿路径引用，未改写草稿。
+# decision 仅提案/未验证。fit_executed 必须保持 false。task_eligible 必须保持 false。
+# bound_from: _drafts/B/dual_track.yaml
+# S08 Agent B 草稿。日期 2026-09-26。decision 仅提案/未验证。
+# 书面合同：第二层 S08.1–S08.2；第三层 S08.2。不物化成员。不拟合 b。不选模。
+# model_family_id 复用 S02，不另造族名。Track A/B ≠ B1–B7 ≠ B-data/B-method/B-feature。
+schema_version: S08_formal
+step_id: S08
+agent: C
+draft_agent: B
+authority: Agent_B
+bound_from: _drafts/B/dual_track.yaml
+protocol_id: PROT.S08.draft
+protocol_benchmark_id: BM.S05.draft
+panel_id: unassigned
+this_step_is_not_s13_seal: true
+document_type: dual_track
+status: S08_formal_unverified
+decision: 提案
+date: '2026-09-26'
+task_eligible: false
+model_comparable: false
+native_reproduced: false
+main_analysis_open: false
+fit_executed: false
+batch_corrected: false
+mother_set_sealed: false
+members_materialized: false
+formal_query_run: false
+s13_two_track_lists_sealed: false
+s14_may_not_select_s15: true
+engineering_trial_is_not_formal_mother_set: true
+written_contract_overrides_architecture_ticks: true
+s02_family_ids_reused: true
+static_input_available_is_not_participating: true
+track_vs_task_family_vs_learning_use:
+  Track_A_B: 执行赛道
+  B1_to_B7_and_R0: 任务族索引
+  B_data_B_method_B_feature: Track B 的学习用途
+  must_not_mix_names: true
+identity_binding:
+  model_family_id:
+    meaning: 模型族。S08 计「多数模型」时以族为单位。
+    source: S02_数据来源与模型注册/model_registry.yaml
+    reuse_only: true
+    registered_family_ids:
+      - DeepPrime
+      - PRIDICT
+      - PRIDICT2
+      - DeepPE
+      - OptiPrime
+      - MinsePIE
+      - OPED
+      - EasyPrime
+      - PrimeNet
+      - ePRIDICT
+      - PrimeDesign
+      - SimpleFixedReference
+      - TFM
+      - DeepPrime6
+      - DeepPrime7
+      - NYGenomePrimeEdit
+      - PrimeVar
+      - PRIMEDel
+  model_variant_id:
+    meaning: 绑定具体方法配方、父模型、原生或学习规则、输入/输出及部署配置。
+    source: S02 model_variant_id；S07 原生合同按变体挂接
+    distinct_identities_required_for:
+      - 细胞头
+      - 集成成员 vs 集成均值
+      - light vs full
+      - 新增特征通道
+      - 生成入口 vs 已有候选评分入口
+      - 校准版 vs 父点模型
+      - 区间扩展 vs 点模型
+    cannot_overwrite_parent_in_place: true
+  realization_id:
+    meaning: 实际 checkpoint、拟合变换、种子和支持状态。
+    binds_to: run_id
+    requires:
+      - state_digest
+      - parent_weight_id_or_null
+      - training_or_support_member_digest_or_unassigned
+    public_result_must_locate_one_realization: true
+    status_this_step: unassigned_until_S13
+  majority_model_counting:
+    unit: model_family_id
+    cannot_count_as_separate_majority_models:
+      - 多种子
+      - 多个输出头
+      - 校准版
+      - 同一父模型的区间扩展
+      - 同一配方的集成成员
+    cannot_pick_weights_after_seeing_each_query: true
+    engineering_trial_combo_not_mother_set: true
+    s13_seals_final_two_track_lists: true
+tracks:
+  - track_id: A-native
+    execution_condition: 官方资产和原生计算直接推理
+    freeze_requirements:
+      - 完整基础预测器固定
+      - 内部参数固定
+      - 原生依赖固定（含 Tm/MFE/上游分数/mean-std 文件名与集成顺序）
+    may_not:
+      - 用公共 Tm 替换 DeepPrime 原生 Tm
+      - 把 keys-only 或接口匹配写成原生复现
+      - 静默换成目标背景检查点
+    typical_parent: 已登记评分或生成变体
+    fit_executed: false
+    template_only_not_selected_deployment: true
+  - track_id: A-context
+    execution_condition: 模型原本支持上下文、检索或示例输入
+    freeze_requirements:
+      - 合法支持成员规则固定（本步不定具体成员）
+      - 检索库固定
+      - 顺序固定
+      - 上下文单位固定
+      - 无标签查询可见范围固定
+    may_not:
+      - 用查询标签检索或选择示例
+      - 让任意计算 batch 改变可见无标签集合
+    transductive_if_unlabeled_query_changes_output: true
+    fit_executed: false
+  - track_id: A-calibrated
+    execution_condition: 原分数的低自由度同终点校准
+    freeze_requirements:
+      - 基础预测器冻结
+      - 支持成员规则预登记（本步不物化成员）
+      - 映射自由度预登记
+      - 损失预登记
+      - 回退预登记
+    same_event_probability_only: true
+    new_binary_event_predictor_from_scores_is_track_B: true
+    high_dof_map_is_track_B: true
+    cannot_temporarily_pick_best_algorithm: true
+    calibration_does_not_repair_denominator: true
+    cannot_replace_measurement_bridge: true
+    fit_executed: false
+    do_not_fit_b: true
+  - track_id: A-interval
+    execution_condition: 独立残差校准生成区间；也可作为 B 预测器上的独立区间扩展
+    freeze_requirements:
+      - 点模型与独立校准成员分开
+      - 不继承未经验证的跨域保证
+    split_conformal_starting_protocol:
+      calibration_set: 独立目标背景校准集；与点模型训练/选择成员分开
+      center_function_c_x: 预先固定；校准与查询使用完全相同的函数
+      bounded_domain_projection: 有已知有界结果域时可将原生点预测投影到该域；原生点值另存
+      nonconformity: 's_i = |y_i - c(x_i)|'
+      quantile: '第 ceil((n+1)(1-α)) 个顺序统计量 q'
+      interval: '[c(x)-q, c(x)+q] 与已知合法域的交集'
+      index_exceeds_n: 取无穷界；可能只能给出整个合法域；无已知有界域时输出无信息区间，不强制有限端点
+      exchangeability_units: n 对应独立/可交换校准单位，不是行数
+      pe_extra_conditions:
+        - 校准与查询的 y 必须表达相同对象（单次生物学实验，或相同重复方案下的平均值）
+        - 重复平均残差形成的区间不能直接声称覆盖下一次单独实验
+        - 同一位点数百条候选不能当成数百个独立校准点
+        - 简单验证可先每位点按固定规则抽一条
+        - 组级覆盖若用组内最大残差，区间更宽，且校准组与查询组生成方式须可比较
+        - 跨实验室或细胞不自动继承来源内覆盖保证
+        - 集成标准差 ≠ 未来实验预测区间
+    fit_executed: false
+  - track_id: B-controlled
+    execution_condition: 训练输入 adapter、表示、LoRA、任务头、残差模型、背景/动力学参数或基础权重
+    even_if_backbone_frozen: true
+    learning_modes_registered_separately:
+      - from_scratch
+      - continued_learning
+      - finetune_on_target_support
+    learning_uses_not_task_families:
+      - B-data
+      - B-method
+      - B-feature
+    high_dof_output_maps_belong_here: true
+    new_binary_event_predictor_from_scores_belongs_here: true
+    cannot_borrow_calibration_name_to_bypass_budget: true
+    fit_executed: false
+    formal_run_step: S15
+    s14_results_must_not_choose_s15: true
+b4_support_information:
+  task_family: B4
+  scientific_task_id: S01.ST.B4.fixed_support_information_budget
+  note: B4 的「有支持信息」可以对应 A-context、A-calibrated 或 B，必须同时给出真实赛道。
+  allowed_true_tracks:
+    - A-context
+    - A-calibrated
+    - B-controlled
+  must_declare_true_track: true
+information_budget_uses:
+  uses:
+    - use_id: new_background_cross_locus_support
+      split_and_meter: 支持与查询位点隔离；固定支持位点及每位点候选采样
+      interpretable_use: 校准后服务新目标
+    - use_id: same_target_continue_candidate_selection
+      split_and_meter: 支持候选的全部重复一起揭示，从剩余查询池移出
+      interpretable_use: 当前目标内优化；不叫新位点泛化
+    - use_id: same_target_cumulative_best
+      split_and_meter: 支持与后来实测共同计入最好结果及总成本
+      interpretable_use: 固定总实验预算的实际流程
+    - use_id: active_selection_or_retrieval
+      split_and_meter: 固定可见库、每轮揭示、状态继承与真实已测池
+      interpretable_use: 逐轮决策；未测候选保持未知
+  registered_label_uses_all_count:
+    - fitting
+    - retrieval
+    - calibration
+    - early_stopping
+    - model_selection
+    - interval_calibration
+    - context
+  one_label_acquisition_does_not_multiply_by_reuse: true
+  development_support_locus_grid_not_domain_sufficient:
+    values: [0, 4, 8, 16, 32]
+    note: 开发可先考察；正式预算由容量、用途和先导方差确定。这些数字不是领域公认充分样本量。
+  missing_independent_early_stop_labels: 用开发阶段确定的固定步数，不能偷用查询
+  cannot_use_another_task_final_Q_as_this_task_train_or_support: true
+a_calibrated_scheme_registration:
+  fit_executed: false
+  do_not_fit_b: true
+  support_members_this_step: rules_only_not_materialized
+  native_values_retained: true
+  schemes:
+    - scheme_id: S08.CAL.sigmoid_logit_bias
+      track: A-calibrated
+      applies_when: 合同结果域为 [0,1] 的原生比例，且已有同事件概率
+      mapping: |
+        p* = clip(p, ε, 1−ε)
+        p_cal = sigmoid(logit(p*) + b)
+      degrees_of_freedom: 1
+      free_parameter: b
+      b_fitted: false
+      epsilon_loss_site_weights_regularization_fallback: 开发阶段冻结；本步不定数值，不拟合
+      fallback_preregistered:
+        - insufficient_support
+        - constant_predictions
+      cannot_use:
+        - 连续编辑效率当 CalibratedClassifierCV 的二元真值
+        - 跨分母换算
+        - 把 MinsePIE percIns 校准成 B2 绝对率
+        - 单头效率校准成 B6 纯度
+        - PRIDICT2 W_mu(3,72) 按 v1 三类产物概率校准
+      strictly_monotone_within_group: 不提高组内排序；尺度改善与 B1 分列
+    - scheme_id: S08.CAL.monotone_same_endpoint
+      track: A-calibrated
+      applies_when: 相对分数；同终点；方向固定
+      mapping: 合同定向后非负斜率仿射或其他预登记严格单调低自由度映射
+      degrees_of_freedom: low_predeclared
+      free_parameters_fitted: false
+      output_domain: 由终点决定，不能强套比例
+      high_dof_forbidden_here: true
+  support_member_rules:
+    - 与查询独立
+    - 同终点合同
+    - 用途登记为 calibration
+    - 不得用最终 Q
+    - 本步不选出具体行
+  high_dof_maps:
+    disposition: B-controlled 学习变体
+    cannot_temporarily_select_best_algorithm: true
+    examples:
+      - 新任务头
+      - 残差网络
+      - 跨终点学习
+      - 仅从分数学习新的二元事件预测器
+hard_limits:
+  - Diverse 保守完整窗口 B1 组数为 0，指标无定义，不得用桥接凑组
+  - MinsePIE ≠ B1/B2；相对插入按其原生单位单设
+  - ClinVar ≠ PRIDICT2 新监督
+  - 启发式 74 nt ≠ WT74；禁止 hg38 补侧翼
+  - PBS=13 不是任意 PBS 优化
+  - HAP1 ≠ 原代 T
+  - 两种零分列
+  - Feat8/D16/Diverse 禁止共同 MAE
+  - 公共 Tm 不得替换 DeepPrime 原生 Tm
+  - 校准修不了分母
+  - 接口匹配 ≠ 科学兼容
+  - 个人克隆不是冻结仓
+this_step_does_not:
+  - 物化 U/R/S 成员
+  - 计算实际 C_task/C_end
+  - 选模
+  - 跑正式查询
+  - 拟合 b 或单调映射参数
+  - 把静态可用升格为已参评
+  - 把工程试跑升格正式母集

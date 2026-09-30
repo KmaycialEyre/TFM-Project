@@ -1,0 +1,1332 @@
+nature biotechnology
+
+Article                                                                                                  https://doi.org/10.1038/s41587-022-01613-7
+
+
+Predicting prime editing efficiency and
+product purity by deep learning
+
+Received: 5 April 2022                              Nicolas Mathis 1,4, Ahmed Allam 2,4, Lucas Kissling 1,
+                                                    Kim Fabiano Marquart 1,3, Lukas Schmidheini 1,3, Cristina Solari1,
+Accepted: 15 November 2022
+                                                    Zsolt Balázs2, Michael Krauthammer 2 & Gerald Schwank 1
+Published online: 16 January 2023
+
+    Check for updates                               Prime editing is a versatile genome editing tool but requires experimental
+                                                    optimization of the prime editing guide RNA (pegRNA) to achieve high
+                                                    editing efficiency. Here we conducted a high-throughput screen to analyze
+                                                    prime editing outcomes of 92,423 pegRNAs on a highly diverse set of
+                                                    13,349 human pathogenic mutations that include base substitutions,
+                                                    insertions and deletions. Based on this dataset, we identified sequence
+                                                    context features that influence prime editing and trained PRIDICT (prime
+                                                    editing guide prediction), an attention-based bidirectional recurrent neural
+                                                    network. PRIDICT reliably predicts editing rates for all small-sized genetic
+                                                    changes with a Spearman’s R of 0.85 and 0.78 for intended and unintended
+                                                    edits, respectively. We validated PRIDICT on endogenous editing sites as
+                                                    well as an external dataset and showed that pegRNAs with high (>70) versus
+                                                    low (<70) PRIDICT scores showed substantially increased prime editing
+                                                    efficiencies in different cell types in vitro (12-fold) and in hepatocytes in vivo
+                                                    (tenfold), highlighting the value of PRIDICT for basic and for translational
+                                                    research applications.
+
+Prime editing is a recently developed versatile genome editing tech-          lengths2,3. In addition, Kim et al.4 and Li et al.5 developed models
+nology that allows precise modifications of genomic DNA without               for in silico optimization of pegRNA designs by training machine
+introducing DNA double-strand breaks1. The prime editor is a Cas9             learning algorithms on experimental prime editing datasets.
+nickase fused to a reverse transcriptase, which copies novel genetic          However, as the number of diverse edits in their training datasets
+information encoded by the prime editing guide RNA (pegRNA) into              was limited, their models only reached high accuracy for a few
+the target DNA locus. The pegRNA itself consists of three elements: a         edit types.
+guide sequence (spacer) that directs the Cas9 nickase to the genomic                Here, we developed an attention-based bidirectional recurrent
+target site (protospacer), a scaffold and the extension sequence (Fig.        neural network (RNN) and trained it on a large set of diverse human
+1a). The latter is composed of the reverse transcriptase template (RTT)       pathogenic mutations to predict pegRNA efficiencies. The resulting
+encoding the genetic modification and the primer binding sequence             model, termed PRIDICT, is broadly applicable and can predict the
+(PBS) for initiating reverse transcription.                                   efficiency of all edit types (all possible single base replacements as
+      Achieving high prime editing rates typically requires the opti-         well as small insertions and deletions) with high accuracy (Spear-
+mization of specific parts of the pegRNA by manually testing mul-             man’s R = 0.85 and Pearson’s r = 0.86). PRIDICT can also predict the
+tiple pegRNA designs, a laborious and time-consuming process.                 rates of unintended editing at the targeted loci with a correlation
+Several web-based tools have therefore been developed to assist               of R = 0.78 and r = 0.73, and has been validated in different cell lines
+with the design process of pegRNAs by providing the sequence of               in vitro and in mouse hepatocytes in vivo. PRIDICT is freely accessible at
+oligos for cloning pegRNAs with different spacers, PBS and RTT                www.pridict.it.
+
+
+Institute of Pharmacology and Toxicology, University of Zurich, Zurich, Switzerland. 2Department of Quantitative Biomedicine, University of Zurich,
+1
+
+
+Zurich, Switzerland. 3Institute of Molecular Health Sciences, ETH Zurich, Zurich, Switzerland. 4These authors contributed equally: Nicolas Mathis,
+Ahmed Allam.      e-mail: michael.krauthammer@uzh.ch; schwank@pharma.uzh.ch
+
+
+Nature Biotechnology | Volume 41 | August 2023 | 1151–1159                                                                                            1151
+Article                                                                                                                                                        https://doi.org/10.1038/s41587-022-01613-7
+
+
+a                                                 RTT                               b
+                                Extension       overhang
+                                              RTT                                                                   Fw primer              pegRNA                                                                               Target sequence
+           pegRNA
+                                  PBS                                                                                hU6         Spacer            RTT         PBS PolyT
+                    3’                          A
+                                                T
+                                                PAM       Edited flap                                                                   Scaffold                                                                                Edit
+                                                                                                                                                                                                                                                        Rv primer
+    5’                                          G                3’
+DNA                           Protospacer       C
+    3’                                                           5’
+                                                                     Scaffold       d                                            PolyT length                                          e                                               Insertion length
+               5’
+                                Spacer                                                                       100                                                                                              100
+
+
+
+
+                                                                                Editing efficiency (%)                                                                            Editing efficiency (%)
+                                                                                                             80                                                                                                       80
+
+c                                           pegRNA             Target
+                                                                                                             60                                                                                                       60
+
+                                                                                                             40                                                                                                       40
+         Design oligo library
+                                                                                                             20                                                                                                       20
+
+                                                                                                              0                                                                                                       0
+                                                                                                                     1      2       3     4        5      6+                                                                  1–2       3–4        5–6        7+
+               Cloning                                                                                             Maximum number of consecutive T's                                                                                 Editing length (bp)
+
+                                                                                    f                                           Deletion length                                        g                                            Replacement bases
+                                                                                                             100                                                                                              100
+
+
+
+
+                                                                                Editing efficiency (%)                                                                            Editing efficiency (%)
+         Lentivirus production                                                                               80                                                                                                       80
+                                                                   Lentivirus
+                                                                                                             60                                                                                                       60
+
+                                                                                                             40                                                                                                       40
+
+     Transduction of HEK293T                                                                                 20                                                                                                       20
+    + selection with puromycin
+                                                                                                              0                                                                                                       0
+                                                 HEK293T                                                              1–2        3–4       5–6           7+    Original base A G G C T C A A T G T C
+                                                                                                                             Editing length (bp)                Edited base G A T G C T T C A C G A
+    Transfection with PE2-BleoR             7 d editing          PE2-
+                                                                BleoR
+                         1d                                                         h                                      Intended editing
+                                                                                                                                                                                                     i                              Unintended editing
+                                                                                                                         (1 bp replacements)                                                                                        (1 bp replacements)
+           Zeocin selection                                                                                                PAM                                 70                                                                   PAM                             30
+
+
+
+
+                                                                                                                                                                    Editing efficiency (%)                                                                               Unintended editing (%)
+                                                                                                                                                                                                                       3
+
+
+
+
+                                                                                                                                                                                                RTT overhang length
+                                                                                                               3
+
+
+
+
+                                                                                       RTT overhang length
+                                                                                                                                                               60                                                                                                   25
+                         6d
+                                                                                                                                                                                                                                                                    20
+                                                                                                               7                                               50                                                       7
+                                                                                                                                                                                                                                                                    15
+ Cell harvest and gDNA extraction                          gDNA isolation                                                                                      40
+                                                                                                              10                                                                                                       10
+                                                           +PCR                                                                                                                                                                                                     10
+                                                           +NGS                                                                                                30                                                                                                   5
+                                                                                                              15                                                                                                       15
+                                                                                                                                                               20                                                                                                   0
+          PCR on gDNA and NGS                                                                                      1 2 3 4 5 6 7 8 9 10 11 12 13 14 15                                                                      1 2 3 4 5 6 7 8 9 10 11 12 13 14 15
+                                                                                                                             Edit position                                                                                              Edit position
+
+Fig. 1 | High-throughput screen for determinants of prime editing efficiency.                                            of pegRNAs (single base replacements) with different RTT overhang lengths
+a, pegRNA visualization with different pegRNA domains. Example edit is                                                   (3, 7, 10, 15 bp) and edit positions (1–15). PAM position highlighted with black
+depicted in red (A:T) at position 5 of the RTT domain, leading to a G to T base                                          rectangle. i, Heatmap visualizing unintended editing rate of pegRNAs (single
+change in the target DNA. b, Self-targeting construct with the promoter                                                  base replacements) with different RTT overhang lengths (3, 7, 10, 15 bp) and edit
+(hU6) and different pegRNA domains, target sequence and primer location                                                  positions (1–15). PAM position highlighted with black rectangle. The number
+for NGS-PCR (forward (Fw) and reverse (Rv) primer). c, Visualization of the                                              of analyzed pegRNA–target combinations are as follows. d, n = 12,005, 42,611,
+workflow of the self-targeting screen in HEK293T cells. d, Effect of the maximum                                         24,574, 9,223, 2,918 and 1,092. e, n = 21,882, 2,934, 1,103 and 2,501. f, n = 5,457, 459,
+number of consecutive ‘T’ in spacer sequence or pegRNA extension on editing                                              115 and 52. g, n = 4,482, 5,892, 6,576, 3,622, 5,252, 3,768, 4,868, 4,644, 4,864, 5,767,
+efficiency. e,f, Comparison of edits with different insertion (e) and deletion                                           4,832 and 3,353. h,i, n = 57,920. Boxplots in d–g represent the 25th, 50th and 75th
+lengths (f) on editing efficiency. g, Effect of replacement bases in single base                                         percentiles. Whiskers indicate 5th and 95th percentiles.
+replacement edits on editing efficiency. h, Heatmap visualizing editing efficiency
+
+
+
+
+Results                                                                                                                  editing efficiencies4, and because the diversity in PBS sequences already
+High-throughput screen for determinants of prime editing                                                                 assures that the parameters relevant for primer binding vary within the
+To assess prime editing efficiencies in a high-throughput format, we                                                     library (GC content, melting temperature, minimum free energy of
+generated a ‘self-targeting’ lentiviral library in which each pegRNA is                                                  extension template). In the RTT we varied the length of the RTT over-
+paired with its corresponding target site (library 1). The library consists                                              hang, which corresponds to the sequence downstream of the edit and
+of 119,701 pegRNAs targeting a diverse set of 14,238 human pathogenic                                                    is complementary to the genomic target (Fig. 1a and Extended Data
+mutations (ClinVar6), including all possible single base replacements as                                                 Fig. 1a–g). Since initial experiments revealed that a unidirectional ori-
+well as insertions (up to 24 base pairs (bp)) and deletions (up to 13 bp).                                               entation of pegRNA and target sequence on lentiviral vectors can lead
+To test the effect of different pegRNA designs, we targeted each disease                                                 to substantial background editing in cells that do not express the prime
+mutation with multiple pegRNAs; these contained up to three different                                                    editor (Extended Data Fig. 1h,i), we inverted the direction of the target
+spacer sequences, a constant PBS of 13 bp and four different RTTs. A                                                     sequence in the library (Fig. 1b). After cloning synthesized oligonu-
+constant 13 bp PBS was chosen because this length leads to high average                                                  cleotides into the lentiviral backbone, the library was transduced into
+
+
+Nature Biotechnology | Volume 41 | August 2023 | 1151–1159                                                                                                                                                                                                          1152
+Article                                                                                                 https://doi.org/10.1038/s41587-022-01613-7
+
+human embryonic kidney 293T (HEK293T) cells (Fig. 1c), which were             Supplementary Figs. 3j and 7h) and reduced the unintended editing
+subsequently transfected with a construct expressing PE2. After 7 days        rate (Fig. 1i). Finally, we assessed whether the PBS melting temperature
+of editing (6 days selection with Zeocin), we harvested the genomic           had an influence on editing rates. Consistent with the temperature at
+DNA and PCR amplified the integrated vectors for analysis by amplicon         which cells were cultured, we observed a reduced editing efficiency
+high-throughput sequencing (HTS).                                             with PBS melting temperatures below 38 °C (Supplementary Fig. 7i).
+      To ensure the accuracy and sensitivity of the prime editing dataset,
+we excluded pegRNA–target site pairs with fewer than 100 reads per            Development of machine learning algorithms to predict prime
+biological replicate and sequencing reads where the pegRNA spacer             editing rates
+did not match the target sequence. Of the 92,423 pairs that passed the        We next attempted to use our dataset of prime editing outcomes to
+filtering steps, 57,920 represented single base replacements, 28,420          develop machine learning models capable of predicting prime editing
+insertions and 6,083 deletions. Analysis of editing outcomes revealed         efficiencies and unintended editing rates. We therefore split the dataset
+high consistency between the three independent biological replicates.         into 80% training and 20% testing sequences, using a grouping in which
+We observed a correlation of R > 0.98 and r > 0.99 for the editing effi-      pegRNAs for the same locus were not split. From the training sequences,
+ciency (percentage of reads with only the intended edit; Supplementary        we further split 10% as validation sequences that were used to optimize
+Fig. 1a–c) and R > 0.88, r > 0.94 for the unintended editing rate (per-       model hyperparameters during training. We then derived a set of 67
+centage of reads that contained an unintended edit; Supplementary             features for the pegRNA design and target sequence (Supplementary
+Fig. 1d–f). The median editing efficiency was 46%, and the median             Table 1) to train linear regression-based models (Lasso, Ridge and Elastic
+unintended editing rate was 7.4% (characteristics of unintended edits         net) and tree-based models (Random Forest regressor, Histogram-Based
+are further described in Supplementary Note 1 and Supplementary               Gradient Boosting and extreme Gradient Boosting XGBoost) for pre-
+Fig. 2). We also observed a high variability in editing efficiency between    dicting editing efficiencies and unintended editing rates of pegRNAs.
+pegRNAs targeting the same pathogenic locus (median difference of             Moreover, we developed an attention-based bidirectional RNN, which
+lowest versus highest of 46%; Supplementary Fig. 1g) or protospacer           in addition to learning from predefined pegRNA features is also capable
+(median difference of lowest versus highest of 31%; Supplementary             of extracting and incorporating novel sequence features in an unbiased
+Fig. 1h), demonstrating the ability to improve correction efficiencies        manner (that is, data-driven feature representation). In short, the model
+by optimizing pegRNA designs.                                                 consists of three encoder- and one decoder-neural network (Fig. 2a).
+                                                                              While two separate encoder networks use bidirectional attention-based
+Analysis of pegRNA features influencing prime editing rates                   gated RNNs to learn representations from given pairs of original and
+First, we investigated whether we could identify pegRNA features that         edited sequences, the third encoder uses a feed-forward network to
+influenced the editing efficiency and unintended editing rate in our          learn a representation from a set of prederived pegRNA features. The
+dataset (Fig. 1d–i and Supplementary Figs. 3–11). As PolyT sequences          learned representations (that is, fixed-length vectors) are then mapped
+are known to cause catalytic inactivation and backtracking of RNA             using a decoder network to depict the probability distribution of the
+polymerase III7,8, we assumed that consecutive T bases in the spacer          three possible outcomes: intended editing, unintended editing or no
+or extension sequence (RTT + PBS) of the pegRNA could have a strong           editing (further information is available in Supplementary Methods 1).
+negative influence on editing rates. Indeed, our dataset revealed that        Training and validating the six baseline models on our dataset (fivefold
+three, four and five consecutive T bases led to a drop in the median          cross-validation) revealed a higher Spearman (R) and Pearson (r) cor-
+editing efficiency from 55% to 43, 10 and 1%, respectively (Fig. 1d). Next,   relation between predicted and observed editing rates of pegRNAs with
+we assessed the impact of the different editing types. We found that          tree-based models compared to linear-based regression models, with
+single base replacements were installed more efficiently (median of           XGBoost achieving the best average performance (R = 0.80/r = 0.81
+52%) than deletions and insertions (median of 31 and 31%, respectively),      for intended editing and R = 0.68/r = 0.63 for unintended editing;
+but were accompanied by similar rates of unintended editing (median           Fig. 2b,c). However, when we next trained the attention-based bidi-
+of 6.8%) than deletions and insertions (median of 7.5 and 8.7%, respec-       rectional RNN deep learning model on our dataset (trained model is
+tively) (Supplementary Figs. 3a and 4a). Analyzing the specific editing       termed PRIDICT for prime editing guide RNA prediction), we could
+types more closely, we observed an inverse correlation between the            further increase the prediction performance and obtained a correla-
+length of insertions or deletions and the editing efficiency (Fig. 1e,f).     tion of R = 0.85/r = 0.86 for the editing efficiency and R = 0.78/r = 0.73
+Moreover, A-to-G conversions were more efficiently installed than             unintended editing rates (mean of fivefold cross-validation; Fig. 2b–e
+other single base replacements (Fig. 1g), in line with a previous study       and Supplementary Fig. 12).
+that reported a strand-specific bias in repairing G:T mismatches toward
+the G:C base pair9. We also observed that bases directly flanking the         Effect of pegRNA features on machine learning models
+targeted nucleotide influenced single base replacement editing rates,         To identify the most important features for predicting pegRNA effi-
+with G/C bases being more beneficial than A/T bases (Supplementary            ciencies, we first performed Shapley additive explanations (SHAP)
+Fig. 3b). When we next assessed the impact of the edit position on the        analysis11 on the XGBoost model (Fig. 3a and Supplementary Fig. 13). In
+RTT on editing, we detected an increase in the editing efficiency and a       line with our manual pegRNA feature analysis, we found that the melt-
+decrease in the unintended editing rate when the target base was one          ing temperature and length of the RTT overhang had a strong positive
+of the G bases within the protospacer adjacent motif (PAM) (positions 5       influence on predicted editing rates. Additional important features for
+and 6 of the RTT) (Fig. 1h,i). These results indicate that PAM destruction    the model were the occurrence of long polyT sequence stretches, the
+prevents the prime editor from retargeting the locus after the edit is        type (single base replacements versus insertions and deletions), length
+installed. Further supporting this hypothesis, the editing efficiency of      and position of the edit, and the GC content of the extension sequence.
+G-to-A conversions at these positions was lower compared to G-to-C            The SHAP analysis also revealed that bases before and after the end
+or G-to-T conversions (SpCas9 is better in interacting with noncanoni-        of the edited flap at the genomic locus influenced predicted prime
+cal NAG and NGA PAM sites compared to NCT/NTC/NCC/NTT PAM                     editing efficiencies, with a G after the edited flap (flapbaseafter_G)
+sites10) (Supplementary Fig. 3f). Next, we examined whether the length        leading to higher editing efficiency and a G before the edited flap end
+of the RTT and the RTT overhang influenced editing. While we only             (flapbasebefore_G) leading to a lower editing efficiency (Fig. 3a and
+observed a weak positive correlation between the editing efficiency           Supplementary Fig. 3c). As previously suggested by Anzalone et al.1,
+and the overall RTT length, a longer RTT overhang length and melting          the latter phenomenon could be explained by a prolonged stem-loop
+temperature substantially increased the editing efficiency (Fig. 1h and       in these pegRNAs, resulting from base pairing of the complementary
+
+
+Nature Biotechnology | Volume 41 | August 2023 | 1151–1159                                                                                         1153
+Article                                                                                                                                                                                 https://doi.org/10.1038/s41587-022-01613-7
+
+
+        a                                                                                                 100%
+                                                                                                                               Intended edits
+                                                                                             Prediction 50%                    Unintended edits
+                                                                                                           0%
+                                                                                                                               Unedited
+
+                                                                                         Decoder layer
+
+
+
+
+                                                                                                                 Stacking
+            Sequence-level                                                                        Local RTT                                                                                  Local RTT
+                                                       Global attention                                             Global attention                                                         attention
+             representation                             query vector
+                                                                                                  attention
+                                                                                                                     query vector
+                                                                                                 query vector                                                                               query vector
+
+                                                                            Σ            Σ                                                                              Σ          Σ
+
+
+
+
+                                                                                                      Backward                                                                                   Backward
+        Bidirectional RNN
+                                                       Forward                                                       Forward
+
+
+                                                                                                                                                                                                                  Minimum-free energy
+             Element-level                                                                                                                                                                                        Melting temperature
+               embedding                                                                                                                                                                                          RTT overhang matches
+                                                                                                                                                                                                                  ...
+                               Stacking
+                                                                                                                                                                                                             Sequence-level computed
+                                                                                                                                                                                                                    features
+               Embedding
+                                                                                                                                                                                                                   Nucleotide        PBS
+                                                                                                                                                                                                                   Protospacer       RTT
+                                                       Sequence (0)         Sequence (1) ... Sequence (n)            Sequence (0)                                       Sequence (1) ... Sequence (n)
+                                                                          Original sequence                                                                         Mutated sequence
+
+        b                                                               Editing                                                           c                                               Unintended editing
+                                             0.9
+                                                           comparison machine learning models                                                                     0.9
+                                                                                                                                                                                  comparison machine learning models
+
+
+
+
+                   Spearman correlation                                                                                           Spearman correlation
+                                             0.8                                                                                                                  0.8
+
+
+
+                                             0.7                                                                                                                  0.7
+
+
+
+                                             0.6                                                                                                                  0.6
+
+
+
+
+                                              0                                                                                                                    0
+                    IC                                                                 e        o         et                       IC                                                                        e        o         et
+                       T
+                    bi -att                                                          dg        ss         N                           T
+                                                                                                                                   bi -att                                                                  dg       ss         N
+                      di en
+                         re ti                                                      Ri        La      tic                            di en
+                                                                                                                                        re ti                                                               Ri      La     tic
+                           ct on
+                              io -b                                                                 as                                     ct on
+                                                                                                                                             io -b                                                                        as
+                                na a
+                                   l R se                                                          El                                          na a
+                                                                                                                                                  l R se                                                                 El
+                                   XG N dN                                                                                                        X  N dN
+                       H
+                   gr ist              Bo                                                                                             H
+                                                                                                                                  gr st  i          G Bo
+                Ra adi gr    o             os t                                                                                Ra adi ogr                 os t
+                  nd en am
+                     om t b -b                                                                                                   nd en am
+                                                                                                                                    om t b -b
+                          fo     oo as                                                                                                   fo     oo as
+                             re stin ed
+                               st        g                                                                                                  re stin ed
+                                                                                                                                              st        g
+              ID                  re gr                                                                                        ID                re gr
+             PR                         es so                                                                               PR                         es so
+                                              r                                                                                                              r
+
+        d                                                                  Editing
+                                                                                                                                          e                                                Unintended editing
+                                             100          PRIDICT-attention-based bidirectional RNN                                                               100           PRIDICT-attention-based bidirectional RNN
+
+
+
+
+                                                                                                                                 Predicted unintended edits (%)
+                  Predicted efficiency (%)
+                                             80                                                                                                                   80
+
+
+                                             60                                                                                                                   60
+
+
+                                             40                                                                                                                   40
+
+
+                                             20                                                                                                                   20
+                                                                                               R = 0.85                                                                                                              R = 0.78
+                                                                                               r = 0.86                                                                                                              r = 0.74
+                                              0                                                                                                                    0
+                                                   0       20              40         60            80              100                                                 0        20            40            60           80           100
+                                                                     Measured efficiency (%)                                                                                           Measured unintended edits (%)
+
+Fig. 2 | Prediction of pegRNA editing rates by an attention-based                                                           the mean ± s.d. d, Evaluation of PRIDICT-attention-based bidirectional RNN
+bidirectional RNN. a, Illustration of the attention-based bidirectional RNN.                                                model by comparing measured editing efficiency of one cross-validation dataset
+Rectangles with circles represent vectors. b, Comparison of machine learning                                                with predicted efficiency. e, Evaluation of PRIDICT-attention-based bidirectional
+model performances on editing efficiency prediction (mean of fivefold                                                       RNN model by comparing measured unintended editing rate of one cross-
+cross-validation). c, Comparison of machine learning model performances on                                                  validation dataset with predicted unintended editing efficiency. d,e, The black
+unintended editing rate prediction (fivefold cross-validation). b,c, Each of the                                            line corresponds to the least-squares polynomial fit. n = 18,485.
+five cross-validations is visualized as individual data point (n = 5). Error bar shows
+
+
+Nature Biotechnology | Volume 41 | August 2023 | 1151–1159                                                                                                                                                                                   1154
+Article                                                                                                                                          https://doi.org/10.1038/s41587-022-01613-7
+
+
+              a
+              Melting temperature of RTT overhang                                                                 High
+
+                               Maximum number of consecutive
+                                        T in spacer/extension
+                                      Length of RTT overhang
+                                          Correction type (replacement)
+
+
+
+                                                                                                                   Feature value
+                                           G after flap (flapbaseafter_G)
+                                                     GC content of PBS
+
+                                  G before flap (flapbasebefore_G)
+                                                        Editing position
+
+                                                      Correction length
+                             GC content of extension template
+                                                                                                                  Low
+                                                                        –0.3       –0.2    –0.1     0      0.1                     0      0.01      0.02     0.03      0.04       0.05
+                                                                            SHAP value (impact on model output)                                     Mean (|SHAP value|)
+                                                                                                                                        (average impact on model output magnitude)
+
+
+              b                                                                                   PBS                              PAM (NGG)
+                                                             Protospacer                                                                                        RTT
+                                   0.03
+
+                   IG score
+                                   0.02
+                                   0.01
+                                      0
+                                                   100
+                                                     1
+                                                     2
+                                                     3
+                                                     4
+                                                     5
+                                                     6
+                                                     7
+                                                     8
+                                                     9
+                                                    11
+                                                    12
+                                                   13
+                                                   14
+                                                    15
+                                                   16
+                                                    17
+                                                   18
+                                                   19
+                                                   20
+                                                    21
+                                                   22
+                                                   23
+                                                   24
+                                                   25
+                                                   26
+                                                   27
+                                                   28
+                                                   29
+                                                   30
+                                                   31
+                                                   32
+                                                   33
+                                                   34
+                                                   35
+                                                   36
+                                                   37
+              c
+                                                   38
+                                                   39
+                                                   40
+                                                   41
+                                                   42
+                                                   43
+                                                   44
+                                                   45
+                                                   46
+                                                   47
+                                                   48
+                                                   49
+                                                   50
+
+
+
+
+                Average positive and
+                                                                                                                                                                               Positive
+                                           0.010
+
+                                          0.005
+
+                                              0
+
+
+
+
+               negative IG contribution
+                                          –0.005
+
+                                          –0.010
+
+                                          –0.015                                                                                                                              Negative
+                                                   100
+                                                     1
+                                                     2
+                                                     3
+                                                     4
+                                                     5
+                                                     6
+                                                     7
+                                                     8
+                                                     9
+                                                    11
+                                                    12
+                                                   13
+                                                   14
+                                                    15
+                                                   16
+                                                    17
+                                                   18
+                                                   19
+                                                   20
+                                                    21
+                                                   22
+                                                   23
+                                                   24
+                                                   25
+                                                   26
+                                                   27
+                                                   28
+                                                   29
+                                                   30
+                                                   31
+                                                   32
+                                                   33
+                                                   34
+                                                   35
+                                                   36
+                                                   37
+                                                   38
+                                                   39
+                                                   40
+                                                   41
+                                                   42
+                                                   43
+                                                   44
+                                                   45
+                                                   46
+                                                   47
+                                                   48
+                                                   49
+                                                   50
+
+
+Fig. 3 | Feature importance overview for editing prediction. a, SHAP analysis                               b, Analysis of the importance of individual sequence positions in the PRIDICT-
+on the test dataset of the XGBoost model visualizes the top ten features                                    attention-based bidirectional RNN model. A high integrated gradient (IG)
+influencing the outcome of the editing prediction. A high SHAP value associates                             score associates with a high impact on editing prediction. c, Average positive
+with higher editing prediction. Feature values correspond to the values of each                             or negative IG contribution of individual positions. Large bases have a stronger
+individual feature. Detailed list of all features is listed in Supplementary Table 1.                       effect on prediction.
+
+
+
+
+C in the last position of the RTT with the guide scaffold. Finally, com-                                    that they generally affect the activity of the prime editor at that locus
+pared to previously established prime editor prediction tools4,5, the                                       (for example, by increasing prime editor binding to DNA). However,
+DeepSpCas9 score12 played a less prominent role in predicting prime                                         the overall RTT length and the feature flapbaseafter_G had an opposite
+editing efficiency of a pegRNA (Supplementary Fig. 3h).                                                     effect on the prediction of intended- and unintended editing, dem-
+     We next implemented an integrated gradient post hoc explain-                                           onstrating that they directly affect the accuracy of prime editing. We
+ability approach13 to weight the contributions of the different bases in                                    speculate that both features may determine the rates of unintended
+the target site and pegRNA on the attention-based bidirectional RNN                                         scaffold integration, with shorter RTTs facilitating read-through of the
+model (Fig. 3b; details of the integrated gradient method are reported                                      reverse transcriptase into the scaffold and a G base on the target DNA
+in Supplementary Methods 1). The heatmap reflecting the importance                                          after the edited flap (flapbaseafter_G) protecting against 1 bp scaffold
+of sequence positions suggests that the model puts the highest weights                                      insertions (the scaffold ends with a complementary C).
+on the PAM site, followed by the bases flanking the nick position and
+the base 5′ to the 19-bp protospacer (Fig. 3b). To further assess the                                       PRIDICT validation on endogenous loci and external datasets
+contribution of nucleotides at each position, we analyzed the effect                                        An important aspect of in silico prime editing prediction tools is their
+of different bases at each position in the target sequence (Fig. 3c). This                                  applicability to datasets generated under different experimental
+analysis confirmed findings from SHAP that a higher GC content in the                                       setups. Therefore, we next assessed the performance of PRIDICT on
+extension sequence (PBS and RTT) leads to higher predicted editing                                          prime editing data generated (1) on endogenous genomic loci, (2) in
+efficiencies. In line with the observed higher Cas9 cleavage activity                                       different cell lines and (3) in other laboratories. Since experimental
+when the base after the PAM (position 32) is an A, C or T or when the                                       conditions strongly influence the absolute editing levels, the output
+base before the nick (position 25) is a C14, these features also led to a                                   of the PRIDICT model for these datasets was set to a score between 0
+higher prediction of prime editing efficiency.                                                              and 100 rather than the percentual editing rate. To test PRIDICT in an
+     Finally, we assessed the feature importance for unintended edit-                                       endogenous context, we targeted 15 endogenous loci for an arrayed
+ing rates using SHAP (Supplementary Fig. 14) and integrated gradient                                        validation (14 single base replacements, one deletion). Each locus was
+(Supplementary Fig. 15). Most relevant features, such as Extension GC                                       targeted by three pegRNAs covering low and high PRIDICT scores,
+content, DeepSpCas9 value or polyT values, influenced the prediction                                        and pegRNAs were transfected individually into HEK293T and K562
+of intended- and unintended editing in the same direction, indicating                                       cells. Deep sequencing of the targeted loci revealed a correlation for
+
+
+Nature Biotechnology | Volume 41 | August 2023 | 1151–1159                                                                                                                                1155
+Article                                                                                                                                                                                                https://doi.org/10.1038/s41587-022-01613-7
+
+
+                  a                                                          HEK293T-endogenous                                                          b                                             K562-endogenous
+                                      100                                                                                                                             100
+
+
+                                          80                                                                                                                          80
+
+
+
+
+               PRIDICT score                                                                                                                          PRIDICT score
+                                          60                                                                                                                          60
+
+
+                                          40                                                                                                                          40
+
+
+                                          20                                                                                                                          20
+                                                                                                                           R = 0.81                                                                                                                    R = 0.69
+                                                                                                                           r = 0.69                                                                                                                    r = 0.48
+                                          0                                                                                                                            0
+                                                0           10               20                   30                40         50          60                                 0        5         10      15                          20       25          30              35          40
+                                                                         Endogenous efficiency (%)                                                                                               Endogenous efficiency (%)
+
+                  c                                                                     d                                                                                               Anzalone                   e
+                                                Performance on                                                     HEK293T               HEK293T                   K562                 HEK293T                                                      Performance on
+                                                unintended edits                                                   library 1            endogenous              endogenous             endogenous                                                     diverse edits
+                                          0.8                                                                100                70                    35                          35                                                 0.9
+                                                                                                                     ***                   ***                          ***
+                                                                                                                                60                    30                          30
+                                                                                                             80                                                                              ***
+                                                                                                                                                                                                                                     0.7
+
+
+
+
+                   Spearman correlation                                             Editing efficiency (%)                                                                                                    Spearman correlation
+                                          0.6
+                                                                                                                                50                    25                          25
+
+                                                                                                             60                                                                   20
+                                                                                                                                40                    20                                                                             0.5
+                                          0.4
+                                                                                                                                30                    15                          15
+                                                                                                             40
+                                                                                                                                                                                                                                     0.3
+                                                                                                                                20                    10                          10
+                                          0.2
+                                                                                                             20
+                                                                                                                                10                       5                         5
+                                                                                                                                                                                                                                     0.1
+
+                                           0                                                                  0                     0                    0                        0
+                                                                                                                   <70   >70             <70    >70                   <70   >70            <70   >70
+                                                                                                                                                                                                                                                                               Type
+                                                                                                                                                                                                                                                       Easy
+                                                Library                                                                                                                                                                                    PRIDICT             Position
+                                                          Endogenous
+                                                                       Endogenous                                                               PRIDICT score                                                                                         Prime*
+
+                                                                          K562                                                                                                                                                                                 Kim et al.4
+
+                                                HEK293T
+
+Fig. 4 | Validation of PRIDICT on endogenous loci and external datasets. a,b,                                                                               the 25th, 50th and 75th percentiles. Whiskers indicate 5 and 95 percentiles.
+Editing on endogenous loci with 45 pegRNAs, targeting 15 loci (three pegRNAs                                                                                Individual data points are illustrated for endogenous experiments as gray dots.
+per locus). a, Endogenous editing in HEK293T cells compared to PRIDICT score.                                                                               e, Performance of the different prediction models on diverse edit types. The
+b, Endogenous editing in K562 cells compared to PRIDICT score. c, PRIDICT                                                                                   Spearman correlation for PRIDICT was calculated from data plotted in Fig. 2b
+prediction performance on unintended edits. d, Comparison of pegRNAs (mean                                                                                  (PRIDICT on test dataset of library 1). The Spearman correlations for the position
+of three biological replicates) with PRIDICT score lower or higher than 70 in self-                                                                         and type models were retrieved from Kim et al.4 (position model on the position-
+targeting library 1 test dataset (n = 15,119 (<70), n = 2,059 (>70)), on endogenous                                                                         test data and type model on the type-test data). The Spearman correlation of
+edits in HEK293T/K562 (n = 30 (<70), n = 15 (>70)) and the Anzalone et al.1 dataset                                                                         Easy-Prime PE2 was calculated by analyzing the model on the Easy-Prime test
+(n = 112 (<70), n = 69 (>70)). Mann–Whitney U-rank test (two-sided): P < 0.001                                                                              dataset5 filtered against edits at position 5 of the RTT to eliminate the strong bias
+(<1 × 10−16, 2.3 × 10−6, 5.6 × 10−6, 1.2 × 10−16 (from left to right)). Boxplots represent                                                                  toward this edit type in their dataset (Extended Data Fig. 3).
+
+
+
+
+intended editing of R = 0.81 in HEK293T cells and R = 0.69 in K562 cells                                                                                   Table 2). Despite differences in the scaffold, spacer length and selec-
+(Fig. 4a,b) and for unintended editing of R = 0.33 in HEK293T cells and                                                                                    tion period, pegRNAs with a PRIDICT score above 70 still led to a sub-
+R = 0.40 in K562 cells (Fig. 4c). While we observed locus dependent                                                                                        stantially higher median editing (15.2%) compared to pegRNAs with a
+variability of the editing efficiency, the variability between different                                                                                   PRIDICT score below 70 (5.4%) (Fig. 4d).
+pegRNAs within each locus was in a similar range (Supplementary Fig.
+16a,b), further highlighting the potential for enhancing prime editing                                                                                     Benchmarking PRIDICT to other prime editor prediction tools
+efficiencies at a given locus by optimizing the pegRNA design. Con-                                                                                        Kim et al. have previously developed three different machine learning
+sidering that certain pegRNAs showed low editing at endogenous loci                                                                                        models for predicting prime editing efficiency4. The position- and type
+despite a high PRIDICT score, we next investigated the influence of                                                                                        model, trained on nucleotide replacements, insertions and deletions
+chromatin characteristics on editing efficiencies. While we observed a                                                                                     at several RTT positions, and DeepPE, trained on G-to-C edit at posi-
+weak correlation of editing efficiency with open chromatin (ATAC-seq,                                                                                      tion 5 of the RTT (the second base of the targeted NGG PAM). While for
+DNAse-seq) as well as H3K4me3 and H3K27me3 marks (Supplementary                                                                                            the position- and type models relatively small training datasets were
+Fig. 17a–f), these correlations alone were not sufficient to explain the                                                                                   used (1,774 and 3,775 pegRNAs, respectively), leading to substantially
+low performance of certain pegRNAs (Supplementary Fig. 17g–j and                                                                                           lower performance than PRIDICT (R = 0.56 and r = 0.56 for the position
+Supplementary Note 2). Nevertheless, pegRNAs with a PRIDICT score                                                                                          model and R = 0.47 and r = 0.48 for the type model: Fig. 4e), DeepPE
+above 70 resulted in consistent and substantially higher editing rates                                                                                     was trained on a library of 38,692 pegRNA and reached an accuracy
+compared to pegRNAs with a PRIDICT score below 70 (10.2-fold increase                                                                                      in the range of PRIDICT (R = 0.80 and r = 0.75)4. This prompted us to
+in HEK293T and 12.2-fold increase in K562 cells: Fig. 4d), underlining                                                                                     directly benchmark the performance of PRIDICT to DeepPE. First, we
+the benefit of using PRIDICT to preselect pegRNA designs. Next, we                                                                                         specifically tested PRIDICT on G-to-C edits at position 5 of the RTT.
+tested PRIDICT on an external prime editing dataset of 181 pegRNAs1,                                                                                       We observed a performance of R = 0.78, r = 0.8 (Extended Data Fig.
+generated under different experimental conditions (Supplementary                                                                                           2a), comparable to the performance of DeepPE. Next, we assessed the
+
+
+Nature Biotechnology | Volume 41 | August 2023 | 1151–1159                                                                                                                                                                                                                                 1156
+Article                                                                                                                                                                                                                                              https://doi.org/10.1038/s41587-022-01613-7
+
+
+                                                                       a                                                                                                    Library 2 editing efficiencies
+                                                                                                      60
+
+
+                                                                                                      50
+
+
+
+
+                                                                        Mean editing efficiency (%)
+                                                                                                      40
+
+
+                                                                                                      30
+
+
+                                                                                                      20
+
+
+                                                                                                      10
+
+
+                                                                                                      0
+                                                                       tevopreQ1                                –                               +         –       +         –         +      –       +       –    +                                  –   +     –       +
+                                                                         MLH1dn                                 –                               –         +       +         –         –      +       +       –    –                                  +   +     –       –
+                                                                                                                                            HEK293T                                   K562                            U2OS                                     Mouse
+                                                                                                                                                                                                                                                                liver
+
+              b                                                        Spearman correlation comparisons                                                                                                          c
+                                                               1   No tevopreQ1                                                                                                     tevopreQ1                                                             Mouse liver editing correlation
+                                                                                                                                                                                                                                               0.8
+                                                 K562     0.66              1                                                                             K562            0.7
+
+
+
+                    No MLH1dn
+                                                                                                                                                                                                                                                0.7
+
+                                                U2OS      0.66        0.88                                  1                                            U2OS         0.67            0.92
+
+
+
+
+                                                                                                                                                                                                                   Spearman correlation
+                                                                                                                                                                                                                                               0.6
+
+                                               PRIDICT    0.81         0.55                                0.56                                     1PRIDICT          0.76            0.56       0.55                                          0.5
+
+                                                         HEK293T      K562                                 U2OS                                                   HEK293T             K562       U2OS                                          0.4
+
+                                                                                                                                                                                                                                               0.3
+
+                                                 K562     0.95                                                                                            K562        0.94                                                                     0.2
+
+
+                    MLH1dn
+                                                U2OS      0.83         0.87                                                                              U2OS             0.8         0.88                                                       0.1
+
+                                                                                                                                                                                                                                                     0
+                                               PRIDICT    0.81         0.75                                0.67                                         PRIDICT       0.76            0.73       0.63            tevopreQ1 –                                  +    –       +       –       +   –   +
+                                                         HEK293T      K562                                 U2OS                                                   HEK293T             K562       U2OS                                                    PRIDICT HEK293T           K562        U2OS
+
+
+
+              d                                     Mouse liver library                                         e                                                                                                 f
+                                               low versus high PRIDICT score                                                                              Base after edit ratio (A versus G/C/T)                                                          Edited base G or C versus A or T
+                                                50
+                                                                      ***                                                                       3.5                                                                                                  5
+
+
+
+
+                                                                                                             Ratio of mean editing efficiency                                                                    Ratio of mean editing efficiency
+                                                                                                                                                3.0
+                                                40                                                                                                                                                                                                   4
+
+
+
+
+                      Editing efficiency (%)
+                                                                                                                                                2.5
+
+                                                30                                                                                                                                                                                                   3
+                                                                                                                                                2.0
+
+
+
+
+                                                                                                             base after edit: A versus G/C/T                                                                     edited base: G or C versus A or T
+                                                20       ***                                                                                    1.5
+                                                                                                                                                                                                                                                     2
+
+                                                                                                                                                1.0
+                                                10                                                                                                                                                                                                   1
+                                                                                                                                                0.5
+
+                                                 0                                                                                                  0                                                                                                0
+              PRIDICT score <70 >70 <70 >70                                                                                             MLH1dn –                      +         –     +      –   +       –                         MLH1dn –                    +       –       +       –       +   –
+                 tevopreQ1 –     –   +   +
+                                                                                                                                                           HEK293T              U2OS         K562 Mouse                                                  HEK293T       U2OS            K562 Mouse
+                                                                                                                                                                                                   liver                                                                                     liver
+
+Fig. 5 | Evaluation of MLH1dn and tevopreQ1 effect on PE2 editing efficiency                                                                                                          of pegRNAs (mean of three biological replicates) with PRIDICT score lower or
+and PRIDICT performance in library 2. a, Mean editing efficiencies of each                                                                                                            higher than 70 in the library 2 test dataset (unmodified pegRNAs n(PRIDICT
+replicate, including all pegRNAs in library 2 with different experimental                                                                                                             score <70) of 771, n(PRIDICT score >70) of 98, tevopreQ1 pegRNAs n(PRIDICT
+conditions. Error bars indicate the mean ± s.d. of three biologically independent                                                                                                     score <70) of 803, n(PRIDICT score >70) of 108). Mann–Whitney U-rank test
+replicates. n = 3. Mean editing of the library for each of the three replicates is                                                                                                    (two-sided): P = 3.7 × 10−11 and 2.7 × 10−13. Boxplots represent the 25th, 50th and
+based on the following number of pegRNAs for each data point (bars left to                                                                                                            75th percentiles. Whiskers indicate 5 and 95 percentiles. e, Ratio of mean editing
+right): 927, 925, 925, 926, 887, 887, 918, 926, 875, 866, 874, 866, 880 and 928. b,                                                                                                   efficiency of pegRNAs in library 2 if the base after the edit is an ‘A’ versus a ‘G’, ‘C’ or
+Spearman correlation between different experimental conditions and cell lines                                                                                                         ‘G’. f, Ratio of mean editing efficiency of pegRNAs in library 2 if the edited base is a
+(HEK293T, K562 and U2OS). c, Comparison of the editing efficiency in the mouse                                                                                                        ‘G’ or ‘C’ versus an ‘A’ or ‘T’.
+liver to other experimental conditions and the PRIDICT score. d, Comparison
+
+
+
+robustness of both models in tolerating differences in experimental                                                                                                                   dropped markedly when tested on the external dataset (PRIDICT,
+conditions (Supplementary Table 2), and cross-compared PRIDICT on                                                                                                                     R = 0.55 and r = 0.46; DeepPE, R = 0.2 and r = 0.17; Extended Data Fig.
+the DeepPE test dataset4 and DeepPE on our test data (library 1, filtered                                                                                                             2b,c). As the drop in accuracy for both models suggests that certain
+for G-to-C at position 5). For both models, the prediction accuracy                                                                                                                   pegRNA features had a different influence on editing rates in the two
+
+
+Nature Biotechnology | Volume 41 | August 2023 | 1151–1159                                                                                                                                                                                                                                             1157
+Article                                                                                                https://doi.org/10.1038/s41587-022-01613-7
+
+experimental settings, we next performed SHAP analysis on XGBoost            which show editing patterns more similar to MMR-inhibited K562
+models trained and tested either on the DeepPE dataset (n = 43,149;          and U2OS cells (HEK293T versus K562, R = 0.66; HEK293T-MLH1dn
+Extended Data Fig. 2d) or on our library 1 filtered for G-to-C edits at      versus K562-MLH1dn, R = 0.95 and HEK293T versus U2OS, R = 0.66;
+position 5 of the RTT (n = 540; Extended Data Fig. 2e). While most fea-      HEK293T-MLH1dn versus U2OS-MLH1dn, R = 0.83). Notably, we also
+tures had a similar influence on editing rates in both datasets and only     performed the library 2 screen in K562 and U2OS cells with PEmax, a
+showed differences in weighting, for RTT overhangs with low melting          PE2 variant containing a codon-optimized reverse transcriptase domain
+temperature we observed a negative effect on editing efficiency in           and modifications in NLS sequences and the Cas9 domain16 (Extended
+our dataset, but a positive effect in the Kim et al. dataset, presumably     Data Fig. 4a). PRIDICT performance in these screens was comparable to
+due to the lack of RTT overhangs below 5 bp in their study (Extended         PE2 screens (K562, R = 0.75 versus 0.73 and U2OS, R = 0.67 versus 0.67
+Data Fig. 2f,g). In a final comparison we analyzed the performance of        for PE2 versus PEmax, both with MMR inhibition; Fig. 5b and Extended
+DeepPE on our endogenous loci. For the 18 pegRNAs with an edit that          Data Fig. 4b,c), suggesting that PRIDICT can also be applied if pegRNAs
+could be predicted by DeepPE, we observed a correlation of R = 0.57,         are used in combination with optimized prime editor variants.
+r = 0.58 for HEK293T and R = 0.64, r = 0.84 for K562 cells (Extended              To next investigate whether PRIDICT can also be used to predict
+Data Fig. 2h,i), which is again in the range of PRIDICT (Fig. 4a,b). Taken   prime editing efficiencies in vivo in living animals, we cloned library 2
+together, DeepPE performs with similar accuracy to PRIDICT, but has          into a lentiviral vector that expresses green fluorescent protein (GFP)
+the limitation that it can only predict G-to-C edits at the second base      under the liver-specific p3 promoter17 and systemically injected the
+of the targeted PAM.                                                         lentiviral pool with an adenoviral PE2 vector into neonatal mice. After
+      Li et al. recently developed another tool for predicting pegRNA        7 weeks, we isolated GFP-positive hepatocytes from the liver and ana-
+efficiency (Easy-Prime PE2 model)5. While their XGBoost-based model,         lyzed them by amplicon HTS for editing. As in vitro in cell lines, also
+similar to PRIDICT, allows the prediction of all small-sized edits, it was   in vivo in hepatocytes the tevopreQ1 modification had a strong effect
+trained on a combination of datasets (from Kim et al. and Anzalone           on the mean editing efficiency, leading to a 3.2-fold increase (from 3
+et al.)1,4 in which 87% of pegRNAs again encoded for a G-to-C edit at        to 9.5%; Fig. 5a). As expected, editing efficiencies in the liver also cor-
+position 5 of the RTT (38,692 G-to-C at position 5 versus 5,748 diverse      related more closely to editing efficiencies in MMR-proficient cell lines,
+edits; Extended Data Fig. 3a). Therefore, we first tested the prediction     with the strongest correlation observed with tevopreQ1 pegRNAs in
+accuracy of this model on diverse edits by filtering their test dataset      K562 cells (R = 0.80; Fig. 5c). Despite the lower correlation between
+against replacements at position 5 of the RTT. Using this approach,          editing efficiencies in hepatocytes and HEK293T cells, and the result-
+the model performance was lower than initially reported on their             ing drop in PRIDICT performance in vivo in hepatocytes (R = 0.43 for
+full test dataset (R = 0.54 and r = 0.56 versus R = 0.67 and r = 0.63 on     unmodified pegRNAs and R = 0.48 for tevopreQ1 pegRNAs; Fig. 5c),
+the full test dataset; Fig. 4e and Extended Data Fig. 3b). Furthermore,      subdividing pegRNAs into PRIDICT scores below and above 70 led to
+predicting prime editing efficiency with Easy-Prime PE2 on our test          a 5.9-fold (tevopreQ1 pegRNAs) and 9.6-fold (unmodified pegRNAs)
+datasets (library 1, library 2, endogenous loci) only resulted in weak       increase in the median editing efficiency (Fig. 5d).
+correlations (R = 0.23–0.37, r = 0.19–0.37; Extended Data Fig. 3c–g).             The observed variations in pegRNA efficiencies between cell types
+The lower accuracy of Easy-Prime PE2 compared to PRIDICT was also            prompted us to assess feature contributions for prime editing in the
+confirmed when we analyzed how often the best-predicted pegRNA               different datasets based on SHAP (Supplementary Fig. 18). We observed
+for a given locus overlaps with the best-performing pegRNA in library        that an A at the position after the edit (baseafter_A) had a major con-
+1 and on endogenous loci (Extended Data Fig. 3h,i).                          tribution on increased editing in K562, U2OS and mouse hepatocytes,
+                                                                             but not in HEK293T cells (Fig. 5e). Likewise, the introduction of a G or
+Model validation by mismatch repair (MMR) inhibition and                     C rather than A or T as the edited base (edited_GC_content) only had a
+pegRNA stabilization                                                         positive influence on the editing efficiency in K562, U2OS and mouse
+Two recent studies developed adaptations to the original prime editing       hepatocytes (Fig. 5f). Suggesting that these features are associated
+method to enhance editing efficiency. Nelson et al.15 attached struc-        with MMR proficiency, we observed a reduced contribution of these
+tured RNA motifs, such as tevopreQ1, to the 3′ terminus of pegRNAs           features in K562 and U2OS cells expressing MLH1dn (Fig. 5e,f).
+to prevent degradation by exonucleases. Chen et al.16 cotransfected a
+plasmid encoding a dominant-negative MLH1 variant to inhibit MMR to          Discussion
+specifically increase the editing efficiency in MMR-proficient cell lines    Prime editing is a powerful and versatile genome editing tool with
+(HeLa, K562, U2OS). To assess the performance of PRIDICT on these            great potential for correcting genetic diseases. Here, we conducted
+prime editing approaches, we designed a self-targeting library consist-      a high-throughput prime editing screen using self-targeting pegRNA
+ing of 1,938 pegRNAs (library 2) with and without the tevopreQ1 modi-        libraries to train an attention-based bidirectional RNN algorithm for
+fication and tested it in HEK293T, K562 and U2OS cells with and without      predicting prime editing efficiency. Tested on diverse edits, PRIDICT
+MMR inhibition. Verifying previous results, modification of pegRNAs          performs with substantially higher accuracy than previously developed
+with tevopreQ1 increased the average editing efficiency in all tested        prediction tools4,5, and is capable of also predicting unintended editing
+cell lines (1.2-fold in HEK293T, 1.7-fold in K562 and 1.5-fold in U2OS:      rates (for further comparison to other prediction tools, see Supplemen-
+Fig. 5a), and cotransfection of dominant-negative MLH1 (MLH1dn)              tary Table 3). Furthermore, our model accurately predicts the efficiency
+increased the editing efficiency in K562 and U2OS cells (three- and          of tevopreQ1 stabilized pegRNAs, and functions in various cell lines
+2.1-fold for unmodified pegRNAs and 2.3- and 1.8-fold for tevopreQ1          with and without functional MMR and in vivo in hepatocytes. PRIDICT
+pegRNAs) but not in MMR-deficient HEK293T cells (Fig. 5a). We next           may therefore find broad application to optimize pegRNA designs for
+correlated the editing efficiencies of the different datasets with each      installation or correction of specific mutations or to generate pegRNA
+other and with PRIDICT predictions (Fig. 5b). This analysis revealed that    libraries for high-throughput prime editing screens.
+PRIDICT performance on tevopreQ1 pegRNAs was comparable to the                     To enable easy access to PRIDICT, we also developed a web tool
+performance on unmodified pegRNAs (HEK293T R = 0.81 versus 0.76,             for designing and predicting the efficiency of pegRNAs (www.pridict.
+K562 R = 0.55 versus 0.56 and U2OS R = 0.56 versus 0.55). Moreover,          it; an example of the design process is shown in Supplementary Note
+inhibition of the MMR pathway led to a considerably higher PRIDICT           3). After submitting the desired sequence and edit, the tool provides
+performance in K562 and U2OS cells (from R = 0.55 to 0.75 in K562            a selection of potential pegRNAs together with their PRIDICT scores
+cells and R = 0.56 to 0.67 in U2OS cells). This observation was expected     for editing efficiencies and unintended editing rates. In addition, the
+due to the training of PRIDICT in MMR-deficient HEK293T cells,               tool suggests sequences for potential nicking guide RNAs for the PE3
+
+
+Nature Biotechnology | Volume 41 | August 2023 | 1151–1159                                                                                         1158
+Article                                                                                                 https://doi.org/10.1038/s41587-022-01613-7
+
+approach1 and provides oligo sequences for pegRNA cloning and for             10. Walton, R. T., Christie, K. A., Whittaker, M. N. & Kleinstiver, B. P.
+evaluating editing outcomes by deep sequencing (Primer3)18.                       Unconstrained genome targeting with near-PAMless engineered
+                                                                                  CRISPR-Cas9 variants. Science 368, 290–296 (2020).
+Online content                                                                11. Lundberg, S. M. & Lee, S. I. A unified approach to interpreting
+Any methods, additional references, Nature Portfolio reporting sum-               model predictions. In Proc. 31st International Conference on
+maries, source data, extended data, supplementary information,                    Neural Information Processing Systems (eds von Luxburg, U. et al.)
+acknowledgements, peer review information; details of author con-                 4768–4777 (Curran Associates Inc., 2017).
+tributions and competing interests; and statements of data and code           12. Kim, H. K. et al. SpCas9 activity prediction by DeepSpCas9,
+availability are available at https://doi.org/10.1038/s41587-022-01613-7.         a deep learning–based model with high generalization
+                                                                                  performance. Sci. Adv. 5, eaax9249 (2019).
+References                                                                    13. Sundararajan, M., Taly, A. & Yan, Q. Axiomatic attribution for deep
+1.   Anzalone, A. V. et al. Search-and-replace genome editing without             networks. In Proc. 34th International Conference on Machine
+     double-strand breaks or donor DNA. Nature 576, 149–157 (2019).               Learning (eds Precup, D. & Teh, Y. W.) 3319–3328 (PMLR, 2017).
+2.   Hsu, J. Y. et al. PrimeDesign software for rapid and simplified          14. Doench, J. G. et al. Rational design of highly active sgRNAs for
+     design of prime editing guide RNAs. Nat. Commun. 12,                         CRISPR-Cas9–mediated gene inactivation. Nat. Biotechnol. 32,
+     1034 (2021).                                                                 1262–1267 (2014).
+3.   Hwang, G.-H. et al. PE-Designer and PE-Analyzer: web-based               15. Nelson, J. W. et al. Engineered pegRNAs improve prime editing
+     design and analysis tools for CRISPR prime editing. Nucleic Acids            efficiency. Nat. Biotechnol. 40, 402–410 (2022).
+     Res. 49, W499–W504 (2021).                                               16. Chen, P. J. et al. Enhanced prime editing systems by manipulating
+4.   Kim, H. K. et al. Predicting the efficiency of prime editing guide           cellular determinants of editing outcomes. Cell 184, 5635–5652.
+     RNAs in human cells. Nat. Biotechnol. 39, 198–206 (2021).                    e29 (2021).
+5.   Li, Y., Chen, J., Tsai, S. Q. & Cheng, Y. Easy-Prime: a machine          17. Nair, N. et al. Computationally designed liver-specific
+     learning–based prime editor design tool. Genome Biol. 22,                    transcriptional modules and hyperactive factor IX improve
+     235 (2021).                                                                  hepatic gene therapy. Blood 123, 3195–3199 (2014).
+6.   Landrum, M. J. et al. ClinVar: improving access to variant               18. Untergasser, A. et al. Primer3—new capabilities and interfaces.
+     interpretations and supporting evidence. Nucleic Acids Res. 46,              Nucleic Acids Res. 40, e115 (2012).
+     D1062–D1067 (2018).
+7.   Nielsen, S., Yuzenkova, Y. & Zenkin, N. Mechanism of eukaryotic          Publisher’s note Springer Nature remains neutral with regard to
+     RNA polymerase III transcription termination. Science 340,               jurisdictional claims in published maps and institutional affiliations.
+     1577–1580 (2013).
+8.   Gao, Z., Herrera-Carrillo, E. & Berkhout, B. Delineation of the exact    Springer Nature or its licensor (e.g. a society or other partner) holds
+     transcription termination signal for type 3 polymerase III. Mol.         exclusive rights to this article under a publishing agreement with
+     Ther. Nucleic Acids 10, 36–44 (2018).                                    the author(s) or other rightsholder(s); author self-archiving of the
+9.   Bill, C. A., Duran, W. A., Miselis, N. R. & Nickoloff, J. A. Efficient   accepted manuscript version of this article is solely governed by the
+     repair of all types of single-base mismatches in recombination           terms of such publishing agreement and applicable law.
+     intermediates in Chinese hamster ovary cells: competition
+     between long-patch and G-T glycosylase-mediated repair of G-T            © The Author(s), under exclusive licence to Springer Nature America,
+     mismatches. Genetics 149, 1935–1943 (1998).                              Inc. 2023
+
+
+
+
+Nature Biotechnology | Volume 41 | August 2023 | 1151–1159                                                                                          1159
+Article                                                                                                https://doi.org/10.1038/s41587-022-01613-7
+
+Methods                                                                       Step III: cloning of optimized guide scaffold into the plasmid
+Cloning of pCMV-PE2-tagRFP-BleoR plasmid                                      library. We digested 50 mg of the purified plasmid library with Esp3I
+pCMV-PE2 (Addgene no. 132775, a gift from D. Liu1) was digested with          (NEB). After digestion, the plasmid was dephosphorylated by rSAP
+EcoRI-HF (NEB). After digestion, the plasmid was dephosphorylated             (NEB), followed by gel extraction. Oligo with optimized scaffold23
+by rSAP (NEB), followed by gel extraction. tagRFP was PCR amplified           sequence was amplified by PCR with Q5 High-Fidelity DNA Polymerase
+from pLV312.3 (Addgene no. 119944)19. tagRFP was Gibson assembled             (NEB) followed by gel extraction. The purified scaffold was digested
+into pCMV-PE2 using 50 ng backbone and 2:1 ratio of tagRFP amplicon.          with Esp3I (NEB), followed by gel extraction. The optimized scaffold
+Assembly was performed with NEBuilder HiFi DNA Assembly Master Mix            was cloned into 500 ng of digested plasmid library via Golden Gate
+(NEB). Assembled plasmids were transformed into NEB Stable Competent          assembly (37 °C 30 min, 100 cycles (37 °C 5 min, 20 °C 5 min), 37 °C
+E. coli, resulting in pCMV-PE2-tagRFP. P2A-BleoR (Zeocin resistance) was      60 min and 65 °C 20 min), and electroporated and harvested on the
+PCR amplified from an in-house plasmid that originated from pcDNA3.1/         following day as described in Step I.
+Zeo (Invitrogen). pCMV-PE2-tagRFP was PCR amplified to get linearized
+plasmid, with amplicon end downstream of tagRFP. Gibson assembly was          Cell culture
+performed as described previously, resulting in pCMV-PE2-tagRFP-BleoR         HEK293T (ATCC CRL-3216) and U2OS cells (ATCC HTB-96) were main-
+(Addgene no. 192508). Lenti-p3-eGFP plasmid was produced by replacing         tained in DMEM++ (DMEM plus GlutaMAX (Thermo Fisher Scientific),
+EF1a-puroR (MluI-HF and ApaI) on Lenti-gRNA-puro (Addgene no. 84752,          supplemented with 10% (vol/vol) fetal bovine serum (Sigma-Aldrich)
+a gift from H. Kim20) with p3-eGFP sequence.                                  and 1% penicillin-streptomycin (Thermo Fisher Scientific)) at 37 °C
+                                                                              and 5% CO2. TrypLE Express (Thermo Fisher Scientific) was used for
+Oligo library design                                                          splitting HEK293T cells. Trypsin-EDTA 0.25% (Thermo Fisher Scien-
+The custom oligonucleotide pool containing pegRNAs and corre-                 tific) was used for splitting U2OS cells. K562 cells (ATCC CCL-243)
+sponding target sequence was ordered from Twist Bioscience. For               were maintained in RPMI++ (RPMI 1640 Medium with GlutaMAX Sup-
+library 1, target loci were selected via ClinVar database6 (December          plement (Thermo Fisher Scientific) supplemented with 10% (vol/vol)
+2019; ‘Pathogenic’ and ‘Likely Pathogenic’ mutations) and the genomic         fetal bovine serum (Sigma-Aldrich) and 1% penicillin-streptomycin
+sequences were downloaded from UCSC Genome Browser21. pegRNAs                 (Thermo Fisher Scientific)) at 37 °C and 5% CO2. Cells were maintained
+were designed based on the following criteria: ‘g’ + 19 bp protospacer,       at confluency below 90% and were tested negative for Mycoplasma con-
+PAM motif (NGG) within 15 bp window, PBS length 13 bp, RTT overhang           tamination. Cells were authenticated by the supplier by short tandem
+length 3, 7, 10 or 15 bp, 1 bp replacements, insertions length 1–24 bp and    repeat analysis.
+deletions length 1–13 bp. Oligos were designed with elements in the fol-
+lowing order: 5′ overhang assembly sequence, pegRNA (spacer, Esp3I            Viral vector production
+spacer for cloning in scaffold, extension), polyT (7×), reverse target        For lentiviral library production, transfection in 6× T175 cell culture
+sequence, 3′ overhang assembly sequence. For library 2, a subset of           flasks was conducted as follows: 3.5 µg pMD2.G, 10.4 µg psPAX2
+library 1 together with endogenous targets was used. Additionally, each       and 13.8 µg target library plasmid were mixed in 1.83 ml serum-free
+pegRNA was also added with the tevopreQ1 modification15. Sequences            Opti-MEM (Thermo Fisher Scientific), supplied with 138 µl of polyeth-
+are listed in Supplementary Table 4.                                          ylenimine (PEI, 1 mg ml−1), vortexed for 10 s and incubated for 20 min.
+                                                                              Next, 1.6 ml of plasmid mix was added to 25 ml of DMEM++, and the
+Library cloning and transformation                                            medium-transfection mix was gently pipetted onto HEK293T cells at
+Step I: amplification of oligo library. Library cloning protocol was          roughly 70% confluency (Day 0). The medium was changed on day 1.
+adapted from Kim et al.22 as follows. The plasmid libraries containing        On day 3, supernatant-containing lentiviral particles were harvested
+the pegRNA and corresponding target sequence were prepared using              and filtered using a Filtropur S 0.4 (Sarstedt) filter. The virus suspen-
+a two-step cloning process. The oligonucleotide pool was PCR ampli-           sion was concentrated by ultracentrifugation at 20,000 g for 2 h (4 °C).
+fied in 12 cycles (primers in Supplementary Table 5) with KAPA HiFi           Aliquots were frozen at −80 °C until use. Lentivirus for integrating
+HotStart Polymerase (Roche) following the manufacturer’s protocol             reporter sequences of open- and closed-chromatin loci (Supplemen-
+and resulting amplicons were gel extracted with a NucleoSpin Gel and          tary Note 2) was produced as described above (1× T175) but without
+PCR Clean-up Mini kit (Macherey-Nagel).                                       ultracentrifugation. pMD2.G (Addgene plasmid no. 12259) and psPAX2
+                                                                              (Addgene plasmid no. 12260) were gifts from D. Trono. AdV5-PE2ΔRnH
+Step II: cloning of oligo library into lentiviral vector. For libraries 1     vector24 was produced by ViraQuest Inc.
+and 2, we digested the Lenti-gRNA-puro plasmid with Esp3I (NEB). For
+library 2 in vivo experiments, we digested the Lenti-p3-eGFP plasmid.         Animal studies
+After digestion, the plasmid was dephosphorylated by rSAP (NEB),              Animal experiments were performed in accordance with protocols
+followed by gel extraction. The oligo-pool amplicons were assembled           approved by the ‘Veterinäramt Kanton Zürich’ and in compliance
+into the linearized plasmid using NEBuilder HiFi DNA Assembly Master          with all relevant ethical regulations. C57BL/6J mice were housed in
+Mix (NEB). The product was precipitated by adding one volume of               a pathogen-free animal facility at the Institute of Pharmacology and
+isopropanol (99%) and 0.02 volumes of 5 M NaCl solution. The mix              Toxicology of the University of Zurich. Mice were kept in a temperature-
+was vortexed for 10 s and incubated at room temperature for 15 min,           and humidity-controlled room (21 °C, 50% RH) on a 12-hour light-dark
+followed by 15 min centrifugation (17,000g). The supernatant was              cycle. Newborn animals (P1, three mice, female) were injected with len-
+discarded and replaced by four volumes of ice-cold ethanol (80%).             tivirus (Lenti-p3-eGFP-library2) and 2.4 × 1010 viral particles of human
+Ethanol was removed immediately, the wash was repeated once and the           adenoviral vector 5 containing unsplit PE2ΔRnH (ViraQuest)24 via the
+pellet was air-dried. Next, the pellet was dissolved in H2O. In 15 (library   temporal vein. Control animals (P1, three mice, male) received the
+1) or 2 (library 2) transformation replicates, 100 ng of plasmid library      lentiviral library without AdV5-PE2ΔRnH. Mice were euthanized 7 weeks
+were transformed per 25 µl of Endura Competent Cells (Lucigen) using          after injection.
+a Gene Pulser II device (Bio-Rad). Transformed cells were recovered in
+SOC medium for 1 h at 30 °C. Transformed cells were then spread on            Primary hepatocyte isolation
+Luria-Bertani (LB) agar plates containing 100 µg ml−1 ampicillin. After       Primary hepatocyte isolation was performed as previously described by
+incubation at 30 °C for 16 h, the colonies were scraped and plasmids          Böck et al.24. Isolated hepatocytes were sorted by FACS (BD FACSAria III
+were purified using a Plasmid Maxi Kit (Qiagen).                              with BD FACS Diva v.8.0.1) for expressing GFP (Supplementary Fig. 19).
+
+
+Nature Biotechnology
+Article                                                                                                  https://doi.org/10.1038/s41587-022-01613-7
+
+Arrayed pegRNA cloning and transformation                                       replicate). On day 1, cells of conditions (1) and (2) were split into two
+Fifteen endogenous loci were selected for arrayed validation (11 from           T175 flasks with 750 ng µl−1 (HEK293T) or 200 ng µl−1 (U2OS) Zeocin
+Kim et al.4 and four from Anzalone et al.1). For each locus, we addi-           (InvivoGen) added to the medium. Conditions (4) and (5) were split
+tionally designed two pegRNAs introducing the same edit but with                with 20 ng µl−1 Blasticidin (InvivoGen).
+different PRIDICT scores to ensure a broad PRIDICT score spectrum                     K562 cells were cultured in T175 flasks and transduced with library
+(leading to a total of 45 pegRNAs). These pegRNAs were ordered as               2 lentivirus (MOI < 1) at 75% confluency. After 1 day, cells were split
+gene blocks from IDT (Supplementary Table 5). pegRNAs for targeting             1:2 into two T175 with 2.5 µg ml−1 puromycin for selection. Cells were
+open and closed loci (G-to-C at position 5 edits using spacers previously       expanded for 7 days and afterward frozen in liquid nitrogen. For each
+used for Cas9 editing25 in open/closed loci) were designed by ordering          replicate, cells were thawed independently into T175 flasks. On the
+one primer with backbone-spacer-scaffold (start) sequence and one               day of the experiment, 100,000 K562 cells were seeded into 72 wells
+primer with backbone-extension-scaffold(end) sequence followed by               of 48-well plates. Cells were transfected with 1.5 µl of Lipofectamine
+PCR on a plasmid containing the complete scaffold sequence. Then,               2000 per well with the following plasmid concentration:
+the pU6-pegRNA-GG-acceptor for 45 arrayed pegRNAs was digested                  (1) 1,000 ng of pCMV-PE2-tagRFP-BleoR plasmid (147 fmol)
+with BsaI (NEB) and BamHI (NEB). The pU6-pegRNA-GG-acceptor                     (2) 777 ng pCMV-PE2-tagRFP-BleoR plasmid (114 fmol) together
+for open and closed loci cloning was digested with BsaI (NEB). After                with 223 ng pEF1a-hMLH1dn (57 fmol)
+digestion, the plasmid was dephosphorylated by rSAP (NEB), fol-                 (3) 932 ng pCMV-PEmax-P2A-BSD (147 fmol) with 68 ng pUC19 filler
+lowed by gel extraction. Next, gene blocks and PCR products were                    plasmid
+Gibson assembled into digested pU6-pegRNA-GG-acceptor using                     (4) 724 ng pCMV-PEmax-P2A-BSD (114 fmol) with 223 ng
+a 5:1 ratio of backbone (50 ng) and gene block or PCR DNA. Assem-                   pEF1a-hMLH1dn (57 fmol) and 53 ng pUC19 filler plasmid
+bly was performed with NEBuilder HiFi DNA Assembly Master Mix                   (5) Control (no DNA)
+(NEB), followed by transformation into NEB Stable Competent E. coli.
+Grown colonies were inoculated into LB (100 µg ml−1 ampicillin) over-                The next day (Day 1), the medium for (1) and (2) was replaced with
+night, and plasmids were extracted via GeneJET Plasmid Miniprep Kit             RPMI++ with 200 ng µl−1 Zeocin (InvivoGen), whereas (3) and (4) were
+(Thermo Fisher). Sequences were verified with Sanger sequencing.                changed to RPMI++ with 20 ng µl−1 Blasticidin (InvivoGen).
+pU6-pegRNA-GG-acceptor (Addgene no. 132777) was a gift from D. Liu1.                 After selection start, all cell lines were maintained under selec-
+                                                                                tion until collection on day 7. Untransfected control replicates were
+Pooled library screens                                                          maintained without selection for 7 days.
+Coverage was kept above 500× for both libraries to prevent library                   pCMV-PEmax-P2A-BSD (Addgene no. 174821) and pEF1a-hMLH1dn
+skewing.                                                                        (Addgene no. 174824) were gifts from D. Liu15,16.
+
+Library 1. HEK293T cells were cultured in 24 T175 flasks and transduced         Arrayed validation of pegRNAs on endogenous loci
+with lentivirus (multiplicity of infection (MOI) of 0.3) at a confluency of     For endogenous arrayed validation of pegRNAs in HEK293T, cells
+75% in DMEM++ with 33 µg ml−1 Polybrene. After 1 day, cells were pooled         (130,000 per well) were seeded into 48-well plates (Corning) and trans-
+and two-thirds were split into 47 T175 flasks (1× control T175 flask) with      fected 8 h after seeding with 750 ng of pCMV-PE2-tagRFP-BleoR, 250 ng
+2.5 µg ml−1 puromycin for selection. The next day, the medium was               pegRNA and 1 µl of Lipofectamine 2000 (Invitrogen) in Opti-MEM
+replaced with fresh selection medium (2.5 µg ml−1 puromycin). After             (Thermo Fisher Scientific) with a total volume of 50 µl (day 0). On
+3 days of selection, cells were frozen and kept in liquid nitrogen until use.   day 1, the medium was removed, and cells were detached using 50 µl
+For each replicate, cells were thawed separately and grown in 25 T175 flasks    of TrypLE (Gibco) per well, resuspended in fresh medium containing
+or 12 T175 flasks for untransfected control. At 70% confluency, cells were      750 ng µl−1 Zeocin, and plated again into 48-well plates. K562 cells
+transfected with 18.5 µg of pCMV-PE2-tagRFP-BleoR plasmid in 508 µl of          (100,000 per well) were distributed into 48-well plates (Corning) and
+Opti-MEM (Thermo Fisher Scientific) and 152 µl of PEI (1 mg ml−1) in 25 ml      transfected 1 h after seeding with 750 ng of pCMV-PE2-tagRFP-BleoR,
+of medium per flask (Day 0). On day 1, cells were split into 19 T300 flasks     250 ng of pegRNA and 1.5 µl of Lipofectamine 2000 (Invitrogen) per
+and selected with 750 ng µl−1 Zeocin (InvivoGen). Cells were maintained         well (day 0). On day 1, the medium was removed by centrifuging K562
+under Zeocin selection until collection on day 7. Untransfected control         cells and resuspending in fresh medium containing 200 ng µl−1 Zeocin.
+replicates were maintained without selection for 7 days.                        Cells were selected for 6 days and collected on day 7. Experiments were
+                                                                                performed with two biological replicates on separate days (each with
+Library 2. HEK293T and U2OS cells were cultured in T175 flasks and              two technical replicates).
+transduced with library 2 lentivirus (MOI of 0.3) at 75% confluency.
+After 1 day, cells were split 1:2 into two T175 with 2.5 µg ml−1 puromycin      Genomic DNA isolation and HTS
+for selection. Cells were expanded for 7 days and afterward frozen in           Genomic DNA from the library 1 screen was isolated by Blood & Cell
+liquid nitrogen. For each replicate, cells were thawed and seeded inde-         Culture DNA Maxi Kit (Qiagen). DNA from endogenous editing experi-
+pendently in T175 flasks. At 70% confluency, cells were transfected with:       ments was isolated by direct lysis using direct lysis buffer: 10 µl of 4×
+(1) 18.5 µg of pCMV-PE2-tagRFP-BleoR plasmid (2.7 pmol)                         lysis buffer (10 mM Tris-HCl pH 8, 2% Triton X-100, 1 mM EDTA, 1%
+(2) 14.4 µg pCMV-PE2-tagRFP-BleoR plasmid (2.1 pmol) together                   freshly added proteinase K) was added to cells resuspended in 30 µl of
+    with 4.1 µg pEF1a-hMLH1dn (1.05 pmol)                                       PBS and incubated at 60 °C for 60 min and 95 °C for 10 min. Genomic
+(3) Control (no DNA)                                                            DNA from library 2 experiments was isolated by direct lysis followed by
+                                                                                Phenol-Chloroform DNA purification and ethanol precipitation. Target
+     U2OS only:                                                                 sites of library screens were amplified by NEBNext Ultra II Q5 Master
+(4) 17.2 µg pCMV-PEmax-P2A-BSD (2.7 pmol) with 1.3 µg pUC19                     Mix (NEB, 26 cycles), and endogenous target sites were amplified by
+    filler plasmid                                                              GoTaq G2 Hot Start Green Master Mix (Promega, 26 cycles). Library 2
+(5) 13.4 µg pCMV-PEmax-P2A-BSD (2.1 pmol) with 4.1 µg                           was additionally amplified by Phusion High-Fidelity DNA Polymerase
+    pEF1a-hMLH1dn (1.05 pmol) and 1 µg pUC19 filler plasmid                     (NEB, six cycles) with an upstream reverse primer to sequence into
+                                                                                the tevopreQ1 region. Amplicons from library DNA were purified with
+     in 508 µl of Opti-MEM (Thermo Fisher Scientific) and 152 µl of             NucleoSpin Gel and PCR Clean-up Mini kit (Macherey-Nagel), and
+PEI (1 mg ml−1) in 25 ml of medium per flask (day 0; 1× T175 flask per          endogenous target amplicons were purified with Sera-Mag Select
+
+
+Nature Biotechnology
+Article                                                                                               https://doi.org/10.1038/s41587-022-01613-7
+
+(Merck). Illumina sequencing adapters were added with NEBNext               first demultiplexed into individual files containing reads with the
+High-Fidelity 2× PCR Master Mix (endogenous target sites; NEB, seven        target sequence of each pegRNA. Afterward, we used CRISPResso-
+cycles) or Phusion High-Fidelity DNA Polymerase (library 1 and 2; NEB;      Batch with batch files containing the reference sequences (‘ampli-
+seven cycles) and purified by gel extraction. Final pools were quantified   con_seq’), the edited sequences (‘expected_hdr_amplicon_seq’), as
+on a Qubit v.3.0 (Invitrogen). Pooled library screens were sequenced        well as the quantification windows (‘quantification_window_coordi-
+paired-end on a Illumina NovaSeq 6000 using SP Reagent Kits (300            nates’) spanning from 2 bp before the nick until 5 bp after the flap for
+cycles). Endogenous targets were sequenced paired-end (2 × 150) on          each pegRNA. After running CRISPRessoBatch, we used the ‘Modifica-
+a Illumina MiSeq using MiSeq Reagent Nano Kit v2.                           tion_count_vectors’ files from each pegRNA to summarize the findings
+                                                                            and generate position plots with mutations per position in the pegRNA
+Library editing analysis                                                    (Supplementary Fig. 2).
+Editing levels were determined using a mix of in-house Python scripts
+and published sequence analysis tools. First, Cutadapt26 was used to        Arrayed endogenous editing analysis
+trim sequences, and SeqKit27 was used for creating reverse complement       Arrayed editing experiments were analyzed with CRISPResso2 (ref. 29)
+sequences of R2 reads. Next, we analyzed trimmed sequences with an          in batch mode. The original sequence (‘amplicon_seq’), the expected
+in-house Python script. Each sequencing read was assigned to the cor-       sequence after editing (‘expected_hdr_amplicon_seq’) and window of
+responding target sequence based on the spacer sequence, extension          quantification (2 bp upstream of nick position until 5 bp downstream
+sequence, target sequence end and barcode. Reads without a match for        of edited flap end; ‘quantification_window_coordinates’) were used
+each region were excluded from further analysis (24% of total reads).       for batch analysis. Editing efficiencies and unintended editing rates of
+Additionally, reads with recombination between the spacer and target/       technical replicates (transfection in separate wells but on the same day)
+extension sequence (31% of reads with matches of all regions) were          were averaged and used as one independent biological replicate for the
+also excluded from further analysis. To calculate the editing rate, we      following analysis. Editing rates are listed in Supplementary Table 6.
+compared the read sequence (2 bp upstream of nick position until 5 bp
+downstream of edited flap end) with wild-type and edited sequence           Analysis of chromatin characteristics of endogenous loci
+and assigned the labels ‘unedited’, ‘edited’ or ‘nonmatch’. The editing     To analyze chromatin characteristics for endogenous loci in HEK293T
+efficiency was calculated as previously described in Kim et al.4 with       and K562, we used publicly available datasets30,31,32 and mapped them
+the following formula:                                                      to our loci. Of note, we used datasets from HEK293 for mapping to
+                                                                            HEK293T loci due to the higher availability of high-quality chro-
+          Read counts of specific target site with intended edit
+                                                                            matin accessibility datasets for HEK293. Bigwig files of ATAC-seq33
+                   − (Total read counts of target site                      (K562, GSM2902637; HEK293, arithmetic mean of GSM2902624-
+               ×background intended editing frequency
+                                                                            7), DNAse-seq33 (K562, GSM2902638; HEK293, GSM2902639), and
+                                                                            ChIP-seq results of H3K4me3 (ref. 32) (K562, ENCFF291SWG; HEK293,
+                      of specific target site) ÷ 100                        ENCFF756EHF), H3K27me3 (K562, ENCFF312LYO, ref. 32; HEK293,
+      =                                                            × 100
+                     Total read counts of target site                       SRX6369406, ref. 34), H3K9me3 (K562, SRX067527, ref. 32; HEK293,
+                   − (Total read counts of target site                      SRX897641, ref. 35), H3K36me3 (ref. 32) (K562, ENCFF745HXR; HEK293,
+                                                                            ENCFF704SBO) were downloaded from public databases for the
+               ×background intended editing frequency
+                                                                            genome build hg19. The genomic coordinates of the edited sites were
+                      of specific target site) ÷ 100                        converted from the hg38 genome build to hg19 using liftOver36. Wig-
+                                                                            gletools37 was used to extract the fold change values from the bigwig
+     Background intended edit frequencies were determined by ana-           file for the 2 kb regions (1 kb up and downstream from the middle of the
+lyzing the control library pool, which was not transfected with the         loci) around the edited sites. Values from each dataset were normal-
+prime editor. Editing values were clamped to be within 0 and 100%.          ized to the 45 arrayed endogenous pegRNAs (Fig. 4a) and the ten open
+The unintended editing rate was calculated as described for intended        and closed-chromatin loci (Supplementary Fig. 17d) of the respective
+editing but by using read counts of unintended editing (‘nonmatch’)         cell line using z-score normalization. Normalized values are listed in
+instead. Target sequences were further filtered for having a minimum        Supplementary Table 6.
+of 100 reads in every replicate (including control; discarding 20,963
+sequences with low coverage). Target sequences where the correspond-        Machine learning model development
+ing control had >20% unintended editing rate (6,245 sequences) or >5%       Machine learning models were developed based on the filtered dataset
+intended editing (70 sequences) were also discarded. This led to a total    from library 1 (92,423 pegRNA design variants). We followed a grouped
+of 92,423 sequences that were used for machine learning. For each           fivefold cross-validation where the grouping was based on disease locus
+pegRNA, a selection of features was extracted for training statistical      (pegRNAs for the same locus were not split between training-, test- and
+machine learning models and complementing deep learning models.             validation sequences). Each fold had 80% of the sequences for training
+These features included RTT-, PBS- and Correction-length, GC content,       and 20% for testing. A validation set for each fold was created by taking a
+melting temperature, maximum length of polyA/T/G/C sequence                 10% grouped random split (again, grouping was based on disease locus)
+stretches and minimum free energy (ViennaRNA Package v.2.0, ref.            from the fold’s training sequences that was used to optimize model
+28). DeepSpCas9 score12 was previously developed to represent cut-          hyperparameters. For the neural network model, we used a uniform
+ting efficiency and was calculated for statistical machine learning         random search strategy that randomly chose a set of hyperparameter
+models (linear regression- and tree-based models, using TensorFlow          configurations from the set of all possible configurations and trained
+v.2.4.1) but was not used in the final PRIDICT deep learning model. A       corresponding models on one chosen random fold. Subsequently, the
+more detailed description of features can be found in Supplementary         best model hyperparameters were determined based on the perfor-
+Table 1, and Supplementary Table 7 contains Spearman correlations           mance of the models on the validation set of the respective fold. Finally,
+between each feature.                                                       these hyperparameters were used for the final training and testing of
+                                                                            each model on all five folds. Notably, we observed that library 1 was
+Analysis of unintended editing types                                        large enough for creating PRIDICT since model performance (Spear-
+We used CRISPResso2 (ref. 29) to analyze unintended editing in library      man/Pearson) on test datasets only slightly increased when training on
+1 in more detail. Sequencing files from each replicate (+control) were      the whole training dataset compared to a 25% fraction of the training
+
+
+Nature Biotechnology
+Article                                                                                                   https://doi.org/10.1038/s41587-022-01613-7
+
+dataset (Supplementary Fig. 12g,h). For baseline models38,39, we used           25. Jensen, K. T. et al. Chromatin accessibility and guide sequence
+a random search strategy over each model’s specific hyperparameter                  secondary structure affect CRISPR-Cas9 gene editing efficiency.
+space where the best hyperparameters were determined using twofold                  FEBS Lett. 591, 1892–1901 (2017).
+cross-validation on the combined training and validation set of each            26. Martin, M. Cutadapt removes adapter sequences from
+fold. Subsequently, the model achieving the best performance was                    high-throughput sequencing reads. EMBnet J. 17, 10 (2011).
+retrained and tested (using the test set) on each corresponding fold            27. Shen, W., Le, S., Li, Y. & Hu, F. SeqKit: a cross-platform and
+of the five folds.                                                                  ultrafast toolkit for FASTA/Q file manipulation. PLoS ONE 11,
+     Features for baseline and neural network models are listed in Sup-             e0163962 (2016).
+plementary Table 1. Details of the attention-based bidirectional RNN            28. Lorenz, R. et al. ViennaRNA package 2.0. Algorithms Mol. Biol. 6,
+model ‘PRIDICT’ are described in Supplementary Methods 1 (refs. 13,                 26 (2011).
+40–51).                                                                         29. Clement, K. et al. CRISPResso2 provides accurate and rapid
+                                                                                    genome editing sequence analysis. Nat. Biotechnol. 37,
+Data analysis of external datasets                                                  224–226 (2019).
+External validation datasets (Anzalone et al.1, Kim et al.4, Li et al.5) were   30. Schep, R. et al. Impact of chromatin context on Cas9-induced
+analyzed with in-house Python scripts. Editing values of Anzalone                   DNA double-strand break repair pathway balance. Mol. Cell 81,
+et al.1 were analyzed and formatted by Li et al.5 and downloaded from               2216–2230.e10 (2021).
+their GitHub repository. In brief, sequences of external datasets were          31. Barrett, T. et al. NCBI GEO: archive for functional genomics data
+reformatted to fit the input of our prediction scripts (XXX(G/C)XXX),               sets—update. Nucleic Acids Res. 41, D991–D995 (2012).
+and the prediction of intended editing was compared with measured               32. Luo, Y. et al. New developments on the Encyclopedia of
+intended editing rates.                                                             DNA Elements (ENCODE) data portal. Nucleic Acids Res. 48,
+                                                                                    D882–D889 (2020).
+Statistics and reproducibility                                                  33. Karabacak Calviello, A., Hirsekorn, A., Wurmus, R., Yusuf, D. &
+Statistics were performed using Python v.3.8 and SciPy v.1.6.3. Mann–               Ohler, U. Reproducible inference of transcription factor footprints
+Whitney U-rank test (two-sided) was used to compare editing efficien-               in ATAC-seq and DNase-seq datasets using protocol-specific bias
+cies of pegRNAs with high versus low PRIDICT scores. Pearson (r) and                modeling. Genome Biol. 20, 42 (2019).
+Spearman (R) correlations were determined to evaluate the correlation           34. Lamb, K. N. et al. Discovery and characterization of a cellular potent
+of predicted and measured pegRNA editing rates. Prime editing experi-               positive allosteric modulator of the polycomb repressive complex 1
+ments were performed at least in independent biological duplicates.                 chromodomain, CBX7. Cell Chem. Biol. 26, 1365–1379.e22 (2019).
+Sample sizes are described in figure legends.                                   35. Hattori, T. et al. Antigen clasping by two antigen-binding sites of
+                                                                                    an exceptionally specific antibody for histone methylation. Proc.
+Reporting summary                                                                   Natl Acad. Sci. USA 113, 2092–2097 (2016).
+Further information on research design is available in the Nature Port-         36. Lee, B. T. et al. The UCSC Genome Browser database: 2022
+folio Reporting Summary linked to this article.                                     update. Nucleic Acids Res. 50, D1115–D1122 (2022).
+                                                                                37. Zerbino, D. R., Johnson, N., Juettemann, T., Wilder, S. P. & Flicek,
+Data availability                                                                   P. WiggleTools: parallel processing of large collections of
+Measured editing rates used for analysis and figures in this study are              genome-wide datasets for visualization and statistical analysis.
+provided as Supplementary Tables and on GitHub (https://github.                     Bioinformatics 30, 1008–1009 (2014).
+com/uzh-dqbm-cmi/PRIDICT). DNA-sequencing data is available via                 38. Pedregosa, F. et al. Scikit-learn: machine learning in Python.
+the National Center for Biotechnology Information Sequence Read                     J. Mach. Learn. Res. 12, 2825–2830 (2011).
+Archive (PRJNA825584). Target sequences of pathogenic mutations                 39. Chen, T. & Guestrin, C. XGBoost: a scalable tree boosting
+were based on the ClinVar database (accessed December 2019), and                    system. In Proc. 22nd ACM SIGKDD International Conference on
+corresponding genomic sequences (flanking the edit) were acquired                   Knowledge Discovery and Data Mining (eds Krishnapuram, B.
+via UCSC Genome Browser (Table Browser, hg38). Plasmid encoding                     et al.) 785–794 (ACM, 2016).
+for pCMV-PE2-tagRFP-BleoR is available from Addgene (no. 192508).               40. Marquart, K. F. et al. Predicting base editing outcomes with an
+                                                                                    attention-based deep learning algorithm trained on high-
+Code availability                                                                   throughput target library screens. Nat. Commun. 12, 1–25 (2020).
+Custom Python code used in this study is provided on GitHub (https://           41. Paszke, A. et al. Automatic differentiation in pytorch. In Proc.
+github.com/uzh-dqbm-cmi/PRIDICT). Additional information on the                     31st Annual Conference on Neural Information Processing
+PRIDICT algorithm can be found in Supplementary Methods 1.                          Systems:Advances in Neural Information Processing Systems
+                                                                                    2017 (NIPS, 2017).
+References                                                                      42. Cho, K. et al. Learning phrase representations using RNN
+19. Villiger, L. et al. Treatment of a metabolic liver disease by in vivo           encoder–decoder for statistical machine translation. In Proc. 2014
+    genome base editing in adult mice. Nat. Med. 24, 1519–1525                      Conference on Empirical Methods in Natural Language Processing
+    (2018).                                                                         (EMNLP) (eds Moschitti, A. et al.) 1724–1734 (Association for
+20. Kim, H. K. et al. In vivo high-throughput profiling of CRISPR-Cpf1              Computational Linguistics, 2014).
+    activity. Nat. Methods 14, 153–159 (2017).                                  43. Chung, J., Gulcehre, C., Cho, K. & Bengio, Y. Empirical evaluation
+21. Kent, W. J. et al. The human genome browser at UCSC. Genome                     of gated recurrent neural networks on sequence modeling.
+    Res. 12, 996–1006 (2002).                                                       Preprint at https://arxiv.org/abs/1412.3555 (2014).
+22. Kim, N. et al. Prediction of the sequence-specific                          44. Hochreiter, S. & Schmidhuber, J. Long short-term memory. Neural
+    cleavage activity of Cas9 variants. Nat. Biotechnol. 38,                        Comput. 9, 1735–1780 (1997).
+    1328–1336 (2020).                                                           45. Bengio, Y., Simard, P. & Frasconi, P. Learning long-term
+23. Dang, Y. et al. Optimizing sgRNA structure to improve                           dependencies with gradient descent is difficult. IEEE Trans. Neural
+    CRISPR-Cas9 knockout efficiency. Genome Biol. 16, 280 (2015).                   Netw. 5, 157–166 (1994).
+24. Böck, D. et al. In vivo prime editing of a metabolic liver disease in       46. Graves, A. Supervised Sequence Labelling with Recurrent Neural
+    mice. Sci. Transl. Med. 14, eabl9238 (2022).                                    Networks 385 (Springer, 2012).
+
+
+Nature Biotechnology
+Article                                                                                                 https://doi.org/10.1038/s41587-022-01613-7
+
+47. Luong, T., Pham, H. & Manning, C. D. Effective approaches                  Author contributions
+    to attention-based neural machine translation. In Proc. 2015               N.M. designed the study, performed experiments and analyzed
+    Conference on Empirical Methods in Natural Language Processing             data. A.A. designed and generated attention-based bidirectional
+    (eds Màrquez, L. et al.) 1412–1421 (Association for Computational          RNNs (PRIDICT) and implemented feature extraction strategies. A.A.
+    Linguistics, 2015).                                                        and N.M. built linear regression and tree-based machine learning
+48. Vaswani, A. et al. Attention is all you need. In Proc. 31st                models and performed feature extraction analysis. L.K. performed
+    International Conference on Neural Information Processing                  in vivo experiments. K.F.M. and C.S. contributed to arrayed validation
+    Systems (eds von Luxburg, U. et al.) 6000–6010 (Curan                      experiments. L.S. performed pegRNA and AdV cloning experiments.
+    Associates Inc., 2017).                                                    Z.B. performed the analysis of chromatin characteristics of
+49. Ba, J. L., Kiros, J. R. & Hinton, G. E. Layer normalization. Preprint at   endogenous loci. N.M., A.A. and G.S. wrote the manuscript. M.K.
+    https://arxiv.org/abs/1607.06450 (2016).                                   and G.S. designed and supervised the research. All authors revised
+50. He, K., Zhang, X., Ren, S. & Sun, J. Deep residual learning for            the manuscript.
+    image recognition. In Proc. 2016 IEEE Conference on Computer
+    Vision and Pattern Recognition (CVPR) 770–778 (IEEE, 2016).                Competing interests
+51. Bergstra, J. & Bengio, Y. Random search for hyper-parameter                The authors declare no competing interests.
+    optimization. J. Mach. Learn. Res. 13, 281–305 (2012).
+52. Eggington, J. M., Greene, T. & Bass, B. L. Predicting sites of ADAR        Additional information
+    editing in double-stranded RNA. Nat. Commun. 2, 319 (2011).                Extended data is available for this paper at
+                                                                               https://doi.org/10.1038/s41587-022-01613-7.
+Acknowledgements
+We thank the Functional Genomics Center Zurich for their help and              Supplementary information The online version
+support in next-generation sequencing; the Flow Cytometry Facility             contains supplementary material available at
+of the University of Zurich and especially M. Wickert for performing           https://doi.org/10.1038/s41587-022-01613-7.
+liver hepatocyte sorting experiments; the Science IT team at the
+University of Zurich for providing infrastructure used for data analysis       Correspondence and requests for materials should be addressed
+and especially P. Shemella for helpful discussions about code                  to Michael Krauthammer or Gerald Schwank.
+performance optimizations; R. Schep for discussions about chromatin
+marks; G. Affentranger for support in the design of figures; the               Peer review information Nature Biotechnology thanks Sangsu Bae and
+members of the Schwank laboratory for fruitful discussions. This work          the other, anonymous, reviewer(s) for their contribution to the peer
+was supported by the SNF (grant nos. 310030_185293 and 201184),                review of this work.
+the University Research Priority Program ‘Human Reproduction
+Reloaded’ and ‘ITINERARE’ of the University of Zurich. K.F.M. holds a          Reprints and permissions information is available at
+PHRT iDoc Fellowship (PHRT_324).                                               www.nature.com/reprints.
+
+
+
+
+Nature Biotechnology
+Article                                                                                                                https://doi.org/10.1038/s41587-022-01613-7
+
+
+
+
+Extended Data Fig. 1 | Self-targeting screen characteristics. a, Visualization            two separate wells). Only one data point was used for the plasmid controls (bar
+of library design (library 1) and numbers before and after filtering results. b,          1 and 4). h, pegRNA with TAG to TGG edit. i, pegRNA with TAG to TAC edit. The
+Distribution of edit positions for single base replacement edits in library 1. c,         observed editing in the forward direction in the absence of PE2 could be caused
+Distribution of edit positions for insertion edits in library 1. d, Distribution of       by lentiviral reshuffling or ADAR-mediated A to I (G) RNA editing. The latter could
+edit positions for deletion edits in library 1. e, Distribution of insertion lengths      occur during lentiviral packaging in HEK293T cells: HEK293T cells endogenously
+in library 1. f, Distribution of deletion lengths in library 1. g, Distribution of edit   express ADAR and the target site is present as RNA on the lentiviral vector and
+types in library 1 (number of design variants and percentage of the total library).       targeted by the complementary pegRNA with a mismatch, providing an ideal
+h,i, Editing rates of a test self-targeting locus with a forward (Fw) or reverse          template for ADAR-dependent RNA editing. The observation that primarily
+(Rv) orientation of the target sequence. Either on plasmid level or integrated            TAG to TGG (but not TAG to TAC) showed background editing is in line with this
+by lentiviral transduction in HEK293T cells. Data points for bars (from left) 2,3         hypothesis, as previous studies showed ADAR preference for UAG sequences52.
+and 5,6 correspond to two technical replicates (simultaneous transfection of
+
+
+
+
+Nature Biotechnology
+Article                                             https://doi.org/10.1038/s41587-022-01613-7
+
+
+
+
+Extended Data Fig. 2 | See next page for caption.
+
+
+
+
+Nature Biotechnology
+Article                                                                                                             https://doi.org/10.1038/s41587-022-01613-7
+
+Extended Data Fig. 2 | Additional validation of the DeepPE model. a, Predicted        on DeepPE dataset (n = 43,149) (d) or on G-to-C Position 5 edits from library 1 (e).
+(PRIDICT) and measured intended editing efficiency for GtoC edits at position         Feature descriptions are listed in Supplementary Table 1. f, Editing efficiency with
+5 of RTT in the dataset from this study. Data from all five test sets (fivefold       different RTT overhang lengths (5, 7, 10, 15 bp) in DeepPE (Kim et al.) dataset. n for
+cross-validation) were combined for this visualization. n = 540. b, Evaluation of     each bar (left to right) = 10,746, 10,828, 10,921, 10,654. Error bars = mean ±s.d. g,
+attention-based bidirectional RNN (PRIDICT-AttnBiRNN; trained on the dataset          Editing efficiency with different RTT overhang lengths (3, 7, 10, 15 bp) in GtoC Pos.
+from this study) by testing on pegRNAs from Kim et al. 2021 HT dataset (only G        5 edits of library 1 for a direct comparison to identical edits in the DeepPE dataset.
+to C at Position 5). n = 4,457. c, Evaluation of DeepPE model (original, trained on   n for each bar (left to right) = 135, 135, 137, 133. (f,g) Error bars = mean ±s.d. h,i,
+Kim et al. 2021 HT dataset) by testing on the dataset from this study (only G to C    Evaluation of DeepPE model (n = 18) on 18/45 endogenous edits from this study in
+at Position 5). n = 540. d,e, SHAP analysis of XGBoost models trained and tested      HEK293T (h) and K562 (i).
+
+
+
+
+Nature Biotechnology
+Article                                                                                                       https://doi.org/10.1038/s41587-022-01613-7
+
+
+
+
+Extended Data Fig. 3 | Additional validation of the Easy-Prime PE2 model.         4a, b in HEK293T (f) and K562 (g), n = 45. h, Intended editing efficiency rank
+a, Edit type count distribution in the original Easy-Prime test dataset. b,       of the best-predicted pegRNA for each pathogenic locus in library 1 (PRIDICT
+Evaluation of Easy-Prime PE2 model by testing this XGBoost model on the           and Easy-Prime). Pathogenic loci with multiple pegRNAs on rank 1 (identical
+original Easy-Prime test dataset5, filtered against 1 bp edits at position 5 of   efficiency) and loci with less than three pegRNAs were excluded from this
+the RTT to eliminate the bias towards this edit type. n = 585. c–g, Evaluation    analysis. Predictions from PRIDICT were taken from five different cross-
+of Easy-Prime PE2 by testing the model on datasets generated in this study. c,    validations to ensure none of the predictions are included in the training set.
+Library 1 in HEK293T, n = 92,423. d, Library 2 (editing with PE2 and pegRNAs      n = 12,189. i, Intended editing efficiency rank of the best-predicted pegRNA for
+without tevopreQ1) in HEK293T, n = 915. e, Library 2 (editing with PE2 and        each endogenous locus (PRIDICT and Easy-Prime). n = 15.
+pegRNAs without tevopreQ1) in K562, n = 876. f,g, Endogenous loci from Fig.
+
+
+
+
+Nature Biotechnology
+Article                                                                                                          https://doi.org/10.1038/s41587-022-01613-7
+
+
+
+
+Extended Data Fig. 4 | Additional library 2 evaluation with PEmax. a, Mean          directly compared to PE2 in this study due to the use of different selection agents
+editing efficiencies of each replicate, including all pegRNAs in library 2 with     (Blasticidin for PEmax screens compared to Zeocin for PE2 screens). Previous
+different experimental conditions in U2OS and K562 cells. Error bars indicate       studies showed that in identical setups, PEmax surpasses the performance of
+the mean ±s.d. of three biologically independent replicates. n = 3. Mean editing    PE216. b, Spearman correlation for PEmax editing efficiencies in library 2 between
+of library 2 for each of the three replicates is based on the following number of   different experimental conditions (MLH1dn, tevopreQ1) and cell lines (K562,
+pegRNAs for each data point (bars left to right) = 916, 922, 917, 924, 879, 869,    U2OS). c, Editing efficiency rank correlations (Spearman) in library 2 between
+877, 866. Note that absolute levels of editing efficiency for PEmax cannot be       editing performed with PE2 versus editing performed with PEmax.
+
+
+
+
+Nature Biotechnology
+

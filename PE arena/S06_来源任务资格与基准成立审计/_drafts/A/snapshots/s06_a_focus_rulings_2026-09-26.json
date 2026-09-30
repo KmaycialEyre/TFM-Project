@@ -1,0 +1,94 @@
+{
+  "date": "2026-09-26",
+  "agent": "S06-A",
+  "decision": "提案",
+  "verification_status": "未验证",
+  "note": "独立观察不是已验收N。可直接纳入≠基准已验收。未读v1.0。未复制Feat8。",
+  "tp53": {
+    "construct": "(WT_sensor, CorrectEdit_sensor) × A549 × D16 no Nutlin × EC.TP53.D16.unfiltered_counts.v0",
+    "B1": {
+      "eligibility_id": "EL.TP.D16U.B1",
+      "match_state": "需确定性恢复",
+      "verdict": "候选版本，不是可直接纳入，不是已验收基准，不是已开放主分析",
+      "independent_observations_not_N": {
+        "n_groups_ge2_in_D16_join": 3740,
+        "n_groups_ge2_aligned_gt0": 3054,
+        "read_depth_sensitivity_two_reps_ge100": 12445,
+        "read_depth_note": "敏感性观察，不是已验收筛选分母"
+      },
+      "still_missing_before_formal_open": [
+        "逐组构建/终点核验",
+        "重叠位点关系",
+        "暴露账",
+        "读深分母冻结"
+      ],
+      "single_gene": true,
+      "zero_aligned_excluded": true
+    },
+    "B2": {
+      "eligibility_id": "EL.TP.D16U.B2",
+      "match_state": "可直接纳入",
+      "verdict": "与B1分开。来源内事实与原生终点已有证据。74nt≠WT74是模型required_missing。"
+    }
+  },
+  "diverse": {
+    "tasks_not_depending_on_conservative_B1_pool": [
+      "B2",
+      "B3"
+    ],
+    "B1": {
+      "eligibility_id": "EL.P2.DIV.B1",
+      "match_state": "当前不合格",
+      "n_groups_ge2": 0,
+      "do_not_relax_flanks": true
+    },
+    "B2": {
+      "eligibility_id": "EL.P2.DIV.B2",
+      "match_state": "可直接纳入"
+    },
+    "B3": {
+      "eligibility_id": "EL.P2.DIV.B3",
+      "match_state": "可直接纳入",
+      "not_two_endpoints": true,
+      "not_four_sources": true
+    },
+    "windows": "physical 99nt vs train window remain split"
+  },
+  "minsepie": {
+    "B1": {
+      "eligibility_id": "EL.MP.RES.B1",
+      "match_state": "当前不合格"
+    },
+    "B2": {
+      "eligibility_id": "EL.MP.RES.B2",
+      "match_state": "当前不合格"
+    },
+    "INS_native": {
+      "eligibility_id": "EL.MP.RES.INS.NATIVE",
+      "match_state": "可直接纳入"
+    },
+    "INS_standardized": {
+      "eligibility_id": "EL.MP.RES.INS.STD",
+      "match_state": "需桥接或补件",
+      "cannot_freeze": true
+    },
+    "FANCF_293T_PE2_3_insertions_not_N": 2529
+  },
+  "clinvar_pridict2": {
+    "source_internal_B2": {
+      "eligibility_id": "EL.DP.CV.B2.SOURCE",
+      "match_state": "可直接纳入"
+    },
+    "pridict2_joint_unseen": {
+      "eligibility_id": "EL.DP.CV.B2.P2UNSEEN",
+      "match_state": "当前不合格",
+      "R015_permanent": true
+    },
+    "R0_legal_learning_source": {
+      "eligibility_id": "EL.DP.CV.R0",
+      "match_state": "可直接纳入",
+      "not_independent_scientific_test": true
+    },
+    "independent_sets": "DeepPrime ClinVar 与 PRIDICT2 Diverse 是不同来源族，但 ClinVar 对 PRIDICT2 不是共同未见。Small 不增加来源族。"
+  }
+}

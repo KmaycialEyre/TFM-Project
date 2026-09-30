@@ -1,0 +1,290 @@
+schema_version: S01_draft
+step_id: S01
+layer: model_side
+status: draft
+decision: "未验证"
+evidence_level: feasibility
+language: zh-CN
+last_updated: "2026-09-16"
+companion_files:
+  - "模型侧任务需求.md"
+  - "预测前信息边界.md"
+  - "TFM普通模型登记.md"
+  - "tfm_registry.yaml"
+  - "简单固定参照.md"
+scope_limits:
+  - "只做 S01 模型侧草案，不实现 adapter，不跑模型，不建七表。"
+  - "不冻结正式模型母集、k、实际意义阈值或共同面板。"
+  - "Track A／Track B 与任务族 B1 至 B7 分属不同命名空间；B-data／B-method／B-feature 是学习用途不是任务族。"
+  - "架构图勾选不导入为能力事实。"
+  - "TFM 为未公开普通 baseline，无专属通道或胜出要求。"
+
+namespaces:
+  tracks: [A-native, B-controlled]
+  learning_uses: [B-data, B-method, B-feature]
+  task_families: [B1, B2, B3, B4, B5, B6, B7, R0]
+
+capability_exclusion_rules:
+  missing_same_name_api_is_not_exclusion: true
+  unseen_cell_or_poor_performance_is_not_automatic_out_of_capability: true
+  missing_adapter_is_engineering_not_intrinsic_limit: true
+  missing_weights_remain_in_data_ready_denominator_as_asset_issue: true
+
+c1_chain:
+  name: "新增信息到独立收益"
+  steps:
+    - "新增信息"
+    - "对该模型可编码或可监督"
+    - "实际消费"
+    - "独立收益"
+  skip_level_prohibition: "任一层未完成不得宣称整合使模型学到有用新信息"
+
+c2_chain:
+  name: "能力内任务到使用价值"
+  steps:
+    - "能力内任务"
+    - "数据与独立性就绪"
+    - "输出合法可评"
+    - "独立使用价值"
+  skip_level_prohibition: "高接通只支持可达性，不单独构成使用建议"
+
+model_side_goals:
+  - goal_id: coverage_expansion
+    name: "覆盖扩展"
+    required_evidence:
+      - "科学身份一致"
+      - "合法输入投影与原生参考一致"
+      - "完整请求进入入口"
+    supports_if_pass: "评测或使用覆盖扩展"
+    retain_if_fail:
+      - "资源存在或格式可解析"
+      - "不得声称模型已学会新知识"
+  - goal_id: learning_consumption
+    name: "学习消费"
+    required_evidence:
+      - "合格训练标签"
+      - "实际训练成员"
+      - "拟合状态与 label_usage_manifest"
+    supports_if_pass: "该模型消费了新增监督信息"
+    retain_if_fail:
+      - "信息已供给但未训练或未消费"
+      - "不得把多跑推理写成学习"
+  - goal_id: independent_value
+    name: "独立价值"
+    required_evidence:
+      - "同模型配对学习"
+      - "固定独立查询"
+      - "预算与旧域保持"
+    supports_if_pass: "指定条件下的数据增量效果"
+    retain_if_fail:
+      - "对照不足则限定归因"
+      - "无增益或负迁移如实保留"
+      - "不删除失败模型以制造多数获益"
+  - goal_id: output_access
+    name: "输出接通"
+    required_evidence:
+      - "输出头到终点与指标的完整映射"
+      - "固定分母与失败键"
+    supports_if_pass: "输出适配带来的合法可达性"
+    retain_if_fail:
+      - "原生无该头则保留能力边界"
+      - "效率头不得补造纯度、脱靶或方案"
+  - goal_id: usage_recommendation
+    name: "使用建议"
+    required_evidence:
+      - "配对效应"
+      - "稳定性"
+      - "独立应用验证"
+    supports_if_pass: "有适用范围的方法建议"
+    retain_if_fail:
+      - "仅保留能力图谱或条件性描述"
+      - "事后逐格赢家不得当作可部署规则"
+
+first_batch_task_requirements:
+  B1:
+    scientific_question: "固定同一精确产物、实际构建、背景和终点，选择已测候选。"
+    given_before_prediction:
+      - "设计序列与组件"
+      - "已核实实际构建"
+      - "实验前背景"
+      - "合法原生特征资产"
+      - "任务允许且计入预算的支持集"
+    predict_or_select: "同终点排序分数或同终点预期比例。"
+    decision_use: "在固定 k 条实测预算下挑选 pegRNA。"
+    required_output:
+      - ranking_score_same_endpoint
+      - or_expected_fraction_same_endpoint
+    forbidden_output_fabrication:
+      - "异终点分数"
+      - "测试集百分位"
+      - "生成替代设计冒充原请求"
+  B2:
+    scientific_question: "匹配终点的绝对结果预测，新位点可叠加为分布情景。"
+    given_before_prediction:
+      - "与 B1 相同的预测前白名单"
+    predict_or_select: "匹配终点的比例或原生连续单位。"
+    decision_use: "判断活性是否达到值得推进的区间，并暴露单位不可比时的误差。"
+    required_output:
+      - expected_fraction_or_native_unit_matching_endpoint
+    forbidden_output_fabrication:
+      - "无校准排序分直接当绝对率"
+      - "相对插入标签改名为绝对效率"
+  B3:
+    scientific_question: "在合格 B1 或 B2 上叠加跨细胞、编辑器或来源情景。"
+    given_before_prediction:
+      - "实验前背景字段（若核实）"
+    predict_or_select: "底层任务的合法输出；不要求同名跨细胞 API。"
+    decision_use: "判断现成方法在新背景下是否仍可用来选候选或估活性。"
+    required_output:
+      - underlying_task_output
+      - domain_status_and_routing_record
+    note: "未见细胞或效果差不得自动记为能力外。"
+  B4:
+    scientific_question: "给合格任务增加固定支持信息预算。"
+    given_before_prediction:
+      - "支持成员与标签仅在预算内"
+    predict_or_select: "底层输出，并绑定 support_digest。"
+    decision_use: "判断额外标签成本是否值得。"
+    required_output:
+      - underlying_task_output
+      - support_digest
+    note: "B4 不是第三条赛道；真实赛道须标 A-context、A-calibrated 或 Track B。"
+  B5:
+    scientific_question: "sensor 到内源、原代或体内的迁移。"
+    given_before_prediction:
+      - "实际受编辑位置与构建关系（若核实）"
+    predict_or_select: "匹配迁移终点的底层输出。"
+    decision_use: "判断是否把文库高分候选推进更昂贵的原位验证。"
+    required_output:
+      - endpoint_matched_output
+    forbidden_output_fabrication:
+      - "用序列来源坐标替代实际整合位置"
+      - "用功能筛选替代 DNA 编辑比例"
+  B6:
+    scientific_question: "产物、纯度、脱靶等专项。"
+    given_before_prediction:
+      - "产物定义、在靶设计、候选脱靶位置与检测体系的实验前描述"
+    predict_or_select: "各专项自己的头或合格确定性派生。"
+    decision_use: "在效率相近时避开高副产物或高风险设计。"
+    required_output:
+      - dedicated_product_or_purity_or_offtarget_head
+    forbidden_output_fabrication:
+      - "由效率头自动补造纯度"
+      - "由效率头自动补造脱靶"
+      - "未测位点当真阴性"
+  B7:
+    scientific_question: "固定约束和总预算的方案或端到端选择。"
+    given_before_prediction:
+      - "允许产物集合、可变组件、约束与总预算"
+    predict_or_select: "完整设计提案与策略轨迹；连续评价须另接评分器。"
+    decision_use: "在多组件空间内决定先测哪些方案。"
+    required_output:
+      - design_proposals
+      - strategy_trace
+    forbidden_output_fabrication:
+      - "由效率头或生成序列自动补造实测效率"
+      - "单 guide 分数相乘充当联合效率"
+  R0:
+    scientific_question: "原作者流程重放与接入核验。"
+    given_before_prediction:
+      - "原生材料与作者参考输入输出（若取得）"
+    predict_or_select: "与作者入口一致的原生输出。"
+    decision_use: "只支持工程正确性，不支持未见泛化。"
+    required_output:
+      - native_outputs_matching_author_entry
+
+engineering_smoke_set:
+  purpose: "接口风险覆盖，不是正式模型母集"
+  members:
+    - DeepPrime
+    - PRIDICT2.0
+    - simple_fixed_references
+  parallel_check:
+    - OptiPrime_background_routing
+  formal_mother_set: "看结果前由 S08 规定认定规则、由 S13 冻结"
+  tfm_inclusion: "若取得可审计资产则按普通模型登记，不因试跑名单或缺图勾选而自动纳入或排除"
+
+simple_fixed_references:
+  items:
+    - reference_id: R_random_equal_prob_without_replacement
+      claim: "B1 固定池选择应报告相对无信息随机的解析期望。"
+      retain_if_fail: "未优于无信息选择；评价器与覆盖账目仍可独立成立。"
+    - reference_id: R_public_hash_order
+      claim: "无信息确定次序用于破并列和泄漏排查。"
+      retain_if_fail: "若系统优于随机，优先查泄漏而非宣称新方法。"
+    - reference_id: R_geometry_heuristic_v0
+      claim: "复杂模型应与只读设计几何的可复现规则比较。"
+      retain_if_fail: "启发式不够用时支持继续评价序列或背景模型。"
+  prohibited_weak_controls:
+    - "故意错窗或反向拼接"
+    - "用错误分母或测试集统计制造对手"
+    - "文件名或来源 ID 规则"
+  future_learners_not_implemented_in_S01:
+    names: [Ridge, budget_limited_tree_boosting]
+    track_if_fitted_in_this_project: B-controlled
+    learning_use: B-feature
+
+tfm_ordinary_baseline:
+  model_family_id: TFM
+  role: ordinary_baseline
+  publication_status: unpublished
+  inference_status: unknown
+  learning_status: unknown
+  exposure_status: unknown
+  asset_status: unknown
+  figure_capabilities: not_imported_from_figure
+  unknown_item_count: 12
+
+information_boundary_blacklist_summary:
+  items:
+    - "目标标签"
+    - "实验后计数"
+    - "完整来源结果表"
+    - "查询真值"
+    - "训练或测试索引"
+    - "文件名捷径"
+    - "来源 ID 作为特征"
+  support_calibration_retrieval: "另计信息预算，不得藏在预处理"
+  measurement_controls: "定义真值时保留测量依赖，不因此成为预测输入"
+
+failure_retained_conclusions:
+  - claim_id: C1_representation_only
+    if_fail: "无法证明新信息被模型消费或产生独立收益"
+    retain: "已核查来源与字段的恢复范围、可用信息潜力或评价覆盖扩展"
+  - claim_id: C1_learning_gain
+    if_fail: "配对学习无增益、负迁移或对照不足"
+    retain: "逐模型未验证或无独立收益状态；不得改分母"
+  - claim_id: C2_output_access
+    if_fail: "某头未接通或效率头不能派生专项终点"
+    retain: "能力边界、工程缺口与已接通任务的合法评价"
+  - claim_id: C2_usage
+    if_fail: "不优于随机或简单几何规则，或外部验证失败"
+    retain: "指定信息条件下的使用边界、负结果与成本"
+  - claim_id: TFM_missing
+    if_fail: "TFM 资产不可得或未公开不可复现"
+    retain: "普通 baseline 缺件；平台主结论不依赖 TFM 胜负"
+  - claim_id: weak_control_rejected
+    if_fail: "有人建议用错误输入当对照"
+    retain: "拒绝该对照；工程故障注入不升级为科学优越性"
+
+audit_record:
+  step_id: S01
+  claim_id: C1_C2_model_side_draft
+  evidence_level: feasibility
+  artifacts:
+    - "模型侧任务需求.md"
+    - "预测前信息边界.md"
+    - "TFM普通模型登记.md"
+    - "tfm_registry.yaml"
+    - "简单固定参照.md"
+    - "模型侧贡献证据表.yaml"
+  denominator: "S01 只定义检验，不报告实际 U／R／S 成员"
+  reference: "技术路线 S01 与第 2.5 至 2.7 节；第二层 S01 及 S02 登记字段；第一层 S01；第三层 S01；模型输入输出整理仅作原材料线索"
+  result: "已形成可失败的模型侧任务需求、信息边界草案、TFM 普通登记与简单固定参照"
+  limitations:
+    - "未取得 TFM 真实资产"
+    - "未验收原生推理与学习"
+    - "正式模型母集未冻结"
+    - "字段级信息边界待 S05／S08 定稿"
+  decision: "未验证"
+  next_action: "S02 建立完整模型注册表并把本草案未知项改为有证据状态，仍不得从图导入能力"

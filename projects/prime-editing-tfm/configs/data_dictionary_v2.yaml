@@ -1,0 +1,161 @@
+version: 2
+dictionary_version: v2
+package: prime_editing_unified/v1.2
+
+identifiers:
+  source_record_id: SHA256 of workbook SHA-256, worksheet name, and Excel row number
+  design_id: SHA256 of canonical spacer, PBS, RTT, PAM, and edit event; source-independent
+  target_locus_id: SHA256 of the canonical target-oriented 74-nt window
+  condition_id: SHA256 of the nine registered experimental-context fields
+  observation_id: SHA256 of source_record_id and the original outcome column
+  read_design_id: SHA256 of the immutable raw-library design record used for exact read assignment
+  control_match_id: SHA256 of the exact barcode/design/target/allele-window member used to pair treated and control counts; more specific than design_id
+
+canonical_sequences:
+  spacer: targeting sequence in 5-prime to 3-prime direction
+  pbs: PBS in pegRNA transcript 5-prime to 3-prime direction
+  rtt: RTT in pegRNA transcript 5-prime to 3-prime direction
+  extension: exact concatenation RTT+PBS
+  rtt_original: unedited RTT counterpart in the same direction as canonical RTT
+  pam_before: full target-oriented PAM before editing
+  pam_after: full target-oriented PAM after editing
+  base_after_edit: target-oriented base immediately after the complete edited span
+  pridict2_source_baseafter: source audit field adjacent to the first edited base for multi-base replacements; not definition-compatible with base_after_edit in that case
+
+label_semantics:
+  registry: label_ontology_v1.yaml
+  harmonization_registry: label_harmonization_v1.yaml
+  mapping_key: [source_study, source_sheet, outcome_source_column]
+  editing_efficiency_fraction: source percent divided by 100 after range validation; numeric scale only and not evidence of semantic compatibility
+  label_ontology_version: ontology version used to resolve the source tuple
+  label_definition_id: stable identifier of the molecular numerator, denominator, correction, filtering, window, and quantification method
+  label_compatibility_group: source-definition audit group; not the final unified-training boundary
+  label_evidence_status: verified, verified_with_partial_formula, or partially_verified
+  harmonized_editing_efficiency_fraction: raw-read intended-edit fraction recomputed with one read classifier, denominator, background correction, window, QC, and replicate rule
+  harmonized_editing_efficiency_fraction_raw: unclipped corrected value retained for diagnostics
+  training_eligible: true only when the harmonized label passes every frozen QC rule
+  eligible_biological_replicate_count: number of replicate-level corrected fractions entering the unweighted primary mean
+  excluded_biological_replicate_count: registered biological replicates excluded by common QC
+  excluded_replicate_failure_codes: audit-only reasons for excluded biological replicates
+  unified_training_policy: pool DeepPrime and PRIDICT2 only through harmonized_editing_efficiency_fraction; source labels remain audit comparators
+
+tables:
+  raw_registry/run_registry.parquet:
+    grain: one ENA run accession
+    role: exact FASTQ URLs, byte counts, MD5 values, treatment/control role, condition scope, repeats, and explicit unresolved mapping status
+  raw_registry/*_raw_designs.parquet:
+    grain: one exact source-library member
+    role: source-layout identity tokens plus common WT/intended windows; source labels are not used for construction
+  raw_registry/*_observation_links.parquet:
+    grain: one raw-design-to-observation mapping
+    role: deterministic lineage bridge carrying observation_id, design_id, target_locus_id, and control_match_id
+  raw_counts/*.raw_counts.parquet:
+    grain: one raw design per checksum-verified run
+    role: complete WT/intended/other count checkpoint before label-scope filtering
+  raw_counts/*.observation_counts.parquet:
+    grain: one source observation per checksum-verified run
+    role: run-level counts after exact outcome-scope linkage; input to replicate aggregation
+  raw_mirror/*.parquet:
+    grain: one row per non-empty Excel source row
+    special_columns:
+      __source_record_id: stable source-row identifier
+      __source_excel_row: one-based Excel row number
+    policy: original headers and cached cell values are retained as strings
+  tables/lineage.parquet:
+    grain: one row per raw-mirror row
+    role: source and publication lineage only; never trainable features
+  tables/designs.parquet:
+    grain: one row per valid canonical design_id
+    role: canonical sequence and edit-event entity
+  tables/target_loci.parquet:
+    grain: one canonical target_locus_id
+    fields:
+      oriented_74nt_window: target-oriented 74-nt sequence used to construct target_locus_id
+    role: exact and report-only near-target overlap auditing
+  tasks/pegRNA_on_target.parquet:
+    grain: one row per source outcome column
+    label:
+      outcome_source_value: original absolute efficiency in source units
+      outcome_source_unit: percent
+      editing_efficiency_fraction: percent converted to 0-1 after validation; definitions remain source-specific
+    ontology_policy: every observation must resolve to exactly one registered source tuple
+  tasks/pegRNA_on_target_clean_mixed_labels.parquet:
+    grain: one valid on-target observation after the clean-data filter
+    role: non-training audit view preserving all clean labels in one table
+    warning: contains three incompatible label_compatibility_group values and is not an authorized training entrypoint
+  reports/source_label_groups/pegRNA_on_target/*.parquet:
+    grain: one valid on-target observation
+    policy: each file contains one source label definition for audit and published-value reproduction; training_authorized is false
+  tasks/pegRNA_on_target_harmonized_training.parquet:
+    grain: one raw-read-harmonized on-target observation passing common QC
+    label: harmonized_editing_efficiency_fraction
+    availability: generated only by the raw-read pipeline; absent from a workbook-only package
+    feature_join: join F1 context on observation_id and group data splits by target_locus_id
+  tasks/mismatch_off_target.parquet:
+    grain: one DeepPrime mismatch/off-target source row
+    label_policy: relative efficiencies remain separate and are not converted to absolute efficiency
+    canonical_linkage:
+      design_id: explicitly null because source mismatch sheets contain no design sequences
+      target_locus_id: explicitly null because source mismatch sheets contain no 74-nt target window
+      source_target_group_id: stable hash of source study, INDEX GroupN prefix, and Target #; valid only for grouped splitting within this task
+      linkage_status: source_group_only
+      linkage_failure_code: canonical_sequence_fields_absent_from_source_sheet
+    feature_policy: cannot join canonical F0/F1; use only task-specific source fields and never treat source_target_group_id as target_locus_id
+  tasks/chromatin_context.parquet:
+    grain: one PRIDICT2 Supplementary Table 12 row
+    label: PE_editing_efficiency plus editing_efficiency_fraction when valid
+    policy: chromatin variables and TRIP label semantics remain separate from sequence-only tasks
+  reports/source_label_groups/chromatin_context/*.parquet:
+    grain: one non-null, valid TRIP PE label
+    policy: source-value audit only; training_authorized is false
+  reports/source_label_groups/index.json:
+    role: machine-readable inventory of source-definition audit files and row counts
+  tasks/chromatin_context_harmonized_training.parquet:
+    grain: one raw-read-harmonized TRIP observation passing common QC
+    policy: remains a separate chromatin-context task even though its molecular label is harmonized
+  tasks/supporting_metadata_catalog.parquet:
+    grain: one source worksheet
+    role: row, column, formula-cache, error, null, and duplicate-row inventory
+  features/f0_core_v1.parquet:
+    grain: one row per valid design_id
+    registered_feature_count: 17
+  features/f1_sequence_v1.parquet:
+    grain: one row per valid design_id
+    registered_feature_count: 73
+  features/f1_context_v1.parquet:
+    grain: one row per on-target observation_id
+    registered_feature_count: 82
+    zero_shot_rule: cell_line is present but disabled for zero-shot matrices
+  quarantine/rows.parquet:
+    grain: one row per detected source-row failure event
+    policy: quarantine does not delete the corresponding raw or lineage row
+  reports/label_ontology_audit.json:
+    role: resolved source-tuple inventory, source-group counts, evidence levels, and raw-harmonization requirement
+  reports/deterministic_recoveries.parquet:
+    grain: one source row recovered from explicitly registered redundant source fields
+    policy: every recovery names the evidence fields and still passes the standard canonicalization checks
+  reports/cross_source_near_target_pairs.parquet:
+    grain: one DeepPrime-PRIDICT2 target-locus pair at Hamming distance exactly 1
+    policy: report only; never merged or deduplicated automatically
+  reports/source_anomalies.json:
+    grain: one registered immutable-source anomaly
+    role: count-lock PRIDICT2 formula-error cells and DeepPrime exact duplicate source rows, including explicit downstream handling
+    policy: build fails if a registered count drifts or an unregistered error/duplicate anomaly appears
+
+quality_columns:
+  normalization_status:
+    values: [ok, complete_with_source_unknown_fields, quarantined]
+  failure_stage: pipeline stage that rejected or partially rejected the row
+  failure_code: stable machine-readable failure category
+  feature_status:
+    values: [complete, complete_with_null_features, quarantined]
+  feature_failure_codes: pipe-delimited feature-level missingness reasons
+
+feature_exclusions:
+  - identifiers
+  - source and publication lineage
+  - labels and outcome columns
+  - harmonized labels, read counts, QC fields, and background estimates
+  - label ontology identifiers and compatibility groups
+  - source prediction scores
+  - upstream split, fold, and model fields

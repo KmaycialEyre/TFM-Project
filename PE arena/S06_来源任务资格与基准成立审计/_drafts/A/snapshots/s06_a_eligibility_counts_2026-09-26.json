@@ -1,0 +1,42 @@
+{
+  "date": "2026-09-26",
+  "agent": "S06-A",
+  "decision": "提案",
+  "verification_status": "未验证",
+  "not_accepted_N": true,
+  "task_eligible_not_claimed": true,
+  "direct_inclusion_is_not_accepted_baseline": true,
+  "n_rows": 114,
+  "match_state_counts": {
+    "当前不合格": 50,
+    "可直接纳入": 14,
+    "需确定性恢复": 13,
+    "需桥接或补件": 37
+  },
+  "requirement_priority": [
+    "REQ.R1.OBJECT_MEASUREMENT",
+    "REQ.R2.NECESSARY_FACTS",
+    "REQ.R3.LABEL_COMPARISON",
+    "REQ.R4.QUALIFIED_UNITS",
+    "REQ.R5.INDEPENDENCE"
+  ],
+  "hard_limit_rows_must_not_be_direct": [
+    "EL.P2.DIV.B1",
+    "EL.MP.RES.B1",
+    "EL.MP.RES.B2",
+    "EL.MP.SCR.B1",
+    "EL.MP.SCR.B2",
+    "EL.DP.CV.B2.P2UNSEEN",
+    "EL.TP.D16U.B1",
+    "EL.MP.RES.INS.STD"
+  ],
+  "intentionally_not_direct_inclusion": [
+    "TP53 B1 仅需确定性恢复",
+    "Diverse 保守窗 B1 当前不合格",
+    "MinsePIE percIns 于 B1/B2 当前不合格",
+    "MinsePIE 标准化标签需桥接或补件",
+    "ClinVar 作为 PRIDICT2 共同未见当前不合格",
+    "设计库不进离线真值",
+    "FUNC/SCREEN/CELL 缺文件不发明观测"
+  ]
+}

@@ -4,7 +4,7 @@
 
 - [`PROJECT_CONTEXT.md`](PROJECT_CONTEXT.md)：研究背景与总体目标；
 - `reference-papers/`：项目相关论文；
-- `competition-materials/`：赛事通知和提交要求。
+- `竞赛文件/`：赛事通知和提交要求。
 
 可运行的当前主流程位于 `../../workspace/wangheyi/`。
 
@@ -16,7 +16,43 @@
 73列特征、CLI和性能验收见
 [`PRIDICT2_GENERATOR_REPORT.md`](PRIDICT2_GENERATOR_REPORT.md)。
 
-## DeepPrime + PRIDICT2 统一数据工程（contract v1 / package v1.1）
+## DeepPrime + PRIDICT2 统一数据工程
+
+### 当前标签策略（contract v2）
+
+来源工作簿中的 `editing_efficiency_fraction` 只完成百分比到 0–1 的数值转换，
+没有统一分母、窗口和 read 过滤。它与 v1.1 的
+`tasks/pegRNA_on_target_training.parquet` **均已降为来源标签审计数据，不能作为
+DeepPrime + PRIDICT2 统一训练入口**。
+
+统一训练改用从 FASTQ 重算的 `harmonized_editing_efficiency_fraction`。完整定义、
+实施状态和运行方法见：
+
+- [`RAW_LABEL_HARMONIZATION_V1.md`](RAW_LABEL_HARMONIZATION_V1.md)；
+- `configs/data_contract_v2.yaml`；
+- `configs/data_dictionary_v2.yaml`；
+- `configs/label_ontology_v1.yaml`：来源标签审计 ontology；
+- `configs/label_harmonization_v1.yaml`：统一 read 分类、分母、背景校正、重复和 QC；
+- `configs/raw_sample_registry_v1.yaml`：run、raw design、observation 和 control 映射规范；
+- `reports/raw_harmonization_readiness_v1.json`：机器可读 readiness 审计。
+
+```bash
+python -m tfm_pe.data.unified raw-audit \
+  --deepprime-runs deepprime_runs.tsv \
+  --pridict2-runs pridict2_runs.tsv
+python -m tfm_pe.data.unified raw-registry --help
+python -m tfm_pe.data.unified raw-batch --help
+python -m tfm_pe.data.unified raw-head-count --help
+python -m tfm_pe.data.unified harmonize-counts --help
+```
+
+当前代码、工作簿完整回归、3,264-run 注册、DeepPrime 表 3 和 PRIDICT2 表 2
+全设计映射，以及双来源截断 FASTQ 头部试跑均已通过。全量约 730 GB 压缩
+FASTQ 尚未运行，因此
+workbook-only v1.2 构建会明确写入 `raw_recomputation_required`，且不会生成伪统一
+训练表。
+
+### 历史数据包（contract v1 / package v1.1）
 
 冻结规范位于 `configs/`：
 
@@ -43,14 +79,15 @@ python -m tfm_pe.data.unified verify \
 状态、target-locus 实体表和跨来源 Hamming 距离 1 的只读候选报告；不改变
 F0/F1 定义、任务计数或标签策略。旧 `v1` 仍可用当前 `verify` 命令复验。
 
-修复版 `v1.1` 还提供 `tasks/pegRNA_on_target_training.parquet` 作为默认
-clean-training 标签视图；完整来源保真表仍保留 13 条隔离记录。DeepPrime
+修复版 `v1.1` 曾提供 `tasks/pegRNA_on_target_training.parquet`。该文件现在仅用于
+复现旧实验和来源标签审计，不再是跨来源统一训练入口。完整来源保真表仍保留
+13 条隔离记录。DeepPrime
 mismatch sheet 不提供序列，因此 canonical `design_id`/`target_locus_id` 明确
 为空，不做猜测；该任务使用 `source_target_group_id` 独立进行分组防泄漏，
 不能连接 F0/F1。已知源工作簿公式错误和完全重复行被计数锁定在 contract，
 构建时如发生漂移或出现未登记异常会直接失败。
 
-### 合作者获取已验证的 v1.1
+### 合作者获取历史 v1.1
 
 Git 分支提交全部 v1.1 构建、解析、特征、验证和独立审计脚本，但不提交生成的
 Parquet/raw mirror。已验证数据包作为私有仓库 Release `unified-data-v1.1` 的

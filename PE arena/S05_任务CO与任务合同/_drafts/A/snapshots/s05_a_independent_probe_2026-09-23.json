@@ -1,0 +1,75 @@
+{
+  "date": "2026-09-23",
+  "agent": "S05-A",
+  "decision": "提案",
+  "verification_status": "未验证",
+  "not_accepted_N": true,
+  "task_eligible_not_claimed": true,
+  "note": "本步独立打开缓存表头与指定键行，核回任务合同所需关系。普查计数是独立观察，不是已验收 N，不是 task_eligible。未复制 Feat8/FASTQ/权重。",
+  "tp53_construct_plus_D16_unfiltered": {
+    "construct_rule": "WT_sensor x CorrectEdit_sensor; excludes PBS/RTT",
+    "context": "ctx.A549.D16.no_nutlin",
+    "endpoint_contract_id": "EC.TP53.D16.unfiltered_counts.v0",
+    "files": [
+      "可行性审计/原始资料/p53_design.csv",
+      "可行性审计/原始资料/p53_D16_R1_unfiltered.csv"
+    ],
+    "independent_observations_not_N": {
+      "n_design_rows": 28219,
+      "n_construct_keys": 3850,
+      "n_construct_ge2_peg_id_in_design": 3740,
+      "n_D16_R1_rows": 28674,
+      "n_D16_R1_not_in_design": 455,
+      "n_groups_ge2_peg_id_in_D16_join": 3740,
+      "n_groups_ge2_with_aligned_gt0": 3054,
+      "zero_aligned_R1_unfiltered": 6386,
+      "identity_aligned_eq_WT_correct_byproduct_fail": 0,
+      "WT_sensor_length": 60,
+      "R175H_n_CorrectEdit_sensor": 7,
+      "R175H_n_pegs": 30
+    },
+    "verdict": "该定义下本步见到 ≥2 个不同 peg_id 的组。合同可引用真实双视图。资格留给 S06；质量门槛留给 S08。",
+    "worked_group_peg_2_4_5": {
+      "shared_WT_sensor": "GTCACAGCACATGACGGAGGTTGTGAGGCGCTGCCCCCACCATGAGCGCTGCTCAGATAG",
+      "shared_CorrectEdit_sensor": "GTCACAGCACATGACGGAGGTTGTGAGGCACTGCCCCCACCATGAGCGCTGCTCAGATAG",
+      "design_group_size": 9,
+      "covered_aligned_gt0": ["peg_2", "peg_3", "peg_4", "peg_5", "peg_6", "peg_7", "peg_11", "peg_12", "peg_13"],
+      "unique_PBS_RTT_among_covered": 9,
+      "peg_2_R1": {"aligned": 1431, "WT": 1216, "correct_edit": 23, "byproduct_all": 192, "corr_perc": 1.607267645003494},
+      "peg_4_R1": {"aligned": 1698, "WT": 1560, "correct_edit": 18, "byproduct_all": 120, "corr_perc": 1.0600706713780919},
+      "peg_5_R1": {"aligned": 4145, "WT": 3170, "correct_edit": 214, "byproduct_all": 761, "corr_perc": 5.162846803377564},
+      "peg_0_same_HGVSp_different_construct": true
+    }
+  },
+  "diverse_conservative_full_window": {
+    "file": "可行性审计/原始资料/pridict2_supplement.xlsx#2",
+    "endpoint_contract_id": "EC.PRIDICT2.DIVERSE.library_precise_edit.v0",
+    "independent_observations_not_N": {
+      "n_rows": 29803,
+      "n_full_99nt_window_pairs": 29767,
+      "n_unique_window_pairs": 29767,
+      "n_groups_ge2": 0,
+      "n_Name_with_gt1_window": 11262,
+      "n_HEK_null": 7184,
+      "n_K562_null": 7051
+    },
+    "verdict": "该保守完整窗口规则下不得宣称已有 Diverse B1 基准。B1 合同仍定稿，失败出口对该来源路径生效。",
+    "barcode_ACGGGCAG": {
+      "HEKaverageedited": 77.2001633717504,
+      "K562averageedited": 38.1319394447974,
+      "physical_equals_train": false,
+      "wt_mut_diff_pos0": 28
+    },
+    "Name_deletion_0_distinct_constructs": ["ACGCCGCG", "CCTCCAAA"]
+  },
+  "minsepie_insertions_change_product": {
+    "file": "可行性审计/原始资料/minsepie_results.tsv",
+    "endpoint_contract_id": "EC.MINSEPIE.RESULTS.percIns.v0",
+    "FANCF_293T_PE2_3_unique_insertions": 2529,
+    "gly4_same_name_two_insertions": [
+      {"insertion": "GGG", "percIns": 1.8754581841027285},
+      {"insertion": "CCC", "percIns": 0.8311243850331254}
+    ],
+    "verdict": "不同插入常改最终产物，不能全部进固定精确编辑 B1；改走 INS；产物集合被明确允许时才审 B7。"
+  }
+}

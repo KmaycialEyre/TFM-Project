@@ -1,0 +1,58 @@
+# 2026-09-17 keys-only torch.load of wangheyi/external DeepPrime_base/model_0.pt
+# map_location=cpu; no load_state_dict; no dummy forward; not native reproduction
+# sha256=8e0eb2706babe7a5f77214cbce30f0d2bcbc25c476c80a41f98b293c98ce2f8a
+# type=OrderedDict n_keys=47
+
+c1.0.weight	(128, 4, 2, 3)
+c1.0.bias	(128,)
+c1.1.weight	(128,)
+c1.1.bias	(128,)
+c1.1.running_mean	(128,)
+c1.1.running_var	(128,)
+c1.1.num_batches_tracked	()
+c2.0.weight	(108, 128, 3)
+c2.0.bias	(108,)
+c2.1.weight	(108,)
+c2.1.bias	(108,)
+c2.1.running_mean	(108,)
+c2.1.running_var	(108,)
+c2.1.num_batches_tracked	()
+c2.4.weight	(108, 108, 3)
+c2.4.bias	(108,)
+c2.5.weight	(108,)
+c2.5.bias	(108,)
+c2.5.running_mean	(108,)
+c2.5.running_var	(108,)
+c2.5.num_batches_tracked	()
+c2.8.weight	(128, 108, 3)
+c2.8.bias	(128,)
+c2.9.weight	(128,)
+c2.9.bias	(128,)
+c2.9.running_mean	(128,)
+c2.9.running_var	(128,)
+c2.9.num_batches_tracked	()
+r.weight_ih_l0	(384, 128)
+r.weight_hh_l0	(384, 128)
+r.bias_ih_l0	(384,)
+r.bias_hh_l0	(384,)
+r.weight_ih_l0_reverse	(384, 128)
+r.weight_hh_l0_reverse	(384, 128)
+r.bias_ih_l0_reverse	(384,)
+r.bias_hh_l0_reverse	(384,)
+s.weight	(12, 256)
+d.0.weight	(96, 24)
+d.3.weight	(64, 96)
+d.6.weight	(128, 64)
+head.0.weight	(140,)
+head.0.bias	(140,)
+head.0.running_mean	(140,)
+head.0.running_var	(140,)
+head.0.num_batches_tracked	()
+head.2.weight	(1, 140)
+head.2.bias	(1,)
+
+# static name match vs cached GeneInteractionModel (hidden=128, layers=1, num_features=24):
+# d.0/d.3/d.6 match Sequential Linear-ReLU-Dropout-Linear-ReLU-Dropout-Linear
+# head.0/head.2 match BatchNorm1d-Dropout-Linear(140,1)
+# expected output head is scalar per row; dummy forward NOT run
+# strict load_state_dict NOT run; missing_keys unknown until strict load

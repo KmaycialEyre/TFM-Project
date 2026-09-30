@@ -1,0 +1,1746 @@
+meta:
+  document: "resource_registry"
+  agent: "S02-A"
+  retrieval_date: "2026-09-17"
+  total_source_family_count: 30
+  native_pe_experimental_source_family_count: 24
+  record_count: 56
+  status_split: "四项状态分开，禁止压成一个 usable。S02 最多登记或部分可解释；任务合格与模型可比较默认 false。"
+  counting_rule: "研究—原生文库—子实验—派生文件连接。数据库镜像、作者 processed table、后续模型复用不增加原生 source_family 数。单基因大文库仍计一个 source_family。同研究多条件不拆来源。"
+  not_official_seven_tables: true
+  sha256_not_frozen: true
+  task_co_not_final: true
+  architecture_checkboxes_not_evidence: true
+  feasibility_four_families_not_full_domain: true
+  review_case_id_is_not_task_id: true
+  source_model_task_matrix_27_rows_not_this_registry: true
+state_vocabulary:
+  state_registered: "资源已写入本登记表"
+  state_interpretable: "观测对象与终点类别是否已解释到足以避免错贴标签；本轮最高为 partial，没有 true"
+  state_task_eligible: "任务合格；S02 默认 false，留给 S05 以后"
+  state_model_comparable: "模型可比较；S02 默认 false"
+  state_interpretable_allowed_values:
+    - "false"
+    - "partial"
+source_family_index:
+  - source_family_id: "SF.ANZALONE2019"
+    counts_as_native_pe_experimental_family: true
+    native_vs_derived_roles_present:
+    - "derived"
+    - "native"
+  - source_family_id: "SF.DEEPPE.KIM2021"
+    counts_as_native_pe_experimental_family: true
+    native_vs_derived_roles_present:
+    - "derived"
+    - "native"
+  - source_family_id: "SF.PRIDICT.MATHIS2023"
+    counts_as_native_pe_experimental_family: true
+    native_vs_derived_roles_present:
+    - "derived"
+    - "native"
+  - source_family_id: "SF.PRIDICT2.MATHIS2024"
+    counts_as_native_pe_experimental_family: true
+    native_vs_derived_roles_present:
+    - "derived"
+    - "native"
+    - "native_non_pe_control"
+  - source_family_id: "SF.DEEPPRIME.YU2023"
+    counts_as_native_pe_experimental_family: true
+    native_vs_derived_roles_present:
+    - "native"
+  - source_family_id: "SF.OPTIPRIME.HSU2026"
+    counts_as_native_pe_experimental_family: true
+    native_vs_derived_roles_present:
+    - "derived"
+    - "native"
+  - source_family_id: "SF.MINSEPIE.KOEPPEL2023"
+    counts_as_native_pe_experimental_family: true
+    native_vs_derived_roles_present:
+    - "native"
+  - source_family_id: "SF.TP53.GOULD2024"
+    counts_as_native_pe_experimental_family: true
+    native_vs_derived_roles_present:
+    - "native"
+  - source_family_id: "SF.CIRINCIONE2024"
+    counts_as_native_pe_experimental_family: true
+    native_vs_derived_roles_present:
+    - "derived"
+    - "native"
+  - source_family_id: "SF.HERGER2025"
+    counts_as_native_pe_experimental_family: true
+    native_vs_derived_roles_present:
+    - "native"
+  - source_family_id: "SF.CHEN2021.DETERMINANTS"
+    counts_as_native_pe_experimental_family: true
+    native_vs_derived_roles_present:
+    - "native"
+  - source_family_id: "SF.FERREIRA2022.MMR"
+    counts_as_native_pe_experimental_family: true
+    native_vs_derived_roles_present:
+    - "native"
+  - source_family_id: "SF.NELSON2021.EPEGRNA"
+    counts_as_native_pe_experimental_family: true
+    native_vs_derived_roles_present:
+    - "native"
+  - source_family_id: "SF.PE6.DOMAN2023"
+    counts_as_native_pe_experimental_family: true
+    native_vs_derived_roles_present:
+    - "native"
+  - source_family_id: "SF.PE7.YAN2024"
+    counts_as_native_pe_experimental_family: true
+    native_vs_derived_roles_present:
+    - "native"
+  - source_family_id: "SF.PE8.TAO2026"
+    counts_as_native_pe_experimental_family: true
+    native_vs_derived_roles_present:
+    - "native"
+  - source_family_id: "SF.CFTR.SOUSA2024"
+    counts_as_native_pe_experimental_family: true
+    native_vs_derived_roles_present:
+    - "native"
+  - source_family_id: "SF.UTPE.VU2026"
+    counts_as_native_pe_experimental_family: true
+    native_vs_derived_roles_present:
+    - "native"
+  - source_family_id: "SF.PRIMEDEL.CHOI2021"
+    counts_as_native_pe_experimental_family: true
+    native_vs_derived_roles_present:
+    - "native"
+  - source_family_id: "SF.PETAG.LIANG2023"
+    counts_as_native_pe_experimental_family: true
+    native_vs_derived_roles_present:
+    - "later_unmerged_dataset"
+    - "native"
+  - source_family_id: "SF.LARGEDEL.2024"
+    counts_as_native_pe_experimental_family: true
+    native_vs_derived_roles_present:
+    - "native"
+  - source_family_id: "SF.MCDIARMID2025.PARTS"
+    counts_as_native_pe_experimental_family: true
+    native_vs_derived_roles_present:
+    - "native"
+  - source_family_id: "SF.PRIMEDESIGN.HSU2021"
+    counts_as_native_pe_experimental_family: true
+    native_vs_derived_roles_present:
+    - "designed_unmeasured"
+    - "native"
+  - source_family_id: "SF.EASYPRIME.LI2021"
+    counts_as_native_pe_experimental_family: true
+    native_vs_derived_roles_present:
+    - "designed_unmeasured"
+    - "native"
+  - source_family_id: "SF.DESIGN.OPEDVAR.LIU2023"
+    counts_as_native_pe_experimental_family: false
+    native_vs_derived_roles_present:
+    - "designed_unmeasured"
+  - source_family_id: "SF.DESIGN.NYGENOME"
+    counts_as_native_pe_experimental_family: false
+    native_vs_derived_roles_present:
+    - "designed_unmeasured"
+  - source_family_id: "SF.DESIGN.CLINVAR.CATALOG"
+    counts_as_native_pe_experimental_family: false
+    native_vs_derived_roles_present:
+    - "designed_unmeasured"
+  - source_family_id: "SF.PE_DB.UNVERIFIED"
+    counts_as_native_pe_experimental_family: false
+    native_vs_derived_roles_present:
+    - "unverified"
+  - source_family_id: "SF.ADJACENT.BEDATAHIVE"
+    counts_as_native_pe_experimental_family: false
+    native_vs_derived_roles_present:
+    - "adjacent_non_pe"
+  - source_family_id: "SF.ADJACENT.CHANGESEQ"
+    counts_as_native_pe_experimental_family: false
+    native_vs_derived_roles_present:
+    - "adjacent_non_pe"
+records:
+  - record_id: "R001"
+    source_family_id: "SF.ANZALONE2019"
+    library_family_id: "LIB.ANZALONE2019.ENDOGENOUS_ARRAYED"
+    study_citation: "Anzalone et al., Nature 2019, Search-and-replace genome editing without double-strand breaks or donor DNA"
+    subexperiment_id: "SE.HEK293T_PE1_PE2_PE3"
+    file_or_sheet: "paper figures/source data + SRA PRJNA565979"
+    native_vs_derived_role: "native"
+    scientific_object_overview: "人类 HEK293T 内源位点上的奠基性 PE1/PE2/PE3 阵列式安装实验，不是高通量随机文库。"
+    endpoint_overview: "目标位点精确编辑效率与副产物，由扩增子测序报告；规模远小于后续 HT sensor 文库。"
+    data_availability: "SRA PRJNA565979；论文图表与 Source Data。网页动态内容不构成跨版本承诺。"
+    design_availability: "论文 pegRNA/ngRNA 序列表；完整机器可读设计表是否独立于 PDF 为 unknown。"
+    counts_availability: "论文给出位点级效率；原始 read 在 SRA。精确行数不是已验收基准。"
+    reuse_relationship: "后续 Easy-Prime、若干染色质/效率复分析与多种模型外源对照复用该研究，不增加原生 source_family。"
+    license_or_unknown: "unknown_redistribution; 公共库条目若存在则受 NCBI/ENA/GEO/Zenodo/Addgene 当时条款约束；本地缓存或作者 processed table 不等于已取得再分发许可"
+    audit_status: "registered_partially_interpreted"
+    evidence_entry: "2026-09-17 Data availability 检索；SRA PRJNA565979"
+    candidate_scientific_task_ids:
+    - "S01.ST.B2.matched_endpoint_precise_edit_prediction"
+    - "S01.ST.B7.scheme_or_ngRNA_selection"
+    - "S01.ST.R0.native_replay_access_check"
+    expected_gap_filled: "提供编辑器代次与 ngRNA 方案的经典内源参照，而不是基因组代表性。"
+    possible_beneficiary_models:
+    - "DeepPE"
+    - "PRIDICT"
+    - "PRIDICT2.0"
+    - "DeepPrime"
+    - "OptiPrime"
+    independent_validation_holdout_note: "该研究被大量模型当作外源对照，独立 holdout 地位弱；不能当成与 HT 文库联合未见。"
+    state_registered: true
+    state_interpretable: "partial"
+    state_task_eligible: false
+    state_model_comparable: false
+  - record_id: "R002"
+    source_family_id: "SF.ANZALONE2019"
+    library_family_id: "LIB.ANZALONE2019.NEURON"
+    study_citation: "Anzalone et al., Nature 2019"
+    subexperiment_id: "SE.MOUSE_CORTICAL_NEURON"
+    file_or_sheet: "paper neuron panels + 同 BioProject 中对应 run（具体 run 映射 unverified）"
+    native_vs_derived_role: "native"
+    scientific_object_overview: "同研究在小鼠皮层神经元中的安装条件，与 HEK293T 阵列式实验是子实验关系，不是第二个 source_family。"
+    endpoint_overview: "内源或报告安装效率；细胞类型与递送与 HEK293T 不同。"
+    data_availability: "与 PRJNA565979 同研究存放；run 级对应本轮 unverified。"
+    design_availability: "论文序列；独立表 unknown。"
+    counts_availability: "论文位点级；原始计数需从 SRA 恢复。"
+    reuse_relationship: "同研究多条件，不增加原生来源数。"
+    license_or_unknown: "unknown_redistribution; 公共库条目若存在则受 NCBI/ENA/GEO/Zenodo/Addgene 当时条款约束；本地缓存或作者 processed table 不等于已取得再分发许可"
+    audit_status: "registered"
+    evidence_entry: "2026-09-17 论文与 PRJNA565979 入口"
+    candidate_scientific_task_ids:
+    - "S01.ST.B3.cross_cell_editor_source_regime"
+    - "S01.ST.B5.sensor_to_endogenous_or_in_vivo_regime"
+    - "S01.ST.B2.matched_endpoint_precise_edit_prediction"
+    expected_gap_filled: "提供非 HEK293T 的早期原代样神经元背景，但不能代表体内器官。"
+    possible_beneficiary_models:
+    - "PRIDICT"
+    - "PRIDICT2.0"
+    independent_validation_holdout_note: "与 HEK293T 子实验共享研究与设计习惯，不是独立研究级 holdout。"
+    state_registered: true
+    state_interpretable: "partial"
+    state_task_eligible: false
+    state_model_comparable: false
+  - record_id: "R003"
+    source_family_id: "SF.ANZALONE2019"
+    library_family_id: "LIB.ANZALONE2019.ENDOGENOUS_ARRAYED"
+    study_citation: "Anzalone et al., Nature 2019；Li et al. Easy-Prime 复分析"
+    subexperiment_id: "SE.EASYPRIME_REANALYSIS"
+    file_or_sheet: "Easy-Prime GEO GSE175955 中对 Anzalone 的复分析产物"
+    native_vs_derived_role: "derived"
+    scientific_object_overview: "对同一原生内源实验的后续处理表，不是新文库。"
+    endpoint_overview: "派生效率表；终点定义取决于复分析流程，需对照原生测序窗口。"
+    data_availability: "GSE175955 中的复分析部分；原生仍是 PRJNA565979。"
+    design_availability: "沿用 Anzalone 设计。"
+    counts_availability: "processed；与原生计数可能不一致，S03 才能对齐。"
+    reuse_relationship: "derived_from SF.ANZALONE2019 native endogenous arrayed"
+    license_or_unknown: "unknown_redistribution; 公共库条目若存在则受 NCBI/ENA/GEO/Zenodo/Addgene 当时条款约束；本地缓存或作者 processed table 不等于已取得再分发许可"
+    audit_status: "registered_derived"
+    evidence_entry: "2026-09-17 Easy-Prime GSE175955 线索"
+    candidate_scientific_task_ids:
+    - "S01.ST.R0.native_replay_access_check"
+    expected_gap_filled: "不填科学缺口，只记录复用关系以免重复计数。"
+    possible_beneficiary_models:
+    - "Easy-Prime"
+    independent_validation_holdout_note: "不能当独立验证。"
+    state_registered: true
+    state_interpretable: false
+    state_task_eligible: false
+    state_model_comparable: false
+  - record_id: "R004"
+    source_family_id: "SF.DEEPPE.KIM2021"
+    library_family_id: "LIB.DEEPPE.HT_PE2_HEK293T"
+    study_citation: "Kim et al., Nature Biotechnology 2021, Predicting the efficiency of prime editing guide RNAs in human cells, DOI 10.1038/s41587-020-0677-y"
+    subexperiment_id: "SE.HT_54836_PEGRNA_TARGET_PAIRS"
+    file_or_sheet: "Supplementary Tables 3–4；github.com/hkimlab-PE/PE_SupplementaryCode"
+    native_vs_derived_role: "native"
+    scientific_object_overview: "HEK293T 中 PE2 的高通量 pegRNA–靶序列配对文库。论文陈述约 54,836 对；该数字不是已验收基准。"
+    endpoint_overview: "高通量报告的 PE2 精确编辑相关效率，用于训练 DeepPE / PE_type / PE_position。"
+    data_availability: "processed 补充表已公开；本轮未核到该文自己的 SRA/GEO 登录号，测序包 unknown。不以标题相近的 PRJNA624815 顶替。"
+    design_availability: "补充表含 pegRNA 与靶序列；机器可读完整性待 S03。"
+    counts_availability: "processed 效率表可用作线索；原始 counts unknown。"
+    reuse_relationship: "DeepPrime 等后续模型把该文库当作历史监督来源之一，复用不增加原生 source_family。"
+    license_or_unknown: "unknown_redistribution; 公共库条目若存在则受 NCBI/ENA/GEO/Zenodo/Addgene 当时条款约束；本地缓存或作者 processed table 不等于已取得再分发许可"
+    audit_status: "registered_partially_interpreted"
+    evidence_entry: "2026-09-17 论文摘要与补充表线索；SRA/GEO unverified"
+    candidate_scientific_task_ids:
+    - "S01.ST.B2.matched_endpoint_precise_edit_prediction"
+    - "S01.ST.B1.exact_edit_candidate_selection"
+    - "S01.ST.R0.native_replay_access_check"
+    expected_gap_filled: "早期 HEK293T PE2 高通量效率面；不能代表 MMR 抑制、原代或内源染色质。"
+    possible_beneficiary_models:
+    - "DeepPE"
+    - "DeepPrime"
+    - "PRIDICT"
+    - "PRIDICT2.0"
+    - "OptiPrime"
+    independent_validation_holdout_note: "对 DeepPE 自身是训练域；对后续模型常为历史重叠，不宜默认共同未见。"
+    state_registered: true
+    state_interpretable: "partial"
+    state_task_eligible: false
+    state_model_comparable: false
+  - record_id: "R005"
+    source_family_id: "SF.DEEPPE.KIM2021"
+    library_family_id: "LIB.DEEPPE.HT_PE2_HEK293T"
+    study_citation: "Kim et al., Nature Biotechnology 2021；Yu et al. DeepPrime 训练复用"
+    subexperiment_id: "SE.DEEPPRIME_TRAINING_REUSE"
+    file_or_sheet: "DeepPrime 作者 processed 训练表中的 DeepPE 子集（具体 sheet unverified）"
+    native_vs_derived_role: "derived"
+    scientific_object_overview: "同一 HEK293T PE2 文库被后续模型重打包，不是新原生文库。"
+    endpoint_overview: "派生监督标签；可能经过过滤，不能自动等于 Supplementary Tables 3–4。"
+    data_availability: "随 DeepPrime 补充资料分发；原生仍是 Kim 2021。"
+    design_availability: "沿用 DeepPE 设计。"
+    counts_availability: "processed；过滤规则 unverified。"
+    reuse_relationship: "derived_from SF.DEEPPE.KIM2021 native HT library"
+    license_or_unknown: "unknown_redistribution; 公共库条目若存在则受 NCBI/ENA/GEO/Zenodo/Addgene 当时条款约束；本地缓存或作者 processed table 不等于已取得再分发许可"
+    audit_status: "registered_derived"
+    evidence_entry: "2026-09-17 DeepPrime 复用陈述"
+    candidate_scientific_task_ids:
+    - "S01.ST.R0.native_replay_access_check"
+    expected_gap_filled: "不填新缺口。"
+    possible_beneficiary_models:
+    - "DeepPrime"
+    independent_validation_holdout_note: "不能当 DeepPrime 相对 DeepPE 的独立测试。"
+    state_registered: true
+    state_interpretable: false
+    state_task_eligible: false
+    state_model_comparable: false
+  - record_id: "R006"
+    source_family_id: "SF.PRIDICT.MATHIS2023"
+    library_family_id: "LIB.PRIDICT.HT_PATHOGENIC"
+    study_citation: "Mathis et al., Nature Biotechnology 2023, Predicting prime editing efficiency and product purity by deep learning"
+    subexperiment_id: "SE.HEK293T_92423_PEGRNA"
+    file_or_sheet: "GitHub uzh-dqbm-cmi/PRIDICT supplementary_files + SRA PRJNA825584"
+    native_vs_derived_role: "native"
+    scientific_object_overview: "HEK293T 高通量文库，论文陈述约 92,423 pegRNA 覆盖约 13,349 个人类致病突变样式；数字不是已验收基准。"
+    endpoint_overview: "目标编辑速率与非目标编辑速率，可分别对应效率与产物纯度线索，但仍未认证任务合格。"
+    data_availability: "SRA PRJNA825584；补充表与 GitHub supplementary_files。"
+    design_availability: "补充表与仓库提供 pegRNA/靶序列；ClinVar 访问日期论文写为 2019-12。"
+    counts_availability: "processed 补充表；原始测序在 SRA。"
+    reuse_relationship: "PRIDICT2.0 把该研究当作历史监督来源之一，不增加原生 source_family。"
+    license_or_unknown: "unknown_redistribution; 公共库条目若存在则受 NCBI/ENA/GEO/Zenodo/Addgene 当时条款约束；本地缓存或作者 processed table 不等于已取得再分发许可"
+    audit_status: "registered_partially_interpreted"
+    evidence_entry: "2026-09-17 论文 Data availability：PRJNA825584 与 GitHub PRIDICT"
+    candidate_scientific_task_ids:
+    - "S01.ST.B2.matched_endpoint_precise_edit_prediction"
+    - "S01.ST.B6.product_purity"
+    - "S01.ST.B1.exact_edit_candidate_selection"
+    - "S01.ST.R0.native_replay_access_check"
+    expected_gap_filled: "提供含插入缺失与替换的致病突变样式 HT 面；仍是 HEK293T 报告体系。"
+    possible_beneficiary_models:
+    - "PRIDICT"
+    - "PRIDICT2.0"
+    - "DeepPrime"
+    - "OptiPrime"
+    independent_validation_holdout_note: "对 PRIDICT 为训练域；对 PRIDICT2.0 为历史重叠，不能默认共同未见。"
+    state_registered: true
+    state_interpretable: "partial"
+    state_task_eligible: false
+    state_model_comparable: false
+  - record_id: "R007"
+    source_family_id: "SF.PRIDICT.MATHIS2023"
+    library_family_id: "LIB.PRIDICT.SMALL_VALIDATION"
+    study_citation: "Mathis et al., Nature Biotechnology 2023"
+    subexperiment_id: "SE.HEK293T_K562_U2OS_MOUSE_HEPATOCYTE"
+    file_or_sheet: "论文验证图表与补充表；测序可能同 PRJNA825584（run 映射 unverified）"
+    native_vs_derived_role: "native"
+    scientific_object_overview: "同研究的小规模跨细胞与小鼠肝细胞验证，不是第二个 HT 文库，也不构成独立 source_family。"
+    endpoint_overview: "位点级精确编辑效率；肝细胞部分提供体内/原代邻近线索，但规模小。"
+    data_availability: "论文与 PRJNA825584；子实验 run 映射 unverified。"
+    design_availability: "论文 pegRNA 集。"
+    counts_availability: "位点级；不是 HT 组数。"
+    reuse_relationship: "同研究多条件。"
+    license_or_unknown: "unknown_redistribution; 公共库条目若存在则受 NCBI/ENA/GEO/Zenodo/Addgene 当时条款约束；本地缓存或作者 processed table 不等于已取得再分发许可"
+    audit_status: "registered_partially_interpreted"
+    evidence_entry: "2026-09-17 PRIDICT 论文验证陈述"
+    candidate_scientific_task_ids:
+    - "S01.ST.B3.cross_cell_editor_source_regime"
+    - "S01.ST.B5.sensor_to_endogenous_or_in_vivo_regime"
+    - "S01.ST.B2.matched_endpoint_precise_edit_prediction"
+    expected_gap_filled: "提供 HEK293T HT 之外的小规模跨细胞/肝细胞对照。"
+    possible_beneficiary_models:
+    - "PRIDICT"
+    - "PRIDICT2.0"
+    independent_validation_holdout_note: "与 HT 文库同实验室同设计习惯，独立 holdout 弱。"
+    state_registered: true
+    state_interpretable: "partial"
+    state_task_eligible: false
+    state_model_comparable: false
+  - record_id: "R008"
+    source_family_id: "SF.PRIDICT.MATHIS2023"
+    library_family_id: "LIB.PRIDICT.ENDOGENOUS_ARRAYED"
+    study_citation: "Mathis et al., Nature Biotechnology 2023"
+    subexperiment_id: "SE.ENDOGENOUS_HEK293T_K562"
+    file_or_sheet: "论文内源验证表；可能同 PRJNA825584"
+    native_vs_derived_role: "native"
+    scientific_object_overview: "同研究的内源位点阵列式验证，用于对照文库/报告体系。"
+    endpoint_overview: "内源精确编辑效率；与 HT 报告体系不是自动可互换标签。"
+    data_availability: "论文与 SRA；配对表完整性待 S03。"
+    design_availability: "论文内源 pegRNA。"
+    counts_availability: "位点级。"
+    reuse_relationship: "同研究多条件。"
+    license_or_unknown: "unknown_redistribution; 公共库条目若存在则受 NCBI/ENA/GEO/Zenodo/Addgene 当时条款约束；本地缓存或作者 processed table 不等于已取得再分发许可"
+    audit_status: "registered_partially_interpreted"
+    evidence_entry: "2026-09-17 PRIDICT 内源验证陈述"
+    candidate_scientific_task_ids:
+    - "S01.ST.B5.sensor_to_endogenous_or_in_vivo_regime"
+    - "S01.ST.B2.matched_endpoint_precise_edit_prediction"
+    expected_gap_filled: "提供 HT 报告到内源的同研究配对线索。"
+    possible_beneficiary_models:
+    - "PRIDICT"
+    - "PRIDICT2.0"
+    independent_validation_holdout_note: "不是跨研究内源 holdout。"
+    state_registered: true
+    state_interpretable: "partial"
+    state_task_eligible: false
+    state_model_comparable: false
+  - record_id: "R009"
+    source_family_id: "SF.PRIDICT.MATHIS2023"
+    library_family_id: "LIB.PRIDICT.HT_PATHOGENIC"
+    study_citation: "Mathis et al. 2023；Mathis et al. PRIDICT2.0 训练复用"
+    subexperiment_id: "SE.PRIDICT2_TRAINING_REUSE"
+    file_or_sheet: "PRIDICT2.0 训练合并表中的 PRIDICT 子集（sheet unverified）"
+    native_vs_derived_role: "derived"
+    scientific_object_overview: "PRIDICT 原生 HT 文库被 PRIDICT2.0 再用作监督。"
+    endpoint_overview: "派生监督标签。"
+    data_availability: "随 PRIDICT2.0 资料；原生 PRJNA825584。"
+    design_availability: "沿用 PRIDICT 设计。"
+    counts_availability: "processed。"
+    reuse_relationship: "derived_from SF.PRIDICT.MATHIS2023 native HT library"
+    license_or_unknown: "unknown_redistribution; 公共库条目若存在则受 NCBI/ENA/GEO/Zenodo/Addgene 当时条款约束；本地缓存或作者 processed table 不等于已取得再分发许可"
+    audit_status: "registered_derived"
+    evidence_entry: "2026-09-17 PRIDICT2.0 复用陈述"
+    candidate_scientific_task_ids:
+    - "S01.ST.R0.native_replay_access_check"
+    expected_gap_filled: "不填新缺口。"
+    possible_beneficiary_models:
+    - "PRIDICT2.0"
+    independent_validation_holdout_note: "不能当 PRIDICT2.0 相对 PRIDICT 的独立测试。"
+    state_registered: true
+    state_interpretable: false
+    state_task_eligible: false
+    state_model_comparable: false
+  - record_id: "R010"
+    source_family_id: "SF.PRIDICT2.MATHIS2024"
+    library_family_id: "LIB.PRIDICT2.DIVERSE"
+    study_citation: "Mathis et al., Nature Biotechnology 2024, PRIDICT2.0"
+    subexperiment_id: "SE.DIVERSE_HEK293T_K562_BACKGROUNDS"
+    file_or_sheet: "作者 Diverse processed tables + SRA PRJNA1025026（子库映射 unverified）"
+    native_vs_derived_role: "native"
+    scientific_object_overview: "PRIDICT2.0 的 Diverse 高通量文库，覆盖多种编辑类型与背景；HEK293T 等细胞是同研究多条件。审计线索曾给出 Diverse HEK293T 约 22,619 个有标签行、保守完整窗口约 29,767 guides，这些数字不是已验收基准。"
+    endpoint_overview: "报告体系中的精确编辑相关效率。在保守完整 WT/产物窗口定义下，审计线索为 0 个多候选组，因此该窗口不能支撑 B1 选择任务。"
+    data_availability: "论文引用 SRA PRJNA1025026；processed 表存在于作者资料。缓存文件数不是来源数。"
+    design_availability: "作者 Diverse 设计表；PBS/RTT 与编辑定义待 S03 对齐。"
+    counts_availability: "processed 效率表；原始测序在 SRA。"
+    reuse_relationship: "同研究还有 TRIP、内源、体内子实验；DeepPrime ClinVar 是外部复用，不是 Diverse 原生。"
+    license_or_unknown: "unknown_redistribution; 公共库条目若存在则受 NCBI/ENA/GEO/Zenodo/Addgene 当时条款约束；本地缓存或作者 processed table 不等于已取得再分发许可"
+    audit_status: "registered_partially_interpreted"
+    evidence_entry: "2026-09-17 论文 SRA PRJNA1025026；可行性审计只作约束，不把组数当基准"
+    candidate_scientific_task_ids:
+    - "S01.ST.B2.matched_endpoint_precise_edit_prediction"
+    - "S01.ST.B3.cross_cell_editor_source_regime"
+    - "S01.ST.B6.product_purity"
+    - "S01.ST.R0.native_replay_access_check"
+    expected_gap_filled: "提供相对 PRIDICT 更大的编辑类型面；B1 在保守完整窗口下当前无多候选组。"
+    possible_beneficiary_models:
+    - "PRIDICT2.0"
+    - "DeepPrime"
+    - "OptiPrime"
+    - "DeepPE"
+    independent_validation_holdout_note: "对 PRIDICT2.0 为训练/开发域。Diverse 与 DeepPrime ClinVar 的重叠需单独审查，不能假设共同未见。保守完整窗口下不要启用 B1。"
+    state_registered: true
+    state_interpretable: "partial"
+    state_task_eligible: false
+    state_model_comparable: false
+  - record_id: "R011"
+    source_family_id: "SF.PRIDICT2.MATHIS2024"
+    library_family_id: "LIB.PRIDICT2.TRIP"
+    study_citation: "Mathis et al., Nature Biotechnology 2024, PRIDICT2.0"
+    subexperiment_id: "SE.TRIP_K562_ACTUAL_INTEGRATION"
+    file_or_sheet: "作者 TRIP processed tables + PRJNA1025026"
+    native_vs_derived_role: "native"
+    scientific_object_overview: "K562 中 TRIP 整合报告文库。科学对象是实际整合位置上的编辑，而不是设计时的源基因组坐标。"
+    endpoint_overview: "整合位点上的编辑相关效率；坐标系统与 Diverse/内源不同，混用坐标会破坏可解释性。"
+    data_availability: "PRJNA1025026 与作者 TRIP 表。"
+    design_availability: "TRIP barcode/整合查找表是否完整待 S03；本轮未核完整查找表。"
+    counts_availability: "processed；原始测序在 SRA。"
+    reuse_relationship: "同研究子实验，不增加 source_family。"
+    license_or_unknown: "unknown_redistribution; 公共库条目若存在则受 NCBI/ENA/GEO/Zenodo/Addgene 当时条款约束；本地缓存或作者 processed table 不等于已取得再分发许可"
+    audit_status: "registered_partially_interpreted"
+    evidence_entry: "2026-09-17 PRIDICT2.0 TRIP 陈述"
+    candidate_scientific_task_ids:
+    - "S01.ST.B5.sensor_to_endogenous_or_in_vivo_regime"
+    - "S01.ST.B2.matched_endpoint_precise_edit_prediction"
+    - "S01.ST.B3.cross_cell_editor_source_regime"
+    expected_gap_filled: "提供整合位置语境，而不是新的内源基因组抽样。"
+    possible_beneficiary_models:
+    - "PRIDICT2.0"
+    independent_validation_holdout_note: "与 Diverse 同研究，不是独立研究级测试来源。坐标必须用实际整合位置。"
+    state_registered: true
+    state_interpretable: "partial"
+    state_task_eligible: false
+    state_model_comparable: false
+  - record_id: "R012"
+    source_family_id: "SF.PRIDICT2.MATHIS2024"
+    library_family_id: "LIB.PRIDICT2.ENDOGENOUS"
+    study_citation: "Mathis et al., Nature Biotechnology 2024, PRIDICT2.0"
+    subexperiment_id: "SE.REPORTER_ENDOGENOUS_PAIRING"
+    file_or_sheet: "论文/补充表中 reporter–内源配对表（常称 Table 7 线索）+ PRJNA1025026"
+    native_vs_derived_role: "native"
+    scientific_object_overview: "同研究的内源安装与报告体系配对，用于 B5 轴情景，而不是新 HT 文库。"
+    endpoint_overview: "内源精确编辑效率，以及与报告体系的配对；配对完整性未认证。"
+    data_availability: "PRJNA1025026 与补充表；配对键待 S03。"
+    design_availability: "内源 pegRNA 与对应 reporter 设计。"
+    counts_availability: "位点级配对表线索。"
+    reuse_relationship: "同研究子实验。"
+    license_or_unknown: "unknown_redistribution; 公共库条目若存在则受 NCBI/ENA/GEO/Zenodo/Addgene 当时条款约束；本地缓存或作者 processed table 不等于已取得再分发许可"
+    audit_status: "registered_partially_interpreted"
+    evidence_entry: "2026-09-17 PRIDICT2.0 内源配对线索"
+    candidate_scientific_task_ids:
+    - "S01.ST.B5.sensor_to_endogenous_or_in_vivo_regime"
+    - "S01.ST.B2.matched_endpoint_precise_edit_prediction"
+    expected_gap_filled: "提供同研究内的 sensor/报告到内源转移线索。"
+    possible_beneficiary_models:
+    - "PRIDICT2.0"
+    independent_validation_holdout_note: "不是跨研究内源 holdout。"
+    state_registered: true
+    state_interpretable: "partial"
+    state_task_eligible: false
+    state_model_comparable: false
+  - record_id: "R013"
+    source_family_id: "SF.PRIDICT2.MATHIS2024"
+    library_family_id: "LIB.PRIDICT2.IN_VIVO"
+    study_citation: "Mathis et al., Nature Biotechnology 2024, PRIDICT2.0"
+    subexperiment_id: "SE.PRIMARY_OR_IN_VIVO_INSTALL"
+    file_or_sheet: "论文体内/原代安装面板 + PRJNA1025026（映射 unverified）"
+    native_vs_derived_role: "native"
+    scientific_object_overview: "同研究的原代或体内安装条件，规模小于 Diverse，不能单独当作全原代基准。"
+    endpoint_overview: "体内或原代细胞中的编辑效率；测量系统与 HT 报告不同。"
+    data_availability: "论文与 PRJNA1025026；组织/细胞精确名单待 S03。"
+    design_availability: "论文位点设计。"
+    counts_availability: "位点级。"
+    reuse_relationship: "同研究子实验。"
+    license_or_unknown: "unknown_redistribution; 公共库条目若存在则受 NCBI/ENA/GEO/Zenodo/Addgene 当时条款约束；本地缓存或作者 processed table 不等于已取得再分发许可"
+    audit_status: "registered"
+    evidence_entry: "2026-09-17 PRIDICT2.0 体内/原代陈述"
+    candidate_scientific_task_ids:
+    - "S01.ST.B5.sensor_to_endogenous_or_in_vivo_regime"
+    - "S01.ST.B3.cross_cell_editor_source_regime"
+    - "S01.ST.B2.matched_endpoint_precise_edit_prediction"
+    expected_gap_filled: "提供体内邻近线索；不能填满原代/体内轴。"
+    possible_beneficiary_models:
+    - "PRIDICT2.0"
+    independent_validation_holdout_note: "与 Diverse 同研究，独立 holdout 弱。"
+    state_registered: true
+    state_interpretable: "partial"
+    state_task_eligible: false
+    state_model_comparable: false
+  - record_id: "R014"
+    source_family_id: "SF.PRIDICT2.MATHIS2024"
+    library_family_id: "LIB.PRIDICT2.TABLE8_NONPE"
+    study_citation: "Mathis et al., Nature Biotechnology 2024, PRIDICT2.0"
+    subexperiment_id: "SE.ABE_BE_CAS9_EXCLUDE_FROM_PE_TRUTH"
+    file_or_sheet: "论文非 PE 对照表（Table 8 线索）"
+    native_vs_derived_role: "native_non_pe_control"
+    scientific_object_overview: "同文中的 ABE/BE/Cas9 等非 PE 对照，用于说明方法边界，不是 PE 效率真值。"
+    endpoint_overview: "非 PE 编辑器终点；不得写入 PE B2 标签。"
+    data_availability: "论文补充表。"
+    design_availability: "非 PE 设计。"
+    counts_availability: "论文表。"
+    reuse_relationship: "同研究对照，不增加 PE 原生文库数。"
+    license_or_unknown: "unknown_redistribution; 公共库条目若存在则受 NCBI/ENA/GEO/Zenodo/Addgene 当时条款约束；本地缓存或作者 processed table 不等于已取得再分发许可"
+    audit_status: "registered_excluded_from_pe_truth"
+    evidence_entry: "2026-09-17 PRIDICT2.0 非 PE 对照线索"
+    candidate_scientific_task_ids:
+    - "S01.ST.R0.native_replay_access_check"
+    expected_gap_filled: "防止把非 PE 对照误登记为 PE 真值。"
+    possible_beneficiary_models:
+
+    independent_validation_holdout_note: "不可用于 PE 模型比较。"
+    state_registered: true
+    state_interpretable: "partial"
+    state_task_eligible: false
+    state_model_comparable: false
+  - record_id: "R015"
+    source_family_id: "SF.PRIDICT2.MATHIS2024"
+    library_family_id: "LIB.DEEPPRIME.CLINVAR"
+    study_citation: "Yu et al. DeepPrime 2023 原生；Mathis et al. PRIDICT2.0 监督复用"
+    subexperiment_id: "SE.DEEPPRIME_CLINVAR_AS_PRIDICT2_SUPERVISION"
+    file_or_sheet: "PRIDICT2.0 训练资料中的 DeepPrime ClinVar 约 288,793 行线索"
+    native_vs_derived_role: "derived"
+    scientific_object_overview: "DeepPrime ClinVar 文库被 PRIDICT2.0 用作监督，不是 PRIDICT2.0 新原生文库。288,793 不是已验收基准。"
+    endpoint_overview: "派生监督标签，沿用 DeepPrime ClinVar 终点。"
+    data_availability: "随 PRIDICT2.0 与 DeepPrime 补充资料；原生属于 SF.DEEPPRIME.YU2023。"
+    design_availability: "沿用 DeepPrime ClinVar 设计。"
+    counts_availability: "processed 行数线索。"
+    reuse_relationship: "derived_from SF.DEEPPRIME.YU2023 LIB.DEEPPRIME.CLINVAR"
+    license_or_unknown: "unknown_redistribution; 公共库条目若存在则受 NCBI/ENA/GEO/Zenodo/Addgene 当时条款约束；本地缓存或作者 processed table 不等于已取得再分发许可"
+    audit_status: "registered_derived"
+    evidence_entry: "2026-09-17 PRIDICT2.0 对 DeepPrime ClinVar 的复用陈述"
+    candidate_scientific_task_ids:
+    - "S01.ST.R0.native_replay_access_check"
+    expected_gap_filled: "不填新缺口；明确禁止把它写成 PRIDICT2.0 的新 N 或共同未见。"
+    possible_beneficiary_models:
+    - "PRIDICT2.0"
+    independent_validation_holdout_note: "禁止作为 PRIDICT2.0 新监督计数，也禁止作为 PRIDICT2.0 与 DeepPrime 的共同未见集。"
+    state_registered: true
+    state_interpretable: false
+    state_task_eligible: false
+    state_model_comparable: false
+  - record_id: "R016"
+    source_family_id: "SF.DEEPPRIME.YU2023"
+    library_family_id: "LIB.DEEPPRIME.CLINVAR"
+    study_citation: "Yu et al., Cell 2023, DeepPrime"
+    subexperiment_id: "SE.HT_CLINVAR_LIBRARY"
+    file_or_sheet: "Table S2 / ClinVar processed table；SRA PRJNA868581 与/或 PRJNA906920（对应关系 unverified）"
+    native_vs_derived_role: "native"
+    scientific_object_overview: "DeepPrime 的大型 ClinVar 样式高通量文库。审计线索约 288,793 行；数字不是已验收基准。后被 PRIDICT2.0 复用。"
+    endpoint_overview: "高通量报告的精确编辑相关效率。"
+    data_availability: "Cell 文 STAR Methods 出现 PRJNA868581，Data availability 出现 PRJNA906920；二者同文，哪一个对应 ClinVar 子实验本轮 unverified。"
+    design_availability: "作者 ClinVar pegRNA 设计表。"
+    counts_availability: "processed Table S2 线索；原始测序在上述 BioProject。"
+    reuse_relationship: "PRIDICT2.0 监督复用不增加本族原生数；FineTune 子库是同研究多条件。"
+    license_or_unknown: "unknown_redistribution; 公共库条目若存在则受 NCBI/ENA/GEO/Zenodo/Addgene 当时条款约束；本地缓存或作者 processed table 不等于已取得再分发许可"
+    audit_status: "registered_partially_interpreted"
+    evidence_entry: "2026-09-17 DeepPrime Data availability / STAR Methods"
+    candidate_scientific_task_ids:
+    - "S01.ST.B2.matched_endpoint_precise_edit_prediction"
+    - "S01.ST.B1.exact_edit_candidate_selection"
+    - "S01.ST.R0.native_replay_access_check"
+    expected_gap_filled: "提供大型 ClinVar 样式 HT 面；仍受报告体系与训练重叠限制。"
+    possible_beneficiary_models:
+    - "DeepPrime"
+    - "PRIDICT2.0"
+    - "OptiPrime"
+    - "DeepPE"
+    independent_validation_holdout_note: "对 DeepPrime 为训练域；对 PRIDICT2.0 为已见监督，不能当共同未见。"
+    state_registered: true
+    state_interpretable: "partial"
+    state_task_eligible: false
+    state_model_comparable: false
+  - record_id: "R017"
+    source_family_id: "SF.DEEPPRIME.YU2023"
+    library_family_id: "LIB.DEEPPRIME.SMALL"
+    study_citation: "Yu et al., Cell 2023, DeepPrime"
+    subexperiment_id: "SE.SMALL_A549"
+    file_or_sheet: "DeepPrime Small / 跨细胞 processed 表；SRA 映射 unverified"
+    native_vs_derived_role: "native"
+    scientific_object_overview: "同研究在 A549 中的较小文库或 FineTune 条件，用于跨细胞，而不是第二个 ClinVar 原生文库。"
+    endpoint_overview: "A549 报告或内源邻近效率；与 HEK293T ClinVar 标签不可自动互换。"
+    data_availability: "同 DeepPrime BioProjects；子实验映射 unverified。"
+    design_availability: "作者 Small/A549 设计表。"
+    counts_availability: "processed；行数不是基准。"
+    reuse_relationship: "同研究多条件。"
+    license_or_unknown: "unknown_redistribution; 公共库条目若存在则受 NCBI/ENA/GEO/Zenodo/Addgene 当时条款约束；本地缓存或作者 processed table 不等于已取得再分发许可"
+    audit_status: "registered_partially_interpreted"
+    evidence_entry: "2026-09-17 DeepPrime 跨细胞陈述"
+    candidate_scientific_task_ids:
+    - "S01.ST.B3.cross_cell_editor_source_regime"
+    - "S01.ST.B2.matched_endpoint_precise_edit_prediction"
+    expected_gap_filled: "提供非 HEK293T 的同研究细胞轴。"
+    possible_beneficiary_models:
+    - "DeepPrime"
+    independent_validation_holdout_note: "与 ClinVar 文库同研究，独立 holdout 弱。"
+    state_registered: true
+    state_interpretable: "partial"
+    state_task_eligible: false
+    state_model_comparable: false
+  - record_id: "R018"
+    source_family_id: "SF.DEEPPRIME.YU2023"
+    library_family_id: "LIB.DEEPPRIME.SMALL"
+    study_citation: "Yu et al., Cell 2023, DeepPrime"
+    subexperiment_id: "SE.SMALL_HEK293T"
+    file_or_sheet: "DeepPrime Small HEK293T processed 表"
+    native_vs_derived_role: "native"
+    scientific_object_overview: "同研究 HEK293T 小文库/对照条件，与大型 ClinVar 文库分开计量，但仍属同一 source_family。"
+    endpoint_overview: "HEK293T 效率；规模与 ClinVar 文库不同。"
+    data_availability: "同 DeepPrime 资料与 SRA。"
+    design_availability: "作者 Small 设计表。"
+    counts_availability: "processed。"
+    reuse_relationship: "同研究多条件。"
+    license_or_unknown: "unknown_redistribution; 公共库条目若存在则受 NCBI/ENA/GEO/Zenodo/Addgene 当时条款约束；本地缓存或作者 processed table 不等于已取得再分发许可"
+    audit_status: "registered_partially_interpreted"
+    evidence_entry: "2026-09-17 DeepPrime Small 线索"
+    candidate_scientific_task_ids:
+    - "S01.ST.B2.matched_endpoint_precise_edit_prediction"
+    - "S01.ST.B3.cross_cell_editor_source_regime"
+    expected_gap_filled: "提供与大型 ClinVar 文库对照的同细胞小集。"
+    possible_beneficiary_models:
+    - "DeepPrime"
+    independent_validation_holdout_note: "不是独立研究。"
+    state_registered: true
+    state_interpretable: "partial"
+    state_task_eligible: false
+    state_model_comparable: false
+  - record_id: "R019"
+    source_family_id: "SF.DEEPPRIME.YU2023"
+    library_family_id: "LIB.DEEPPRIME.FINETUNE_MULTI_CONDITION"
+    study_citation: "Yu et al., Cell 2023, DeepPrime"
+    subexperiment_id: "SE.ADDITIONAL_CELL_EDITOR_CONDITIONS"
+    file_or_sheet: "DeepPrime FineTune 多细胞/多编辑器表（完整清单 unverified）"
+    native_vs_derived_role: "native"
+    scientific_object_overview: "同研究额外细胞系与编辑器条件。只增加子实验，不增加 source_family。完整 FineTune 映射本轮未完成。"
+    endpoint_overview: "各条件下的效率；编辑器代次与细胞必须保留为条件键。"
+    data_availability: "同 BioProjects；条件到 run 的映射 unverified。"
+    design_availability: "部分设计表；完整性 unknown。"
+    counts_availability: "processed；未逐条件验收。"
+    reuse_relationship: "同研究多条件。"
+    license_or_unknown: "unknown_redistribution; 公共库条目若存在则受 NCBI/ENA/GEO/Zenodo/Addgene 当时条款约束；本地缓存或作者 processed table 不等于已取得再分发许可"
+    audit_status: "registered"
+    evidence_entry: "2026-09-17 DeepPrime FineTune 线索；映射未完成"
+    candidate_scientific_task_ids:
+    - "S01.ST.B3.cross_cell_editor_source_regime"
+    - "S01.ST.B2.matched_endpoint_precise_edit_prediction"
+    expected_gap_filled: "可能提供编辑器/细胞轴，但当前映射未完成。"
+    possible_beneficiary_models:
+    - "DeepPrime"
+    - "OptiPrime"
+    independent_validation_holdout_note: "同研究条件，不是独立来源。"
+    state_registered: true
+    state_interpretable: false
+    state_task_eligible: false
+    state_model_comparable: false
+  - record_id: "R020"
+    source_family_id: "SF.OPTIPRIME.HSU2026"
+    library_family_id: "LIB.OPTIPRIME.MMR"
+    study_citation: "Hsu et al., OptiPrime 2026"
+    subexperiment_id: "SE.LIB_MMR_PBS13"
+    file_or_sheet: "Lib-MMR 作者表 + 新实验 SRA PRJNA1314411"
+    native_vs_derived_role: "native"
+    scientific_object_overview: "OptiPrime 新测的 MMR 相关 pegRNA 文库。论文线索约 10,000 pegRNA，且 PBS 固定为 13 nt；数字不是已验收基准。"
+    endpoint_overview: "MMR 相关背景下的精确编辑效率。PBS 固定意味着不能把该子集写成任意 PBS 长度优化证据。"
+    data_availability: "原生新测序 PRJNA1314411。论文同时分析的 PRJNA735408 等是复用。"
+    design_availability: "Lib-MMR 设计表；PBS=13 是设计约束。"
+    counts_availability: "processed 与 SRA。"
+    reuse_relationship: "与 Lib-CV 同研究；复用 Chen/CFTR/PRJNA1211588 不增加本族原生文库。"
+    license_or_unknown: "unknown_redistribution; 公共库条目若存在则受 NCBI/ENA/GEO/Zenodo/Addgene 当时条款约束；本地缓存或作者 processed table 不等于已取得再分发许可"
+    audit_status: "registered_partially_interpreted"
+    evidence_entry: "2026-09-17 OptiPrime PRJNA1314411"
+    candidate_scientific_task_ids:
+    - "S01.ST.B2.matched_endpoint_precise_edit_prediction"
+    - "S01.ST.B3.cross_cell_editor_source_regime"
+    - "S01.ST.B1.exact_edit_candidate_selection"
+    expected_gap_filled: "提供相对早期 HEK293T PE2 文库的 MMR 条件面；不是任意 PBS 优化。"
+    possible_beneficiary_models:
+    - "OptiPrime"
+    - "DeepPrime"
+    - "PRIDICT2.0"
+    independent_validation_holdout_note: "对 OptiPrime 为开发域。PBS 固定子集不能用于 PBS 长度选择任务。"
+    state_registered: true
+    state_interpretable: "partial"
+    state_task_eligible: false
+    state_model_comparable: false
+  - record_id: "R021"
+    source_family_id: "SF.OPTIPRIME.HSU2026"
+    library_family_id: "LIB.OPTIPRIME.CV"
+    study_citation: "Hsu et al., OptiPrime 2026"
+    subexperiment_id: "SE.LIB_CV_PBS13"
+    file_or_sheet: "Lib-CV 作者表 + PRJNA1314411"
+    native_vs_derived_role: "native"
+    scientific_object_overview: "OptiPrime 新测的 ClinVar 样式文库。论文线索约 10,406 pegRNA，PBS 同样固定 13 nt。"
+    endpoint_overview: "ClinVar 样式目标的效率；PBS 固定。"
+    data_availability: "PRJNA1314411。"
+    design_availability: "Lib-CV 设计表。"
+    counts_availability: "processed 与 SRA。"
+    reuse_relationship: "与 Lib-MMR 同研究新测；不同于 DeepPrime ClinVar 原生文库。"
+    license_or_unknown: "unknown_redistribution; 公共库条目若存在则受 NCBI/ENA/GEO/Zenodo/Addgene 当时条款约束；本地缓存或作者 processed table 不等于已取得再分发许可"
+    audit_status: "registered_partially_interpreted"
+    evidence_entry: "2026-09-17 OptiPrime Lib-CV"
+    candidate_scientific_task_ids:
+    - "S01.ST.B2.matched_endpoint_precise_edit_prediction"
+    - "S01.ST.B1.exact_edit_candidate_selection"
+    expected_gap_filled: "提供 OptiPrime 自己的 ClinVar 样式新测，而不是 DeepPrime ClinVar 的再计数。"
+    possible_beneficiary_models:
+    - "OptiPrime"
+    independent_validation_holdout_note: "与 DeepPrime ClinVar 的位点重叠 unknown；重叠部分不能当共同未见。PBS 固定。"
+    state_registered: true
+    state_interpretable: "partial"
+    state_task_eligible: false
+    state_model_comparable: false
+  - record_id: "R022"
+    source_family_id: "SF.OPTIPRIME.HSU2026"
+    library_family_id: "LIB.CHEN2021.PE4PE5"
+    study_citation: "Chen et al. 2021 原生；Hsu OptiPrime 2026 分析复用"
+    subexperiment_id: "SE.OPTIPRIME_REUSE_PRJNA735408"
+    file_or_sheet: "OptiPrime 对 PRJNA735408 的再分析表"
+    native_vs_derived_role: "derived"
+    scientific_object_overview: "Chen 2021 PE4/PE5 测序被 OptiPrime 再分析。"
+    endpoint_overview: "派生分析标签。"
+    data_availability: "原生 PRJNA735408。"
+    design_availability: "沿用 Chen 设计。"
+    counts_availability: "再分析 processed。"
+    reuse_relationship: "derived_from SF.CHEN2021.DETERMINANTS"
+    license_or_unknown: "unknown_redistribution; 公共库条目若存在则受 NCBI/ENA/GEO/Zenodo/Addgene 当时条款约束；本地缓存或作者 processed table 不等于已取得再分发许可"
+    audit_status: "registered_derived"
+    evidence_entry: "2026-09-17 OptiPrime 复用 PRJNA735408"
+    candidate_scientific_task_ids:
+    - "S01.ST.R0.native_replay_access_check"
+    expected_gap_filled: "不增加原生来源。"
+    possible_beneficiary_models:
+    - "OptiPrime"
+    independent_validation_holdout_note: "不能当相对 Chen 2021 的独立测试。"
+    state_registered: true
+    state_interpretable: false
+    state_task_eligible: false
+    state_model_comparable: false
+  - record_id: "R023"
+    source_family_id: "SF.OPTIPRIME.HSU2026"
+    library_family_id: "LIB.CFTR.SOUSA2024"
+    study_citation: "Sousa et al. 2024 原生；Hsu OptiPrime 2026 分析复用"
+    subexperiment_id: "SE.OPTIPRIME_REUSE_PRJNA1055086"
+    file_or_sheet: "OptiPrime 对 PRJNA1055086 的再分析表"
+    native_vs_derived_role: "derived"
+    scientific_object_overview: "CFTR 研究测序被 OptiPrime 再分析。"
+    endpoint_overview: "派生分析标签。"
+    data_availability: "原生 PRJNA1055086。"
+    design_availability: "沿用 Sousa 设计。"
+    counts_availability: "再分析 processed。"
+    reuse_relationship: "derived_from SF.CFTR.SOUSA2024"
+    license_or_unknown: "unknown_redistribution; 公共库条目若存在则受 NCBI/ENA/GEO/Zenodo/Addgene 当时条款约束；本地缓存或作者 processed table 不等于已取得再分发许可"
+    audit_status: "registered_derived"
+    evidence_entry: "2026-09-17 OptiPrime 复用 PRJNA1055086"
+    candidate_scientific_task_ids:
+    - "S01.ST.R0.native_replay_access_check"
+    expected_gap_filled: "不增加原生来源。"
+    possible_beneficiary_models:
+    - "OptiPrime"
+    independent_validation_holdout_note: "不能当相对 CFTR 研究的独立测试。"
+    state_registered: true
+    state_interpretable: false
+    state_task_eligible: false
+    state_model_comparable: false
+  - record_id: "R024"
+    source_family_id: "SF.OPTIPRIME.HSU2026"
+    library_family_id: "LIB.UNKNOWN.PRJNA1211588"
+    study_citation: "OptiPrime 2026 声明分析了 PRJNA1211588；对应原生研究本轮 unverified"
+    subexperiment_id: "SE.OPTIPRIME_REUSE_PRJNA1211588"
+    file_or_sheet: "OptiPrime 对 PRJNA1211588 的再分析（原生论文 unverified）"
+    native_vs_derived_role: "derived"
+    scientific_object_overview: "第三方 BioProject 被 OptiPrime 复用；本轮未核到对应原生研究，因此不新开 source_family。"
+    endpoint_overview: "unknown，直到原生研究被核验。"
+    data_availability: "SRA PRJNA1211588 存在；原生元数据未在本轮核完。"
+    design_availability: "unknown"
+    counts_availability: "unknown"
+    reuse_relationship: "derived_from unknown native study behind PRJNA1211588"
+    license_or_unknown: "unknown_redistribution; 公共库条目若存在则受 NCBI/ENA/GEO/Zenodo/Addgene 当时条款约束；本地缓存或作者 processed table 不等于已取得再分发许可"
+    audit_status: "registered_derived_unverified_native"
+    evidence_entry: "2026-09-17 OptiPrime 文中出现 PRJNA1211588"
+    candidate_scientific_task_ids:
+    - "S01.ST.R0.native_replay_access_check"
+    expected_gap_filled: "当前不填缺口，只防止漏记复用。"
+    possible_beneficiary_models:
+    - "OptiPrime"
+    independent_validation_holdout_note: "原生身份 unknown，不能当独立测试。"
+    state_registered: true
+    state_interpretable: false
+    state_task_eligible: false
+    state_model_comparable: false
+  - record_id: "R025"
+    source_family_id: "SF.MINSEPIE.KOEPPEL2023"
+    library_family_id: "LIB.MINSEPIE.INSERTION"
+    study_citation: "Koeppel et al., Nature Biotechnology 2023, Prediction of prime editing insertion efficiencies"
+    subexperiment_id: "SE.FOUR_SITES_THREE_LINES_3604_INSERTS"
+    file_or_sheet: "Supplementary Data_2_insertion_frequencies；GitHub julianeweller/MinsePIE"
+    native_vs_derived_role: "native"
+    scientific_object_overview: "在四个基因组位点（CLYBL、EMX1、FANCF、HEK3）和三种人类细胞系中测量 3,604 条插入序列的相对插入。单基因或四位点设计，不支持全基因组代表性。"
+    endpoint_overview: "相对插入丰度，不是 B2 绝对效率。候选任务只能落在 S01.ST.INS.relative_insertion_abundance。审计线索对 B2 绝对效率合格数为 0。"
+    data_availability: "正式 Data availability 指向 Supplementary Data 与 GitHub/网站；本轮未找到 SRA/ENA 登录号。"
+    design_availability: "插入序列文库与位点 pegRNA 在补充资料中。"
+    counts_availability: "read count tables 与 insertion frequencies 在 Supplementary Data。"
+    reuse_relationship: "无证据表明它只是旧 HT 效率文库的镜像；它是插入专项原生文库。"
+    license_or_unknown: "unknown_redistribution; 公共库条目若存在则受 NCBI/ENA/GEO/Zenodo/Addgene 当时条款约束；本地缓存或作者 processed table 不等于已取得再分发许可"
+    audit_status: "registered_partially_interpreted"
+    evidence_entry: "2026-09-17 MinsePIE Data availability：补充数据，无 SRA"
+    candidate_scientific_task_ids:
+    - "S01.ST.INS.relative_insertion_abundance"
+    - "S01.ST.R0.native_replay_access_check"
+    expected_gap_filled: "填短插入序列特征缺口；不填 B2 绝对效率缺口。"
+    possible_beneficiary_models:
+    - "MinsePIE"
+    independent_validation_holdout_note: "不得改名为 B2。四位点不能当基因组抽样。"
+    state_registered: true
+    state_interpretable: "partial"
+    state_task_eligible: false
+    state_model_comparable: false
+  - record_id: "R026"
+    source_family_id: "SF.TP53.GOULD2024"
+    library_family_id: "LIB.TP53.SENSOR_D16"
+    study_citation: "Gould et al., TP53 prime-editing sensor library"
+    subexperiment_id: "SE.TP53_SINGLE_GENE_SENSOR"
+    file_or_sheet: "sensor 计数表 + SRA PRJNA1014453 / SRP459303；github.com/samgould2/p53-prime-editing-sensor"
+    native_vs_derived_role: "native"
+    scientific_object_overview: "A549 中针对 TP53 单基因的 sensor 饱和文库。审计线索曾给出 28,219 guides 可恢复方向、12,445 在读深规则下、1,858 个保守多候选组；这些数字不是已验收基准。单基因不支持全基因组代表性。未受功能筛选影响的编辑测量与 Nutlin-3 选择必须分开，本条只登记未选择编辑测量。"
+    endpoint_overview: "sensor 报告的精确编辑相关效率，以及同一精确编辑的多候选选择线索。不是 Nutlin 富集终点。"
+    data_availability: "SRA PRJNA1014453 / SRP459303 与作者 GitHub。"
+    design_availability: "TP53 sensor pegRNA 设计表。"
+    counts_availability: "processed sensor 计数；原始测序在 SRA。"
+    reuse_relationship: "单基因大文库按一个 source_family 计量，不因 guide 数放大来源数。Nutlin 选择是同文库另一子实验。"
+    license_or_unknown: "unknown_redistribution; 公共库条目若存在则受 NCBI/ENA/GEO/Zenodo/Addgene 当时条款约束；本地缓存或作者 processed table 不等于已取得再分发许可"
+    audit_status: "registered_partially_interpreted"
+    evidence_entry: "2026-09-17 Gould TP53 PRJNA1014453"
+    candidate_scientific_task_ids:
+    - "S01.ST.B1.exact_edit_candidate_selection"
+    - "S01.ST.B2.matched_endpoint_precise_edit_prediction"
+    - "S01.ST.B5.sensor_to_endogenous_or_in_vivo_regime"
+    expected_gap_filled: "提供同一精确编辑的多候选选择面；不能外推全基因组，也不能用 Nutlin 富集代替编辑效率。"
+    possible_beneficiary_models:
+    - "DeepPrime"
+    - "PRIDICT2.0"
+    - "OptiPrime"
+    - "DeepPE"
+    independent_validation_holdout_note: "单基因；与 HT 全基因组主张不兼容。功能选择终点见同族 Nutlin 子实验。"
+    state_registered: true
+    state_interpretable: "partial"
+    state_task_eligible: false
+    state_model_comparable: false
+  - record_id: "R027"
+    source_family_id: "SF.CIRINCIONE2024"
+    library_family_id: "LIB.CIRINCIONE.STABLEPE_SENSOR"
+    study_citation: "Cirincione et al., Nature Methods 2024, A benchmarked, high-efficiency prime editing platform for multiplexed dropout screening"
+    subexperiment_id: "SE.K562_SENSOR_TILED_EDIT"
+    file_or_sheet: "Supplementary Tables 1–4 中 sensor／tiled-edit 直接编辑表；raw SRA PRJNA1159206；Addgene 227706–227708"
+    native_vs_derived_role: "native"
+    scientific_object_overview: "K562 中稳定表达编辑器的 Stable-PE sensor 与 tiled-edit 测量，可含 MMR 条件、RNA 结构与时间序列。与 dropout 筛选、文库丰度是同研究不同终点，不能合成一个效率文库。"
+    endpoint_overview: "直接编辑相关效率或 sensor 读数。大筛选文库不全计作效率观测。"
+    data_availability: "正式论文 PRJNA1159206。预印本“将上传 GEO”不覆盖正式论文。"
+    design_availability: "Addgene 文库 227706–227708 与补充设计表。"
+    counts_availability: "processed supplementary tables 1–4。"
+    reuse_relationship: "github.com/anncir1/StablePE 为代码；部分靶点复用早期 Kim/DeepPE 数据，复用部分见派生子实验。"
+    license_or_unknown: "unknown_redistribution; 公共库条目若存在则受 NCBI/ENA/GEO/Zenodo/Addgene 当时条款约束；本地缓存或作者 processed table 不等于已取得再分发许可"
+    audit_status: "registered_partially_interpreted"
+    evidence_entry: "2026-09-17 Cirincione 正式论文 PRJNA1159206；S02.1 强调 K562／MMR／时间"
+    candidate_scientific_task_ids:
+    - "S01.ST.B2.matched_endpoint_precise_edit_prediction"
+    - "S01.ST.B3.cross_cell_editor_source_regime"
+    - "S01.ST.B5.sensor_to_endogenous_or_in_vivo_regime"
+    expected_gap_filled: "提供稳定表达 sensor 与时间／MMR 条件，而不是新的全基因组抽样。"
+    possible_beneficiary_models:
+    - "DeepPrime"
+    - "PRIDICT2.0"
+    - "OptiPrime"
+    independent_validation_holdout_note: "与 dropout 子实验同研究。复用 Kim 的靶点不能当相对 DeepPE 的独立测试。"
+    state_registered: true
+    state_interpretable: "partial"
+    state_task_eligible: false
+    state_model_comparable: false
+  - record_id: "R028"
+    source_family_id: "SF.CIRINCIONE2024"
+    library_family_id: "LIB.CIRINCIONE.STOPPR_DROPOUT"
+    study_citation: "Cirincione et al., Nature Methods 2024"
+    subexperiment_id: "SE.K562_STOPPR_DROPOUT"
+    file_or_sheet: "Supplementary Tables 中 StopPR dropout／筛选效应表 + PRJNA1159206"
+    native_vs_derived_role: "native"
+    scientific_object_overview: "同研究的 multiplexed dropout 筛选。sensor 直接编辑、文库丰度与筛选效应必须分开。"
+    endpoint_overview: "dropout／筛选效应，优先对应 SCREEN，不能自动写成 B2 绝对效率。"
+    data_availability: "PRJNA1159206 与补充表。"
+    design_availability: "与 sensor 文库相关但终点不同。"
+    counts_availability: "筛选计数；不是效率表的别名。"
+    reuse_relationship: "同研究不同终点。"
+    license_or_unknown: "unknown_redistribution; 公共库条目若存在则受 NCBI/ENA/GEO/Zenodo/Addgene 当时条款约束；本地缓存或作者 processed table 不等于已取得再分发许可"
+    audit_status: "registered_partially_interpreted"
+    evidence_entry: "2026-09-17 总路线：sensor 与 StopPR dropout 分开"
+    candidate_scientific_task_ids:
+    - "S01.ST.SCREEN.enrichment_or_dropout"
+    - "S01.ST.FUNC.functional_recovery"
+    expected_gap_filled: "提供混池筛选终点；不填 B2 效率缺口。"
+    possible_beneficiary_models:
+    - "DeepPrime"
+    - "PRIDICT2.0"
+    independent_validation_holdout_note: "大筛选文库不全计作效率观测。"
+    state_registered: true
+    state_interpretable: "partial"
+    state_task_eligible: false
+    state_model_comparable: false
+  - record_id: "R029"
+    source_family_id: "SF.CIRINCIONE2024"
+    library_family_id: "LIB.CIRINCIONE.STABLEPE_SENSOR"
+    study_citation: "Cirincione et al., Nature Methods 2024；部分靶点复用 Kim et al. DeepPE"
+    subexperiment_id: "SE.KIM_DEEPPE_TARGET_REUSE"
+    file_or_sheet: "论文声明复用早期 Kim 数据并经过设计选择的靶点子集"
+    native_vs_derived_role: "derived"
+    scientific_object_overview: "Cirincione 中部分靶点复用 DeepPE/Kim 早期数据，不是新原生位点抽样。"
+    endpoint_overview: "沿用或再测的历史靶点；设计选择偏差必须保留。"
+    data_availability: "原生仍属 Kim 2021 与/或 Cirincione 再测；对应关系待 S03。"
+    design_availability: "经选择的历史靶点，不是随机新设计。"
+    counts_availability: "unknown until mapped"
+    reuse_relationship: "derived_from SF.DEEPPE.KIM2021 的靶点子集，出现在 Cirincione 研究中"
+    license_or_unknown: "unknown_redistribution; 公共库条目若存在则受 NCBI/ENA/GEO/Zenodo/Addgene 当时条款约束；本地缓存或作者 processed table 不等于已取得再分发许可"
+    audit_status: "registered_derived"
+    evidence_entry: "2026-09-17 总路线：部分靶点复用早期 Kim 数据"
+    candidate_scientific_task_ids:
+    - "S01.ST.R0.native_replay_access_check"
+    expected_gap_filled: "不填新缺口，只防止把选择过的历史靶点写成独立未见。"
+    possible_beneficiary_models:
+    - "DeepPrime"
+    independent_validation_holdout_note: "对 DeepPE/DeepPrime 历史靶点不是独立测试。"
+    state_registered: true
+    state_interpretable: false
+    state_task_eligible: false
+    state_model_comparable: false
+  - record_id: "R030"
+    source_family_id: "SF.HERGER2025"
+    library_family_id: "LIB.HERGER.HAP1_POOLED"
+    study_citation: "Herger et al., Cell Genomics 2025"
+    subexperiment_id: "SE.POOLED_PE_SCREEN_HAP1"
+    file_or_sheet: "ENA PRJEB85691；Zenodo 10.5281/zenodo.14843845；github.com/FrancisCrickInstitute/PooledPEScreen"
+    native_vs_derived_role: "native"
+    scientific_object_overview: "HAP1 近单倍体细胞系中的 pooled prime editing，聚焦 SMARCB1／MLH1 等基因，含 surrogate target（代理靶标）与 scaffold 比较。不是原代 T 细胞文库，也不是 HEK293T sensor 效率文库。"
+    endpoint_overview: "代理靶标编辑、共筛选与功能分数必须拆分。功能筛选的大文库不能直接计为效率真值；优先对应 SCREEN／FUNC，B2 仅当存在匹配的直接编辑终点且未认证。"
+    data_availability: "ENA PRJEB85691 与 Zenodo 10.5281/zenodo.14843845。"
+    design_availability: "作者筛选 pegRNA 与 surrogate 设计；完整度待 S03。"
+    counts_availability: "Zenodo processed 与 ENA 原始测序。"
+    reuse_relationship: "当前未见它只是旧 HT 文库镜像。HAP1 与 PE7 原代 T 不是同一细胞系统。"
+    license_or_unknown: "unknown_redistribution; 公共库条目若存在则受 NCBI/ENA/GEO/Zenodo/Addgene 当时条款约束；本地缓存或作者 processed table 不等于已取得再分发许可"
+    audit_status: "registered_partially_interpreted"
+    evidence_entry: "2026-09-17 Herger PRJEB85691 与 Zenodo；S02.1 写明 HAP1／surrogate"
+    candidate_scientific_task_ids:
+    - "S01.ST.SCREEN.enrichment_or_dropout"
+    - "S01.ST.FUNC.functional_recovery"
+    - "S01.ST.B2.matched_endpoint_precise_edit_prediction"
+    expected_gap_filled: "填 HAP1 代理靶标与功能筛选背景；不填原代 T 缺口（原代 T 由 PE7 承担）。"
+    possible_beneficiary_models:
+    - "PRIDICT2.0"
+    - "DeepPrime"
+    - "OptiPrime"
+    independent_validation_holdout_note: "功能筛选不能直接当 B2。HAP1 相对 HEK293T 更独立，但仍未认证模型可比较。"
+    state_registered: true
+    state_interpretable: "partial"
+    state_task_eligible: false
+    state_model_comparable: false
+  - record_id: "R031"
+    source_family_id: "SF.CHEN2021.DETERMINANTS"
+    library_family_id: "LIB.CHEN.PE4PE5"
+    study_citation: "Chen et al., Cell 2021, Enhanced prime editing systems by manipulating cellular determinants of editing outcomes"
+    subexperiment_id: "SE.PE4_PE5_MLH1DN"
+    file_or_sheet: "SRA PRJNA735408；论文补充效率表"
+    native_vs_derived_role: "native"
+    scientific_object_overview: "PE4/PE5 与 MMR 操纵下的编辑决定因素实验，含位点级而非单一 HT sensor 文库。"
+    endpoint_overview: "不同编辑器/MMR 条件下的精确编辑效率与副产物。"
+    data_availability: "SRA PRJNA735408。后被 OptiPrime 复用。"
+    design_availability: "论文 pegRNA/ngRNA 表。"
+    counts_availability: "论文位点级；原始测序在 SRA。"
+    reuse_relationship: "OptiPrime 再分析是派生。"
+    license_or_unknown: "unknown_redistribution; 公共库条目若存在则受 NCBI/ENA/GEO/Zenodo/Addgene 当时条款约束；本地缓存或作者 processed table 不等于已取得再分发许可"
+    audit_status: "registered_partially_interpreted"
+    evidence_entry: "2026-09-17 Chen 2021 PRJNA735408"
+    candidate_scientific_task_ids:
+    - "S01.ST.B3.cross_cell_editor_source_regime"
+    - "S01.ST.B7.scheme_or_ngRNA_selection"
+    - "S01.ST.B2.matched_endpoint_precise_edit_prediction"
+    - "S01.ST.B6.product_purity"
+    expected_gap_filled: "提供 MMR 抑制与 PE4/PE5 条件轴。"
+    possible_beneficiary_models:
+    - "OptiPrime"
+    - "DeepPrime"
+    - "PRIDICT2.0"
+    independent_validation_holdout_note: "被 OptiPrime 复用后，不能当 OptiPrime 的独立外部测试。"
+    state_registered: true
+    state_interpretable: "partial"
+    state_task_eligible: false
+    state_model_comparable: false
+  - record_id: "R032"
+    source_family_id: "SF.FERREIRA2022.MMR"
+    library_family_id: "LIB.FERREIRA.MMR"
+    study_citation: "Ferreira da Silva et al., Nature Communications 2022"
+    subexperiment_id: "SE.MMR_PRIME_EDITING_CONTEXT"
+    file_or_sheet: "ENA PRJEB47501；论文 Source Data"
+    native_vs_derived_role: "native"
+    scientific_object_overview: "MMR 与 prime editing 结果关系的独立研究，不是 Chen 2021 的镜像。"
+    endpoint_overview: "MMR 状态下的编辑效率与修复相关终点。"
+    data_availability: "ENA PRJEB47501。"
+    design_availability: "论文位点与 pegRNA。"
+    counts_availability: "Source Data 与 ENA。"
+    reuse_relationship: "与 Chen 2021 同属 MMR 轴但不同研究；不要合并为一个 source_family。"
+    license_or_unknown: "unknown_redistribution; 公共库条目若存在则受 NCBI/ENA/GEO/Zenodo/Addgene 当时条款约束；本地缓存或作者 processed table 不等于已取得再分发许可"
+    audit_status: "registered_partially_interpreted"
+    evidence_entry: "2026-09-17 Ferreira Data availability PRJEB47501"
+    candidate_scientific_task_ids:
+    - "S01.ST.B3.cross_cell_editor_source_regime"
+    - "S01.ST.B2.matched_endpoint_precise_edit_prediction"
+    - "S01.ST.B6.product_purity"
+    expected_gap_filled: "提供相对 Chen 2021 的独立 MMR 背景。"
+    possible_beneficiary_models:
+    - "OptiPrime"
+    - "DeepPrime"
+    - "PRIDICT2.0"
+    independent_validation_holdout_note: "独立研究，但仍未认证任务合格或模型可比较。"
+    state_registered: true
+    state_interpretable: "partial"
+    state_task_eligible: false
+    state_model_comparable: false
+  - record_id: "R033"
+    source_family_id: "SF.NELSON2021.EPEGRNA"
+    library_family_id: "LIB.NELSON.EPEGRNA"
+    study_citation: "Nelson et al., Nature Biotechnology 2021, Engineered pegRNAs improve prime editing efficiency"
+    subexperiment_id: "SE.STRUCTURED_MOTIF_EPEGRNA"
+    file_or_sheet: "SRA PRJNA707486；论文补充表"
+    native_vs_derived_role: "native"
+    scientific_object_overview: "工程化 epegRNA（结构化 motif）对效率的影响，不是 Cirincione 稳定性大文库的镜像。"
+    endpoint_overview: "epegRNA 相对普通 pegRNA 的编辑效率。"
+    data_availability: "SRA PRJNA707486。"
+    design_availability: "论文 epegRNA 序列。"
+    counts_availability: "论文位点级与 SRA。"
+    reuse_relationship: "与 Cirincione 同属 epegRNA 轴但不同研究与测量系统。"
+    license_or_unknown: "unknown_redistribution; 公共库条目若存在则受 NCBI/ENA/GEO/Zenodo/Addgene 当时条款约束；本地缓存或作者 processed table 不等于已取得再分发许可"
+    audit_status: "registered_partially_interpreted"
+    evidence_entry: "2026-09-17 Nelson PRJNA707486"
+    candidate_scientific_task_ids:
+    - "S01.ST.B3.cross_cell_editor_source_regime"
+    - "S01.ST.B2.matched_endpoint_precise_edit_prediction"
+    - "S01.ST.B7.scheme_or_ngRNA_selection"
+    expected_gap_filled: "提供早期 epegRNA 工程证据。"
+    possible_beneficiary_models:
+    - "DeepPrime"
+    - "PRIDICT2.0"
+    - "OptiPrime"
+    independent_validation_holdout_note: "规模小于 Cirincione HT；不要当成同一文库。"
+    state_registered: true
+    state_interpretable: "partial"
+    state_task_eligible: false
+    state_model_comparable: false
+  - record_id: "R034"
+    source_family_id: "SF.PE6.DOMAN2023"
+    library_family_id: "LIB.PE6.EDITOR_CHARACTERIZATION"
+    study_citation: "Doman et al., Cell 2023, Phage-assisted evolution and protein engineering yield compact prime editors"
+    subexperiment_id: "SE.PE6A_TO_PE6G"
+    file_or_sheet: "SRA PRJNA916060；Addgene PE6a–g；论文补充表"
+    native_vs_derived_role: "native"
+    scientific_object_overview: "PE6a–g 编辑器进化与表征实验，对象是新蛋白变体，而不是 pegRNA HT 效率文库。"
+    endpoint_overview: "各 PE6 变体在选定位点上的编辑效率与紧凑性相关表型。"
+    data_availability: "SRA PRJNA916060。"
+    design_availability: "Addgene 质粒与论文 pegRNA。"
+    counts_availability: "论文位点级与 SRA。"
+    reuse_relationship: "后续 PE7/PE8 论文会引用但不把 PE6 测序变成新文库。"
+    license_or_unknown: "unknown_redistribution; 公共库条目若存在则受 NCBI/ENA/GEO/Zenodo/Addgene 当时条款约束；本地缓存或作者 processed table 不等于已取得再分发许可"
+    audit_status: "registered_partially_interpreted"
+    evidence_entry: "2026-09-17 Cell deposited-data PRJNA916060"
+    candidate_scientific_task_ids:
+    - "S01.ST.B3.cross_cell_editor_source_regime"
+    - "S01.ST.B2.matched_endpoint_precise_edit_prediction"
+    - "S01.ST.B7.scheme_or_ngRNA_selection"
+    expected_gap_filled: "提供 PE6 代次条件；不是基因组抽样。"
+    possible_beneficiary_models:
+    - "DeepPrime"
+    - "PRIDICT2.0"
+    - "OptiPrime"
+    independent_validation_holdout_note: "编辑器表征集，不宜直接当 pegRNA 选择 HT 测试。"
+    state_registered: true
+    state_interpretable: "partial"
+    state_task_eligible: false
+    state_model_comparable: false
+  - record_id: "R035"
+    source_family_id: "SF.PE7.YAN2024"
+    library_family_id: "LIB.PE7.PRIMARY_T"
+    study_citation: "Yan et al., Nature 2024, PE7"
+    subexperiment_id: "SE.PRIMARY_T_CELLS"
+    file_or_sheet: "GEO GSE255003；BioProject PRJNA1073019"
+    native_vs_derived_role: "native"
+    scientific_object_overview: "PE7 在原代 T 细胞中的测量。与 HSPC、其他 HTS 同研究不同文库/子实验。"
+    endpoint_overview: "原代 T 中的编辑效率；是否含筛选终点 unverified。"
+    data_availability: "GSE255003 / PRJNA1073019。"
+    design_availability: "论文与 GEO 附带设计；完整性待 S03。"
+    counts_availability: "GEO processed 与 SRA/GEO 原始。"
+    reuse_relationship: "同研究多条件，一个 source_family。"
+    license_or_unknown: "unknown_redistribution; 公共库条目若存在则受 NCBI/ENA/GEO/Zenodo/Addgene 当时条款约束；本地缓存或作者 processed table 不等于已取得再分发许可"
+    audit_status: "registered_partially_interpreted"
+    evidence_entry: "2026-09-17 PE7 GSE255003 / PRJNA1073019"
+    candidate_scientific_task_ids:
+    - "S01.ST.B5.sensor_to_endogenous_or_in_vivo_regime"
+    - "S01.ST.B3.cross_cell_editor_source_regime"
+    - "S01.ST.B2.matched_endpoint_precise_edit_prediction"
+    - "S01.ST.CELL.edited_cell_fraction"
+    expected_gap_filled: "填原代 T 与新编辑器代次的交叉；与 Herger 筛选终点仍可能不同。"
+    possible_beneficiary_models:
+    - "PRIDICT2.0"
+    - "DeepPrime"
+    - "OptiPrime"
+    independent_validation_holdout_note: "相对 HEK293T HT 更独立；与 Herger 是否位点重叠 unknown。"
+    state_registered: true
+    state_interpretable: "partial"
+    state_task_eligible: false
+    state_model_comparable: false
+  - record_id: "R036"
+    source_family_id: "SF.PE7.YAN2024"
+    library_family_id: "LIB.PE7.HSPC"
+    study_citation: "Yan et al., Nature 2024, PE7"
+    subexperiment_id: "SE.HSPC"
+    file_or_sheet: "BioProject PRJNA1071146"
+    native_vs_derived_role: "native"
+    scientific_object_overview: "同研究在 HSPC 中的测量，单独计量但不新增 source_family。"
+    endpoint_overview: "HSPC 编辑效率。"
+    data_availability: "PRJNA1071146。"
+    design_availability: "论文 HSPC 位点设计。"
+    counts_availability: "原始测序在该 BioProject；processed 表位置待 S03。"
+    reuse_relationship: "同研究多条件。"
+    license_or_unknown: "unknown_redistribution; 公共库条目若存在则受 NCBI/ENA/GEO/Zenodo/Addgene 当时条款约束；本地缓存或作者 processed table 不等于已取得再分发许可"
+    audit_status: "registered"
+    evidence_entry: "2026-09-17 PE7 PRJNA1071146"
+    candidate_scientific_task_ids:
+    - "S01.ST.B5.sensor_to_endogenous_or_in_vivo_regime"
+    - "S01.ST.B3.cross_cell_editor_source_regime"
+    - "S01.ST.B2.matched_endpoint_precise_edit_prediction"
+    expected_gap_filled: "填造血干细胞背景。"
+    possible_beneficiary_models:
+    - "PRIDICT2.0"
+    - "DeepPrime"
+    independent_validation_holdout_note: "与 PE7 T 细胞子实验不互相独立。"
+    state_registered: true
+    state_interpretable: "partial"
+    state_task_eligible: false
+    state_model_comparable: false
+  - record_id: "R037"
+    source_family_id: "SF.PE7.YAN2024"
+    library_family_id: "LIB.PE7.OTHER_HTS"
+    study_citation: "Yan et al., Nature 2024, PE7"
+    subexperiment_id: "SE.OTHER_HTS"
+    file_or_sheet: "GEO GSE253424；BioProject PRJNA1065772"
+    native_vs_derived_role: "native"
+    scientific_object_overview: "同研究其他高通量测序子集；具体细胞/设计映射本轮未完成。"
+    endpoint_overview: "unknown until mapped；可能是编辑器表征而非 pegRNA 选择文库。"
+    data_availability: "GSE253424 / PRJNA1065772。"
+    design_availability: "unknown until mapped"
+    counts_availability: "GEO/SRA 存在；processed 含义 unverified。"
+    reuse_relationship: "同研究多条件。"
+    license_or_unknown: "unknown_redistribution; 公共库条目若存在则受 NCBI/ENA/GEO/Zenodo/Addgene 当时条款约束；本地缓存或作者 processed table 不等于已取得再分发许可"
+    audit_status: "registered"
+    evidence_entry: "2026-09-17 PE7 GSE253424 / PRJNA1065772"
+    candidate_scientific_task_ids:
+    - "S01.ST.R0.native_replay_access_check"
+    - "S01.ST.B3.cross_cell_editor_source_regime"
+    expected_gap_filled: "可能补充 PE7 机制面，当前映射不足。"
+    possible_beneficiary_models:
+    - "PRIDICT2.0"
+    - "DeepPrime"
+    independent_validation_holdout_note: "映射未完成，不能当独立测试。"
+    state_registered: true
+    state_interpretable: false
+    state_task_eligible: false
+    state_model_comparable: false
+  - record_id: "R038"
+    source_family_id: "SF.PE8.TAO2026"
+    library_family_id: "LIB.PE8.EDITOR_CHARACTERIZATION"
+    study_citation: "Tao et al., Nature Biotechnology 2026, PE8"
+    subexperiment_id: "SE.PE8A_CHARACTERIZATION"
+    file_or_sheet: "SRA PRJNA1369105；supplementary tables 1–5；Addgene PE8a 257698"
+    native_vs_derived_role: "native"
+    scientific_object_overview: "PE8 新编辑器，以及原代细胞、LNP／RNP 递送和体内条件的表征。网页动态内容不构成跨版本承诺。ClinVar 样式文库若存在，必须与既有 DeepPrime/PRIDICT 数据去重后才能谈未见。"
+    endpoint_overview: "选定位点或文库上的 PE8 效率；递送途径必须保留为条件键。是否含独立 HT pegRNA 文库 unverified。"
+    data_availability: "PRJNA1369105 与 supplementary tables 1–5。"
+    design_availability: "Addgene 257698 与补充表。"
+    counts_availability: "补充表；原始测序在 SRA。"
+    reuse_relationship: "新编辑器研究，不是旧文库镜像；若复用 ClinVar 设计空间则不增加该设计空间的原生来源数。"
+    license_or_unknown: "unknown_redistribution; 公共库条目若存在则受 NCBI/ENA/GEO/Zenodo/Addgene 当时条款约束；本地缓存或作者 processed table 不等于已取得再分发许可"
+    audit_status: "registered"
+    evidence_entry: "2026-09-17 PE8 PRJNA1369105；总路线强调原代／递送／体内"
+    candidate_scientific_task_ids:
+    - "S01.ST.B3.cross_cell_editor_source_regime"
+    - "S01.ST.B5.sensor_to_endogenous_or_in_vivo_regime"
+    - "S01.ST.B2.matched_endpoint_precise_edit_prediction"
+    expected_gap_filled: "提供 PE8 代次与递送／原代／体内条件；不能把已有模型未见直接当成无法评测。"
+    possible_beneficiary_models:
+    - "DeepPrime"
+    - "PRIDICT2.0"
+    - "OptiPrime"
+    independent_validation_holdout_note: "ClinVar 重叠 unknown。未证明是 pegRNA 选择 HT 之前，不要当 B1 主盘。"
+    state_registered: true
+    state_interpretable: "partial"
+    state_task_eligible: false
+    state_model_comparable: false
+  - record_id: "R039"
+    source_family_id: "SF.CFTR.SOUSA2024"
+    library_family_id: "LIB.CFTR.PATHOGENIC_INSTALL"
+    study_citation: "Sousa et al., Nature Biomedical Engineering 2024"
+    subexperiment_id: "SE.CFTR_ENDOGENOUS_OR_REPORTER"
+    file_or_sheet: "SRA PRJNA1055086；论文补充表"
+    native_vs_derived_role: "native"
+    scientific_object_overview: "人原代气道细胞中围绕 CFTR F508del 的安装与优化，属于疾病背景的内源应用。供体、基因型与培养条件不可平均消失。"
+    endpoint_overview: "DNA 精确编辑比例与功能恢复必须分别保存。单一核心突变上的多组件联合优化，不能当成基因组抽样。"
+    data_availability: "PRJNA1055086 与 source data。OptiPrime 再分析是派生。"
+    design_availability: "论文 CFTR pegRNA／方案设计。"
+    counts_availability: "论文与 SRA。"
+    reuse_relationship: "被 OptiPrime 复用，不增加原生。"
+    license_or_unknown: "unknown_redistribution; 公共库条目若存在则受 NCBI/ENA/GEO/Zenodo/Addgene 当时条款约束；本地缓存或作者 processed table 不等于已取得再分发许可"
+    audit_status: "registered_partially_interpreted"
+    evidence_entry: "2026-09-17 Sousa PRJNA1055086；S02.1 写明原代气道与功能恢复"
+    candidate_scientific_task_ids:
+    - "S01.ST.B2.matched_endpoint_precise_edit_prediction"
+    - "S01.ST.B5.sensor_to_endogenous_or_in_vivo_regime"
+    - "S01.ST.FUNC.functional_recovery"
+    - "S01.ST.B7.scheme_or_ngRNA_selection"
+    expected_gap_filled: "填原代气道疾病基因应用；单突变不能当基因组代表性。"
+    possible_beneficiary_models:
+    - "OptiPrime"
+    - "PRIDICT2.0"
+    - "DeepPrime"
+    independent_validation_holdout_note: "对 OptiPrime 为已见复用。DNA 编辑不能代替功能恢复。"
+    state_registered: true
+    state_interpretable: "partial"
+    state_task_eligible: false
+    state_model_comparable: false
+  - record_id: "R040"
+    source_family_id: "SF.UTPE.VU2026"
+    library_family_id: "LIB.UTPE.TOMATO"
+    study_citation: "Vu et al., Nature Communications 2026, 番茄 UtPE"
+    subexperiment_id: "SE.TOMATO_CALLUS_AND_T0_PLANT"
+    file_or_sheet: "SRA PRJNA1308257；作者 source XLSX"
+    native_vs_derived_role: "native"
+    scientific_object_overview: "番茄等植物中的 UtPE 应用，覆盖物种、培养阶段、再生与遗传结果。这是本轮已定向检索的植物 PE 研究族，不能再把植物轴写成完全未登记。水稻/小麦等其他植物 PE 仍未调查。"
+    endpoint_overview: "愈伤组织等位基因比例与携带编辑的 T0 植株比例分母不同，必须分列；不能平均成一个效率。可能服务 B5／CELL／B6，而不是 HEK293T B2 的直接延伸。"
+    data_availability: "PRJNA1308257 与 source XLSX。"
+    design_availability: "source XLSX 可能含设计；完整性 unknown。"
+    counts_availability: "XLSX processed 与 SRA；两组分母是否都在表中待 S03。"
+    reuse_relationship: "植物原生研究，不是哺乳动物 HT 文库镜像。"
+    license_or_unknown: "unknown_redistribution; 公共库条目若存在则受 NCBI/ENA/GEO/Zenodo/Addgene 当时条款约束；本地缓存或作者 processed table 不等于已取得再分发许可"
+    audit_status: "registered_partially_interpreted"
+    evidence_entry: "2026-09-17 UtPE PRJNA1308257；S02.1 植物应用与分母约束"
+    candidate_scientific_task_ids:
+    - "S01.ST.B5.sensor_to_endogenous_or_in_vivo_regime"
+    - "S01.ST.CELL.edited_cell_fraction"
+    - "S01.ST.B3.cross_cell_editor_source_regime"
+    - "S01.ST.B2.matched_endpoint_precise_edit_prediction"
+    expected_gap_filled: "填植物物种与再生阶段轴；其他植物研究仍是未调查缺口。"
+    possible_beneficiary_models:
+    - "DeepPrime"
+    - "PRIDICT2.0"
+    - "OptiPrime"
+    independent_validation_holdout_note: "植物分母与人类细胞效率不可比。愈伤≠植株。"
+    state_registered: true
+    state_interpretable: "partial"
+    state_task_eligible: false
+    state_model_comparable: false
+  - record_id: "R041"
+    source_family_id: "SF.PRIMEDEL.CHOI2021"
+    library_family_id: "LIB.PRIMEDEL.PROGRAMMED_DELETION"
+    study_citation: "Choi et al., Nature Biotechnology 2021, PRIME-Del"
+    subexperiment_id: "SE.PROGRAMMED_DELETION_SITES"
+    file_or_sheet: "SRA PRJNA692623 / SRP302319；github.com/shendurelab/Prime-del"
+    native_vs_derived_role: "native"
+    scientific_object_overview: "程序化较大片段删除的 prime editing 策略，不是单碱基/短 indel HT 效率文库。"
+    endpoint_overview: "目标删除安装效率与产物结构；不得直接写成普通 B2 短编辑效率。"
+    data_availability: "PRJNA692623 / SRP302319。"
+    design_availability: "论文与 GitHub pegRNA 对设计。"
+    counts_availability: "论文位点级与 SRA。"
+    reuse_relationship: "独立长编辑研究。"
+    license_or_unknown: "unknown_redistribution; 公共库条目若存在则受 NCBI/ENA/GEO/Zenodo/Addgene 当时条款约束；本地缓存或作者 processed table 不等于已取得再分发许可"
+    audit_status: "registered_partially_interpreted"
+    evidence_entry: "2026-09-17 PRIME-Del PRJNA692623"
+    candidate_scientific_task_ids:
+    - "S01.ST.B7.scheme_or_ngRNA_selection"
+    - "S01.ST.B6.product_purity"
+    - "S01.ST.B2.matched_endpoint_precise_edit_prediction"
+    expected_gap_filled: "填程序化删除编辑类型缺口。"
+    possible_beneficiary_models:
+    - "DeepPrime"
+    - "PRIDICT2.0"
+    independent_validation_holdout_note: "编辑类型与短替换模型训练域不同；直接比较会错配终点。"
+    state_registered: true
+    state_interpretable: "partial"
+    state_task_eligible: false
+    state_model_comparable: false
+  - record_id: "R042"
+    source_family_id: "SF.PETAG.LIANG2023"
+    library_family_id: "LIB.PETAG.TAGGING"
+    study_citation: "Liang et al., Nature Methods 2023, PE-tag"
+    subexperiment_id: "SE.PETAG_GUIDESEQ_STYLE"
+    file_or_sheet: "SRA PRJNA811252；分析代码 GS-Preprocess / GUIDEseq PEtagAnalysis"
+    native_vs_derived_role: "native"
+    scientific_object_overview: "PE-tag 把 prime editing 用于标记/捕获，测量对象包含标签安装与 GUIDE-seq 风格位点，而不只是短精确替换效率。"
+    endpoint_overview: "标签安装与脱靶/捕获相关终点，优先对应 B6 脱靶风险，而不是 B2。"
+    data_availability: "PRJNA811252。"
+    design_availability: "论文 PE-tag pegRNA。"
+    counts_availability: "SRA 与分析代码输出。"
+    reuse_relationship: "GSA CRA021006 是更晚不同数据集，不得并入本原生文库。"
+    license_or_unknown: "unknown_redistribution; 公共库条目若存在则受 NCBI/ENA/GEO/Zenodo/Addgene 当时条款约束；本地缓存或作者 processed table 不等于已取得再分发许可"
+    audit_status: "registered_partially_interpreted"
+    evidence_entry: "2026-09-17 PE-tag PRJNA811252"
+    candidate_scientific_task_ids:
+    - "S01.ST.B6.offtarget_risk"
+    - "S01.ST.INS.relative_insertion_abundance"
+    - "S01.ST.B2.matched_endpoint_precise_edit_prediction"
+    expected_gap_filled: "填标记/脱靶捕获轴。"
+    possible_beneficiary_models:
+    - "DeepPrime"
+    - "PRIDICT2.0"
+    independent_validation_holdout_note: "终点与 HT 效率模型不同。"
+    state_registered: true
+    state_interpretable: "partial"
+    state_task_eligible: false
+    state_model_comparable: false
+  - record_id: "R043"
+    source_family_id: "SF.PETAG.LIANG2023"
+    library_family_id: "LIB.PETAG.TAGGING"
+    study_citation: "Later GSA CRA021006（不得并入 Liang 2023 原生文库）"
+    subexperiment_id: "SE.GSA_CRA021006_DO_NOT_MERGE"
+    file_or_sheet: "GSA CRA021006"
+    native_vs_derived_role: "later_unmerged_dataset"
+    scientific_object_overview: "检索中出现的更晚 PE-tag 相关数据集，身份与许可未核完，明确不并入 2023 原生文库，也不新开已验证 source_family。"
+    endpoint_overview: "unknown"
+    data_availability: "GSA CRA021006 入口存在；与 PRJNA811252 的关系未核为同一实验。"
+    design_availability: "unknown"
+    counts_availability: "unknown"
+    reuse_relationship: "do_not_merge_into SF.PETAG.LIANG2023 native library"
+    license_or_unknown: "unknown_redistribution; 公共库条目若存在则受 NCBI/ENA/GEO/Zenodo/Addgene 当时条款约束；本地缓存或作者 processed table 不等于已取得再分发许可"
+    audit_status: "registered_do_not_merge"
+    evidence_entry: "2026-09-17 检索到 CRA021006 但判定为不同后续数据集"
+    candidate_scientific_task_ids:
+    - "S01.ST.R0.native_replay_access_check"
+    expected_gap_filled: "不填缺口，只防止错误合并。"
+    possible_beneficiary_models:
+
+    independent_validation_holdout_note: "未验证，不可用。"
+    state_registered: true
+    state_interpretable: false
+    state_task_eligible: false
+    state_model_comparable: false
+  - record_id: "R044"
+    source_family_id: "SF.LARGEDEL.2024"
+    library_family_id: "LIB.LARGEDEL.ON_TARGET_LARGE_DELETION"
+    study_citation: "Nature Biomedical Engineering 2024, Large DNA deletions occur during DNA repair at 20-fold lower frequency for base editors and prime editors than for Cas9 nucleases, DOI 10.1038/s41551-024-01277-5"
+    subexperiment_id: "SE.CAS9_BE_PE_LARGE_DELETION"
+    file_or_sheet: "SRA PRJNA1055687；长扩增子/纳米孔分析输出"
+    native_vs_derived_role: "native"
+    scientific_object_overview: "比较 Cas9、碱基编辑器与 prime editor 在多种人类细胞（含原代 T 与 H9 hESC）中产生大缺失的频率。PE 只是对象之一，不是 PE 专用 HT 文库。"
+    endpoint_overview: "大于约 100 bp 的非目标大缺失频率，对应风险轴，不是 B2 精确编辑效率。"
+    data_availability: "PRJNA1055687。"
+    design_availability: "论文 sgRNA/pegRNA/ngRNA；完整表待 S03。"
+    counts_availability: "长读长/长扩增子计数，不是短窗 HT 效率表。"
+    reuse_relationship: "风险研究，不是旧效率文库镜像。"
+    license_or_unknown: "unknown_redistribution; 公共库条目若存在则受 NCBI/ENA/GEO/Zenodo/Addgene 当时条款约束；本地缓存或作者 processed table 不等于已取得再分发许可"
+    audit_status: "registered_partially_interpreted"
+    evidence_entry: "2026-09-17 大缺失论文 PRJNA1055687"
+    candidate_scientific_task_ids:
+    - "S01.ST.B6.product_purity"
+    - "S01.ST.B6.offtarget_risk"
+    - "S01.ST.B7.scheme_or_ngRNA_selection"
+    expected_gap_filled: "填大缺失风险测量；当 ngRNA 存在时 PE 风险更高的线索属于方案轴。"
+    possible_beneficiary_models:
+    - "DeepPrime"
+    - "PRIDICT2.0"
+    independent_validation_holdout_note: "不能把 Cas9/BE 样本算进 PE 真值。"
+    state_registered: true
+    state_interpretable: "partial"
+    state_task_eligible: false
+    state_model_comparable: false
+  - record_id: "R045"
+    source_family_id: "SF.MCDIARMID2025.PARTS"
+    library_family_id: "LIB.MCDIARMID.PROMOTER_SCAFFOLD"
+    study_citation: "McDiarmid et al., 2025, promoter/scaffold prime editing parts"
+    subexperiment_id: "SE.BARCODE_NORMALIZED_PARTS_SCORE"
+    file_or_sheet: "SRA PRJNA1161643；论文 parts score 表"
+    native_vs_derived_role: "native"
+    scientific_object_overview: "启动子与 scaffold 等部件筛选。"
+    endpoint_overview: "barcode-normalized 分数，不是绝对效率，因此不能直接当作 B2。"
+    data_availability: "PRJNA1161643。"
+    design_availability: "parts 文库设计。"
+    counts_availability: "barcode 计数派生分数。"
+    reuse_relationship: "部件文库，不是致病突变 HT 镜像。"
+    license_or_unknown: "unknown_redistribution; 公共库条目若存在则受 NCBI/ENA/GEO/Zenodo/Addgene 当时条款约束；本地缓存或作者 processed table 不等于已取得再分发许可"
+    audit_status: "registered_partially_interpreted"
+    evidence_entry: "2026-09-17 McDiarmid PRJNA1161643"
+    candidate_scientific_task_ids:
+    - "S01.ST.B7.scheme_or_ngRNA_selection"
+    - "S01.ST.SCREEN.enrichment_or_dropout"
+    - "S01.ST.R0.native_replay_access_check"
+    expected_gap_filled: "填表达部件轴；不填绝对效率轴。"
+    possible_beneficiary_models:
+    - "OptiPrime"
+    - "DeepPrime"
+    independent_validation_holdout_note: "禁止把 normalized score 写成绝对效率。"
+    state_registered: true
+    state_interpretable: "partial"
+    state_task_eligible: false
+    state_model_comparable: false
+  - record_id: "R046"
+    source_family_id: "SF.PRIMEDESIGN.HSU2021"
+    library_family_id: "LIB.PRIMEDESIGN.PRIMEVAR_CATALOG"
+    study_citation: "Hsu et al., Nature Communications 2021, PrimeDesign software"
+    subexperiment_id: "SE.PRIMEVAR_DESIGNED_UNMEASURED"
+    file_or_sheet: "PrimeVar / PrimeDesign 输出目录"
+    native_vs_derived_role: "designed_unmeasured"
+    scientific_object_overview: "按软件规则生成的 pegRNA 设计目录，没有与之匹配的 HT 湿实验真值。"
+    endpoint_overview: "无测量终点。"
+    data_availability: "软件仓库与论文；不是测序真值包。"
+    design_availability: "PrimeVar 设计可用。"
+    counts_availability: "无湿实验 counts。"
+    reuse_relationship: "设计库；20 个致病变异的小规模测序是另一子实验。"
+    license_or_unknown: "unknown_redistribution; 公共库条目若存在则受 NCBI/ENA/GEO/Zenodo/Addgene 当时条款约束；本地缓存或作者 processed table 不等于已取得再分发许可"
+    audit_status: "designed_unmeasured"
+    evidence_entry: "2026-09-17 PrimeDesign 论文与软件"
+    candidate_scientific_task_ids:
+    - "S01.ST.R0.native_replay_access_check"
+    expected_gap_filled: "只提供设计空间覆盖，不提供评测真值。"
+    possible_beneficiary_models:
+    - "PrimeDesign"
+    - "OptiPrime"
+    independent_validation_holdout_note: "无真值，不能用于模型比较。"
+    state_registered: true
+    state_interpretable: false
+    state_task_eligible: false
+    state_model_comparable: false
+  - record_id: "R047"
+    source_family_id: "SF.PRIMEDESIGN.HSU2021"
+    library_family_id: "LIB.PRIMEDESIGN.PATHOGENIC_20"
+    study_citation: "Hsu et al., Nature Communications 2021, PrimeDesign software"
+    subexperiment_id: "SE.TWENTY_PATHOGENIC_VARIANTS_MEASURED"
+    file_or_sheet: "SRA PRJNA688137；论文 Figure 3 / Source Data"
+    native_vs_derived_role: "native"
+    scientific_object_overview: "用 PrimeDesign 推荐组合在 HEK293T 安装 20 个致病变异的小规模实测，不是 HT 文库。"
+    endpoint_overview: "目标编辑频率与 byproduct 频率。"
+    data_availability: "PRJNA688137。"
+    design_availability: "20 个变异的 pegRNA 组合。"
+    counts_availability: "n=3 生物学重复的位点级效率。"
+    reuse_relationship: "与 PrimeVar 目录同研究；实测规模小。"
+    license_or_unknown: "unknown_redistribution; 公共库条目若存在则受 NCBI/ENA/GEO/Zenodo/Addgene 当时条款约束；本地缓存或作者 processed table 不等于已取得再分发许可"
+    audit_status: "registered_partially_interpreted"
+    evidence_entry: "2026-09-17 PrimeDesign Data availability PRJNA688137"
+    candidate_scientific_task_ids:
+    - "S01.ST.B2.matched_endpoint_precise_edit_prediction"
+    - "S01.ST.B6.product_purity"
+    - "S01.ST.B7.scheme_or_ngRNA_selection"
+    expected_gap_filled: "提供设计工具的小规模湿实验锚点。"
+    possible_beneficiary_models:
+    - "PrimeDesign"
+    - "OptiPrime"
+    - "PRIDICT"
+    independent_validation_holdout_note: "n=20 变异，不能当 HT 基准。"
+    state_registered: true
+    state_interpretable: "partial"
+    state_task_eligible: false
+    state_model_comparable: false
+  - record_id: "R048"
+    source_family_id: "SF.EASYPRIME.LI2021"
+    library_family_id: "LIB.EASYPRIME.DESIGN_AND_PARTIAL_MEASUREMENT"
+    study_citation: "Li et al., Easy-Prime 2021"
+    subexperiment_id: "SE.GSE175955_MEASURED_SUBSET"
+    file_or_sheet: "GEO GSE175955 中作者自己的测量部分"
+    native_vs_derived_role: "native"
+    scientific_object_overview: "Easy-Prime 工具伴随的部分湿实验测量，与 Anzalone 复分析要分开。"
+    endpoint_overview: "部分位点编辑效率；哪些 GSM 是新测、哪些是复分析本轮未逐条核完。"
+    data_availability: "GSE175955。"
+    design_availability: "Easy-Prime 设计输出。"
+    counts_availability: "GEO processed；新测与复分析边界待 S03。"
+    reuse_relationship: "同系列中对 Anzalone 的复分析见 R003。"
+    license_or_unknown: "unknown_redistribution; 公共库条目若存在则受 NCBI/ENA/GEO/Zenodo/Addgene 当时条款约束；本地缓存或作者 processed table 不等于已取得再分发许可"
+    audit_status: "registered"
+    evidence_entry: "2026-09-17 Easy-Prime GSE175955"
+    candidate_scientific_task_ids:
+    - "S01.ST.B2.matched_endpoint_precise_edit_prediction"
+    - "S01.ST.R0.native_replay_access_check"
+    expected_gap_filled: "可能提供设计工具伴随测量；当前边界不清。"
+    possible_beneficiary_models:
+    - "Easy-Prime"
+    independent_validation_holdout_note: "必须先拆开 Anzalone 复分析才能谈独立。"
+    state_registered: true
+    state_interpretable: false
+    state_task_eligible: false
+    state_model_comparable: false
+  - record_id: "R049"
+    source_family_id: "SF.EASYPRIME.LI2021"
+    library_family_id: "LIB.EASYPRIME.DESIGN_CATALOG"
+    study_citation: "Li et al., Easy-Prime 2021"
+    subexperiment_id: "SE.EASYPRIME_DESIGNED_UNMEASURED"
+    file_or_sheet: "Easy-Prime 软件设计输出"
+    native_vs_derived_role: "designed_unmeasured"
+    scientific_object_overview: "软件可生成但未测量的 pegRNA 设计。"
+    endpoint_overview: "无测量终点。"
+    data_availability: "软件仓库；不是真值。"
+    design_availability: "设计输出可用。"
+    counts_availability: "无。"
+    reuse_relationship: "设计面。"
+    license_or_unknown: "unknown_redistribution; 公共库条目若存在则受 NCBI/ENA/GEO/Zenodo/Addgene 当时条款约束；本地缓存或作者 processed table 不等于已取得再分发许可"
+    audit_status: "designed_unmeasured"
+    evidence_entry: "2026-09-17 Easy-Prime 工具线索"
+    candidate_scientific_task_ids:
+    - "S01.ST.R0.native_replay_access_check"
+    expected_gap_filled: "只覆盖设计空间。"
+    possible_beneficiary_models:
+    - "Easy-Prime"
+    independent_validation_holdout_note: "无真值。"
+    state_registered: true
+    state_interpretable: false
+    state_task_eligible: false
+    state_model_comparable: false
+  - record_id: "R050"
+    source_family_id: "SF.DESIGN.OPEDVAR.LIU2023"
+    library_family_id: "LIB.DESIGN.OPED_OPEDVAR"
+    study_citation: "Liu et al., 2023, OPED / OPEDVar 线索"
+    subexperiment_id: "SE.OPEDVAR_CATALOG"
+    file_or_sheet: "OPED/OPEDVar 数据库镜像或网页（本轮未核稳定导出包）"
+    native_vs_derived_role: "designed_unmeasured"
+    scientific_object_overview: "汇编型 prime editing 设计/变异目录。若只是镜像其他文库，不增加原生实验来源。"
+    endpoint_overview: "无本轮核验过的湿实验真值。"
+    data_availability: "数据库入口线索存在；稳定导出与版本 unknown。"
+    design_availability: "设计记录声称存在；schema unverified。"
+    counts_availability: "无已核验 counts。"
+    reuse_relationship: "可能复用公开设计与文献表；本轮未拆镜像关系。"
+    license_or_unknown: "unknown_redistribution; 公共库条目若存在则受 NCBI/ENA/GEO/Zenodo/Addgene 当时条款约束；本地缓存或作者 processed table 不等于已取得再分发许可"
+    audit_status: "designed_unmeasured"
+    evidence_entry: "2026-09-17 名称级检索，未核全量导出"
+    candidate_scientific_task_ids:
+    - "S01.ST.R0.native_replay_access_check"
+    expected_gap_filled: "目录覆盖，不是评测覆盖。"
+    possible_beneficiary_models:
+    - "DeepPrime"
+    - "PRIDICT2.0"
+    - "OptiPrime"
+    independent_validation_holdout_note: "无真值；可能与 ClinVar/DeepPrime 设计重叠。"
+    state_registered: true
+    state_interpretable: false
+    state_task_eligible: false
+    state_model_comparable: false
+  - record_id: "R051"
+    source_family_id: "SF.DESIGN.NYGENOME"
+    library_family_id: "LIB.DESIGN.NYGENOME_CLINVAR"
+    study_citation: "NY Genome 相关 ClinVar/prime editing 设计资源线索"
+    subexperiment_id: "SE.NYGENOME_DESIGN_CATALOG"
+    file_or_sheet: "公开设计资源（稳定 URL/许可 unknown）"
+    native_vs_derived_role: "designed_unmeasured"
+    scientific_object_overview: "公开 ClinVar 样式 pegRNA 设计集合，本轮未核到匹配 HT 真值。"
+    endpoint_overview: "无测量终点。"
+    data_availability: "入口 unverified/unstable。"
+    design_availability: "设计声称存在。"
+    counts_availability: "无。"
+    reuse_relationship: "可能与 PrimeVar/DeepPrime 设计空间重叠。"
+    license_or_unknown: "unknown_redistribution; 公共库条目若存在则受 NCBI/ENA/GEO/Zenodo/Addgene 当时条款约束；本地缓存或作者 processed table 不等于已取得再分发许可"
+    audit_status: "designed_unmeasured"
+    evidence_entry: "2026-09-17 候选清单登记，未完成入口核验"
+    candidate_scientific_task_ids:
+    - "S01.ST.R0.native_replay_access_check"
+    expected_gap_filled: "目录覆盖。"
+    possible_beneficiary_models:
+    - "DeepPrime"
+    - "PRIDICT2.0"
+    independent_validation_holdout_note: "无真值。"
+    state_registered: true
+    state_interpretable: false
+    state_task_eligible: false
+    state_model_comparable: false
+  - record_id: "R052"
+    source_family_id: "SF.DESIGN.CLINVAR.CATALOG"
+    library_family_id: "LIB.DESIGN.CLINVAR_VARIANT_CATALOG"
+    study_citation: "Landrum et al., ClinVar；被 PRIDICT/DeepPrime 等当作变异目录"
+    subexperiment_id: "SE.CLINVAR_VARIANT_SNAPSHOTS"
+    file_or_sheet: "ClinVar 公开变异表（多日期快照未冻结）"
+    native_vs_derived_role: "designed_unmeasured"
+    scientific_object_overview: "临床变异目录，不是 PE 测量。PRIDICT 使用 2019-12 访问；DeepPrime 快照日期本轮 unverified。不同快照不是多个 PE 来源。"
+    endpoint_overview: "无 PE 测量终点。"
+    data_availability: "NCBI ClinVar；快照未冻结。"
+    design_availability: "变异坐标与注释；pegRNA 需另设计。"
+    counts_availability: "无 PE counts。"
+    reuse_relationship: "被多个研究当作设计输入；不增加 PE 原生文库。"
+    license_or_unknown: "ClinVar 数据条款见 NCBI；pegRNA 测量许可仍 unknown"
+    audit_status: "designed_unmeasured"
+    evidence_entry: "2026-09-17 作为设计输入目录登记"
+    candidate_scientific_task_ids:
+    - "S01.ST.R0.native_replay_access_check"
+    expected_gap_filled: "提供变异空间，不提供 PE 真值。"
+    possible_beneficiary_models:
+    - "PRIDICT"
+    - "PRIDICT2.0"
+    - "DeepPrime"
+    - "OptiPrime"
+    independent_validation_holdout_note: "ClinVar 本身不能当 PE holdout。"
+    state_registered: true
+    state_interpretable: false
+    state_task_eligible: false
+    state_model_comparable: false
+  - record_id: "R053"
+    source_family_id: "SF.PE_DB.UNVERIFIED"
+    library_family_id: "LIB.PE_DB.UNKNOWN"
+    study_citation: "PE-Db 名称出现在候选清单；独立出处 unverified"
+    subexperiment_id: "SE.UNVERIFIED_ENTRY"
+    file_or_sheet: "unknown"
+    native_vs_derived_role: "unverified"
+    scientific_object_overview: "未能核实是否为独立原生实验、设计镜像还是失效站点。"
+    endpoint_overview: "unknown"
+    data_availability: "unknown"
+    design_availability: "unknown"
+    counts_availability: "unknown"
+    reuse_relationship: "unknown；在核实前不计入原生来源数的有效科学覆盖。"
+    license_or_unknown: "unknown"
+    audit_status: "unverified_entry"
+    evidence_entry: "2026-09-17 未找到可核验入口"
+    candidate_scientific_task_ids:
+    - "S01.ST.R0.native_replay_access_check"
+    expected_gap_filled: "无。"
+    possible_beneficiary_models:
+
+    independent_validation_holdout_note: "不可用。"
+    state_registered: true
+    state_interpretable: false
+    state_task_eligible: false
+    state_model_comparable: false
+  - record_id: "R054"
+    source_family_id: "SF.ADJACENT.BEDATAHIVE"
+    library_family_id: "LIB.ADJACENT.BASE_EDITING_DB"
+    study_citation: "BE-dataHIVE 碱基编辑数据汇（非 PE）"
+    subexperiment_id: "SE.BASE_EDITING_RECORDS"
+    file_or_sheet: "BE-dataHIVE 数据库（入口细节本轮未深挖）"
+    native_vs_derived_role: "adjacent_non_pe"
+    scientific_object_overview: "碱基编辑汇集资源，不是 prime editing 效率真值。"
+    endpoint_overview: "碱基编辑终点，禁止写入 PE 任务标签。"
+    data_availability: "数据库入口线索；未核许可。"
+    design_availability: "BE gRNA 设计，非 pegRNA。"
+    counts_availability: "非 PE counts。"
+    reuse_relationship: "相邻领域；不增加 PE 原生来源。"
+    license_or_unknown: "unknown_redistribution; 公共库条目若存在则受 NCBI/ENA/GEO/Zenodo/Addgene 当时条款约束；本地缓存或作者 processed table 不等于已取得再分发许可"
+    audit_status: "adjacent_non_pe"
+    evidence_entry: "2026-09-17 为防止误用而登记"
+    candidate_scientific_task_ids:
+    - "S01.ST.R0.native_replay_access_check"
+    expected_gap_filled: "明确排除，以免把 BE 真值算进 PE。"
+    possible_beneficiary_models:
+
+    independent_validation_holdout_note: "不可用于 PE 模型比较。"
+    state_registered: true
+    state_interpretable: false
+    state_task_eligible: false
+    state_model_comparable: false
+  - record_id: "R055"
+    source_family_id: "SF.ADJACENT.CHANGESEQ"
+    library_family_id: "LIB.ADJACENT.CHANGESEQ"
+    study_citation: "Lazzarotto et al., Nature Biotechnology 2020, CHANGE-seq"
+    subexperiment_id: "SE.NUCLEASE_OFFTARGET_BIOCHEM"
+    file_or_sheet: "CHANGE-seq 论文与公共数据（本轮未深挖登录号）"
+    native_vs_derived_role: "adjacent_non_pe"
+    scientific_object_overview: "核酸酶脱靶生化检测，不是 PE 细胞效率真值。"
+    endpoint_overview: "体外脱靶切割位点，不能当 PE B6 细胞真值。"
+    data_availability: "论文 Data availability；本轮未抄录全部登录号。"
+    design_availability: "Cas9 gRNA，非 pegRNA。"
+    counts_availability: "非 PE 细胞 counts。"
+    reuse_relationship: "相邻方法；与 PE-tag 的 GUIDE-seq 风格细胞检测不同。"
+    license_or_unknown: "unknown_redistribution; 公共库条目若存在则受 NCBI/ENA/GEO/Zenodo/Addgene 当时条款约束；本地缓存或作者 processed table 不等于已取得再分发许可"
+    audit_status: "adjacent_non_pe"
+    evidence_entry: "2026-09-17 为防止误用而登记"
+    candidate_scientific_task_ids:
+    - "S01.ST.R0.native_replay_access_check"
+    expected_gap_filled: "明确排除。"
+    possible_beneficiary_models:
+
+    independent_validation_holdout_note: "不可用于 PE 模型比较。"
+    state_registered: true
+    state_interpretable: false
+    state_task_eligible: false
+    state_model_comparable: false
+  - record_id: "R056"
+    source_family_id: "SF.TP53.GOULD2024"
+    library_family_id: "LIB.TP53.SENSOR_D16"
+    study_citation: "Gould et al., TP53 prime-editing sensor library"
+    subexperiment_id: "SE.TP53_NUTLIN3_SELECTION"
+    file_or_sheet: "Nutlin-3 富集／选择计数；与未选择 D16 编辑表分开"
+    native_vs_derived_role: "native"
+    scientific_object_overview: "同一 TP53 sensor 文库在 Nutlin-3 选择下的功能筛选读数。与未选择编辑测量是同文库不同终点，不增加 source_family。"
+    endpoint_overview: "选择／富集分数，优先对应 FUNC 或 SCREEN，不能代替未选择条件下的编辑效率。"
+    data_availability: "与 PRJNA1014453 及作者仓库同一研究；具体 sheet 映射待 S03。"
+    design_availability: "沿用 TP53 sensor 设计。"
+    counts_availability: "选择后计数；分母与未选择表不同。"
+    reuse_relationship: "同研究同文库另一终点。"
+    license_or_unknown: "unknown_redistribution; 公共库条目若存在则受 NCBI/ENA/GEO/Zenodo/Addgene 当时条款约束；本地缓存或作者 processed table 不等于已取得再分发许可"
+    audit_status: "registered_partially_interpreted"
+    evidence_entry: "2026-09-17 总路线：未受功能筛选影响的编辑测量与 Nutlin-3 富集分开"
+    candidate_scientific_task_ids:
+    - "S01.ST.FUNC.functional_recovery"
+    - "S01.ST.SCREEN.enrichment_or_dropout"
+    expected_gap_filled: "提供单基因功能选择终点；仍不支持全基因组。"
+    possible_beneficiary_models:
+    - "DeepPrime"
+    - "PRIDICT2.0"
+    independent_validation_holdout_note: "不能与未选择编辑效率合并成一个 B2 标签。"
+    state_registered: true
+    state_interpretable: "partial"
+    state_task_eligible: false
+    state_model_comparable: false

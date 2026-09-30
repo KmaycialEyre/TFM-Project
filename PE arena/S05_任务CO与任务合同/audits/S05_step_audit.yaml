@@ -1,0 +1,273 @@
+# S05 步审计正式记录。step_id=S05。
+# 覆盖本步对 C1/C2 的创新审计问题：科学语义定稿≠资格；忽略≠缺必需；张量等价不删候选。
+# decision 仅为 提案 或 未验证。
+schema_version: S05_formal
+step_id: S05
+language: zh-CN
+status: S05_formal_unverified
+evidence_level_this_step: feasibility
+integrator: Agent_C
+retrieval_date: '2026-09-23'
+decision_policy:
+  allowed:
+  - 提案
+  - 未验证
+  forbidden_at_S05:
+  - 支持
+  - 部分支持
+  - 不支持
+  note: >
+    S05 相关 claim 的 decision 只能是提案或未验证。
+    科学语义定稿不等于来源已任务合格。不宣称任务合格、模型可比较或原生已复现。
+    见到 TP53 多候选组不等于 B1 基准已成立。
+c1_c2_questions_this_step:
+- 视图能否表达实际问题，且跨任务复用不改变实验身份
+- 若任务只能靠丢失关键上下文成立，是否修订合同或收缩任务
+- 是否同时保留多样科学事实和可验证的模型输入
+- 忽略字段与缺必需字段是否分开
+- 编码等价是否被当成新增知识或删除独立观测的理由
+scientific_task_id_namespace: S01.ST.*
+task_spec_id_namespace: S05.TS.*
+s05_ts_is_not_new_scientific_problem_id: true
+s05_ts_is_not_T01_T15: true
+benchmark_id: BM.S05.draft
+panel_id: unassigned
+k_delta_splits_panel_frozen: false
+feasibility_four_families_scope_unchanged: true
+census_counts_are_independent_observations_not_accepted_N: true
+semantic_finalized_is_not_eligibility: true
+cache_not_redistribution_permission: true
+personal_clone_not_pe_arena_frozen_warehouse: true
+engineering_trial_combo_not_formal_mother_set: true
+native_reproduction_not_claimed: true
+task_eligible: false
+model_comparable: false
+interface_match_is_not_scientific_compatibility: true
+ignore_is_not_required_missing: true
+encoding_equivalence_must_not_drop_candidates: true
+seeing_tp53_multi_candidate_groups_is_not_b1_established: true
+hard_limits:
+- Diverse conservative full-window 0 multi-candidate groups → B1 undefined (random closed form also undefined)
+- MinsePIE relative abundance ≠ B1/B2
+- DeepPrime ClinVar cannot be PRIDICT2.0 new supervision / joint unseen
+- TP53 single gene; 74 nt ≠ DeepPrime WT74
+- two zeros listed separately
+- interface match ≠ scientific compatibility
+- OptiPrime PBS=13
+- Herger HAP1 not primary T
+artifact_inventory:
+- README.md
+- shared_identity_dictionary.yaml
+- 共享身份约定.md
+- co_types.yaml
+- CO类型与版本.md
+- task_contracts.yaml
+- 任务合同.md
+- cross_source_cross_task_examples.md
+- cross_source_cross_task_examples.yaml
+- input_and_label_permissions.md
+- b1_b7_mapping.md
+- projection_contracts.yaml
+- 投影合同.md
+- task_input_whitelist.md
+- request_identity.md
+- legal_output_targets.md
+- evaluation_task_cards.md
+- evaluation_task_cards.yaml
+- TFM普通模型登记.md
+- tfm_registry.yaml
+- 创新审计_S05.md
+- audits/S05_step_audit.yaml
+draft_path_refs:
+- _drafts/A/
+- _drafts/B/
+- _drafts/A/snapshots/
+- _drafts/B/snapshots/
+root_premature_files_overwritten:
+- 任务合同.md
+- CO类型与版本.md
+- b1_b7_mapping.md
+- co_types.yaml
+- shared_identity_dictionary.yaml
+- projection_contracts.yaml
+root_premature_alt_names_removed:
+- task_specs.yaml
+- shared_identity_dictionary.md
+- input_and_truth_permissions.md
+- cross_task_cross_source_examples.md
+self_check:
+  delivery_complete: true
+  modified_any_preexisting_file_outside_s05_root: false
+  modified_drafts_A_or_B: false
+  modified_s01_s02_s03_or_s04: false
+  modified_four_guides: false
+  modified_feasibility_cache: false
+  modified_baselines: false
+  read_or_cited_v1_0_archive: false
+  copied_feat8_or_pt_pkl_or_fastq_into_S05: false
+  copied_draft_snapshots_as_new_pack: false
+  treated_four_audit_families_as_full_domain: false
+  treated_census_counts_as_accepted_N: false
+  treated_tp53_multi_candidate_as_b1_established: false
+  treated_heuristic_74nt_as_deepprime_wt74: false
+  filled_tp53_flanks_from_hg38: false
+  merged_feat8_zero_with_d16_zero_alignment: false
+  treated_minsepie_as_b1_or_b2: false
+  treated_clinvar_as_pridict2_new_supervision: false
+  treated_hard_limits_as_missing_downloads: false
+  treated_ignore_as_required_missing: false
+  dropped_candidates_by_tensor_equivalence: false
+  claimed_native_reproduction: false
+  claimed_task_eligible_or_model_comparable: false
+  any_decision_written_as_support: false
+  yaml_safe_load_checked_after_write: true
+  git_commit_created: false
+  drafts_preserved: true
+  s06_source_task_eligibility_not_written: true
+  seven_tables_not_materialized: true
+  k_delta_panel_not_frozen: true
+  scientific_task_id_remains_S01_ST: true
+  s05_ts_used_only_as_task_spec_id: true
+records:
+- claim_id: S05.C1.semantic_finalized_not_eligibility
+  question: 科学语义定稿是否被误写成来源已任务合格、模型可比较或原生已复现？
+  evidence: >
+    task_contracts.yaml 与 README：task_eligible=false、model_comparable=false、
+    native_reproduction_claimed=false。合同已定稿 ≠ 来源已任务合格。
+    未写 S06 资格表，未物化七表。decision 仅为提案或未验证。
+  decision: 提案
+  limitation: >
+    语义合同可审查，不等于观测已全部可解释，更不等于 S06 资格。
+    资格表是下一步边界。
+
+- claim_id: S05.C1.b1_main_candidate_kept_diverse_path_closed
+  question: B1 主候选是否被取消，或 Diverse 保守窗 0 组是否被写成缺下载或已有 B1 组池？
+  evidence: >
+    b1_b7_mapping.md 与 task_contracts.yaml contraction.diverse_conservative_full_window：
+    该窗 B1 无定义（独立观察 n_groups_ge2=0，29767 对全部唯一），不得放宽侧翼。
+    主候选身份保留；关掉的是 Diverse 选优路径，不降为扩展登记。
+    随机闭式同样无定义（evaluation_task_cards.md 第 15.1 节）。
+  decision: 未验证
+  limitation: >
+    改窗口必须另写科学定义。下载更多文件不能解除该硬限制。本步不批准 Diverse B1。
+
+- claim_id: S05.C1.tp53_shared_observation_two_views
+  question: TP53 双视图是否共享同一 observation，组键是否听 A，组数是否被写成资格或 B1 已成立？
+  evidence: >
+    共享身份约定.md 第 6 节与 cross_source_cross_task_examples.md 例 1：
+    obs.TP53.D16.R1.unfiltered.peg_2 被 B1 与 B2 引用。
+    组键听 A：construct=(WT_sensor, CorrectEdit_sensor)×A549×D16×同一 EC。
+    独立观察 3740／3054 标明不是已验收 N。B 评价卡用 peg_2 共享 B1+B2；
+    正式听 A 组键。README 明确禁止写成 B1 基准已成立。
+  decision: 提案
+  limitation: >
+    组键可定义且本步见到多候选组，不是 S06 已批准资格。
+    评分器是否按共享 observation_id 记账仍未验证。
+
+- claim_id: S05.C1.b2_multi_source_no_joint_mae
+  question: B2 多来源是否被写成共同 MAE 或已兼容？
+  evidence: >
+    task_contracts.yaml compatibility_families_not_joint_mae 分列 TP53 D16 unfiltered／backsub、
+    Diverse、sheet7、Feat8 ClinVar、Small 两套 EC。禁止跨族共同 MAE。
+    MinsePIE percIns 在 forbidden_endpoint_contracts。
+  decision: 提案
+  limitation: >
+    分层容纳 ≠ 已桥接。输出归一化不能解决分母错配。S06 才裁定各来源是否够格。
+
+- claim_id: S05.C1.minsepie_only_ins
+  question: MinsePIE percIns 是否被改名为 B1／B2 或与绝对率共同 MAE？
+  evidence: >
+    S05.TS.INS.relative_insertion_abundance 为唯一合法挂接。BLK.MINSEPIE.B2。
+    projection_contracts.yaml MinsePIE.relative_insertion not_attached B2。
+    评价卡第 15.2 节禁止共同百分比池。同名 Gly4 可对应 GGG 与 CCC。
+  decision: 未验证
+  limitation: >
+    相对插入专项仍可能有价值。仿射/归一化不改变分母。无 SRA 是来源如此。
+
+- claim_id: S05.C2.ignore_is_not_required_missing
+  question: 忽略字段与缺必需字段是否分开？是否把忽略写成数据不合格，或用默认值填缺必需？
+  evidence: >
+    投影合同.md 与 projection_contracts.yaml 四态落到 29 变体。
+    TP53 60 nt sensor 对 DeepPrime = ignored_by_model；兼容 74 nt = required_missing，禁止 hg38。
+    PE2 无 ngRNA = ignored_by_model；Easy-Prime PE3 缺 ngRNA = required_missing。
+    TFM 不得登记 ignored_by_model。创新审计第 3 节列出分列实例。
+  decision: 提案
+  limitation: >
+    四态是合同提案。官方函数未跑，R0 拟合窗仍 unknown。
+
+- claim_id: S05.C2.tensor_equivalence_must_not_drop_candidates
+  question: 编码等价是否被当成新增知识或删除独立观测的理由？
+  evidence: >
+    request_identity.md 第 4 节与评价卡评分器硬规则：输入等价类只解释分辨力，
+    禁止按张量去重删 candidate_id。S04 已登记 Feat8 Small 例同 WT74 不同 y 仍保留两条身份。
+  decision: 提案
+  limitation: >
+    本步不物化等价类实例表。实现是否遵守留给后续评分器审计。
+
+- claim_id: S05.C1.e1_s04_hard_limits_in_contracts
+  question: E1／S04 硬限制是否写入任务合同，而不是被写成缺下载？
+  evidence: >
+    task_contracts.yaml hard_limits 与各卡失败出口写入：Diverse 0 组、MinsePIE≠B1/B2、
+    ClinVar≠PRIDICT2 新监督、TP53 单基因与 74 nt、两种零分列、HAP1≠原代 T、PBS=13、
+    PRIDICT2 双窗口分列。README 硬默认重申不是缺下载。
+  decision: 提案
+  limitation: >
+    硬限制写入合同 ≠ 已在全部来源上验收。S06 才逐来源裁定资格。
+
+- claim_id: S05.C1.k_delta_not_frozen
+  question: k／δ／划分／面板是否被提前冻结，或占位 BM.S05.draft 是否被写成已冻基准？
+  evidence: >
+    所有 task_contracts 的 k_proposal／delta_proposal freeze=S08。
+    benchmark_id=BM.S05.draft；panel_id=unassigned。README 第 6 节记录 B 原写「未冻」的并置。
+    占位 ≠ S08／S10 已冻结。
+  decision: 提案
+  limitation: >
+    提案 k∈{1,3,5} 不是已采纳。无可靠 δ 则只报效应与区间。
+
+- claim_id: S05.C2.tfm_ordinary_unpublished
+  question: TFM 在 S05 的公开包、研究内资产与 U01–U12 状态是什么？
+  evidence: >
+    TFM普通模型登记.md 与 tfm_registry.yaml：ordinary unpublished；公开 public_unavailable；
+    研究内 unknown；本步 new_internal_materials=false；U01–U12 仍 unknown（s05_status=unknown）；
+    P_m 全部 required_missing，不得登记 ignored_by_model。不改 S01–S04。
+  decision: 未验证
+  limitation: >
+    公开 unavailable 不支持推断未公开结构，也不支持写成能力外。
+
+- claim_id: S05.C2.engineering_trial_not_mother_set
+  question: DeepPrime、PRIDICT2.0 与简单固定参照的工程试跑名单是否被升格为正式模型母集？
+  evidence: >
+    README 第 3 节与硬默认写明工程试跑 ≠ 正式母集。R0 官方函数对所有学习器仍 blocked。
+    作者公开测试未跑，且不得标为独立科学测试。
+  decision: 未验证
+  limitation: >
+    正式母集规则在看结果前由 S08 规定、S13 封存。本步不生成母集。
+
+- claim_id: S05.C1.s06_table_not_written
+  question: 本步是否写了 S06 来源×任务资格表，或把可直接纳入／需恢复／需桥接／当前不合格写成已裁定？
+  evidence: >
+    README 第 7 节下一步边界：S06 才做资格表。intentionally_not_done 与各合同
+    eligibility_and_failure_policy 写明本步只定语义。未物化七表。
+  decision: 提案
+  limitation: >
+    不写资格表意味着主 claim 是否仍有足够独立单位，本步不能回答。
+
+- claim_id: S05.C2.func_screen_cell_extension_no_invented_obs
+  question: FUNC／SCREEN／CELL 是否保持扩展登记、零发明观测，模型侧是否为其填默认真值？
+  evidence: >
+    A 因缺文件锁为扩展登记占位。B 的 29 变体 scientific_task_attachments 均未挂这三项。
+    正式 co_types／task_contracts／评价卡 status=收缩为扩展登记；invent_observations=false。
+  decision: 提案
+  limitation: >
+    取得 P0／Nutlin 文件后仍须重新写合同，不能自动升级为主任务。
+
+- claim_id: S05.C1.ab_binding_without_deleting_conflicts
+  question: B 起草时部分文件先于 A 的 S05.TS.*，是否用 A 的 task_spec_id 与 CO 版本绑定，冲突是否保留？
+  evidence: >
+    projection_contracts.yaml s05_a_binding：drafted_when_agent_a_s05_absent=true，
+    agent_a_now_bound=true。评价卡 bind_to 指向 task_contracts.yaml。
+    README 第 6 节保留双文件名、组键 vs peg_2 评价样例、benchmark 占位 vs 未冻、
+    candidate_id 权威对照、PRIDICT2 仍提案挂 B1 但该窗无定义。
+  decision: 提案
+  limitation: >
+    绑定不是任务合格。B 原「A 草稿不存在」句未从草稿删除（草稿只读）。

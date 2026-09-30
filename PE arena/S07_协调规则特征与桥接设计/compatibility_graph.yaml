@@ -1,0 +1,989 @@
+# S07 正式交付（Agent C）。日期 2026-09-26。
+# 兼容关系听 A。decision 仅提案/未验证。不拟合。不升格资格。普查计数不是已验收 N。
+# 关系类型只允许: 可确定对应 | 需要桥接 | 分别评价。
+# 禁止全局 batch_corrected=true。A-B 与 B-C 不自动证明 A-C。
+# 草稿路径引用：_drafts/A/compatibility_graph.yaml ；未改写草稿。
+meta:
+  document: compatibility_graph
+  date: 2026-09-26
+  agent: S07-C
+  status: S07_formal_unverified
+  integrator: Agent_C
+  schema_version: S07_formal
+  draft_source: _drafts/A/compatibility_graph.yaml
+  compatibility_authority: Agent_A
+  native_feature_authority: Agent_B
+  public_feature_contract_authority: Agent_A
+  did_not_read_v1_0: true
+  did_not_copy_feat8_fastq_weights: true
+  did_not_fit_bridge_or_calibration: true
+  did_not_run_combat: true
+  did_not_materialize_seven_tables: true
+  did_not_freeze_split_panel: true
+  need_bridge_is_not_already_bridged: true
+  direct_inclusion_is_not_accepted: true
+  catalog_counts_are_not_accepted_N: true
+  decision: 提案
+  verification_status: 未验证
+  task_eligible: false
+  model_comparable: false
+  native_reproduction_claimed: false
+  compatibility_view_id: unassigned_until_S08
+  s06_directly_includable_is_not_accepted_benchmark: true
+  census_counts_are_not_accepted_N: true
+  audit_56_56_54_is_risk_index_not_accepted_pairs: true
+  fit_executed: false
+  combat_run: false
+  global_zscore_used_as_scale_proof: false
+  hard_limits:
+    - Diverse 保守完整窗口 B1 当前不合格，不得靠桥接凑组
+    - MinsePIE percIns ≠ B1/B2；局部尺度桥接只能挂 INS
+    - ClinVar ≠ PRIDICT2 新监督
+    - TP53 单基因
+    - 两种零分列
+    - PBS=13
+    - Herger HAP1 ≠ 原代 T
+    - 启发式 74 nt ≠ DeepPrime WT74
+  three_relation_words_only:
+    - 可确定对应
+    - 需要桥接
+    - 分别评价
+graph_rules:
+  node_definition: 测量合同 × 实验背景／适用范围
+  stacking_same_endpoint_different_cell: 允许堆叠为带背景的不同 observation_id；禁止合并为同一次观测；禁止把细胞差异校正掉
+  transitivity: A 与 B、B 与 C 的局部边不自动证明 A 与 C 等价
+  correlation_is_not_interchange: 相关高 ≠ 可互换测量
+  no_global_batch_flag: true
+  missing_identifiable_link: 保留分层，不用更复杂模型掩盖缺口
+  diverse_b1_cannot_be_rescued_by_bridge: true
+  guide_56_56_54:
+    role: 可行性审计第4节风险索引
+    not: 已验收配对数
+  cross_lab_measurement_bridge_in_four_audited_families: 指定材料中确认边为 0（风险，不是本步新实验）
+nodes:
+  - node_id: N.TP53.D16.UNF.A549
+    node_kind: measurement_x_context
+    endpoint_contract_id: EC.TP53.D16.unfiltered_counts.v0
+    source_family_id: SF.TP53.GOULD2024
+    background:
+      cell: A549
+      locus_scope: TP53_single_gene
+      timepoint: D16
+      nutlin: false
+      measurement_system: sensor_amplicon_unfiltered_counts
+      editor: PE3_as_background_not_B7_action
+    unit: percent_precise_over_aligned
+    s06_rows:
+      - EL.TP.D16U.B2
+      - EL.TP.D16U.B1
+    notes: 零对齐=undefined_no_coverage，不是实测零
+  - node_id: N.TP53.D16.BACKSUB.A549
+    node_kind: measurement_x_context
+    endpoint_contract_id: EC.TP53.D16.backsub.v0
+    source_family_id: SF.TP53.GOULD2024
+    parent_node_id: N.TP53.D16.UNF.A549
+    background:
+      cell: A549
+      locus_scope: TP53_single_gene
+      timepoint: D16
+      nutlin: false
+      measurement_system: sensor_amplicon_backsub_same_measurement
+    unit: percent_max0_minus_plasmid
+    s06_rows:
+      - EL.TP.D16B.B1
+      - EL.TP.D16B.B2
+    notes: requant_copy，不是新湿实验；不可与 unfiltered 混组
+  - node_id: N.TP53.PLASMID
+    node_kind: measurement_x_context
+    endpoint_contract_id: EC.TP53.PLASMID.library_composition.v0
+    source_family_id: SF.TP53.GOULD2024
+    background:
+      cell: none_plasmid_library
+      measurement_system: plasmid_amplicon_composition
+    unit: percent_like_composition
+    s06_rows:
+      - EL.TP.PLA.B2
+      - EL.TP.PLA.R0
+    notes: 不是细胞效率；scoring_only 对照
+  - node_id: N.TP53.D3.FORMAT
+    node_kind: measurement_x_context
+    endpoint_contract_id: EC.TP53.D3.format_viewed_not_requantified.v0
+    source_family_id: SF.TP53.GOULD2024
+    background:
+      timepoint: D3
+      measurement_system: per_read_class_not_requantified
+    unit: unknown_efficiency
+  - node_id: N.TP53.NAME8.PAIR
+    node_kind: measurement_x_context
+    endpoint_contract_id: EC.TP53.SENSOR_ENDOGENOUS.pairing_no_peg_id.v0
+    source_family_id: SF.TP53.GOULD2024
+    background:
+      pairing_key: mutation_name_only
+    unit: published_percent_no_peg_id
+  - node_id: N.TP53.DESIGN.PEGG
+    node_kind: design_score_not_measurement
+    endpoint_contract_id: EC.TP53.DESIGN.pegg_score_not_measurement.v0
+    source_family_id: SF.TP53.GOULD2024
+    background:
+      measurement_system: none
+    unit: design_heuristic
+  - node_id: N.P2.DIV.HEK.PHYS
+    node_kind: measurement_x_context
+    endpoint_contract_id: EC.PRIDICT2.DIVERSE.library_precise_edit.v0
+    source_family_id: SF.PRIDICT2.MATHIS2024
+    background:
+      cell: HEK293T
+      construct_window: physical_99nt_wide_initial_target
+      measurement_system: pooled_reporter_processed_percent
+    unit: percent_author_processed
+    s06_rows:
+      - EL.P2.DIV.B2
+      - EL.P2.DIV.B3
+    notes: HEK空=未测；保守窗 B1 组=0
+  - node_id: N.P2.DIV.K562.PHYS
+    node_kind: measurement_x_context
+    endpoint_contract_id: EC.PRIDICT2.DIVERSE.library_precise_edit.v0
+    source_family_id: SF.PRIDICT2.MATHIS2024
+    background:
+      cell: K562
+      construct_window: physical_99nt_wide_initial_target
+      measurement_system: pooled_reporter_processed_percent
+    unit: percent_author_processed
+  - node_id: N.P2.DIV.K562MLH1.PHYS
+    node_kind: measurement_x_context
+    endpoint_contract_id: EC.PRIDICT2.DIVERSE.library_precise_edit.v0
+    source_family_id: SF.PRIDICT2.MATHIS2024
+    background:
+      cell: K562
+      mmr: MLH1dn
+      construct_window: physical_99nt_wide_initial_target
+    unit: percent_author_processed
+  - node_id: N.P2.DIV.ADV.PHYS
+    node_kind: measurement_x_context
+    endpoint_contract_id: EC.PRIDICT2.DIVERSE.library_precise_edit.v0
+    source_family_id: SF.PRIDICT2.MATHIS2024
+    background:
+      delivery: AdV
+      construct_window: physical_99nt_wide_initial_target
+    unit: percent_author_processed
+    notes: 递送与测量条件绑定；不是 HEK 的测量误差
+  - node_id: N.P2.DIV.TRAINWIN
+    node_kind: sequence_view
+    endpoint_contract_id: EC.PRIDICT2.DIVERSE.library_precise_edit.v0
+    source_family_id: SF.PRIDICT2.MATHIS2024
+    background:
+      construct_window: wide_initial_train
+      measurement_system: not_a_new_observation
+    unit: sequence_view_not_label
+    notes: 同一 barcode 的派生序列视图；R0 拟合窗 unknown
+  - node_id: N.P2.S7.K562.REP
+    node_kind: measurement_x_context
+    endpoint_contract_id: EC.PRIDICT2.SHEET7.reporter_endogenous_pairing.v0
+    source_family_id: SF.PRIDICT2.MATHIS2024
+    background: {cell: K562, measurement_system: reporter}
+    unit: percent_reporter
+  - node_id: N.P2.S7.K562.ENDO
+    node_kind: measurement_x_context
+    endpoint_contract_id: EC.PRIDICT2.SHEET7.reporter_endogenous_pairing.v0
+    source_family_id: SF.PRIDICT2.MATHIS2024
+    background: {cell: K562, measurement_system: endogenous}
+    unit: percent_endogenous
+  - node_id: N.P2.S7.HEK.REP
+    node_kind: measurement_x_context
+    endpoint_contract_id: EC.PRIDICT2.SHEET7.reporter_endogenous_pairing.v0
+    source_family_id: SF.PRIDICT2.MATHIS2024
+    background: {cell: HEK293T, measurement_system: reporter}
+    unit: percent_reporter
+  - node_id: N.P2.S7.HEK.ENDO
+    node_kind: measurement_x_context
+    endpoint_contract_id: EC.PRIDICT2.SHEET7.reporter_endogenous_pairing.v0
+    source_family_id: SF.PRIDICT2.MATHIS2024
+    background: {cell: HEK293T, measurement_system: endogenous}
+    unit: percent_endogenous
+  - node_id: N.P2.S7.HEPG2.REP
+    node_kind: measurement_x_context
+    endpoint_contract_id: EC.PRIDICT2.SHEET7.reporter_endogenous_pairing.v0
+    source_family_id: SF.PRIDICT2.MATHIS2024
+    background: {cell: HepG2, measurement_system: reporter}
+    unit: percent_reporter
+  - node_id: N.P2.S7.HEPG2.ENDO
+    node_kind: measurement_x_context
+    endpoint_contract_id: EC.PRIDICT2.SHEET7.reporter_endogenous_pairing.v0
+    source_family_id: SF.PRIDICT2.MATHIS2024
+    background: {cell: HepG2, measurement_system: endogenous}
+    unit: percent_endogenous
+  - node_id: N.P2.S12.TRIP
+    node_kind: measurement_x_context
+    endpoint_contract_id: EC.PRIDICT2.SHEET12.TRIP_unverified_LUT.v0
+    source_family_id: SF.PRIDICT2.MATHIS2024
+    background:
+      measurement_system: claimed_integrated_reporter
+      actual_integration_lut: uncertified
+    unit: native_pe_efficiency_unverified_position
+    block_id: BLK.TRIP.LUT
+  - node_id: N.P2.S8.NONPE
+    node_kind: measurement_x_context
+    endpoint_contract_id: EC.PRIDICT2.SHEET8.nonPE_exclude.v0
+    source_family_id: SF.PRIDICT2.MATHIS2024
+    background: {measurement_system: ABE_BE_Cas9}
+    unit: nonPE_percent
+  - node_id: N.DP.CV.FEAT8
+    node_kind: measurement_x_context
+    endpoint_contract_id: EC.DEEPPRIME.CLINVAR.measured_pe_efficiency.v0
+    source_family_id: SF.DEEPPRIME.YU2023
+    background:
+      library: ClinVar_style_HT_reporter
+      decision_window: WT74_On
+      measurement_system: author_filtered_corrected_efficiency
+    unit: processed_percent_like
+    s06_rows:
+      - EL.DP.CV.B2.SOURCE
+      - EL.DP.CV.B2.P2UNSEEN
+      - EL.DP.CV.R0
+    notes: Feat8 0 = AMB.DP.ZERO；对 PRIDICT2 为 R015 复用
+  - node_id: N.DP.S293
+    node_kind: measurement_x_context
+    endpoint_contract_id: EC.DEEPPRIME.SMALL.293T_PE2_Conv.v0
+    source_family_id: SF.DEEPPRIME.YU2023
+    background: {cell: HEK293T, editor: PE2_Conv, decision_window: WT74}
+    unit: processed_percent_like
+  - node_id: N.DP.SA549
+    node_kind: measurement_x_context
+    endpoint_contract_id: EC.DEEPPRIME.SMALL.A549_PE2max_Opti.v0
+    source_family_id: SF.DEEPPRIME.YU2023
+    background: {cell: A549, editor: PE2max_Opti, decision_window: WT74}
+    unit: processed_percent_like
+    notes: 文件名 Opti ≠ SF.OPTIPRIME；细胞与编辑器绑定
+  - node_id: N.MP.RES.PERCINS
+    node_kind: measurement_x_context
+    endpoint_contract_id: EC.MINSEPIE.RESULTS.percIns.v0
+    source_family_id: SF.MINSEPIE.KOEPPEL2023
+    background:
+      measurement_system: pooled_insertion_relative_abundance
+      loci: named_targets_not_genome
+    unit: relative_percIns
+    s06_rows:
+      - EL.MP.RES.INS.NATIVE
+      - EL.MP.RES.INS.STD
+      - EL.MP.RES.B1
+      - EL.MP.RES.B2
+  - node_id: N.MP.SCR.PERCINS
+    node_kind: measurement_x_context
+    endpoint_contract_id: EC.MINSEPIE.SCREENDATA.percIns.v0
+    source_family_id: SF.MINSEPIE.KOEPPEL2023
+    background:
+      measurement_system: author_mainscreen_view_four_targets
+    unit: relative_percIns
+  - node_id: N.MP.SET1
+    node_kind: measurement_x_context
+    endpoint_contract_id: EC.MINSEPIE.RESULTS.percIns.v0
+    source_family_id: SF.MINSEPIE.KOEPPEL2023
+    background: {library_batch: Set1, measurement_system: relative_insertion}
+    unit: relative_percIns
+  - node_id: N.MP.SET2
+    node_kind: measurement_x_context
+    endpoint_contract_id: EC.MINSEPIE.RESULTS.percIns.v0
+    source_family_id: SF.MINSEPIE.KOEPPEL2023
+    background: {library_batch: Set2, measurement_system: relative_insertion}
+    unit: relative_percIns
+  - node_id: N.MP.HAP1
+    node_kind: measurement_x_context
+    endpoint_contract_id: EC.MINSEPIE.RESULTS.percIns.v0
+    source_family_id: SF.MINSEPIE.KOEPPEL2023
+    background: {cell: HAP1, mmr: wildtype_like, measurement_system: relative_insertion}
+    unit: relative_percIns
+  - node_id: N.MP.HAP1DMLH1
+    node_kind: measurement_x_context
+    endpoint_contract_id: EC.MINSEPIE.RESULTS.percIns.v0
+    source_family_id: SF.MINSEPIE.KOEPPEL2023
+    background: {cell: HAP1, mmr: MLH1_null, measurement_system: relative_insertion}
+    unit: relative_percIns
+  - node_id: N.SEM.ABS.EFFICIENCY
+    node_kind: semantic_target
+    endpoint_contract_id: null
+    source_family_id: null
+    background: {measurement_system: single_guide_absolute_edit_probability}
+    unit: absolute_efficiency
+    notes: 语义目标类，不是已测来源
+  - node_id: N.SEM.P2.SUPERVISION
+    node_kind: reuse_membership
+    endpoint_contract_id: EC.DEEPPRIME.CLINVAR.measured_pe_efficiency.v0
+    source_family_id: SF.PRIDICT2.MATHIS2024
+    background: {role: PRIDICT2_derived_supervision_R015}
+    unit: not_a_measurement
+  - node_id: N.HERGER.HAP1
+    node_kind: measurement_x_context
+    endpoint_contract_id: EC.HERGER.unknown_missing_files.v0
+    source_family_id: SF.HERGER2025
+    background: {cell: HAP1, measurement_system: unknown_missing_files}
+    unit: unknown
+  - node_id: N.SEM.PRIMARY_T
+    node_kind: semantic_target
+    endpoint_contract_id: null
+    source_family_id: null
+    background: {cell: primary_T}
+    unit: not_measured_here
+  - node_id: N.DP.HEURISTIC74.TP53
+    node_kind: blocked_construct
+    endpoint_contract_id: EC.TP53.D16.unfiltered_counts.v0
+    source_family_id: SF.TP53.GOULD2024
+    background: {decision_window: heuristic_74mer_from_oligo_flank}
+    unit: illegal_DeepPrime_input
+  - node_id: N.DP.WT74
+    node_kind: sequence_view
+    endpoint_contract_id: EC.DEEPPRIME.CLINVAR.measured_pe_efficiency.v0
+    source_family_id: SF.DEEPPRIME.YU2023
+    background: {decision_window: native_WT74_On}
+    unit: native_input_window
+  - node_id: N.OPTIPRIME.PBS13
+    node_kind: design_space_limit
+    endpoint_contract_id: null
+    source_family_id: SF.OPTIPRIME.HSU2026
+    background: {pbs_length: 13, measurement_system: design_space_not_free_PBS}
+    unit: not_a_measurement
+edges:
+  - edge_id: E.DET.TP53.UNF_BACKSUB
+    source_node: N.TP53.D16.UNF.A549
+    target_node: N.TP53.D16.BACKSUB.A549
+    relation_type: 可确定对应
+    edge_class: requant_copy
+    endpoint_mapping: same_measurement_alternate_label
+    transform:
+      kind: deterministic
+      formula: "corr_perc_backsub = max(0, corr_perc - plasmid.corr_perc)"
+      scale: percent
+      fit_required: false
+    evidence:
+      - S04 value_lineage.md TP53 D16
+      - S04 endpoint_contracts.yaml EC.TP53.D16.backsub.v0
+      - "独立观察：28219 设计键公式失败 0（不是已验收 N）"
+    limitations:
+      - 不是新实验
+      - B1/B2 决策组不可混用两条 EC
+      - WT_perc_backsub=100 可与 aligned=0 共存，仍是无覆盖
+    version: v0
+    fit_executed: false
+    native_reference: 保留 unfiltered 为原生参照
+  - edge_id: E.DET.TP53.PLASMID_TERM
+    source_node: N.TP53.PLASMID
+    target_node: N.TP53.D16.BACKSUB.A549
+    relation_type: 可确定对应
+    edge_class: scoring_only_background_term
+    endpoint_mapping: plasmid_composition_is_subtraction_term
+    transform:
+      kind: deterministic
+      formula: 质粒 corr_perc 作为 backsub 减数
+      fit_required: false
+    evidence:
+      - S04 EC.TP53.PLASMID 是 backsub 的背景来源
+      - S05 质粒计数 scoring_only
+    limitations:
+      - 对照不因此成为预测输入
+      - 本边不把质粒标成细胞 B2
+    version: v0
+    fit_executed: false
+    native_reference: 质粒表本身
+  - edge_id: E.DET.TP53.COUNTS_CORRPERC
+    source_node: N.TP53.D16.UNF.A549
+    target_node: N.TP53.D16.UNF.A549
+    relation_type: 可确定对应
+    edge_class: intra_contract_reconstruction
+    endpoint_mapping: class_counts_to_native_label
+    transform:
+      kind: deterministic
+      formula: "corr_perc = 100 * correct_edit / Reads_aligned_all_amplicons"
+      identity_check: "aligned = WT + correct_edit + byproduct_all"
+      fit_required: false
+    evidence:
+      - S04 测量合同.md 三文件恒等式失败 0
+      - aligned=0 时文件 corr_perc=0.0 为边界填充
+    limitations:
+      - 精确/aligned 不能只靠改单位得到精确/(精确+WT) 或精确/已改变
+      - 零对齐不得当实测零
+    version: v0
+    fit_executed: false
+    native_reference: raw counts
+  - edge_id: E.DET.P2.S7.RATIO
+    source_node: N.P2.S7.K562.ENDO
+    target_node: N.P2.S7.K562.REP
+    relation_type: 可确定对应
+    edge_class: derived_ratio_not_unification
+    endpoint_mapping: ratio_from_two_percents
+    transform:
+      kind: deterministic
+      formula: 作者 *_ratio 由两列百分比重建
+      fit_required: false
+    evidence:
+      - S04 value_lineage sheet7 *_ratio reconstructed
+    limitations:
+      - 比值重建 ≠ reporter 与内源可互换
+      - 本边不批准 B5 主分析
+      - HEK/HepG2 同合同同规则，不把三细胞配对数相加
+    version: v0
+    fit_executed: false
+    native_reference: 两列原生百分比
+    applies_analogously_to:
+      - [N.P2.S7.HEK.ENDO, N.P2.S7.HEK.REP]
+      - [N.P2.S7.HEPG2.ENDO, N.P2.S7.HEPG2.REP]
+  - edge_id: E.DET.P2.SPLITS_EQ_TRAINWIN
+    source_node: N.P2.DIV.TRAINWIN
+    target_node: N.P2.DIV.TRAINWIN
+    relation_type: 可确定对应
+    edge_class: field_synonym_across_files
+    endpoint_mapping: splits.wide_initial_target_equals_sheet2.wide_initial_train
+    transform:
+      kind: deterministic
+      formula: 同 barcode 字符串相等（S04 独立核回）
+      fit_required: false
+    evidence:
+      - S04 coordinate_and_product_recovery.md barcode 内连 22956 行观察
+    limitations:
+      - 不等于物理 wide_initial_target
+      - 禁止按列名把 splits 的 wide_initial_target 与 sheet2 物理窗合并
+      - 不是新观测
+    version: v0
+    fit_executed: false
+    native_reference: sheet2 wide_initial_train
+  - edge_id: E.BRG.MP.SET1_SET2
+    source_node: N.MP.SET1
+    target_node: N.MP.SET2
+    relation_type: 需要桥接
+    edge_class: empirical_library_scale
+    endpoint_mapping: same_relative_insertion_different_library_batch
+    transform:
+      kind: empirical_scale_not_fitted
+      author_precedent: 共同插入序列均值比缩放
+      fit_required: true
+      fit_executed: false
+      fitting_members: not_recovered
+    evidence:
+      - 可行性审计第4节风险：现存共同设计 CLYBL/EMX1/FANCF/HEK3 线索
+      - S04 部分实验存在固定乘数观察，不能把当前交集当成历史拟合集
+    limitations:
+      - 只能挂 INS，禁止改名为 B1/B2
+      - 禁止仿射进绝对效率
+      - 用「所有现存共同设计」不能完整复现发布乘数
+      - 风险索引不是已验收配对数
+      - S08 才冻拟合成员；本步不拟合
+    version: v0
+    fit_executed: false
+    native_reference: 原生 percIns
+    hangs_on: S01.ST.INS.relative_insertion_abundance
+  - edge_id: E.BRG.MP.PERCINS_Z
+    source_node: N.MP.RES.PERCINS
+    target_node: N.MP.RES.PERCINS
+    relation_type: 需要桥接
+    edge_class: within_axis_standardization
+    endpoint_mapping: percIns_to_percIns_z
+    transform:
+      kind: empirical_z_by_axis_name
+      fit_required: true
+      fit_executed: false
+    evidence:
+      - S04 percIns_z 按 axis_name；S06 EL.MP.RES.INS.STD 需桥接或补件
+    limitations:
+      - 不得用最终查询集重算后仍称零样本
+      - 标准化链未找回则保持原生
+      - 禁止与 results/screendata 行数相加
+    version: v0
+    fit_executed: false
+    native_reference: percIns
+  - edge_id: E.BRG.P2.S7.K562.REP_ENDO
+    source_node: N.P2.S7.K562.REP
+    target_node: N.P2.S7.K562.ENDO
+    relation_type: 需要桥接
+    edge_class: same_study_reporter_to_endogenous_candidate
+    endpoint_mapping: reporter_percent_to_endogenous_percent
+    transform:
+      kind: empirical_not_fitted
+      fit_required: true
+      fit_executed: false
+      pairing_completeness: uncertified
+    evidence:
+      - 可行性审计第4节风险索引：K562 56 对线索
+      - S06 EL.P2.S7.B5 需桥接或补件；B2/B3 分层可直接纳入 ≠ B5 已认证
+    limitations:
+      - 同研究候选 ≠ 跨实验室校正已完成
+      - 不得把 56/56/54 相加当新 guide 数或已验收 N
+      - 当前 B2 内源与 reporter 分列
+    version: v0
+    fit_executed: false
+    native_reference: 分列原生百分比
+  - edge_id: E.BRG.P2.S7.HEK.REP_ENDO
+    source_node: N.P2.S7.HEK.REP
+    target_node: N.P2.S7.HEK.ENDO
+    relation_type: 需要桥接
+    edge_class: same_study_reporter_to_endogenous_candidate
+    endpoint_mapping: reporter_percent_to_endogenous_percent
+    transform:
+      kind: empirical_not_fitted
+      fit_required: true
+      fit_executed: false
+      pairing_completeness: uncertified
+    evidence:
+      - 可行性审计第4节风险索引：HEK293T 56 对线索
+    limitations:
+      - 不因 K562 边成立而自动成立
+      - 不得与 K562/HepG2 配对数相加
+    version: v0
+    fit_executed: false
+    native_reference: 分列原生百分比
+  - edge_id: E.BRG.P2.S7.HEPG2.REP_ENDO
+    source_node: N.P2.S7.HEPG2.REP
+    target_node: N.P2.S7.HEPG2.ENDO
+    relation_type: 需要桥接
+    edge_class: same_study_reporter_to_endogenous_candidate
+    endpoint_mapping: reporter_percent_to_endogenous_percent
+    transform:
+      kind: empirical_not_fitted
+      fit_required: true
+      fit_executed: false
+      pairing_completeness: uncertified
+    evidence:
+      - 可行性审计第4节风险索引：HepG2 54 对线索
+    limitations:
+      - 不因 HEK 或 K562 边成立而自动成立
+      - 54 不是已验收 N
+    version: v0
+    fit_executed: false
+    native_reference: 分列原生百分比
+  - edge_id: E.SEP.P2.DIV.HEK_K562
+    source_node: N.P2.DIV.HEK.PHYS
+    target_node: N.P2.DIV.K562.PHYS
+    relation_type: 分别评价
+    edge_class: condition_migration_not_measurement_error
+    endpoint_mapping: same_endpoint_contract_different_cell
+    transform:
+      kind: none
+      fit_required: false
+    stacking:
+      allowed: true
+      as: 不同 observation_id 的带背景记录
+      forbidden: 合并为同一次观测；把细胞差异校正掉
+    evidence:
+      - S05 例2 同一 barcode HEK 与 K562 两观测
+      - S06 EL.P2.DIV.B3 轴可登记，不是净效应已证明
+    limitations:
+      - 不是测量误差桥接
+      - 两列不是两个独立来源
+      - 无交叉设计时不能识别细胞净效应
+      - 不得靠此边给 Diverse B1 凑组
+    version: v0
+    fit_executed: false
+    native_reference: 各细胞列原生百分比
+  - edge_id: E.SEP.P2.DIV.PHYS_TRAIN
+    source_node: N.P2.DIV.HEK.PHYS
+    target_node: N.P2.DIV.TRAINWIN
+    relation_type: 分别评价
+    edge_class: physical_vs_training_window
+    endpoint_mapping: construct_views_not_mergeable
+    transform: {kind: none, fit_required: false}
+    evidence:
+      - S04 物理窗与 wide_initial_train 全表观察 0 相等
+    limitations:
+      - 分列，不合并
+      - R0 不得挑相关更高者
+      - 不得用训练窗放宽侧翼制造 B1 组
+    version: v0
+    fit_executed: false
+    native_reference: 物理 99 nt 窗
+  - edge_id: E.SEP.FEAT8_D16
+    source_node: N.DP.CV.FEAT8
+    target_node: N.TP53.D16.UNF.A549
+    relation_type: 分别评价
+    edge_class: semantic_not_joint
+    endpoint_mapping: processed_HT_vs_sensor_class_counts
+    transform: {kind: none, fit_required: false}
+    evidence:
+      - S05 B2 分层禁止共同 MAE
+      - 三类分母可否重建不同
+    limitations:
+      - 同为「百分数」不能联合误差
+      - 启发式 74 nt 不得当 WT74 来对齐输入
+    version: v0
+    fit_executed: false
+    native_reference: 各 EC 原生标签
+  - edge_id: E.SEP.FEAT8_DIVERSE
+    source_node: N.DP.CV.FEAT8
+    target_node: N.P2.DIV.HEK.PHYS
+    relation_type: 分别评价
+    edge_class: semantic_not_joint
+    endpoint_mapping: DeepPrime_processed_vs_PRIDICT2_library_percent
+    transform: {kind: none, fit_required: false}
+    evidence:
+      - S05/S06 禁止共同 MAE
+      - 四族指定材料跨实验室测量桥接确认边 0
+    limitations:
+      - 同细胞名 HEK 不能证明测量等价
+      - ClinVar 对 PRIDICT2 是复用不是新监督
+    version: v0
+    fit_executed: false
+    native_reference: 各 EC
+  - edge_id: E.SEP.D16_DIVERSE
+    source_node: N.TP53.D16.UNF.A549
+    target_node: N.P2.DIV.HEK.PHYS
+    relation_type: 分别评价
+    edge_class: semantic_not_joint
+    endpoint_mapping: sensor_counts_vs_pooled_reporter
+    transform: {kind: none, fit_required: false}
+    evidence:
+      - S05 一个任务多个来源 = 分层
+    limitations:
+      - 禁止共同 MAE
+      - 单基因 vs 文库；A549 vs HEK
+    version: v0
+    fit_executed: false
+    native_reference: 各 EC
+  - edge_id: E.SEP.MP.PERCINS_ABS
+    source_node: N.MP.RES.PERCINS
+    target_node: N.SEM.ABS.EFFICIENCY
+    relation_type: 分别评价
+    edge_class: relative_vs_absolute
+    endpoint_mapping: percIns_not_single_guide_absolute
+    transform: {kind: none, fit_required: false}
+    evidence:
+      - S04/S05/S06 硬限制 percIns ≠ B1/B2
+    limitations:
+      - 仿射禁止
+      - 局部尺度桥接只能挂 INS
+    version: v0
+    fit_executed: false
+    native_reference: percIns
+  - edge_id: E.SEP.CLINVAR_P2_SUPERVISION
+    source_node: N.DP.CV.FEAT8
+    target_node: N.SEM.P2.SUPERVISION
+    relation_type: 分别评价
+    edge_class: reuse_not_bridge
+    endpoint_mapping: R015_derived_supervision
+    transform: {kind: none, fit_required: false}
+    evidence:
+      - S03 R015；S06 EL.DP.CV.B2.P2UNSEEN 当前不合格
+    limitations:
+      - 复用边不是桥接边
+      - 不得改写成共同未见
+      - 来源内 B2/R0 与「当作新监督」分列
+    version: v0
+    fit_executed: false
+    native_reference: Feat8 来源内 EC
+  - edge_id: E.SEP.TP53.PLASMID_NOT_B2
+    source_node: N.TP53.PLASMID
+    target_node: N.TP53.D16.UNF.A549
+    relation_type: 分别评价
+    edge_class: composition_vs_cellular_efficiency
+    endpoint_mapping: plasmid_not_cellular_B2
+    transform: {kind: none, fit_required: false}
+    evidence:
+      - S06 EL.TP.PLA.B2 当前不合格
+    limitations:
+      - 与 E.DET.TP53.PLASMID_TERM 并存：对照项可确定，B2 标签分别评价
+    version: v0
+    fit_executed: false
+    native_reference: 分列
+  - edge_id: E.SEP.TWO_ZEROS
+    source_node: N.DP.CV.FEAT8
+    target_node: N.TP53.D16.UNF.A549
+    relation_type: 分别评价
+    edge_class: two_kinds_of_zero
+    endpoint_mapping: AMB.DP.ZERO_vs_BLK.TP53.ZERO
+    transform: {kind: none, fit_required: false}
+    evidence:
+      - S04 replicate_and_missing.md
+    limitations:
+      - 处理后 0 ≠ 零对齐定义未知 ≠ 实测零
+    version: v0
+    fit_executed: false
+    native_reference: 分列缺失状态
+  - edge_id: E.SEP.P2.DIV.HEK_MLH1
+    source_node: N.P2.DIV.HEK.PHYS
+    target_node: N.P2.DIV.K562MLH1.PHYS
+    relation_type: 分别评价
+    edge_class: condition_migration_cell_and_mmr_bound
+    endpoint_mapping: HEK_vs_K562_MLH1dn
+    transform: {kind: none, fit_required: false}
+    stacking: {allowed: true, as: 带背景记录, forbidden: 校正掉 MMR 或细胞}
+    evidence:
+      - S05 B3 四背景行数不可相加
+    limitations:
+      - 细胞与 MMR 同时变化，不能识别单一净效应
+    version: v0
+    fit_executed: false
+    native_reference: 各列
+  - edge_id: E.SEP.P2.DIV.HEK_ADV
+    source_node: N.P2.DIV.HEK.PHYS
+    target_node: N.P2.DIV.ADV.PHYS
+    relation_type: 分别评价
+    edge_class: condition_migration_delivery_bound
+    endpoint_mapping: HEK_vs_AdV
+    transform: {kind: none, fit_required: false}
+    stacking: {allowed: true, as: 带背景记录, forbidden: 当作纯测量误差}
+    evidence:
+      - S04 AdV 为条件列
+    limitations:
+      - 递送与测量体系绑定
+    version: v0
+    fit_executed: false
+    native_reference: 各列
+  - edge_id: E.SEP.P2.DIV.K562_MLH1
+    source_node: N.P2.DIV.K562.PHYS
+    target_node: N.P2.DIV.K562MLH1.PHYS
+    relation_type: 分别评价
+    edge_class: mmr_background_not_batch
+    endpoint_mapping: K562_vs_K562_MLH1dn
+    transform: {kind: none, fit_required: false}
+    stacking: {allowed: true, as: 带背景记录, forbidden: ComBat 掉 MMR}
+    evidence:
+      - 第三层 S07：真实生物效应与测量差异分开
+    limitations:
+      - 同细胞名仍含 MMR 处理
+    version: v0
+    fit_executed: false
+    native_reference: 各列
+  - edge_id: E.SEP.DP.SMALL.293T_A549
+    source_node: N.DP.S293
+    target_node: N.DP.SA549
+    relation_type: 分别评价
+    edge_class: condition_migration_cell_and_editor_bound
+    endpoint_mapping: HEK293T_PE2_Conv_vs_A549_PE2max_Opti
+    transform: {kind: none, fit_required: false}
+    stacking: {allowed: true, as: B3 轴记录, forbidden: 识别细胞净于编辑器}
+    evidence:
+      - S06 Small B3 可直接纳入范围=轴可登记
+    limitations:
+      - 细胞与编辑器绑定
+      - 同研究不增加独立来源
+    version: v0
+    fit_executed: false
+    native_reference: 各 EC
+  - edge_id: E.SEP.MP.HAP1_DMLH1
+    source_node: N.MP.HAP1
+    target_node: N.MP.HAP1DMLH1
+    relation_type: 分别评价
+    edge_class: mmr_biology_not_lab_batch
+    endpoint_mapping: HAP1_vs_HAP1dMLH1_relative_insertion
+    transform: {kind: none, fit_required: false}
+    stacking: {allowed: true, as: 修复背景记录, forbidden: 把真实 MMR 效应当实验室偏差校掉}
+    evidence:
+      - 可行性审计第4节 FANCF/HEK3 配对线索只作风险
+    limitations:
+      - 相对插入，不是绝对效率桥接
+    version: v0
+    fit_executed: false
+    native_reference: 各背景 percIns
+  - edge_id: E.SEP.MP.RESULTS_SCREENDATA
+    source_node: N.MP.RES.PERCINS
+    target_node: N.MP.SCR.PERCINS
+    relation_type: 分别评价
+    edge_class: same_family_different_view
+    endpoint_mapping: results_view_vs_screendata_view
+    transform: {kind: none, fit_required: false}
+    evidence:
+      - S04/S06 禁止行数相加
+    limitations:
+      - 同族不同视图，不是两个独立来源
+      - 重叠设计不是新实验
+    version: v0
+    fit_executed: false
+    native_reference: 分视图计数
+  - edge_id: E.SEP.P2.S7_VS_DIVERSE
+    source_node: N.P2.S7.K562.ENDO
+    target_node: N.P2.DIV.K562.PHYS
+    relation_type: 分别评价
+    edge_class: same_paper_different_measurement_system
+    endpoint_mapping: sheet7_endogenous_vs_diverse_reporter_library
+    transform: {kind: none, fit_required: false}
+    evidence:
+      - 同研究多表 ≠ 同一测量合同
+    limitations:
+      - Diverse HEK↔K562 边加上本边不证明 Diverse HEK ≡ sheet7 内源（禁止 A-C 传递）
+    version: v0
+    fit_executed: false
+    native_reference: 分列
+  - edge_id: E.SEP.TP53.D16_D3
+    source_node: N.TP53.D16.UNF.A549
+    target_node: N.TP53.D3.FORMAT
+    relation_type: 分别评价
+    edge_class: timepoint_not_requantified
+    endpoint_mapping: D16_vs_D3
+    transform: {kind: none, fit_required: false}
+    evidence:
+      - S04 D3 未重定量
+    limitations:
+      - D3 ≠ D16；不得发明 D3 效率
+    version: v0
+    fit_executed: false
+    native_reference: D16 计数
+  - edge_id: E.SEP.TP53.NAME8
+    source_node: N.TP53.NAME8.PAIR
+    target_node: N.TP53.D16.UNF.A549
+    relation_type: 分别评价
+    edge_class: name_level_pairing_blocked
+    endpoint_mapping: mutation_name_without_peg_id
+    transform: {kind: none, fit_required: false}
+    evidence:
+      - S06 8 行 B5 当前不合格
+    limitations:
+      - 无 peg_id；不能认证精确设计
+    version: v0
+    fit_executed: false
+    native_reference: 名称行暂停 B5
+  - edge_id: E.SEP.TRIP_LUT
+    source_node: N.P2.S12.TRIP
+    target_node: N.P2.S7.K562.ENDO
+    relation_type: 分别评价
+    edge_class: position_conversion_paused
+    endpoint_mapping: unverified_TRIP_vs_endogenous
+    transform: {kind: none, fit_required: false}
+    evidence:
+      - S04 BLK.TRIP.LUT；S06 B5 需补件
+    limitations:
+      - F3 未开放
+      - sheet12 ≠ 已认证 LUT
+    version: v0
+    fit_executed: false
+    native_reference: 位置任务暂停
+  - edge_id: E.SEP.FEAT8_SMALL
+    source_node: N.DP.CV.FEAT8
+    target_node: N.DP.S293
+    relation_type: 分别评价
+    edge_class: same_study_not_auto_swap
+    endpoint_mapping: ClinVar_HT_vs_Small_293T
+    transform: {kind: none, fit_required: false}
+    evidence:
+      - S04 不得与 ClinVar 自动互换标签
+    limitations:
+      - 同研究分层，不增加独立来源
+    version: v0
+    fit_executed: false
+    native_reference: 各 EC
+  - edge_id: E.SEP.TP53.A549_VS_DP.A549
+    source_node: N.TP53.D16.UNF.A549
+    target_node: N.DP.SA549
+    relation_type: 分别评价
+    edge_class: same_cell_name_different_system
+    endpoint_mapping: TP53_sensor_vs_Small_A549_HT
+    transform: {kind: none, fit_required: false}
+    evidence:
+      - 同细胞名 ≠ 同测量
+    limitations:
+      - 单基因 sensor vs HT 文库；编辑器绑定不同
+    version: v0
+    fit_executed: false
+    native_reference: 各 EC
+  - edge_id: E.SEP.HERGER_NOT_T
+    source_node: N.HERGER.HAP1
+    target_node: N.SEM.PRIMARY_T
+    relation_type: 分别评价
+    edge_class: hard_limit_cell_identity
+    endpoint_mapping: HAP1_not_primary_T
+    transform: {kind: none, fit_required: false}
+    evidence:
+      - S06 Herger 当作原代 T 当前不合格
+    limitations:
+      - 补文件也不能把 HAP1 改写成原代 T
+    version: v0
+    fit_executed: false
+    native_reference: HAP1 专项待开放
+  - edge_id: E.SEP.HEURISTIC74_WT74
+    source_node: N.DP.HEURISTIC74.TP53
+    target_node: N.DP.WT74
+    relation_type: 分别评价
+    edge_class: illegal_input_window
+    endpoint_mapping: heuristic_74_not_native_WT74
+    transform: {kind: none, fit_required: false}
+    evidence:
+      - S04 I.L1.74NT.TP53；禁止 hg38 补侧翼
+    limitations:
+      - required_missing，不是数据缺失
+    version: v0
+    fit_executed: false
+    native_reference: WT_sensor 60 nt 与 oligo
+  - edge_id: E.SEP.S7.CELLS_NOT_SUMMED
+    source_node: N.P2.S7.K562.ENDO
+    target_node: N.P2.S7.HEK.ENDO
+    relation_type: 分别评价
+    edge_class: cells_are_context_not_new_guides
+    endpoint_mapping: sheet7_K562_vs_HEK_endogenous
+    transform: {kind: none, fit_required: false}
+    evidence:
+      - S04 细胞列是 context
+    limitations:
+      - 三细胞配对数不可相加
+      - HepG2 同规则
+    version: v0
+    fit_executed: false
+    native_reference: 分细胞
+  - edge_id: E.SEP.S8_NONPE
+    source_node: N.P2.S8.NONPE
+    target_node: N.P2.S7.K562.ENDO
+    relation_type: 分别评价
+    edge_class: nonPE_excluded
+    endpoint_mapping: ABE_BE_Cas9_not_PE_truth
+    transform: {kind: none, fit_required: false}
+    evidence:
+      - S04/S06 sheet8 排除 PE 真值
+    limitations:
+      - 不得进 B2/INS
+    version: v0
+    fit_executed: false
+    native_reference: 排除
+  - edge_id: E.SEP.PEGG_NOT_MEASUREMENT
+    source_node: N.TP53.DESIGN.PEGG
+    target_node: N.TP53.D16.UNF.A549
+    relation_type: 分别评价
+    edge_class: design_score_not_label
+    endpoint_mapping: PEGG_score_not_corr_perc
+    transform: {kind: none, fit_required: false}
+    evidence:
+      - S06 EL.TP.DES.B2 当前不合格
+    limitations:
+      - 禁止填编辑真值
+    version: v0
+    fit_executed: false
+    native_reference: 设计分隔离
+  - edge_id: E.SEP.OPTIPRIME_PBS13
+    source_node: N.OPTIPRIME.PBS13
+    target_node: N.P2.DIV.HEK.PHYS
+    relation_type: 分别评价
+    edge_class: design_space_hard_limit
+    endpoint_mapping: PBS13_library_not_arbitrary_PBS
+    transform: {kind: none, fit_required: false}
+    evidence:
+      - S06 OptiPrime 任意 PBS 的 B7 当前不合格
+    limitations:
+      - 不得把 Diverse 任意 PBS 写成已覆盖优化空间
+    version: v0
+    fit_executed: false
+    native_reference: PBS=13 空间
+  - edge_id: E.SEP.CROSSLAB_ZERO
+    source_node: N.DP.CV.FEAT8
+    target_node: N.P2.DIV.HEK.PHYS
+    relation_type: 分别评价
+    edge_class: no_cross_lab_measurement_bridge
+    endpoint_mapping: four_family_audit_cross_lab_edges_0
+    transform: {kind: none, fit_required: false}
+    evidence:
+      - 可行性审计第4节：指定四族材料确认跨实验室测量桥接边 0
+    limitations:
+      - 本步无新配对实验
+      - 不得用 ComBat 或全局 z-score 制造该边
+    version: v0
+    fit_executed: false
+    native_reference: 来源内分层
+    notes: 与 E.SEP.FEAT8_DIVERSE 同节点对，强调跨实验室主张失败域；目录上仍计为一条分别评价边的姊妹记录
+catalog_counts:
+  note: 本图目录计数，不是已验收 N，不是已认证配对数。以 _drafts/A/snapshots/emit_s07_a_graph.py 复算为准（路径引用，不复制源大表）。
+  n_nodes: 35
+  n_edges_unique_ids: 38
+  n_可确定对应: 5
+  n_需要桥接: 5
+  n_分别评价: 28
+  fit_executed_any: false
+unfitted_this_step:
+  - MinsePIE Set1/Set2 缩放乘数与拟合成员
+  - percIns_z / INS 标准化链
+  - sheet7 reporter→内源映射（三细胞分别）
+  - 任何跨实验室尺度
+  - ComBat / 全局 z-score
+  - 查询集标签标准化或目标池均值方差
+  - Diverse HEK↔K562 作为测量误差映射（禁止如此拟合）
+  - HAP1↔HAP1dMLH1 作为批次校正（禁止如此拟合）

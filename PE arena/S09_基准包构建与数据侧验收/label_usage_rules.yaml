@@ -1,0 +1,94 @@
+# S09 Agent B 草稿。日期 2026-09-29。decision 仅提案/未验证。
+# 标签使用账。书面合同：第一层 S09.3；第二层 S09 隔离检查；S01 预测前信息边界 §4；S08 支持预算。
+schema_version: S09_draft_B
+step_id: S09
+agent: B
+document_type: label_usage_rules
+status: S09_draft_unverified
+decision: 提案
+date: '2026-09-29'
+task_eligible: false
+fit_executed: false
+derived_from_seven_tables: true
+not_a_master_data_table: true
+acquisition_once_counts_once: true
+each_use_recorded_separately: true
+final_query_never_enters_training: true
+cannot_hide_target_fitted_transforms_under_deterministic_cleaning: true
+unit_of_acquisition: 真实实验／独立单位，不是文件行数
+same_label_multiple_uses:
+  experiment_count: 获取一次只计一次
+  usage_ledger: 逐项记用途
+purpose_enum:
+  - bridge
+  - imputation
+  - feature_selection
+  - hyperparameter_tuning
+  - early_stopping
+  - calibration
+  - context
+forbidden_unrecorded_or_hidden_as_cleaning:
+  - 用全体目标标签均值／方差做标签或特征变换却标成确定性清洗
+  - 跨来源相对归一化若需目标数据集统计却在预处理中静默完成
+  - 查询集重算 z-score／scaler／PCA 仍称零样本或确定性
+  - 用查询标签检索上下文示例
+  - 用最终 Q 拟合校准 b
+  - 特征选择／调参／早停消费标签但不记账
+  - 测量桥接参数估计使用最终查询候选标签
+purpose_rules:
+  bridge:
+    layer: 第一层测量合同
+    may_use: 独立 E2 配对／开发拟合集
+    must_not_use: 最终查询候选标签
+    executed_this_step: false
+    cannot_be_replaced_by_output_calibration: true
+  imputation:
+    may_use: 授权训练／支持范围内的标签
+    must_not_use: 查询标签或全库查询分布
+    if_fitted_on_full_target: 禁止标成确定性清洗
+  feature_selection:
+    track: B-feature
+    must_be_in_budget: true
+    must_not_use_final_q: true
+  hyperparameter_tuning:
+    track: B-method
+    must_be_in_budget: true
+    s14_results_must_not_select_s15: true
+  early_stopping:
+    may_use: 授权验证投影
+    must_not_use: 最终 Q
+  calibration:
+    track: A-calibrated
+    may_use: 同终点支持标签
+    must_not_use: 最终 Q
+    fit_executed_this_step: false
+    cannot_fix_denominator: true
+  context:
+    track: A-context
+    may_use: 合法支持／检索库／顺序／可见无标签范围
+    must_not_use: 查询标签检索示例
+required_manifest_columns:
+  - usage_id
+  - observation_id
+  - endpoint_contract_id
+  - acquired_once_id
+  - purpose
+  - authorized_scope
+  - split_role_of_source
+  - transform_asset_id
+  - fit_executed
+  - used_final_query
+  - hidden_as_deterministic_cleaning
+manifest_invariants:
+  - used_final_query 必须为 false
+  - hidden_as_deterministic_cleaning 必须为 false
+  - fit_executed 本步全部 false
+  - query 角色对象不得出现在 train／support 用途行
+  - 同一 acquired_once_id 可对应多条 purpose，不增加实验获取量
+check_beyond_model_forward: true
+notes:
+  - 全流程检查标签使用，不能只看模型 forward 的参数
+  - 训练变换、缓存、原生特征与预测器来源摘要也参与审计
+  - Track A 推理仅看到输入及合法支持；Track B 训练只看到获准投影
+  - 评分器持有 sealed_truth 的最终 Q
+  - 本步固件只证明记账规则，不执行拟合

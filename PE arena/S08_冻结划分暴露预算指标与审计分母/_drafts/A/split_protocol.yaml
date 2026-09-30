@@ -1,0 +1,459 @@
+# S08 Agent A 划分与暴露协议草稿。日期 2026-09-26。
+# 开发期协议登记（提案）。不是 S13 封存正式查询。
+# 暴露轴只用 seen / verified_unseen / unknown。
+# 全部 fit_executed=false。不写出拟合 b 或乘数。
+meta:
+  document: split_protocol
+  date: 2026-09-26
+  agent: S08-A
+  status: S08_draft_proposal
+  decision: 提案
+  verification_status: 未验证
+  task_eligible: false
+  model_comparable: false
+  native_reproduction_claimed: false
+  protocol_id: PROT.S08.draft
+  protocol_status: 提案
+  benchmark_id: BM.S05.draft
+  benchmark_is_not_sealed_package: true
+  panel_id: unassigned
+  scientific_task_id_namespace: S01.ST.*
+  task_spec_id_namespace: S05.TS.*
+  do_not_use_T01_T15_as_task_id: true
+  fit_executed: false
+  batch_corrected: false
+  combat_run: false
+  global_zscore_used_as_scale_proof: false
+  this_step_is_not_s13_seal: true
+  full_build_identity_conflict_requires_revision: true
+  companion_md: 划分角色.md
+  personal_clone_status: personal_clone_inspected_not_frozen
+  personal_clone_path_note: workspace/wangheyi/external 不是冻结仓
+  engineering_trial_is_not_formal_universe: true
+  engineering_trial_names:
+    - DeepPrime
+    - PRIDICT2.0
+    - simple_fixed_reference
+exposure_axis:
+  allowed_values:
+    - seen
+    - verified_unseen
+    - unknown
+  author_Test_is_not_verified_unseen: true
+  author_Fold_is_not_verified_unseen: true
+  third_party_dataset_name_is_not_verified_unseen: true
+  exact_sequence_nonoverlap_is_only_one_check: true
+  random_resplit_cannot_wash_historical_seen: true
+  n_strictly_unseen_default: unknown
+  unknown_history_is_displayed_separately: true
+  isolating_public_labels_is_not_researcher_never_saw_labels: true
+primary_roles:
+  - role_id: train
+    name_zh: 训练
+    definition: 指定学习或原生重建允许看见标签或无标签成员的集合，对应 H_m 或经授权的 N_m 监督视图。
+    may_see_labels: true
+    may_fit: true
+    must_not: 吸收最终查询；把全部历史无标签暴露当作监督训练集
+    typical_use:
+      - 原生监督重建
+      - Track B 受控学习
+      - 合法桥接／插补／缩放的拟合成员
+  - role_id: development
+    name_zh: 开发
+    definition: 规则核验、超参、早停、桥接形式选择、特征选择与敏感性网格的合法成员。不是最终查询。
+    may_see_labels: true
+    may_fit: true
+    must_not: 用开发表现挑选后再把同一批当作独立最终查询；用开发集改公式后仍称 E2 独立
+    typical_use:
+      - E4 候选规则
+      - 桥接形式比较
+      - 支持网格 0/4/8/16/32 的开发考察
+  - role_id: support
+    name_zh: 支持
+    definition: 按 B4 预算授权揭示的标签或上下文成员。获取量按独立对象计一次，用途逐项记账。
+    may_see_labels: authorized_budget_only
+    may_fit: within_registered_use
+    must_not: 进入最终查询池；把同目标迭代称为新位点泛化；把作者论文内部微调改称本项目 B4
+    typical_use:
+      - 跨位点校准
+      - 同目标继续选候选
+      - A-context 检索
+  - role_id: final_query
+    name_zh: 最终查询
+    definition: 固定独立查询及旧域保持／外部子面板。标签只交评分端。本步登记规则，不封存正式查询名单。
+    may_see_labels: false
+    may_fit: false
+    must_not: 参与拟合、桥接、早停、规则选择、合法支持或另一任务回流
+    typical_use:
+      - Q_m
+      - 旧域保持子面板
+      - 经认证的 verified_unseen 查询（当前多数 unknown）
+auxiliary_roles:
+  - role_id: r0_author_split
+    name_zh: R0 作者划分
+    definition: 保留作者 Test／Fold／逐 fold 分数，只用于 S01.ST.R0.native_replay_access_check。
+    may_see_labels: native_replay_only
+    may_fit: false
+    must_not: 自动升级为新泛化任务的 verified_unseen
+  - role_id: bridge_fit_members
+    name_zh: 桥接拟合成员
+    definition: 开发配对上的合法拟合对象。是 development 的受限子集，不是 Q。
+    may_see_labels: true
+    may_fit: true
+    must_not: 使用最终查询；MinsePIE 在历史成员找回前进入本角色
+    parent_role: development
+  - role_id: e2_holdout
+    name_zh: E2 留出
+    definition: 未参与拟合的共同设计／位点／批次，供 S09 独立 E2。本步不执行 E2。
+    may_see_labels: score_only_after_s09
+    may_fit: false
+    must_not: 改参数后再称独立
+    parent_role: development
+  - role_id: exposure_unknown_bin
+    name_zh: 暴露未知箱
+    definition: 历史无法定位的成员。独立展示，不算确认未见。
+    may_see_labels: unknown
+    may_fit: false
+    must_not: 填成 ignored_by_model 或 verified_unseen
+  - role_id: excluded_reuse
+    name_zh: 复用排除
+    definition: 已被目标模型训练／集成使用、对要求未见训练来源的共同查询直接排除的成员。
+    may_see_labels: false
+    may_fit: false
+    must_not: 随机重划后重新进入共同未见面板
+role_definition_counts:
+  primary_roles: 4
+  auxiliary_roles: 5
+  total_role_definitions: 9
+assignment_rules:
+  - rule_id: AR.NEW_LOCUS_WHOLE_GROUP
+    name_zh: 新位点整组留出
+    scientific_task_ids:
+      - S01.ST.B2.matched_endpoint_precise_edit_prediction
+      - S01.ST.B1.exact_edit_candidate_selection
+    allowed_query_exposure: verified_unseen
+    isolation: 相关位点／目标编辑整体进入 final_query 或整体不进入；不得按行切开
+    train_may_see_source_condition: false
+  - rule_id: AR.KNOWN_LOCUS_CROSS_CONDITION
+    name_zh: 已知位点跨条件
+    scientific_task_ids:
+      - S01.ST.B3.cross_cell_editor_source_regime
+      - S01.ST.B5.sensor_to_endogenous_or_in_vivo_regime
+    allowed_query_exposure: seen
+    isolation: 允许训练见过源条件，必须写估计范围；不得写成新位点 verified_unseen
+    train_may_see_source_condition: true
+    estimate_range_required: true
+    hek_k562_note: 测量互换分别评价；允许带背景堆叠为不同 observation；不得校正掉细胞
+  - rule_id: AR.NEW_LOCUS_AND_NEW_CONDITION
+    name_zh: 新位点加新条件
+    scientific_task_ids:
+      - S01.ST.B3.cross_cell_editor_source_regime
+    isolation: 同时满足新位点整组留出与条件迁移隔离
+    must_declare_which_regime: true
+  - rule_id: AR.FAMILY_HOLDOUT
+    name_zh: 来源族留出
+    scientific_task_ids:
+      - S01.ST.B2.matched_endpoint_precise_edit_prediction
+    isolation: 还须检查跨族共享位点与精确设计键
+    many_new_coordinates_are_not_many_loci: true
+  - rule_id: AR.R0_KEEP_AUTHOR
+    name_zh: R0 保留作者划分
+    scientific_task_id: S01.ST.R0.native_replay_access_check
+    isolation: 只用于原生流程核查；新泛化任务另行认证
+  - rule_id: AR.CROSS_TASK_NO_BACKFLOW
+    name_zh: 跨任务最终查询不回流
+    scientific_task_ids: all_S01_ST
+    isolation: 一项任务的最终查询不能经另一任务的标签、训练文件或上游拟合回流
+    shared_observation_id_does_not_mint_new_experiment: true
+  - rule_id: AR.SAME_MEASUREMENT
+    name_zh: 同一测量不得独立 TQ
+    isolation: 同一测量、重定量、同一候选重复不能作为彼此独立的训练与查询证据
+  - rule_id: AR.NO_RANDOM_WASH
+    name_zh: 禁止随机重划洗暴露
+    isolation: 历史权重成员不能通过随机重划消除 seen
+registered_exposure_facts:
+  - fact_id: EXP.P2.CLINVAR
+    model_family: PRIDICT2.0
+    source: DeepPrime.ClinVar
+    stages:
+      - supervised_pe
+      - model_selection
+    exposure: seen
+    includes_original_Test: true
+    n_rows_observation_not_N: 288793
+    protocol: 对要求未见训练来源的共同 B2 直接排除
+    not: 新监督或共同未见
+    s06_row_example: EL.DP.CV.B2.P2UNSEEN
+  - fact_id: EXP.P2.DIVERSE
+    model_family: PRIDICT2.0
+    source: PRIDICT2.Diverse
+    stages:
+      - supervised_pe
+      - tune
+    exposure: seen
+    per_fold_scores: r0_author_split only
+    five_fold_mean_is_not_overall_oof: true
+  - fact_id: EXP.DP.MAIN_TEST
+    model_family: DeepPrime
+    source: ClinVar.main
+    author_split: Test_28883_vs_non_Test_259910
+    exact_key_overlap_with_non_Test: none_in_two_strict_checks
+    exposure_for_near_locus_and_all_stages: unknown
+    protocol: 精确无重合不自动产生 verified_unseen
+    recipe_members_are_not_deployed_weight_proof: true
+  - fact_id: EXP.DP.SMALL_TEST_11
+    model_family: DeepPrime
+    source: Small.293T_and_A549
+    fact: 各有 11 条 Test 与非 Test 共享核心序列输入
+    remaining_after_key_drop_is_not_all_unseen: true
+    exposure: unknown
+  - fact_id: EXP.DP.SMALL_SHARED_3914
+    model_family: DeepPrime
+    source: Small.293T_x_A549
+    shared_keys_observation_not_N: 3914
+    exposure: seen_for_shared_keys
+    remainder: unknown
+  - fact_id: EXP.TP53.VS_EXISTING
+    model_family: existing_PE_models
+    source: TP53
+    exact_spacer_pbs_rtt_vs_ClinVar: 2
+    protocol: 必须审查候选、近缘位点、全部预训练／微调和选择历史；发表较晚不能代替
+    n_strictly_unseen: unknown
+  - fact_id: EXP.DIV.VS_CLINVAR
+    exact_spacer_pbs_rtt: 1
+    protocol: 线索，不是其余未见
+  - fact_id: EXP.SMALL.VS_CLINVAR
+    shared_keys_observation_not_N:
+      small_293T: 1551
+      small_A549: 1529
+    protocol: 线索，不是其余未见
+  - fact_id: EXP.SMALL.P2_PAPER
+    model_family: PRIDICT2.0
+    source: DeepPrime.Small
+    stages:
+      - public_test_feedback
+      - model_selection
+    exposure: unknown
+    note: 已作论文外部 benchmark；严格独立须再核查
+  - fact_id: EXP.MINSEPIE.ROWS
+    model_family: MinsePIE
+    results_rows_observation_not_N: 40436
+    screendata_rows_observation_not_N: 27362
+    must_not_add_rows: true
+    not_frozen_train_or_unseen_size: true
+    percIns_task: S01.ST.INS.relative_insertion_abundance
+    not_B1_or_B2: true
+stage_types_to_ledger:
+  - inputless_pretrain
+  - supervised_pe
+  - continue_learning
+  - finetune
+  - tune
+  - early_stop
+  - calibrate
+  - upstream_predictor
+  - public_test_feedback
+  - model_selection
+cross_task_isolation:
+  rule: 同一研究配置中，一项任务的最终查询不能经另一任务的标签、训练文件或上游拟合回流
+  final_holdout_protected_by: 相关观测与设计关系
+  if_task_specific_train_protocol:
+    isolate:
+      - run_state
+      - assets
+      - information_scope
+    cannot_jointly_claim_global_unseen: true
+  examples:
+    - TP53 B1 与 B2 共享 observation_id
+    - Diverse B2 与 B3 共享 barcode 观测
+datasail_policy:
+  role: 辅助
+  domain_identity_first: true
+  this_step_runs: false
+  later_use_requires:
+    - PE 身份约束
+    - 报告样本损失
+    - 生成清单后反查禁止边
+    - 无法定位则用来源内已证实对象关系
+    - 不以随机行划分代替新位点证据
+fit_protocols:
+  - fit_id: FP.BRG.MP.SET12
+    kind: measurement_bridge
+    s07_e2: E2.BRG.MP.SET12
+    scientific_task_id: S01.ST.INS.relative_insertion_abundance
+    who_may_fit: 仅 bridge_fit_members；须先找回历史过滤、合并顺序与共同序列名单
+    legal_member_set: recovered_historical_Set1_Set2_members_not_current_intersection
+    members_recovered: false
+    degrees_of_freedom: 未找回成员前不声明；找回后最多受约束尺度（偏移／斜率），禁止仿射到绝对效率
+    loss: 开发集原生 percIns 尺度残差与排序；正式损失在成员找回后登记
+    must_not_use_final_query: true
+    fit_executed: false
+    multiplier_frozen: false
+    fitted_values_written: false
+    if_members_not_recovered: 不冻乘数；只用原生 percIns
+  - fit_id: FP.BRG.MP.Z
+    kind: label_standardization
+    s07_e2: E2.BRG.MP.Z
+    scientific_task_id: S01.ST.INS.relative_insertion_abundance
+    who_may_fit: train 折内成员
+    legal_member_set: same_axis_name train fold
+    degrees_of_freedom: 折内均值／方差；禁止查询总体重算后称零样本
+    loss: 不开放主分析直至作用域登记
+    must_not_use_final_query: true
+    fit_executed: false
+    fitted_values_written: false
+    hide_under_deterministic_cleaning: forbidden
+  - fit_id: FP.BRG.S7.REP_ENDO
+    kind: measurement_bridge
+    s07_e2: E2.BRG.S7.REP_ENDO
+    scientific_task_id: S01.ST.B5.sensor_to_endogenous_or_in_vivo_regime
+    who_may_fit: 每细胞单独的 bridge_fit_members
+    legal_member_set: certified_pairs_per_cell_not_risk_index
+    pairing_certified: false
+    degrees_of_freedom: 恒等或简单偏移／斜率；三细胞分边
+    loss: 应用含义允许误差；平均相关高不足通过
+    must_not_use_final_query: true
+    fit_executed: false
+    fitted_values_written: false
+    must_not:
+      - 把 56/56/54 相加当 N
+      - 一细胞边传递到另一细胞
+      - Diverse HEK-K562 边传递到 sheet7
+      - 声称 reporter 与内源已等价
+    sheet7_ratio_reconstructable_is_not_equivalence: true
+  - fit_id: FP.CAL.A.OFFSET
+    kind: same_endpoint_output_calibration
+    track: A-calibrated
+    scientific_task_ids:
+      - S01.ST.B2.matched_endpoint_precise_edit_prediction
+      - S01.ST.B4.fixed_support_information_budget
+    who_may_fit: 合法 support 成员
+    legal_member_set: support_not_final_query
+    degrees_of_freedom: 对比例可比较仅偏移；形式为 sigmoid(logit(p_star)+b) 的协议，不写出数值 b
+    loss: 同终点原生单位残差
+    must_not_use_final_query: true
+    fit_executed: false
+    fitted_b_written: false
+    not_measurement_bridge: true
+    strictly_monotone_does_not_improve_within_group_rank: true
+  - fit_id: FP.CAL.A.MONOTONE
+    kind: same_endpoint_output_calibration
+    track: A-calibrated
+    scientific_task_id: S01.ST.B2.matched_endpoint_precise_edit_prediction
+    who_may_fit: 合法 support 成员
+    legal_member_set: support_not_final_query
+    degrees_of_freedom: 同终点严格单调映射
+    loss: 校准诊断，不在测试曲线上再拟合
+    must_not_use_final_query: true
+    fit_executed: false
+    fitted_values_written: false
+    strictly_monotone_does_not_improve_within_group_rank: true
+    not_measurement_bridge: true
+  - fit_id: FP.CAL.CONFORMAL
+    kind: interval_extension
+    track: A-interval
+    scientific_task_id: S01.ST.B2.matched_endpoint_precise_edit_prediction
+    who_may_fit: 独立目标背景校准集
+    legal_member_set: support_exchangeable_units_not_final_query
+    degrees_of_freedom: 预固定中心函数 c(x)；残差绝对值的顺序统计量
+    loss: 经验覆盖与宽度；n 对应独立／可交换单位，同一位点数百候选 ≠ 数百独立校准点
+    must_not_use_final_query: true
+    fit_executed: false
+    fitted_values_written: false
+  - fit_id: FP.FORBID.HEK_K562_AS_ERROR
+    kind: forbidden_fit
+    scientific_task_id: S01.ST.B3.cross_cell_editor_source_regime
+    who_may_fit: nobody
+    legal_member_set: none
+    degrees_of_freedom: none
+    loss: none
+    must_not_use_final_query: true
+    fit_executed: false
+    reason: HEK 与 K562 不得当作测量误差映射来拟合
+  - fit_id: FP.FORBID.MMR_AS_BATCH
+    kind: forbidden_fit
+    who_may_fit: nobody
+    legal_member_set: none
+    degrees_of_freedom: none
+    loss: none
+    must_not_use_final_query: true
+    fit_executed: false
+    reason: MMR／修复背景不得当批次拟合或 ComBat
+  - fit_id: FP.FORBID.COMBAT_OR_GLOBAL_Z
+    kind: forbidden_fit
+    who_may_fit: nobody
+    legal_member_set: none
+    degrees_of_freedom: none
+    loss: none
+    must_not_use_final_query: true
+    fit_executed: false
+    batch_corrected: false
+    reason: 禁止 ComBat 或全局 z-score 当尺度证明
+  - fit_id: FP.FORBID.CROSSLAB_SCALE
+    kind: forbidden_fit
+    who_may_fit: nobody
+    legal_member_set: none
+    degrees_of_freedom: none
+    loss: none
+    must_not_use_final_query: true
+    fit_executed: false
+    reason: 指定四族跨实验室测量桥接确认边为 0；本步不拟合跨实验室尺度
+  - fit_id: FP.FORBID.QUERY_DISTRIBUTION_AS_CLEANING
+    kind: forbidden_fit
+    who_may_fit: nobody
+    legal_member_set: none
+    degrees_of_freedom: none
+    loss: none
+    must_not_use_final_query: true
+    fit_executed: false
+    reason: 从完整目标数据学习的变换禁止藏在确定性清洗名下；无标签查询序列计算 ≠ 利用查询总体分布拟合
+k_and_delta_ruling:
+  status: 提案
+  not_sealed_official_query: true
+  no_reliable_delta_policy: 报告效应与区间，暂缓值得替换方法的二元判断
+  no_fake_sufficient_n: true
+  b1_k_development_candidates: [1, 3, 5]
+  b1_k_note: S05 提案值在此登记为开发候选；只在 N_g>=k 的固定面板比较；N_g<k 标不适用，禁止改成 min(k,N_g)
+  k_equals_Ng_is_not_method_evidence: true
+  diverse_conservative_window_b1:
+    n_groups_ge2_observation_not_N: 0
+    selection_metric_defined: false
+    random_closed_form_defined: false
+    cannot_relax_flanks_to_make_groups: true
+  quality_threshold: 读深／重复／背景扣除是资格门槛，不等于成功阈值；本步不填假的充分读深
+  tau_not_from_testset_percentile: true
+candidate_pool_rules:
+  b1_pool: 固定已测完整设计池 C_g
+  unmeasured_designs_remain_unknown: true
+  no_hidden_efficiency_filter_then_claim_prospective: true
+  generator_new_design_is_not_original_request_success: true
+  easyprime_four_rows_are_not_four_candidates: true
+  diverse_name_is_not_construct: true
+  no_joint_mae_across_Feat8_D16_Diverse: true
+coverage_denominator_rules:
+  U_m: 预登记能力内实例规则；S09–S10 物化成员；模型失败不改变规则
+  R_m: 数据及独立性就绪；缺权重／超时／弃权不缩小 R
+  S_m: 实际完成合格评价；S14 后才取得成功情况
+  do_not_report_actual_coverage_percent_this_step: true
+  zero_denominator: 不适用
+  unknown_denominator: 未核定
+  do_not_fill_0_or_100: true
+tfm:
+  ordinary: unpublished
+  public_package: public_unavailable
+  in_study: unknown
+  U01_to_U12: unknown
+  unknown_read_is_not_ignored_by_model: true
+  absence_does_not_exit_denominator: true
+fit_executed_flags:
+  document: false
+  all_fit_protocols: false
+  any_fitted_b_or_multiplier_written: false
+counts:
+  primary_roles: 4
+  auxiliary_roles: 5
+  total_role_definitions: 9
+  assignment_rules: 8
+  registered_exposure_facts: 10
+  fit_protocols: 11
+  fit_executed_true: 0

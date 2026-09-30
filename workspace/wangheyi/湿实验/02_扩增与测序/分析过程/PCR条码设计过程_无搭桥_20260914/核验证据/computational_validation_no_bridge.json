@@ -1,0 +1,69 @@
+{
+  "status": "PASS_COMPUTATIONAL_ONLY",
+  "checks": [
+    {
+      "check": "40 unique order sequences equal barcode plus genomic core",
+      "status": "PASS"
+    },
+    {
+      "check": "No old supplier bridge is present in any order sequence",
+      "status": "PASS"
+    },
+    {
+      "check": "All order oligos are 27 to 33 nt",
+      "status": "PASS"
+    },
+    {
+      "check": "All genomic-core Tm values are 59 to 62 C",
+      "status": "PASS"
+    },
+    {
+      "check": "All full oligos and all 20 matched pairs pass recalculated declared filters",
+      "status": "PASS"
+    },
+    {
+      "check": "All full order oligos have maximum homopolymer at most 3 nt",
+      "status": "PASS"
+    },
+    {
+      "check": "All edit sites are at least 45 bp from both genomic-primer 3prime ends",
+      "status": "PASS"
+    },
+    {
+      "check": "Customer PCR products are 219 to 236 bp and retain 64 to 81 bp nominal PE150 overlap",
+      "status": "PASS"
+    },
+    {
+      "check": "60 samples map five groups into each of 12 libraries",
+      "status": "PASS"
+    },
+    {
+      "check": "All saved Primer-BLAST results report only the intended product under their search conditions",
+      "status": "PASS"
+    }
+  ],
+  "recalculated_without_supplier_bridge": true,
+  "thermodynamic_recalculation": {
+    "oligos_checked": 40,
+    "pairs_checked": 20,
+    "full_oligo_length_nt_range": [
+      27,
+      33
+    ],
+    "max_hairpin_Tm_C": 46.32609522183958,
+    "max_self_dimer_Tm_C": 31.93533418519388,
+    "max_self_end_Tm_C": 19.830020757820193,
+    "max_pair_dimer_Tm_C": 15.01002336064181,
+    "max_pair_end_Tm_C": 11.813813678376619
+  },
+  "synthetic_demultiplexing": {
+    "status": "PASS",
+    "data_type": "synthetic, not wet-lab evidence",
+    "perfect_WT_and_edited_pairs": 120,
+    "single_substitution_cases": 5760,
+    "single_barcode_indel_cases": 9600,
+    "discordant_pairs_rejected": 240,
+    "low_quality_cases_rejected": 120,
+    "end_to_end_fastq_pairs": 5
+  }
+}

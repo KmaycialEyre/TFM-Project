@@ -1,0 +1,70 @@
+{
+  "date": "2026-09-23",
+  "agent": "S05-A",
+  "decision": "提案",
+  "verification_status": "未验证",
+  "invented_observations": false,
+  "contractions": [
+    {
+      "id": "CTR.DIVERSE.B1.FULLWIN",
+      "scientific_task_id": "S01.ST.B1.exact_edit_candidate_selection",
+      "action": "该窗 B1 无定义，不得放宽侧翼凑组",
+      "s04_block": "BLK.DIVERSE.B1.FULLWIN",
+      "evidence": "S04 independent observation: 29767 unique full 99 nt WT/product pairs; n_groups_ge2=0",
+      "example_Name_is_not_construct": {
+        "Name": "deletion_0",
+        "barcodes": ["ACGCCGCG", "CCTCCAAA"],
+        "s04_stress": "e1_stress_rows_2026-09-23.json same_Name_distinct_windows",
+        "block": "BLK.DIVERSE.NAME"
+      },
+      "hard_limit_not_missing_download": true
+    },
+    {
+      "id": "CTR.MINSEPIE.NOT_B2",
+      "scientific_task_id": "S01.ST.B2.matched_endpoint_precise_edit_prediction",
+      "redirect_to": "S01.ST.INS.relative_insertion_abundance",
+      "s04_block": "BLK.MINSEPIE.B2",
+      "example": "name=Gly4 experiment=FANCF_293T_PE2_3 percIns=1.8754581841027285",
+      "hard_limit_not_missing_download": true
+    },
+    {
+      "id": "CTR.TP53.NUTLIN.FUNC_SCREEN",
+      "scientific_task_ids": [
+        "S01.ST.FUNC.functional_recovery",
+        "S01.ST.SCREEN.enrichment_or_dropout"
+      ],
+      "action": "缺文件，收缩为扩展登记，不编造真值",
+      "s04_block": "BLK.TP53.NUTLIN",
+      "endpoint_contract_id": "EC.TP53.NUTLIN.unknown_missing_files.v0",
+      "do_not_fill_with": ["PEGG_score", "D16 corr_perc"],
+      "invented_observations": false
+    },
+    {
+      "id": "CTR.TRIP.LOCATION_PAUSED",
+      "scientific_task_id": "S01.ST.B5.sensor_to_endogenous_or_in_vivo_regime",
+      "action": "位置/染色质真值转换暂停；不把 sheet12 当源基因组 LUT 或大量 guide 的 B1 池",
+      "s04_block": "BLK.TRIP.LUT",
+      "endpoint_contract_id": "EC.PRIDICT2.SHEET12.TRIP_unverified_LUT.v0",
+      "example_barcode": "TTGAGGTGTACCGGAG",
+      "s04_row": "chr3:5775523 PE_editing_efficiency=50.428918",
+      "target_locus_id": null,
+      "empty_locus_must_not_share_global_id": true
+    },
+    {
+      "id": "CTR.P0.MISSING_FUNC_CELL",
+      "scientific_task_ids": [
+        "S01.ST.FUNC.functional_recovery",
+        "S01.ST.CELL.edited_cell_fraction"
+      ],
+      "action": "P0 登录号已冻、文件未取：不发明观测",
+      "s04_block": "BLK.P0.MISSING",
+      "contracts": [
+        "EC.HERGER.unknown_missing_files.v0",
+        "EC.PE7.unknown_missing_files.v0",
+        "EC.CFTR.unknown_missing_files.v0",
+        "EC.UTPE.unknown_missing_files.v0"
+      ],
+      "hard_limits": ["Herger HAP1 ≠ 原代 T", "GSE253424 ≠ pegRNA HT"]
+    }
+  ]
+}

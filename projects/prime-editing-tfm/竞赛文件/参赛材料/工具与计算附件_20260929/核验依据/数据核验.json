@@ -1,0 +1,92 @@
+{
+  "status": "PASS",
+  "candidate_count": 16,
+  "validation_predictions": 20250,
+  "formal_runs": 315,
+  "formal_prediction_records": 842380,
+  "model_inference_rerun": false,
+  "sources": [
+    {
+      "file": "workspace/wangheyi/湿实验/01_引导RNA设计/分析过程/selected_tfm_gradient16.json",
+      "sha256": "cf2483fd591c02855d71d43d93e70cfb2c9de54e3fbbdeb7c1f932190f153992"
+    },
+    {
+      "file": "workspace/xudongran/experiments/pe2_hela_localshot_policy/results/ranked_candidates_all.csv",
+      "sha256": "fa9aa8d91624c8acebb213aed59a31f5d754a5ddbfd51f6678a55d30f63edad8"
+    },
+    {
+      "file": "workspace/xudongran/experiments/pe2_hela_localshot_policy/runs/runx1_replacement_validated_v2/results/ranked_candidates_all.csv",
+      "sha256": "b70f3f36f6706ea293151097381945ffe1250ef25aa63dc511efb01a02f89440"
+    },
+    {
+      "file": "workspace/xudongran/experiments/pe2_hela_localshot_policy/results/validation_predictions_all.parquet",
+      "sha256": "867781b2cb7faa3c35faa23ea908ad8a6a786725985452c0109a7c7f07e82061"
+    },
+    {
+      "file": "workspace/xudongran/experiments/pe2_hela_localshot_policy/results/validation_selected_k.json",
+      "sha256": "fc66504a1d94315719df8b158b77914c69aade603f1452ca989d719b6edc1524"
+    },
+    {
+      "file": "workspace/xudongran/experiments/hek293t_cross_cell_adaptation/reports/formal_v1/main_experiment/per_run_metrics.csv",
+      "sha256": "9957b6dd861f05ded10441f31f73ae93f2e2f95e92af5317b37d4f3fdc240880"
+    },
+    {
+      "file": "workspace/xudongran/experiments/hek293t_cross_cell_adaptation/reports/formal_v1/main_experiment/ranking.csv",
+      "sha256": "90dd97b7196db1608e7384c109e4a9946905ec9823b03fb289fbf05ff4acf0d8"
+    },
+    {
+      "file": "workspace/xudongran/experiments/pe2_hela_localshot_policy/runs/runx1_replacement_validated_v2/results/manifests/scoring_task_000001.json",
+      "sha256": "2953ac83f598883a140e5b34cb86408ed8c5f9969c0282bee2763c29270ad9dc"
+    },
+    {
+      "file": "workspace/xudongran/experiments/pe2_hela_localshot_policy/results/source_assets_manifest.json",
+      "sha256": "6bdeb982bf7fcaa9775c3f1be932a4f7bb110097e7e378ec54e0964d071c8f36"
+    }
+  ],
+  "metrics": [
+    {
+      "k": 4,
+      "rows": 4050,
+      "loci": 3503,
+      "spearman": 0.6666071788310862,
+      "mae": 0.019576668739318848,
+      "rmse": 0.049642402678728104
+    },
+    {
+      "k": 8,
+      "rows": 4050,
+      "loci": 3503,
+      "spearman": 0.665765096255483,
+      "mae": 0.01904410496354103,
+      "rmse": 0.048191919922828674
+    },
+    {
+      "k": 16,
+      "rows": 4050,
+      "loci": 3503,
+      "spearman": 0.6686203903453593,
+      "mae": 0.018649054691195488,
+      "rmse": 0.04706596955657005
+    },
+    {
+      "k": 32,
+      "rows": 4050,
+      "loci": 3503,
+      "spearman": 0.6671619301650745,
+      "mae": 0.01840178295969963,
+      "rmse": 0.04635952040553093
+    },
+    {
+      "k": 64,
+      "rows": 4050,
+      "loci": 3503,
+      "spearman": 0.6585542213308474,
+      "mae": 0.01862749643623829,
+      "rmse": 0.04781229421496391
+    }
+  ],
+  "notes": [
+    "FANCF TGG to GGG remains NGG; generator pam_disrupted encodes sequence difference. Original scores retained.",
+    "HeLa k comparison is the parameter-selection validation, not an independent final test."
+  ]
+}

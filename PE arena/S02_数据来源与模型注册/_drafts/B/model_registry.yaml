@@ -1,0 +1,1326 @@
+# S02 Agent B 模型注册草表（M05）。静态入口核查 ≠ 原生已复现。
+# 禁止把图片勾选、文献推荐 TFM 格式、工程试跑组合写成能力或正式母集。
+schema_version: S02_draft_B
+step_id: S02
+agent: B
+document_type: model_registry
+status: S02_draft_unverified
+decision: 提案
+retrieval_date: '2026-09-17'
+evidence_cutoff_local_guides: '2026-09-14'
+not_a_native_reproduction: true
+not_an_adapter_implementation: true
+not_a_formal_model_pool: true
+does_not_claim_all_models: true
+version_or_commit: not_pinned
+notes:
+- 本文件只登记公开入口、论文线索与静态源码观察。未装载权重、未跑模型、未实现 adapter。
+- Track A/B 是执行赛道；B1–B7/R0 是任务族；B-data/B-method/B-feature 是学习用途。三者不得混名。
+- DeepPrime ClinVar 不能当 PRIDICT2.0 新监督或共同未见。MinsePIE 相对输出不能当绝对效率。
+- 工程试跑（DeepPrime、PRIDICT2.0、简单固定参照 + 核查 OptiPrime 背景路由）不是正式模型母集。
+- TFM 是未公开普通 baseline：无专属通道、专属特征、胜出要求。
+status_vocabulary:
+  inference_status:
+    static_entry_checked: 官方入口或缓存源码已静态阅读；未装载权重、未原生运行、未正式接通
+    repo_seen_sparse: 仓库 URL 存在；README/权重/论文状态未核全
+    unknown: 无足够证据
+    not_applicable: 非参数规则或不产生模型推理
+  learning_status:
+    training_code_seen_unverified: 见到训练脚本或声明；未核训练成员哈希、未复现训练
+    no_official_training_entry_seen: 当前检索未见可复现训练入口
+    not_applicable_nonparametric_rule: 无拟合对象的固定规则
+    unknown: 无足够证据
+  exposure_status:
+    partial_source_audit: 可行性审计对特定来源/配方给出部分成员线索；近缘位点与全部阶段未认证
+    unknown: 无足够证据
+    not_applicable: 不消费 PE 监督标签
+  asset_status:
+    weights_announced_not_loaded: 仓库或论文宣布权重/模型文件；本步未装载、未核摘要
+    repo_exists_sparse: 仓库存在但内容稀疏或空 README
+    public_unavailable: 公开检索未见可分发资产；研究内资产仍可能 unknown
+    unknown: 无足够证据
+cannot_auto_fill_from_global:
+- architecture_figure_capability_ticks
+- baselines_TFM_recommended_unified_schema
+- literature_performance_numbers_as_platform_capability
+- engineering_trial_combo_as_formal_mother_set
+- PrimeNet_retrained_directories_as_original_model_weights
+scientific_task_ids_s01:
+- S01.ST.B1.exact_edit_candidate_selection
+- S01.ST.B2.matched_endpoint_precise_edit_prediction
+- S01.ST.B3.cross_cell_editor_source_regime
+- S01.ST.B4.fixed_support_information_budget
+- S01.ST.B5.sensor_to_endogenous_or_in_vivo_regime
+- S01.ST.B6.product_purity
+- S01.ST.B6.offtarget_risk
+- S01.ST.B7.scheme_or_ngRNA_selection
+- S01.ST.INS.relative_insertion_abundance
+- S01.ST.FUNC.functional_recovery
+- S01.ST.SCREEN.enrichment_or_dropout
+- S01.ST.CELL.edited_cell_fraction
+- S01.ST.R0.native_replay_access_check
+models:
+- model_family_id: DeepPrime
+  model_variant_id: DeepPrime.GuideRNA_existing
+  display_name: DeepPrime／GenET 已有 guide 评分入口
+  paper:
+    citation: Yu et al. Prediction of efficiencies for diverse prime editing systems in multiple cell types. Cell 2023.
+    url: https://doi.org/10.1016/j.cell.2023.03.034
+    retrieval_date: '2026-09-17'
+  official_code:
+    - name: hkimlab/DeepPrime
+      url: https://github.com/hkimlab/DeepPrime
+      latest_release_seen: v1.1.0 (2023-08-12)；提交未固定
+    - name: GenET PrimeEditor.py
+      url: https://github.com/Goosang-Yu/genet/blob/main/genet/predict/PrimeEditor.py
+    - name: genet-models
+      url: https://github.com/Goosang-Yu/genet-models
+    - name: PyPI genet
+      url: https://pypi.org/project/genet/
+      version_seen: 0.17.2
+  version_or_commit_unknown: true
+  scoring_entry: genet.predict.DeepPrimeGuideRNA
+  generation_entry: 本变体无生成；生成见 DeepPrime.DeepPrime_generate
+  input_object_and_window: 已有 pegRNA；所查入口 target 强制 74 nt；PBS 须满足 reverse_complement(pbs)==target[21-len(pbs):21]；从固定 target 位置提取 spacer
+  edit_and_context_constraints: edit_len 只能 1/2/3；edit_type 为 sub/ins/del；不能截短 4 bp 以上编辑来通过检查
+  required_native_assets:
+    - 权重目录
+    - mean_231124.csv / std_231124.csv（所查 GenET 路径）
+    - DeepSpCas9 上游分数
+    - 全部集成成员
+  output_targets_units: 连续效率分数；所查路径为成员平均后 exp(mean)-1，单位为原生分数而非已验收百分比合同
+  training_history_and_upstream: ClinVar 主表配方 b97a1b7 排除字面 Test：非 Test 259910 / Test 28883；不等同已核部署权重。上游 DeepSpCas9。PBS 1–17、RTT 1–50、edit pos 1–30、edit len 1–3（README 声明，未按权重验收）
+  weights_availability: 仓库/GenET 宣布多细胞 DeepPrime-FT 与 base；本步未装载、未核哈希
+  training_code_availability: yumin-c/DeepPrime 见 train_base.py / train_ft.py；可行性审计缓存 dp_train_base.py
+  license_or_unknown: GenET PyPI 页面见 MIT；hkimlab/DeepPrime 许可证本步未单独核到，记 unknown
+  inference_status: static_entry_checked
+  learning_status: training_code_seen_unverified
+  exposure_status: partial_source_audit
+  asset_status: weights_announced_not_loaded
+  unknown_items:
+    - 部署权重与 b97a1b7 训练配方是否字节对应
+    - 全部 DeepPrime-FT 检查点清单与摘要
+    - 74 nt 窗口相对 CO nick 坐标的换算是否对所有来源成立
+  first_access_check:
+    level: static_source_and_cached_genet
+    native_run: false
+    weights_loaded: false
+    note: 缓存 genet_PrimeEditor.py 与官方文档交叉核对；静态核查 ≠ 原生已复现
+  candidate_scientific_task_ids:
+    - S01.ST.B1.exact_edit_candidate_selection
+    - S01.ST.B2.matched_endpoint_precise_edit_prediction
+    - S01.ST.B3.cross_cell_editor_source_regime
+    - S01.ST.R0.native_replay_access_check
+  cannot_auto_fill_from:
+    - 图片勾选
+    - 把 74 nt 读成 74 个特征
+    - 生成入口能力
+
+- model_family_id: DeepPrime
+  model_variant_id: DeepPrime.DeepPrime_generate
+  display_name: DeepPrime／GenET 设计生成入口
+  paper:
+    citation: Yu et al. Cell 2023.
+    url: https://doi.org/10.1016/j.cell.2023.03.034
+    retrieval_date: '2026-09-17'
+  official_code:
+    - url: https://github.com/Goosang-Yu/genet/blob/main/genet/predict/PrimeEditor.py
+    - docs: https://goosang-yu.github.io/genet/1_Predict/4_predict_pe/
+  version_or_commit_unknown: true
+  scoring_entry: 生成后再调用评分；不得把生成器当作已有候选 B1 入口
+  generation_entry: genet.predict.DeepPrime(seq) 从带编辑标记的序列枚举 PBS/RTT 组合
+  input_object_and_window: 含目标编辑的上下游序列；内部仍构造 74 nt target
+  edit_and_context_constraints: 所查生成路径同样受 1–3 bp 与类型检查；超出范围不能改长度后宣称支持
+  required_native_assets: 与 GuideRNA 评分相同的权重与标准化文件
+  output_targets_units: 候选表 + DeepPrime 分数；未测候选不是实验真值
+  training_history_and_upstream: 同 DeepPrime.base；生成空间不等于训练空间已验收
+  weights_availability: 同评分入口；未装载
+  training_code_availability: 同 DeepPrime 训练仓库
+  license_or_unknown: unknown_for_hkimlab_repo; GenET MIT seen_on_pypi
+  inference_status: static_entry_checked
+  learning_status: training_code_seen_unverified
+  exposure_status: partial_source_audit
+  asset_status: weights_announced_not_loaded
+  unknown_items:
+    - 生成参数默认值是否改变请求产物
+    - pecv_score / ClinVar 自动设计路径的暴露
+  first_access_check:
+    level: static_source
+    native_run: false
+    weights_loaded: false
+  candidate_scientific_task_ids:
+    - S01.ST.B7.scheme_or_ngRNA_selection
+    - S01.ST.R0.native_replay_access_check
+  cannot_auto_fill_from:
+    - 用生成替代 B1 已有候选
+    - 计算候选数量当作实验量
+
+- model_family_id: DeepPrime
+  model_variant_id: DeepPrime.base_and_FT_family
+  display_name: DeepPrime_base 与 DeepPrime-FT 细胞/编辑器检查点族
+  paper:
+    citation: Yu et al. Cell 2023.
+    url: https://doi.org/10.1016/j.cell.2023.03.034
+    retrieval_date: '2026-09-17'
+  official_code:
+    - url: https://github.com/hkimlab/DeepPrime
+    - training: https://github.com/yumin-c/DeepPrime
+  version_or_commit_unknown: true
+  scoring_entry: 按细胞/编辑器选择检查点后走 DeepPrimeGuideRNA 或源码 DeepPrime.py
+  generation_entry: 可选；与检查点选择独立登记
+  input_object_and_window: 与 GuideRNA 相同 74 nt 合同，除非另核到不同入口
+  edit_and_context_constraints: 无完全匹配检查点时只能登记源背景外推变体，不能静默改成目标背景模型
+  required_native_assets: 每个细胞×编辑器×scaffold/epegRNA 组合的独立权重；mean/std；集成成员
+  output_targets_units: 单一连续效率分数（论文 softplus 非负；GenET 路径另有 exp(mean)-1）。变换按所用入口冻结，不能混用
+  training_history_and_upstream: 基础 ClinVar；FT 使用 A549–PE2max、HEK293T–PE2 等 Small 子表（可行性审计配方，非正式权重认证）。Test 列只证明一次划分
+  weights_availability: README 列出 HEK293T/A549/DLD1/HCT116/HeLa/MDA-MB-231/NIH3T3 等多检查点；未装载
+  training_code_availability: train_ft.py 可见；未跑
+  license_or_unknown: unknown
+  inference_status: static_entry_checked
+  learning_status: training_code_seen_unverified
+  exposure_status: partial_source_audit
+  asset_status: weights_announced_not_loaded
+  unknown_items:
+    - 各 FT 检查点是否齐全可下载
+    - 论文训练范围与当前函数可编码范围是否一致
+  first_access_check:
+    level: readme_and_audit_tables
+    native_run: false
+    weights_loaded: false
+  candidate_scientific_task_ids:
+    - S01.ST.B1.exact_edit_candidate_selection
+    - S01.ST.B2.matched_endpoint_precise_edit_prediction
+    - S01.ST.B3.cross_cell_editor_source_regime
+    - S01.ST.R0.native_replay_access_check
+  cannot_auto_fill_from:
+    - 把全部 FT 检查点计为多个模型族
+    - 用测试来源挑选有利细胞权重
+
+- model_family_id: DeepPrime
+  model_variant_id: DeepPrime.Off_specified_site
+  display_name: DeepPrime-Off 指定脱靶位点打分
+  paper:
+    citation: Yu et al. Cell 2023（脱靶模块随主文/仓库说明；独立论文状态本步不另扩）
+    url: https://github.com/hkimlab/DeepPrime
+    retrieval_date: '2026-09-17'
+  official_code:
+    - url: https://github.com/hkimlab/DeepPrime
+    - genet: https://goosang-yu.github.io/genet/1_Predict/5_DeepPrime-Off/
+    - class: genet.predict.DeepPrimeOff（缓存源码含 setup；predict 依赖 Cas-OFFinder 结果）
+  version_or_commit_unknown: true
+  scoring_entry: 指定 pegRNA + 指定错配靶/74 nt off-context 打分
+  generation_entry: 位点发现属 Cas-OFFinder 等搜索器，须单独记录；不能把发现能力记入本变体
+  input_object_and_window: on-target DeepPrime 特征 + 脱靶 74 nt 上下文 + 错配信息
+  edit_and_context_constraints: README 称当前仅 HEK293T PE2 conventional scaffold 脱靶模型；指定位点打分 ≠ 全基因组发现
+  required_native_assets: DeepPrime-Off 权重；可选参考基因组/Cas-OFFinder 输出
+  output_targets_units: predicted_off_target_editing_efficiency（指定位点）
+  training_history_and_upstream: 训练成员本步 unknown；yumin-c/DeepPrime 有 train_off.py
+  weights_availability: 仓库宣布 PE2-off；未装载
+  training_code_availability: train_off.py 可见；未跑
+  license_or_unknown: unknown
+  inference_status: static_entry_checked
+  learning_status: training_code_seen_unverified
+  exposure_status: unknown
+  asset_status: weights_announced_not_loaded
+  unknown_items:
+    - 脱靶训练成员与阴性搜索空间
+    - GenET DeepPrimeOff.predict 完整路径是否与源码 DeepPrime.py off_run 等价
+  first_access_check:
+    level: static_source
+    native_run: false
+    weights_loaded: false
+  candidate_scientific_task_ids:
+    - S01.ST.B6.offtarget_risk
+    - S01.ST.R0.native_replay_access_check
+  cannot_auto_fill_from:
+    - 在靶效率头补造脱靶
+    - 未测位点当真阴性
+
+- model_family_id: PRIDICT
+  model_variant_id: PRIDICT.v1_intended_unintended_unedited
+  display_name: PRIDICT 1.0 产物三类头
+  paper:
+    citation: Mathis, Allam et al. Predicting prime editing efficiency and product purity by deep learning. Nat Biotechnol 2023.
+    url: https://doi.org/10.1038/s41587-022-01613-7
+    retrieval_date: '2026-09-17'
+  official_code:
+    - url: https://github.com/uzh-dqbm-cmi/PRIDICT
+  version_or_commit_unknown: true
+  scoring_entry: prieml 包运行已训练 PRIDICT 模型
+  generation_entry: 网页可输出候选 pegRNA/ngRNA/克隆寡核苷酸；B1 须绕开会改产物的重选
+  input_object_and_window: 参考/编辑后序列对 + 约 67 个预计算 pegRNA 特征；物理窗口 vs 训练视图本步未逐入口冻结
+  edit_and_context_constraints: 论文聚焦小替换及短 indel；跨实验绝对百分比需目标数据校准（论文声明，非正式验收）
+  required_native_assets: 已训练权重、特征计算依赖、归一化参数
+  output_targets_units: p_intended / p_unintended / p_no_edit；纯度仅当三类互斥且同分母时可由 E/(E+I) 确定性派生，须保存父输出
+  training_history_and_upstream: Library-1 类致病突变文库（论文 n≈92423 pegRNA）；与 PRIDICT2.0 训练窗口分列
+  weights_availability: 仓库宣布可本地运行；未装载
+  training_code_availability: 推理包为主；完整训练入口是否公开本步 unknown
+  license_or_unknown: unknown
+  inference_status: static_entry_checked
+  learning_status: unknown
+  exposure_status: unknown
+  asset_status: weights_announced_not_loaded
+  unknown_items:
+    - 与 PRIDICT2.0 输出维度不可直接继承
+    - 训练成员清单与公开测试暴露
+  first_access_check:
+    level: paper_and_repo_readme
+    native_run: false
+    weights_loaded: false
+  candidate_scientific_task_ids:
+    - S01.ST.B1.exact_edit_candidate_selection
+    - S01.ST.B2.matched_endpoint_precise_edit_prediction
+    - S01.ST.B6.product_purity
+    - S01.ST.R0.native_replay_access_check
+  cannot_auto_fill_from:
+    - 把 PRIDICT2.0 头当作 PRIDICT 1.0
+    - 无条件把三类概率当作绝对效率百分比
+
+- model_family_id: PRIDICT2
+  model_variant_id: PRIDICT2.deeppridict_existing_candidate
+  display_name: PRIDICT2.0 已有候选表直入预测
+  paper:
+    citation: Mathis et al. Machine learning prediction of prime editing efficiency across diverse chromatin contexts. Nat Biotechnol 2024.
+    url: https://doi.org/10.1038/s41587-024-02268-2
+    retrieval_date: '2026-09-17'
+  official_code:
+    - url: https://github.com/uzh-dqbm-cmi/PRIDICT2
+    - predict: pridict2_pegRNA_design.py 内部 deeppridict(pegdataframe, models_lst_dict)
+    - dataset: pridict/pridictv2/dataset.py
+  version_or_commit_unknown: true
+  scoring_entry: deeppridict；从已核实候选特征表继续预测，绕开候选重选
+  generation_entry: 本变体关闭生成；生成见 PRIDICT2.pegRNA_design_generate
+  input_object_and_window: 原始/变异序列、编辑位置列表、PBS/RT 区间、长度、Tm、缺失标志；99 nt 是常见生成结果不是全体硬限制；Diverse 表同时有物理 reporter 与 wide_initial_train
+  edit_and_context_constraints: 论文称至 15 bp、MMR- HEK293T 与 MMR+ K562 双头；实际入口须逐版本核查。B1 禁用自动共编辑
+  required_native_assets: 模型分支 A/B、run、归一化最大值缩放参数、Library-Diverse 百分位参考文件
+  output_targets_units: HEK293T(MMR-) 与 K562(MMR+) 相对效率分数；rank 与文库百分位分列，百分位绑定作者参考文件，不得在 PE Arena 测试集重定义
+  training_history_and_upstream: 缓存 PRIEML_Model 注释含 base_90k / base_390k（含 hyongbum ~300k）/ base_23k 及微调名。可行性审计：Model B 使用全部 DeepPrime ClinVar 288793 行，包括原 Test。Diverse 为原生训练/调参来源。Small 子表曾作论文外部 benchmark
+  weights_availability: 仓库可本地安装；未装载
+  training_code_availability: 训练脚本是否完整公开 unknown；推理与数据构造代码可见
+  license_or_unknown: GitHub 页面见 MIT License
+  inference_status: static_entry_checked
+  learning_status: training_code_seen_unverified
+  exposure_status: partial_source_audit
+  asset_status: weights_announced_not_loaded
+  unknown_items:
+    - 正式 Diverse 推理实际读取物理窗还是 wide_initial_train
+    - 默认 run vs 论文全部集成是否等价
+    - 完整 A/B/run 权重是否齐全
+  first_access_check:
+    level: cached_pridict2_predict_and_readme
+    native_run: false
+    weights_loaded: false
+  candidate_scientific_task_ids:
+    - S01.ST.B1.exact_edit_candidate_selection
+    - S01.ST.B2.matched_endpoint_precise_edit_prediction
+    - S01.ST.B3.cross_cell_editor_source_regime
+    - S01.ST.B5.sensor_to_endogenous_or_in_vivo_regime
+    - S01.ST.R0.native_replay_access_check
+  cannot_auto_fill_from:
+    - DeepPrime ClinVar 作为 PRIDICT2.0 新监督或共同未见
+    - 某份 99 nt 表当作全家族窗口承诺
+    - 与 ePRIDICT 分数相乘冒充作者原生模型
+
+- model_family_id: PRIDICT2
+  model_variant_id: PRIDICT2.pegRNA_design_generate
+  display_name: PRIDICT2.0 候选生成（single/batch editseq）
+  paper:
+    citation: Mathis et al. Nat Biotechnol 2024；协议 Mathis et al. Nat Protocols 2025.
+    url: https://github.com/uzh-dqbm-cmi/PRIDICT2
+    retrieval_date: '2026-09-17'
+  official_code:
+    - url: https://github.com/uzh-dqbm-cmi/PRIDICT2/blob/main/pridict2_pegRNA_design.py
+  version_or_commit_unknown: true
+  scoring_entry: 生成后的分数属生成策略输出；固定候选任务须改走 deeppridict 变体
+  generation_entry: single/batch；可选 silent bystander、灵活 indel 位置
+  input_object_and_window: sequence_name,editseq；editseq 含上下游与 (ref/alt)
+  edit_and_context_constraints: 生成选项可能改变产物或加入共编辑；B1 必须关闭；允许的共同优化走 B7
+  required_native_assets: 与评分变体相同
+  output_targets_units: 候选表、双头分数、百分位、可选 nicking guide 与克隆寡核苷酸；ngRNA 选项不是 PE3 效率头
+  training_history_and_upstream: 同 PRIDICT2.deeppridict_existing_candidate
+  weights_availability: 同评分变体
+  training_code_availability: 同评分变体
+  license_or_unknown: MIT seen_on_github
+  inference_status: static_entry_checked
+  learning_status: training_code_seen_unverified
+  exposure_status: partial_source_audit
+  asset_status: weights_announced_not_loaded
+  unknown_items:
+    - 各 add-on 是否改变请求产物
+  first_access_check:
+    level: readme
+    native_run: false
+    weights_loaded: false
+  candidate_scientific_task_ids:
+    - S01.ST.B7.scheme_or_ngRNA_selection
+    - S01.ST.R0.native_replay_access_check
+  cannot_auto_fill_from:
+    - 生成器更换 PBS/RTT 后仍称完成原 B1 请求
+
+- model_family_id: DeepPE
+  model_variant_id: DeepPE.quantification_scripts
+  display_name: DeepPE 补充代码中的效率定量脚本
+  paper:
+    citation: Kim et al. Predicting the efficiency of prime editing guide RNAs in human cells. Nat Biotechnol 2020/2021.
+    url: https://www.nature.com/articles/s41587-020-0677-y
+    retrieval_date: '2026-09-17'
+  official_code:
+    - url: https://github.com/hkimlab-PE/PE_SupplementaryCode
+    - folder: Supplementary Code 1_PE Efficiency
+  version_or_commit_unknown: true
+  scoring_entry: 无模型评分；此入口是 reads/效率定量
+  generation_entry: 无
+  input_object_and_window: 测序/计数材料（未在本步逐文件核）
+  edit_and_context_constraints: 不得当作预测模块
+  required_native_assets: 定量脚本依赖 unknown
+  output_targets_units: 实验效率定量，不是模型预测
+  training_history_and_upstream: 不适用为预测模型历史
+  weights_availability: 不适用
+  training_code_availability: 定量脚本可见目录；内容未逐文件核
+  license_or_unknown: GitHub 见 MIT License
+  inference_status: not_applicable
+  learning_status: not_applicable_nonparametric_rule
+  exposure_status: not_applicable
+  asset_status: unknown
+  unknown_items:
+    - Code 1 内部文件与论文补表对应关系
+  first_access_check:
+    level: repo_tree_readme
+    native_run: false
+    weights_loaded: false
+  candidate_scientific_task_ids:
+    - S01.ST.R0.native_replay_access_check
+  cannot_auto_fill_from:
+    - 把定量脚本误作 DeepPE 预测入口
+
+- model_family_id: DeepPE
+  model_variant_id: DeepPE.DeepPE_score
+  display_name: DeepPE 主预测模块（PBS/RTT 长度组合）
+  paper:
+    citation: Kim et al. Nat Biotechnol 2020/2021.
+    url: https://www.nature.com/articles/s41587-020-0677-y
+    retrieval_date: '2026-09-17'
+  official_code:
+    - url: https://github.com/hkimlab-PE/PE_SupplementaryCode
+    - folder: Supplementary Code 2_DeepPE
+  version_or_commit_unknown: true
+  scoring_entry: Code 2 预测模块（具体 py 文件名本步未列全）
+  generation_entry: 网页可枚举最多 24 个 DeepPE 设计；与评分分列
+  input_object_and_window: 文献整理称 47 nt 宽靶 + 17–37 nt RTT+PBS one-hot + 20 个生物特征。不得把该窗口填给 DeepPrime 74 nt 入口，也不得填给 TFM
+  edit_and_context_constraints: 论文/后续比较常指出 G-to-C 且 RTT position 5 等受限设计空间；实际支持域以配对权重为准，当前 unknown
+  required_native_assets: 与 DeepPE_score 配对的权重；生物特征计算软件版本
+  output_targets_units: DeepPE prediction score（连续 PE2 效率分数）
+  training_history_and_upstream: 作者 HT 文库；成员清单本步 unknown
+  weights_availability: 补充代码是否内含权重 unknown；未装载
+  training_code_availability: Code 2 目录存在；训练 vs 推理文件未逐一核
+  license_or_unknown: MIT seen_on_github
+  inference_status: static_entry_checked
+  learning_status: training_code_seen_unverified
+  exposure_status: unknown
+  asset_status: unknown
+  unknown_items:
+    - Code 2 内 DeepPE/PE_type/PE_position 文件与权重一一配对
+    - 47 nt 与后续 99 bp 比较中的窗口错配（PrimeNet 文章有讨论，不代替本项目原生验收）
+  first_access_check:
+    level: repo_tree_and_baselines_raw_material
+    native_run: false
+    weights_loaded: false
+    note: baselines/模型输入输出格式整理.md 仅作原材料，不升级为平台统一输入
+  candidate_scientific_task_ids:
+    - S01.ST.B1.exact_edit_candidate_selection
+    - S01.ST.B2.matched_endpoint_precise_edit_prediction
+    - S01.ST.R0.native_replay_access_check
+  cannot_auto_fill_from:
+    - PrimeNet 重训 DeepPE 目录冒充原版
+    - 与 PE_type / PE_position 分数拼成同一模型输出
+
+- model_family_id: DeepPE
+  model_variant_id: DeepPE.PE_type
+  display_name: DeepPE 配套 PE_type 子模型
+  paper:
+    citation: Kim et al. Nat Biotechnol 2020/2021.
+    url: https://www.nature.com/articles/s41587-020-0677-y
+    retrieval_date: '2026-09-17'
+  official_code:
+    - url: https://github.com/hkimlab-PE/PE_SupplementaryCode
+  version_or_commit_unknown: true
+  scoring_entry: PE_type prediction score；权重须与该头配对
+  generation_entry: 网页可给出约 23 个 PE_type 设计
+  input_object_and_window: 与主 DeepPE 不同设计空间；窗口/特征 unknown 直至文件级核验
+  edit_and_context_constraints: 比较不同编辑类型；不得并入 DeepPE_score 同一输出合同
+  required_native_assets: PE_type 专用权重
+  output_targets_units: PE_type prediction score
+  training_history_and_upstream: unknown（与主模型分列）
+  weights_availability: unknown
+  training_code_availability: unknown_file_level
+  license_or_unknown: MIT seen_on_repo
+  inference_status: static_entry_checked
+  learning_status: unknown
+  exposure_status: unknown
+  asset_status: unknown
+  unknown_items:
+    - 输入窗口、训练成员、权重文件名
+  first_access_check:
+    level: paper_and_layer2_instruction
+    native_run: false
+    weights_loaded: false
+  candidate_scientific_task_ids:
+    - S01.ST.B1.exact_edit_candidate_selection
+    - S01.ST.R0.native_replay_access_check
+  cannot_auto_fill_from:
+    - 与 DeepPE_score 混用
+
+- model_family_id: DeepPE
+  model_variant_id: DeepPE.PE_position
+  display_name: DeepPE 配套 PE_position 子模型
+  paper:
+    citation: Kim et al. Nat Biotechnol 2020/2021.
+    url: https://www.nature.com/articles/s41587-020-0677-y
+    retrieval_date: '2026-09-17'
+  official_code:
+    - url: https://github.com/hkimlab-PE/PE_SupplementaryCode
+  version_or_commit_unknown: true
+  scoring_entry: PE_position prediction score
+  generation_entry: 网页可给出约 10 个 PE_position 设计
+  input_object_and_window: unknown_file_level
+  edit_and_context_constraints: 比较不同编辑位置；独立变体
+  required_native_assets: PE_position 专用权重
+  output_targets_units: PE_position prediction score
+  training_history_and_upstream: unknown
+  weights_availability: unknown
+  training_code_availability: unknown_file_level
+  license_or_unknown: MIT seen_on_repo
+  inference_status: static_entry_checked
+  learning_status: unknown
+  exposure_status: unknown
+  asset_status: unknown
+  unknown_items:
+    - 输入窗口、训练成员、权重文件名
+  first_access_check:
+    level: paper_and_layer2_instruction
+    native_run: false
+    weights_loaded: false
+  candidate_scientific_task_ids:
+    - S01.ST.B1.exact_edit_candidate_selection
+    - S01.ST.R0.native_replay_access_check
+  cannot_auto_fill_from:
+    - 与 DeepPE_score 混用
+
+- model_family_id: OptiPrime
+  model_variant_id: OptiPrime.PREDICT_PE
+  display_name: OptiPrime 已有候选预测（PREDICT_PE.py）
+  paper:
+    citation: Hsu, Chen, Li et al. Mechanistic machine learning for prediction of prime editing outcomes. Nat Biotechnol 2026-08-12.
+    url: https://www.nature.com/articles/s41587-026-03261-7
+    retrieval_date: '2026-09-17'
+  official_code:
+    - url: https://github.com/alvin-hsu/optiprime-src
+    - predict: https://raw.githubusercontent.com/alvin-hsu/optiprime-src/main/PREDICT_PE.py
+    - web: https://optipri.me/
+  version_or_commit_unknown: true
+  scoring_entry: PREDICT_PE.py；从数据目录装载已有表，调用 RxModel
+  generation_entry: 本变体无；见 DESIGN_PE
+  input_object_and_window: 完整 pegRNA/PBS/RTT、编辑前后序列、异源双链与机制描述符；预处理从文件名解析实验室/细胞（stem.split('_')）并调整 time
+  edit_and_context_constraints: PE Arena 默认预测输入禁止文件名捷径；须由已核实 CO 显式提供背景并冻结 reference_context_id。缺失时间默认值不能当成实际观测时长
+  required_native_assets: 'weights/*、graphs/pe_model.rx、来源专属背景因子、时间/延迟参数'
+  output_targets_units: ODE 终点 predicted_editing_percent = 100 * c6(t)；另有机制伪速率中间量。PE3/PE5 辅助头另登记
+  training_history_and_upstream: 论文新实验与复用须分列；scripts/pe/0_pretrain_edit.py 与 1_train.py 可见。对 PE Arena 拟用查询的暴露 unknown
+  weights_availability: 'README 要求 --weight_dirs weights/*；本步未装载、未核覆盖'
+  training_code_availability: 训练脚本可见；未跑
+  license_or_unknown: unknown
+  inference_status: static_entry_checked
+  learning_status: training_code_seen_unverified
+  exposure_status: unknown
+  asset_status: weights_announced_not_loaded
+  unknown_items:
+    - 背景因子回退初始化值的可解释语义
+    - 权重目录是否覆盖全部来源组别
+    - PE3/indel 辅助模型资产
+  first_access_check:
+    level: fetched_PREDICT_PE_and_readme
+    native_run: false
+    weights_loaded: false
+    note: 2026-09-17 确认 PREDICT_PE.py 仍存在且含文件名路由；不是已可部署证明
+  candidate_scientific_task_ids:
+    - S01.ST.B1.exact_edit_candidate_selection
+    - S01.ST.B2.matched_endpoint_precise_edit_prediction
+    - S01.ST.B3.cross_cell_editor_source_regime
+    - S01.ST.R0.native_replay_access_check
+  cannot_auto_fill_from:
+    - 按测试来源挑有利实验室因子
+    - 作者默认背景证明新实验条件已知
+
+- model_family_id: OptiPrime
+  model_variant_id: OptiPrime.DESIGN_PE
+  display_name: OptiPrime 方案生成（DESIGN_PE.py）
+  paper:
+    citation: Hsu et al. Nat Biotechnol 2026.
+    url: https://www.nature.com/articles/s41587-026-03261-7
+    retrieval_date: '2026-09-17'
+  official_code:
+    - url: https://github.com/alvin-hsu/optiprime-src/blob/main/DESIGN_PE.py
+  version_or_commit_unknown: true
+  scoring_entry: 生成过程会调用预测；B1 不得用筛选后候选替换原请求
+  generation_entry: DESIGN_PE.py；edit_segments 组合同义密码子等
+  input_object_and_window: unedited 序列须从 protospacer 上游 4 bp 起；JSON job
+  edit_and_context_constraints: 可改变允许组件；固定产物 B1 禁用。固定 PBS=13 的子文库不能代表任意 PBS 优化
+  required_native_assets: 同 PREDICT 权重与反应图
+  output_targets_units: 设计提案与预测百分比；未测设计保持未知
+  training_history_and_upstream: 同 PREDICT
+  weights_availability: 同 PREDICT
+  training_code_availability: 同 PREDICT
+  license_or_unknown: unknown
+  inference_status: static_entry_checked
+  learning_status: training_code_seen_unverified
+  exposure_status: unknown
+  asset_status: weights_announced_not_loaded
+  unknown_items:
+    - DESIGN 与 PREDICT 的背景/时间默认是否一致
+  first_access_check:
+    level: readme
+    native_run: false
+    weights_loaded: false
+  candidate_scientific_task_ids:
+    - S01.ST.B7.scheme_or_ngRNA_selection
+    - S01.ST.R0.native_replay_access_check
+  cannot_auto_fill_from:
+    - 用 DESIGN 枚举结果替换 B1 已测池
+
+- model_family_id: MinsePIE
+  model_variant_id: MinsePIE.relative_insertion
+  display_name: MinsePIE 相对插入效率
+  paper:
+    citation: Koeppel, Weller et al. Prediction of prime editing insertion efficiencies using sequence features and DNA repair determinants. Nat Biotechnol 2023.
+    url: https://www.nature.com/articles/s41587-023-01678-y
+    retrieval_date: '2026-09-17'
+  official_code:
+    - url: https://github.com/JulianeWeller/MinsePIE
+    - zenodo: https://doi.org/10.5281/zenodo.7505833
+  version_or_commit_unknown: true
+  scoring_entry: minsepie.py / predict；输出 zscore，可选用户 mean/std 得到 percIns_predicted
+  generation_entry: 氨基酸同义/简并展开属 B7，不是默认评分
+  input_object_and_window: insert、spacer、PBS、HA、MMR；最终模型 10 个特征。默认 mmr=0 可能掩盖未知背景
+  edit_and_context_constraints: 同位点插入相对效率；相对丰度不能当 B2 绝对效率。VF_RTT_z 的随机结构参照 ≠ 实验效率 mean/std
+  required_native_assets: MinsePIE.sav / MinsePIE_v3.sav 等模型文件；ViennaRNA；结构参照种子
+  output_targets_units: z-score 相对插入；percIns_predicted 仅在合法 mean/std 且对象可对应时启用，仍是相对目标
+  training_history_and_upstream: README 称 MinsePIE.sav 训练于 22974 events / 2666 inserts / 四位点 / 三细胞 / PE2。可行性审计：部分 percIns 已含 Set1/Set2 缩放；不能把 27362 或 40436 行等同冻结模型训练规模
+  weights_availability: 仓库 models/ 宣布；未装载核验
+  training_code_availability: 特征/建模脚本可见；完整可复现训练 unknown
+  license_or_unknown: GitHub 见 MIT License
+  inference_status: static_entry_checked
+  learning_status: training_code_seen_unverified
+  exposure_status: partial_source_audit
+  asset_status: weights_announced_not_loaded
+  unknown_items:
+    - 部署模型与各 screen 训练成员对应
+    - 默认 mmr 与细胞映射表完整性
+  first_access_check:
+    level: cached_readme_and_audit
+    native_run: false
+    weights_loaded: false
+  candidate_scientific_task_ids:
+    - S01.ST.INS.relative_insertion_abundance
+    - S01.ST.B7.scheme_or_ngRNA_selection
+    - S01.ST.R0.native_replay_access_check
+  cannot_auto_fill_from:
+    - 相对插入改名为 B2 绝对效率
+    - 用当前测试池 mean/std 复原绝对率
+
+- model_family_id: OPED
+  model_variant_id: OPED.predict_core
+  display_name: OPED 编码/预测核心
+  paper:
+    citation: Design of prime-editing guide RNAs with deep transfer learning. Nat Mach Intell 2023.
+    url: https://www.nature.com/articles/s42256-023-00739-w
+    retrieval_date: '2026-09-17'
+  official_code:
+    - url: https://github.com/wenjiegroup/OPED
+    - help: https://bicdb.ncpsb.org.cn/OPED/help/
+    - read_data: pegRNA_PredictingCodes/read_data.py
+  version_or_commit_unknown: true
+  scoring_entry: pegRNA_PredictingCodes 预测核心；不复制整套网页服务
+  generation_entry: 网页/规则推荐 PE3/PE3b/ePE sgRNA 另列
+  input_object_and_window: 含 20 nt protospacer 的靶 DNA + 可变 PBS/RTT；官方五列 BED 按 EndLocation 取编辑位置，与 PrimeDesign 语法不同。不同文库分支对 extension 反向互补与切片不同
+  edit_and_context_constraints: 网页 schema、Django 字段长度与预测核心支持域分别登记；改变查询批次不能无声明改变 padding
+  required_native_assets: 部署权重、1/2/3-mer 字典、最大长度/补零规则
+  output_targets_units: oped_editing_score（主要用于排序）。论文另有在 PRIDICT 标签上重训的 intended/unintended/unedited 头，须另登记变体
+  training_history_and_upstream: 公开数据来自 DeepPE/Easy-Prime/PRIDICT 等（论文方法）；成员级暴露 unknown
+  weights_availability: 仓库/网页宣布；未装载
+  training_code_availability: 预测代码可见；训练数据读取脚本不能直接当无标签推理接口
+  license_or_unknown: GitHub 见 GNU GPL v3.0
+  inference_status: static_entry_checked
+  learning_status: training_code_seen_unverified
+  exposure_status: unknown
+  asset_status: weights_announced_not_loaded
+  unknown_items:
+    - 实际部署权重所属文库分支
+    - 三类产物重训权重是否单独发布
+  first_access_check:
+    level: repo_readme_and_layer2_notes
+    native_run: false
+    weights_loaded: false
+  candidate_scientific_task_ids:
+    - S01.ST.B1.exact_edit_candidate_selection
+    - S01.ST.R0.native_replay_access_check
+  cannot_auto_fill_from:
+    - 网页帮助范围替代预测核心支持域
+    - 训练读取脚本当推理接口
+
+- model_family_id: OPED
+  model_variant_id: OPED.design_or_web
+  display_name: OPED 网页/方案生成侧
+  paper:
+    citation: Nat Mach Intell 2023.
+    url: https://www.nature.com/articles/s42256-023-00739-w
+    retrieval_date: '2026-09-17'
+  official_code:
+    - url: https://github.com/wenjiegroup/OPED
+    - web: https://bicdb.ncpsb.org.cn/OPED/help/
+  version_or_commit_unknown: true
+  scoring_entry: 仅当完整合同下精确评分才进 B1；否则只保留生成
+  generation_entry: 网页设计与规则 sgRNA 推荐
+  input_object_and_window: 网页专有坐标/ID；数据库条目可能是计算设计
+  edit_and_context_constraints: 计算候选不是实验真值
+  required_native_assets: 网页后端与预测核心可能不同；分别核
+  output_targets_units: 排序 pegRNA 与推荐组合；不伪造效率真值
+  training_history_and_upstream: unknown_for_web_cache
+  weights_availability: unknown
+  training_code_availability: unknown
+  license_or_unknown: GPL-3.0 seen_on_github
+  inference_status: static_entry_checked
+  learning_status: unknown
+  exposure_status: unknown
+  asset_status: unknown
+  unknown_items:
+    - 网页与核心权重是否同一部署
+  first_access_check:
+    level: help_page_url
+    native_run: false
+    weights_loaded: false
+  candidate_scientific_task_ids:
+    - S01.ST.B7.scheme_or_ngRNA_selection
+  cannot_auto_fill_from:
+    - 设计数量计为实验量
+
+- model_family_id: EasyPrime
+  model_variant_id: EasyPrime.PE2_score
+  display_name: Easy-Prime PE2 效率评分
+  paper:
+    citation: 'Li et al. Easy-Prime: a machine learning-based prime editor design tool. Genome Biol 2021.'
+    url: https://doi.org/10.1186/s13059-021-02458-0
+    retrieval_date: '2026-09-17'
+  official_code:
+    - url: https://github.com/YichaoOU/easy_prime
+    - docs: https://easy-prime.readthedocs.io/en/latest/
+  version_or_commit_unknown: true
+  scoring_entry: 特征表 X → PE2 模型；rawX 四组件行聚合后评分
+  generation_entry: 本变体假定已有完整 sgRNA/PBS/RTT（PE2 无 ngRNA 不得填距离 0）
+  input_object_and_window: 23 个固定特征（DeepSpCas9、PBS/RTT 几何、编辑类型/长度、PAM 破坏、RNA 配对等）
+  edit_and_context_constraints: topX 已截取，不能替代完整 B1 池；可选第 12 列是预测效率不是实测
+  required_native_assets: PE2 XGBoost 模型、DeepSpCas9 上游、基因组 FASTA
+  output_targets_units: predicted PE2 efficiency
+  training_history_and_upstream: 多个已发表 PE 扩增子来源（论文）；成员级暴露 unknown
+  weights_availability: 仓库/PyPI 宣布；未装载
+  training_code_availability: unknown_file_level
+  license_or_unknown: MIT seen_on_github_and_paper
+  inference_status: static_entry_checked
+  learning_status: unknown
+  exposure_status: unknown
+  asset_status: weights_announced_not_loaded
+  unknown_items:
+    - 已有候选精确评分路径 vs 仅生成路径
+    - 特征是否含标签统计
+  first_access_check:
+    level: readme
+    native_run: false
+    weights_loaded: false
+  candidate_scientific_task_ids:
+    - S01.ST.B1.exact_edit_candidate_selection
+    - S01.ST.B2.matched_endpoint_precise_edit_prediction
+    - S01.ST.R0.native_replay_access_check
+  cannot_auto_fill_from:
+    - topX 当作完整候选池
+
+- model_family_id: EasyPrime
+  model_variant_id: EasyPrime.PE3_combo_and_generate
+  display_name: Easy-Prime PE3 组合评分与枚举生成
+  paper:
+    citation: Li et al. Genome Biol 2021.
+    url: https://doi.org/10.1186/s13059-021-02458-0
+    retrieval_date: '2026-09-17'
+  official_code:
+    - url: https://github.com/YichaoOU/easy_prime
+  version_or_commit_unknown: true
+  scoring_entry: PE3 模型对 pegRNA-ngRNA 组合打分
+  generation_entry: VCF/FASTA 枚举；PrimeDesign 标记输入仅网页支持，须分别验收
+  input_object_and_window: rawX 同一候选四行 sgRNA/PBS/RTT/ngRNA
+  edit_and_context_constraints: PE2 与 PE3 分列；缺失 ngRNA 是设计不适用
+  required_native_assets: PE3 模型、参考基因组
+  output_targets_units: predicted PE3 efficiency；排序组合
+  training_history_and_upstream: unknown_member_level
+  weights_availability: 宣布未装载
+  training_code_availability: unknown
+  license_or_unknown: MIT
+  inference_status: static_entry_checked
+  learning_status: unknown
+  exposure_status: unknown
+  asset_status: weights_announced_not_loaded
+  unknown_items:
+    - CLI 与网页输入差异是否改变候选池
+  first_access_check:
+    level: readme
+    native_run: false
+    weights_loaded: false
+  candidate_scientific_task_ids:
+    - S01.ST.B1.exact_edit_candidate_selection
+    - S01.ST.B7.scheme_or_ngRNA_selection
+  cannot_auto_fill_from:
+    - PE2 分数冒充 PE3 组合
+
+- model_family_id: PrimeNet
+  model_variant_id: PrimeNet.with_epigenetics
+  display_name: PrimeNet 含表观通道
+  paper:
+    citation: 'PrimeNet: rational design of Prime editing pegRNAs by deep learning. Brief Bioinform 2025; bbaf293.'
+    url: https://doi.org/10.1093/bib/bbaf293
+    retrieval_date: '2026-09-17'
+  official_code:
+    - url: https://github.com/bm2-lab/PrimeNet
+    - weights_file: PrimeNet.pth
+    - test: test.py
+  version_or_commit_unknown: true
+  scoring_entry: test.py 将参考/变异序列、DNase、甲基化、位置注释转为伪图像
+  generation_entry: 无独立生成器声明
+  input_object_and_window: wide_initial_target / wide_mutated_target；表观字母 Y→1 其他→0，未知值可能被静默当无信号。必须对应实际被编辑物理位置
+  edit_and_context_constraints: Dataset 仍读取 Validly_Edited/Unedited/Erroneously_Edited 标签字段；无标签推理须证明不依赖占位标签。mutated 表观是否仅为预测前坐标映射仍 unknown
+  required_native_assets: PrimeNet.pth；匹配细胞/组装的 DNase 与甲基化；位置注释表
+  output_targets_units: valid / unedited / erroneous 三类效率；不能沿用其他模型下标
+  training_history_and_upstream: 论文报告 HEK293T/K562 数据；成员级暴露 unknown。仓库 DeepPE/ PRIDICT/ deepprime 目录是他模型重训，不是原作者发布权重
+  weights_availability: PrimeNet.pth 文件名在仓库树可见；未装载、未核摘要
+  training_code_availability: train.py / train_val.py 可见
+  license_or_unknown: Apache License seen_on_readme
+  inference_status: static_entry_checked
+  learning_status: training_code_seen_unverified
+  exposure_status: unknown
+  asset_status: weights_announced_not_loaded
+  unknown_items:
+    - mutated 表观通道是否使用编辑后实验读数
+    - 占位标签是否泄漏进预处理
+    - sensor 来源基因组坐标误用风险
+  first_access_check:
+    level: github_tree_and_readme_2026-09-17
+    native_run: false
+    weights_loaded: false
+  candidate_scientific_task_ids:
+    - S01.ST.B1.exact_edit_candidate_selection
+    - S01.ST.B2.matched_endpoint_precise_edit_prediction
+    - S01.ST.B5.sensor_to_endogenous_or_in_vivo_regime
+    - S01.ST.B6.product_purity
+    - S01.ST.R0.native_replay_access_check
+  cannot_auto_fill_from:
+    - 用不相干染色质轨道补齐
+    - 重训目录冒充 DeepPE/PRIDICT/DeepPrime 原版
+
+- model_family_id: PrimeNet
+  model_variant_id: PrimeNet.no_epigenetics
+  display_name: PrimeNet 无表观信息权重
+  paper:
+    citation: Brief Bioinform 2025; bbaf293。无表观变体以仓库文件为准，论文是否同等验收 unknown
+    url: https://github.com/bm2-lab/PrimeNet
+    retrieval_date: '2026-09-17'
+  official_code:
+    - url: https://github.com/bm2-lab/PrimeNet
+    - weights_file: PrimeNet_noEpigenetics.pth
+    - model: model_noEpigenetics.py
+    - train: train_noEpigenetics.py
+  version_or_commit_unknown: true
+  scoring_entry: 无表观模型前向；不得给含表观权重填零冒充
+  generation_entry: 无
+  input_object_and_window: 序列与位置注释；不含 DNase/甲基化通道
+  edit_and_context_constraints: 缺失表观时应使用本变体，不能对 with_epigenetics 填零
+  required_native_assets: PrimeNet_noEpigenetics.pth
+  output_targets_units: 须按该头定义核验；本步 unknown 是否与三类头完全相同
+  training_history_and_upstream: unknown 相对含表观变体是否同数据
+  weights_availability: 文件名可见；未装载
+  training_code_availability: train_noEpigenetics.py 可见
+  license_or_unknown: Apache seen_on_readme
+  inference_status: static_entry_checked
+  learning_status: training_code_seen_unverified
+  exposure_status: unknown
+  asset_status: weights_announced_not_loaded
+  unknown_items:
+    - 无表观变体输出合同是否与含表观完全一致
+    - 论文是否将该文件作为正式发布权重
+  first_access_check:
+    level: github_tree_2026-09-17
+    native_run: false
+    weights_loaded: false
+  candidate_scientific_task_ids:
+    - S01.ST.B1.exact_edit_candidate_selection
+    - S01.ST.B2.matched_endpoint_precise_edit_prediction
+    - S01.ST.R0.native_replay_access_check
+  cannot_auto_fill_from:
+    - 含表观权重填零
+
+- model_family_id: ePRIDICT
+  model_variant_id: ePRIDICT.light
+  display_name: ePRIDICT-light 染色质可编辑性
+  paper:
+    citation: Mathis et al. Nat Biotechnol 2024；协议 2025.
+    url: https://doi.org/10.1038/s41587-024-02268-2
+    retrieval_date: '2026-09-17'
+  official_code:
+    - url: https://github.com/Schwank-Lab/epridict
+    - script: epridict_prediction.py
+  version_or_commit_unknown: true
+  scoring_entry: 按 hg38 位置读 bigWig 窗口；缺特征或整体低信号可不预测
+  generation_entry: 无 pegRNA 生成
+  input_object_and_window: chromosome, position_hg38；窗口 100/1000/2000/5000 bp 聚合。pyBigWig 0-based half-open。须用实际受编辑位置，sensor 来源坐标不得替代整合位置
+  edit_and_context_constraints: 训练于 K562；其他细胞为外推。light 与 full 分别冻结
+  required_native_assets: light 模型与对应轨道子集
+  output_targets_units: epridict_score 与 genome_percentile（参考基因组位置分布，不是当前测试池）
+  training_history_and_upstream: K562 ENCODE；成员 unknown
+  weights_availability: 仓库默认 light；未装载
+  training_code_availability: unknown
+  license_or_unknown: unknown
+  inference_status: static_entry_checked
+  learning_status: unknown
+  exposure_status: unknown
+  asset_status: weights_announced_not_loaded
+  unknown_items:
+    - 缺覆盖 vs 真零的全部拒绝规则
+  first_access_check:
+    level: readme
+    native_run: false
+    weights_loaded: false
+  candidate_scientific_task_ids:
+    - S01.ST.B5.sensor_to_endogenous_or_in_vivo_regime
+    - S01.ST.R0.native_replay_access_check
+  cannot_auto_fill_from:
+    - 与 PRIDICT2.0 分数相乘称原生模型
+    - 用错误位置轨道获得候选间差异
+
+- model_family_id: ePRIDICT
+  model_variant_id: ePRIDICT.full
+  display_name: ePRIDICT-full
+  paper:
+    citation: Mathis et al. Nat Biotechnol 2024.
+    url: https://github.com/Schwank-Lab/epridict
+    retrieval_date: '2026-09-17'
+  official_code:
+    - url: https://github.com/Schwank-Lab/epridict
+  version_or_commit_unknown: true
+  scoring_entry: full 模型（README 称需更多 ENCODE 数据集）
+  generation_entry: 无
+  input_object_and_window: 同 light，轨道集合更大
+  edit_and_context_constraints: 未下载全轨道则 missing_input，不得用 light 冒充 full
+  required_native_assets: full 权重 + 455 个 ENCODE 数据集（README 声明，未在本步清点）
+  output_targets_units: 同 epridict_score 合同须按 full 版本核
+  training_history_and_upstream: unknown_vs_light
+  weights_availability: 宣布；轨道资产体积与许可 unknown
+  training_code_availability: unknown
+  license_or_unknown: unknown
+  inference_status: static_entry_checked
+  learning_status: unknown
+  exposure_status: unknown
+  asset_status: weights_announced_not_loaded
+  unknown_items:
+    - 455 轨道清单、许可与磁盘资产是否可得
+  first_access_check:
+    level: readme
+    native_run: false
+    weights_loaded: false
+  candidate_scientific_task_ids:
+    - S01.ST.B5.sensor_to_endogenous_or_in_vivo_regime
+    - S01.ST.R0.native_replay_access_check
+  cannot_auto_fill_from:
+    - light 冒充 full
+
+- model_family_id: PrimeDesign
+  model_variant_id: PrimeDesign.rule_generate
+  display_name: PrimeDesign 规则生成
+  paper:
+    citation: Hsu et al. PrimeDesign software for rapid and simplified design of prime editing guide RNAs. Nat Commun 2021.
+    url: https://doi.org/10.1038/s41467-021-21337-7
+    retrieval_date: '2026-09-17'
+  official_code:
+    - url: https://github.com/pinellolab/PrimeDesign
+    - web: http://primedesign.pinellolab.org/
+  version_or_commit_unknown: true
+  scoring_entry: 无 PE 效率头；CFD 是 Cas9 特异性不是 PE 效率
+  generation_entry: 单条同时编码参考与编辑的序列；枚举 pegRNA/ngRNA；含 pooled/silent mutation 等选项
+  input_object_and_window: 标记编辑字符串；参数范围改变候选池
+  edit_and_context_constraints: 计算设计 ≠ 实测真值。B1 编码参考时必须关闭会改变请求产物的选项
+  required_native_assets: 软件与参数配置；不需要效率权重
+  output_targets_units: design_proposals / strategy_trace；不强行填 efficiency score
+  training_history_and_upstream: 非监督学习器；ClinVar 计算设计库是 designed_unmeasured
+  weights_availability: 不适用
+  training_code_availability: 不适用
+  license_or_unknown: 双许可：学术 AGPL；营利需另购（GitHub LICENSE，2026-09-17）
+  inference_status: static_entry_checked
+  learning_status: not_applicable_nonparametric_rule
+  exposure_status: not_applicable
+  asset_status: unknown
+  unknown_items:
+    - 默认参数与 pooled 模式对产物的全部影响
+  first_access_check:
+    level: paper_and_repo
+    native_run: false
+    weights_loaded: false
+  candidate_scientific_task_ids:
+    - S01.ST.B7.scheme_or_ngRNA_selection
+    - S01.ST.R0.native_replay_access_check
+  cannot_auto_fill_from:
+    - CFD 当 PE 效率
+    - PrimeVar 数据库行当实验观测
+
+- model_family_id: SimpleFixedReference
+  model_variant_id: SimpleFixed.R_random_equal_prob_without_replacement
+  display_name: 等概率随机（B1 解析期望）
+  paper:
+    citation: S01 简单固定参照.md（项目草案，非外部模型论文）
+    url: null
+    retrieval_date: '2026-09-17'
+  official_code: 本步不实现评分代码
+  version_or_commit_unknown: true
+  scoring_entry: 闭式 E[random_best_at_k]；需要抽签时用冻结公共随机序列
+  generation_entry: 无
+  input_object_and_window: 只使用池大小 N 与 k；不读取标签或序列
+  edit_and_context_constraints: 仅等概率、同成本、无额外组合约束的固定池。N<k 不适用；k=N 不能当方法有效证据
+  required_native_assets: 无
+  output_targets_units: 解析期望，不是 PE 效率预测
+  training_history_and_upstream: 不学习
+  weights_availability: 不适用
+  training_code_availability: 不适用
+  license_or_unknown: 项目内部参照
+  inference_status: not_applicable
+  learning_status: not_applicable_nonparametric_rule
+  exposure_status: not_applicable
+  asset_status: unknown
+  unknown_items:
+    - 哪些决策组最终有多候选从而使公式有定义（待 S06/S09）
+  first_access_check:
+    level: s01_document
+    native_run: false
+    weights_loaded: false
+  candidate_scientific_task_ids:
+    - S01.ST.B1.exact_edit_candidate_selection
+    - S01.ST.B3.cross_cell_editor_source_regime
+    - S01.ST.B4.fixed_support_information_budget
+    - S01.ST.B5.sensor_to_endogenous_or_in_vivo_regime
+  cannot_auto_fill_from:
+    - 弱错误输入对照
+    - 工程试跑名单升格正式母集
+
+- model_family_id: SimpleFixedReference
+  model_variant_id: SimpleFixed.R_public_hash_order
+  display_name: 冻结公共散列次序
+  paper:
+    citation: S01 简单固定参照.md
+    url: null
+    retrieval_date: '2026-09-17'
+  official_code: 未实现
+  version_or_commit_unknown: true
+  scoring_entry: 对 decision_unit_id+candidate_id 冻结散列
+  generation_entry: 无
+  input_object_and_window: 仅 ID；不读标签
+  edit_and_context_constraints: 无信息确定次序；若稳定优于随机优先排查泄漏
+  required_native_assets: 冻结散列算法版本
+  output_targets_units: 组内次序
+  training_history_and_upstream: 不学习
+  weights_availability: 不适用
+  training_code_availability: 不适用
+  license_or_unknown: 项目内部参照
+  inference_status: not_applicable
+  learning_status: not_applicable_nonparametric_rule
+  exposure_status: not_applicable
+  asset_status: unknown
+  unknown_items:
+    - 散列函数与并列政策（S08 冻结）
+  first_access_check:
+    level: s01_document
+    native_run: false
+    weights_loaded: false
+  candidate_scientific_task_ids:
+    - S01.ST.B1.exact_edit_candidate_selection
+  cannot_auto_fill_from:
+    - 用原始行号破并列
+
+- model_family_id: SimpleFixedReference
+  model_variant_id: SimpleFixed.R_geometry_heuristic_v0
+  display_name: 设计几何启发式草案
+  paper:
+    citation: S01 简单固定参照.md
+    url: null
+    retrieval_date: '2026-09-17'
+  official_code: 未实现；参数未冻结
+  version_or_commit_unknown: true
+  scoring_entry: 读取 pam_disrupted、pbs_length、rtt_length、edit_length、极端同聚物（确定性）
+  generation_entry: R_single_default_geometry 可另作 k=1 默认设计，本变体主用于组内排序
+  input_object_and_window: 预测前白名单中的设计几何
+  edit_and_context_constraints: 不读取效率标签、细胞名、来源、作者分数。组内特征为常数时退化为无信息次序。不得把 NYGenome PBS13/RTT16/NGG 说成普遍最优
+  required_native_assets: 无
+  output_targets_units: 组内启发式分数（区间 S08 冻结）
+  training_history_and_upstream: 不学习
+  weights_availability: 不适用
+  training_code_availability: 不适用
+  license_or_unknown: 项目内部参照
+  inference_status: not_applicable
+  learning_status: not_applicable_nonparametric_rule
+  exposure_status: not_applicable
+  asset_status: unknown
+  unknown_items:
+    - PBS/RTT 常用区间与加减分
+  first_access_check:
+    level: s01_document
+    native_run: false
+    weights_loaded: false
+  candidate_scientific_task_ids:
+    - S01.ST.B1.exact_edit_candidate_selection
+  cannot_auto_fill_from:
+    - 用查询标签调参
+    - Ridge 等未实现学习器冒充本参照
+
+- model_family_id: TFM
+  model_variant_id: TFM.unpublished_ordinary_baseline
+  display_name: TFM（未公开普通 baseline）
+  paper: unknown
+  official_code: unknown
+  version_or_commit_unknown: true
+  scoring_entry: unknown
+  generation_entry: unknown
+  input_object_and_window: 依实际提供材料；不得用文献推荐统一输入填写
+  edit_and_context_constraints: 图勾选 not_imported_from_figure；无专属通道/特征/胜出要求
+  required_native_assets: 冻结资产或可审计执行包；当前公开检索未见
+  output_targets_units: unknown；核实前不预接入 B2 绝对率或 B6 纯度
+  training_history_and_upstream: unknown
+  weights_availability: 公开检索未见可分发包；研究内资产 unknown
+  training_code_availability: unknown
+  license_or_unknown: unknown
+  inference_status: unknown
+  learning_status: unknown
+  exposure_status: unknown
+  asset_status: public_unavailable
+  unknown_items:
+    - U01–U12 除公开资产检索外仍保持 unknown（见 tfm_registry_s02.yaml）
+  first_access_check:
+    level: public_search_2026-09-17_no_new_materials
+    native_run: false
+    weights_loaded: false
+  candidate_scientific_task_ids:
+    - S01.ST.B1.exact_edit_candidate_selection
+    - S01.ST.B2.matched_endpoint_precise_edit_prediction
+    - S01.ST.R0.native_replay_access_check
+  cannot_auto_fill_from:
+    - 架构图 TFM-X 勾选
+    - baselines 推荐 TFM 输入输出列
+    - 工程试跑缺席或出席
+
+- model_family_id: DeepPrime6
+  model_variant_id: DeepPrime6.candidate
+  display_name: DeepPrime6 候选入口
+  paper: unknown
+  official_code:
+    - url: https://github.com/SKKUGE/deepprime6
+    - retrieval_date: '2026-09-17'
+    - note: 页面可打开；未见 README 正文、未见权重或论文 DOI
+  version_or_commit_unknown: true
+  scoring_entry: unknown
+  generation_entry: unknown
+  input_object_and_window: unknown
+  edit_and_context_constraints: 仓库存在不证明权重通过或论文状态已确定
+  required_native_assets: unknown
+  output_targets_units: unknown
+  training_history_and_upstream: unknown
+  weights_availability: unknown
+  training_code_availability: unknown
+  license_or_unknown: unknown
+  inference_status: repo_seen_sparse
+  learning_status: unknown
+  exposure_status: unknown
+  asset_status: repo_exists_sparse
+  unknown_items:
+    - 是否存在手稿、数据、权重、与 DeepPrime 主族关系
+  first_access_check:
+    level: github_page_2026-09-17
+    native_run: false
+    weights_loaded: false
+  candidate_scientific_task_ids: []
+  cannot_auto_fill_from:
+    - 指南脚注 URL 当作已发表模型
+    - 与 DeepPrime7 写成同一成熟度
+
+- model_family_id: DeepPrime7
+  model_variant_id: DeepPrime7.candidate
+  display_name: DeepPrime7 候选入口
+  paper:
+    status: unknown
+    github_description_seen: High-throughput profiling of PE7 systems enables PAM-optimized pegRNA design
+    url_repo: https://github.com/yumin-c/DeepPrime7
+    retrieval_date: '2026-09-17'
+    note: 作者主页将该库标为 manuscript 官方仓库；README.md 正文为空（0 行）。未见已发表 DOI，未见权重文件
+  official_code:
+    - url: https://github.com/yumin-c/DeepPrime7
+  version_or_commit_unknown: true
+  scoring_entry: unknown
+  generation_entry: unknown
+  input_object_and_window: unknown
+  edit_and_context_constraints: 仓库存在不证明可评测
+  required_native_assets: unknown
+  output_targets_units: unknown
+  training_history_and_upstream: unknown
+  weights_availability: unknown
+  training_code_availability: unknown
+  license_or_unknown: unknown
+  inference_status: repo_seen_sparse
+  learning_status: unknown
+  exposure_status: unknown
+  asset_status: repo_exists_sparse
+  unknown_items:
+    - 正式发表、训练范围、PAM 变体覆盖、权重
+  first_access_check:
+    level: github_readme_empty_2026-09-17
+    native_run: false
+    weights_loaded: false
+  candidate_scientific_task_ids: []
+  cannot_auto_fill_from:
+    - 空 README 推断接口
+
+- model_family_id: NYGenomePrimeEdit
+  model_variant_id: NYGenome.ClinVar_design_tool
+  display_name: NYGenome Prime Editing 设计资源（候选生成器）
+  paper: unknown
+  official_code:
+    - url: https://primeedit.nygenome.org/
+    - retrieval_date: '2026-09-17'
+  version_or_commit_unknown: true
+  scoring_entry: 无效率预测合同
+  generation_entry: 网页/批量 ClinVar 设计下载
+  input_object_and_window: 所查指南称批量入口标注 PBS 13、RTT 16、NGG；这是特定设计空间
+  edit_and_context_constraints: designed_unmeasured；定期更新须冻结下载日期
+  required_native_assets: 冻结下载快照
+  output_targets_units: 计算候选
+  training_history_and_upstream: 不适用
+  weights_availability: 不适用
+  training_code_availability: 不适用
+  license_or_unknown: unknown
+  inference_status: static_entry_checked
+  learning_status: not_applicable_nonparametric_rule
+  exposure_status: not_applicable
+  asset_status: unknown
+  unknown_items:
+    - 2026-09-17 未重新下载批量文件核验当前参数
+  first_access_check:
+    level: guide_url_not_redownloaded
+    native_run: false
+    weights_loaded: false
+  candidate_scientific_task_ids:
+    - S01.ST.B7.scheme_or_ngRNA_selection
+  cannot_auto_fill_from:
+    - 当作完整 PBS/RTT 优化能力或效率真值
+
+- model_family_id: PrimeVar
+  model_variant_id: PrimeVar.design_database
+  display_name: PrimeVar／PrimeDesign 计算变异目录（候选）
+  paper:
+    citation: 随 PrimeDesign 论文；数据库与论文验证实验分开
+    url: https://www.nature.com/articles/s41467-021-21337-7
+    retrieval_date: '2026-09-17'
+  official_code: unknown_separate_db_url
+  version_or_commit_unknown: true
+  scoring_entry: 预测分数若存在也不是实测真值
+  generation_entry: 计算候选目录
+  input_object_and_window: unknown
+  edit_and_context_constraints: designed_unmeasured
+  required_native_assets: unknown
+  output_targets_units: 设计条目
+  training_history_and_upstream: 不适用为 PE 监督
+  weights_availability: 不适用
+  training_code_availability: 不适用
+  license_or_unknown: unknown
+  inference_status: unknown
+  learning_status: not_applicable_nonparametric_rule
+  exposure_status: not_applicable
+  asset_status: unknown
+  unknown_items:
+    - 独立数据库入口与版本
+  first_access_check:
+    level: named_in_guides_only
+    native_run: false
+    weights_loaded: false
+  candidate_scientific_task_ids:
+    - S01.ST.B7.scheme_or_ngRNA_selection
+  cannot_auto_fill_from:
+    - 数据库行当观测
+
+- model_family_id: PRIMEDel
+  model_variant_id: PRIMEDel.paired_guide_generate
+  display_name: PRIME-Del 成对 guide / 长缺失生成（候选）
+  paper:
+    citation: Choi et al. Precise genomic deletions using paired prime editing. Nat Biotechnol 2021.
+    url: https://www.nature.com/articles/s41587-021-01025-z
+    retrieval_date: '2026-09-17'
+  official_code:
+    - url: https://github.com/shendurelab/Prime-del
+  version_or_commit_unknown: true
+  scoring_entry: unknown；单 guide 分数相乘不得当联合效率
+  generation_entry: 成对 prime editing 设计
+  input_object_and_window: 联合设计作为整体
+  edit_and_context_constraints: 不能把成对效率拆成两条单 guide 真值
+  required_native_assets: unknown
+  output_targets_units: 联合设计提案
+  training_history_and_upstream: unknown
+  weights_availability: unknown
+  training_code_availability: unknown
+  license_or_unknown: unknown
+  inference_status: repo_seen_sparse
+  learning_status: unknown
+  exposure_status: unknown
+  asset_status: unknown
+  unknown_items:
+    - 2026-09-17 未深入 README/权重
+  first_access_check:
+    level: guide_citation_only
+    native_run: false
+    weights_loaded: false
+  candidate_scientific_task_ids:
+    - S01.ST.B7.scheme_or_ngRNA_selection
+  cannot_auto_fill_from:
+    - 拆成两条单 guide 真值
+
+- model_family_id: PrimeNet
+  model_variant_id: PrimeNet.retrain_other_models_not_native
+  display_name: PrimeNet 仓库内他模型重训目录（非原版）
+  paper:
+    citation: PrimeNet 仓库 README Retrained Model Results
+    url: https://github.com/bm2-lab/PrimeNet
+    retrieval_date: '2026-09-17'
+  official_code:
+    - DeepPE/: Retrained DeepPE
+    - PRIDICT/: Retrained PRIDICT
+    - deepprime/: Retrained deepprime
+  version_or_commit_unknown: true
+  scoring_entry: 若使用必须登记为新变体，不能继承原版已验收能力
+  generation_entry: unknown
+  input_object_and_window: 重训可能改变窗口；PrimeNet 文讨论 DeepPE 47/99 bp 错配，不能证明原版泛化
+  edit_and_context_constraints: 第三方重训 ≠ 原作者发布
+  required_native_assets: 各重训目录权重；未核
+  output_targets_units: unknown
+  training_history_and_upstream: 重训数据与划分 unknown
+  weights_availability: 目录存在；未装载
+  training_code_availability: unknown
+  license_or_unknown: Apache on PrimeNet repo; 不改变原模型许可
+  inference_status: repo_seen_sparse
+  learning_status: unknown
+  exposure_status: unknown
+  asset_status: repo_exists_sparse
+  unknown_items:
+    - 重训是否可运行、输入是否被改写
+  first_access_check:
+    level: github_tree
+    native_run: false
+    weights_loaded: false
+  candidate_scientific_task_ids:
+    - S01.ST.R0.native_replay_access_check
+  cannot_auto_fill_from:
+    - 冒充 DeepPE / PRIDICT / DeepPrime 原版

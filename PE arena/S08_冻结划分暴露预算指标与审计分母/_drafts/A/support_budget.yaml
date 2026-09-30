@@ -1,0 +1,169 @@
+# S08 Agent A 支持预算草稿。日期 2026-09-26。
+# 规则合同，不是真表。不物化 support_manifest.parquet。
+# 开发网格 0/4/8/16/32 不是领域充分样本量。不填假的充分数字。
+# 同一标签多次使用只计一次获取量，但逐项记录用途。
+meta:
+  document: support_budget
+  date: 2026-09-26
+  agent: S08-A
+  status: S08_draft_proposal
+  decision: 提案
+  verification_status: 未验证
+  task_eligible: false
+  model_comparable: false
+  native_reproduction_claimed: false
+  protocol_id: PROT.S08.draft
+  protocol_status: 提案
+  benchmark_id: BM.S05.draft
+  benchmark_is_not_sealed_package: true
+  panel_id: unassigned
+  scientific_task_id: S01.ST.B4.fixed_support_information_budget
+  underlying_tasks_may_be_any_S01_ST: true
+  fit_executed: false
+  batch_corrected: false
+  this_step_does_not_materialize_support_table: true
+  no_fake_sufficient_n: true
+  companion_md: 支持预算.md
+  b4_is_not_a_third_track: true
+  b4_is_not_B_method: true
+support_use_types:
+  - use_id: SUP.CROSS_LOCUS
+    name_zh: 跨位点支持
+    also_called: 新背景跨位点支持
+    relation: 位点隔离
+    split_rule: 支持与查询位点隔离；固定支持位点及每位点候选采样
+    query_pool: 查询位点整组不进入支持
+    interpretable_use: 校准后服务新目标
+    not_called: 同目标继续优化
+  - use_id: SUP.SAME_TARGET_ITER
+    name_zh: 同目标迭代
+    also_called: 同目标继续选候选
+    relation: 已测候选及全部重复从查询池移出
+    split_rule: 支持候选的全部重复一起揭示，从剩余查询池移出
+    query_pool: 固定查询人群的剩余未揭示候选
+    interpretable_use: 当前目标内优化
+    not_called: 新位点泛化
+  - use_id: SUP.SAME_TARGET_CUMULATIVE_BEST
+    name_zh: 同目标累计最好结果
+    relation: 支持与后来实测共同计入最好结果及总成本
+    split_rule: 固定总实验预算的实际流程；已测结果计入累计最好
+    query_pool: 后续未测候选
+    interpretable_use: 固定总实验预算
+    not_called: 零支持前瞻选择
+  - use_id: SUP.ACTIVE_SELECTION
+    name_zh: 主动选择
+    also_called: 主动选择／检索
+    relation: 固定可见库、每轮揭示、状态继承与真实已测池
+    split_rule: 逐轮决策；未测候选保持未知
+    query_pool: 真实已测池外保持 unknown
+    interpretable_use: 逐轮决策
+    not_called: 对未测空间的保证
+comparison_constants:
+  same_support_sequence_and_nested_prefixes: true
+  fixed_query_population: true
+  record_sampling_draw_id: true
+  capacity_short_sources_get_own_budget_panel: true
+  capacity_short_sources_not_deleted_from_denominator: true
+development_grid:
+  support_loci_counts: [0, 4, 8, 16, 32]
+  role: 开发考察
+  is_domain_sufficient_sample_size: false
+  formal_budget_determined_by:
+    - 容量
+    - 用途
+    - 先导方差
+  this_step_fills_a_sufficient_number: false
+  sufficient_n_field: null
+acquisition_accounting:
+  same_label_multiple_uses_count_once: true
+  each_use_still_recorded: true
+  use_ledger_values:
+    - bridge
+    - impute
+    - feature_selection
+    - tune
+    - early_stop
+    - prediction_calibration
+    - interval_calibration
+    - context
+  changing_prediction_requires_budget_check: true
+  unlabeled_query_sequence_compute_vs_query_distribution_fit: 分别登记
+  learned_transform_from_full_target_cannot_hide_as_deterministic_cleaning: true
+support_manifest_field_contract:
+  note: 字段合同（规则），不是真表。S09 才物化固定 schema 的表；无合法支持时输出空表而不是空文件。
+  required_fields:
+    - field: protocol_id
+      meaning: 本协议标识
+      draft_value: PROT.S08.draft
+    - field: benchmark_id
+      meaning: 数据包占位，不是已封包
+      draft_value: BM.S05.draft
+    - field: panel_id
+      meaning: 面板成员留给 S10
+      draft_value: unassigned
+    - field: scientific_task_id
+      meaning: 底层或 B4 轴
+      namespace: S01.ST.*
+    - field: task_spec_id
+      meaning: 仅规格号
+      namespace: S05.TS.*
+    - field: support_use_id
+      meaning: 四类用途之一
+    - field: legal_object_id
+      meaning: 合法对象（设计／观测／位点代理）
+    - field: n_independent_loci
+      meaning: 独立位点数；未知写 unknown，不填 0 冒充已核
+    - field: n_independent_candidates
+      meaning: 独立候选数；Easy-Prime 四行 ≠ 四候选
+    - field: n_label_observations
+      meaning: 标签观测数；重复不另计获取量
+    - field: endpoint_contract_id
+      meaning: 终点合同
+    - field: budget_capacity
+      meaning: 本轮授权容量；开发网格值须标明 is_dev_grid
+    - field: authorized_scope
+      meaning: 授权作用域
+    - field: use_ledger
+      meaning: 用途列表（可多选，获取量仍计 1）
+    - field: sampling_draw_id
+      meaning: 抽样编号
+    - field: nested_prefix_id
+      meaning: 嵌套前缀，保证方法间共同支持序列
+    - field: query_population_id
+      meaning: 固定查询人群
+    - field: isolation_edge_ids
+      meaning: 引用 dependency_edges 中 isolation_selected 边
+    - field: fit_id
+      meaning: 若该支持用于拟合，引用 split_protocol 的 fit_id
+    - field: fit_executed
+      meaning: 必须 false，直至合法执行
+      draft_value: false
+    - field: role
+      meaning: support；不得写成 final_query
+    - field: acquisition_count
+      meaning: 同一标签多次使用只计 1
+  empty_support_policy: 无合法支持的协议输出有固定 schema 的空支持表，不能以空文件代替合同
+external_cost_ledger:
+  experimental_common_reference: 另有明细
+  external_track_cost: 另有明细
+  do_not_add_unlike_units_into_one_score: true
+fit_binding:
+  all_fit_executed: false
+  minsepie_members_recovered: false
+  minsepie_multiplier_frozen: false
+  no_fitted_b_written: true
+  a_calibrated_is_not_measurement_bridge: true
+  strictly_monotone_does_not_improve_within_group_rank: true
+hard_limits:
+  - 支持标签不得进入最终查询
+  - 同目标继续优化不得称为新位点泛化
+  - 不得把作者论文内部微调事后改称为本项目 B4
+  - 无隔离证据则本轴不开放正式主张
+  - HEK／K562 支持不得以校正掉细胞为目的
+  - 不得用查询标签做早停
+  - 缺少独立早停标签时用开发阶段固定步数
+counts:
+  support_use_types: 4
+  required_manifest_fields: 22
+  development_grid_points: 5
+  fake_sufficient_n_filled: 0

@@ -1,0 +1,657 @@
+# S03 Agent B 草稿 · 模型资产清单（机器可读）
+# 日期 2026-09-17。decision: 提案/未验证。非原生复现、非正式 adapter、非正式查询。
+# 缓存资料与实时上游版本分开。wangheyi/external 为个人克隆，本步未改写。
+# 单个 .pt/.pkl 不等于完整方法。
+schema_version: S03_draft_B
+step_id: S03
+agent: B
+document_type: artifact_manifest
+status: S03_draft_unverified
+decision: 提案
+retrieval_date: '2026-09-17'
+not_a_native_reproduction: true
+not_an_adapter_implementation: true
+not_a_formal_query: true
+containers_created: false
+numeric_equivalence_accepted: false
+weight_repos_downloaded_this_step: false
+v1_0_read: false
+notes:
+  - PE Arena 仓内无 .pt/.pkl；可学习权重出现在 workspace/wangheyi/external（只读引用）。
+  - 装载探查仅 keys-only torch.load；未 load_state_dict、未 dummy forward、未 strict 验收。
+  - strict=False 不得掩盖未加载层；本步未使用 strict=False 装入架构。
+  - DeepPrime6/7 实时 README 已非 S02 所见空壳，但仍不是原版 DeepPrime；权重未取回。
+  - PrimeNet 他模型目录与蒸馏 student.pth 不得冒充原版。
+  - TFM：ordinary unpublished baseline；公开包 unavailable；研究内 unknown；图勾选不导入。
+cache_vs_live:
+  pe_arena_cache: PE arena/可行性审计/原始资料/
+  personal_clone_not_pe_arena_cache: workspace/wangheyi/external/
+  live_checked_2026-09-17:
+    - {name: hkimlab/DeepPrime, release: v.1.1.0, url: 'https://github.com/hkimlab/DeepPrime/releases/tag/v.1.1.0'}
+    - {name: Goosang-Yu/genet, commit: 0d90bd10fb38239736b5baecdb129665da3d7ed3, version_seen: 0.17.2, url: 'https://github.com/Goosang-Yu/genet'}
+    - {name: Goosang-Yu/genet-models, ref: main, url: 'https://github.com/Goosang-Yu/genet-models'}
+    - {name: pinellolab/pridict2, commit: c133c35e205062e766bf515d1766169167e993b9, release_seen: '1.1', url: 'https://github.com/pinellolab/pridict2'}
+    - {name: yumin-c/DeepPrime, commit: b97a1b77375bbdb56f828829e65562315d832616, url: 'https://github.com/yumin-c/DeepPrime'}
+    - {name: DeepPrime6 weights.zip announced_sha256: ad16d3f267e73004310574982b1aefeec25456d513d654b410ec5d3b254e7e29, not_fetched: true}
+
+complete_method_requirements:
+  DeepPrime.GuideRNA_existing:
+    ensemble: model_0..4.pt（base）或 FT 的 final_model_*（通常 20）
+    input_dict: 74 nt target + PBS/RTT + edit_type/len；GenET select_cols 24 列
+    mean_std: Genet 路径 mean_231124.csv / std_231124.csv（列名）；训练路径 mean.csv / std.csv（列名不同、数值相同观察）
+    native_structure_software: ViennaRNA MFE（Tm/MFE 特征）
+    upstream_predictor: DeepSpCas9 TF checkpoint
+    chromatin_tracks: not_applicable
+  PRIDICT2.deeppridict_existing_candidate:
+    ensemble: Model A (pridict1_1) 与 Model B (pridict1_2)；每实验 run_0..4；每 run 17 statedict pkl + config
+    input_dict: 原始/变异序列、PBS/RT 区间、Tm、缺失标志等
+    mean_std: 最大值缩放参数（config/mconfig）；Library-Diverse 百分位 CSV 不是 mean/std 但为百分位输出必需
+    native_structure_software: 特征计算中的结构/Tm 依赖（版本未验收）
+    upstream_predictor: DeepCas9_Final TF 检查点（PRIDICT2/trained_models）
+    chromatin_tracks: not_applicable（ePRIDICT 才需要）
+  ePRIDICT.full:
+    chromatin_tracks: 论文/README 宣布约 455 ENCODE 轨道、约 624GB；未下载
+  ePRIDICT.light:
+    chromatin_tracks: 约 6 条轨道、约 5.3GB；未下载
+
+assets:
+  # ---------- DeepPrime / GenET GuideRNA ----------
+  - model_variant_id: DeepPrime.GuideRNA_existing
+    asset_kind: inference_source_cache
+    url_or_local_path: PE arena/可行性审计/原始资料/genet_PrimeEditor.py
+    version_or_commit: pe_arena_feasibility_cache
+    sha256_or_unknown: unknown
+    license_or_unknown: GenET PyPI 见 MIT；缓存副本许可 unknown_copy
+    purpose: 静态阅读 DeepPrimeGuideRNA / 74 nt / 1-3 bp / exp(mean)-1
+    required_for_complete_method: true
+    acquisition_status: cached_local
+    notes: 本地代码可读。静态调查 ≠ 原生已复现。live genet commit 0d90bd10 未钉入本缓存。
+
+  - model_variant_id: DeepPrime.GuideRNA_existing
+    asset_kind: ensemble_checkpoint
+    url_or_local_path: workspace/wangheyi/external/DeepPrime/models/DeepPrime/DeepPrime_base/model_{0..4}.pt
+    version_or_commit: hkimlab/DeepPrime 个人克隆；官方 release v.1.1.0
+    sha256_or_unknown: 'model_0=8e0eb2706babe7a5f77214cbce30f0d2bcbc25c476c80a41f98b293c98ce2f8a; model_1=81f3184d78646d23899799f4cc0986db5f69a933b7532603bf0178f806c485d1; model_2=db943d502e2a2dae10135d1baf4bc123026006ce7b52ca725c3763c27b097601; model_3=32418591dfad20fcb1192fee30da59b0bd23a147bdfc3e1408cdc32635454abb; model_4=20a9fcff3045414a847f9281392e05eab261791e802fd9d0c2cb0d46ed6217a8'
+    license_or_unknown: unknown_for_hkimlab
+    purpose: base 五成员集成
+    required_for_complete_method: true
+    acquisition_status: cached_local
+    notes: 不在 PE Arena 仓。仅对 model_0 做 keys-only 读取。未 forward。单文件 ≠ 完整方法。
+
+  - model_variant_id: DeepPrime.GuideRNA_existing
+    asset_kind: normalization_mean_std
+    url_or_local_path: workspace/wangheyi/external/DeepPrime/models/DeepPrime/DeepPrime_base/mean.csv|std.csv
+    version_or_commit: 同 DeepPrime_base 克隆
+    sha256_or_unknown: 'mean.csv=f7a9bfe1082b023585cb33fc42c46b87dc74edc2fd838f42abb82c2f6c16b2dd; std.csv=76f36aae9e362141473a20ac489810537c32e6854c983201886f8bf6303b05aa'
+    license_or_unknown: unknown_for_hkimlab
+    purpose: 训练脚本列名的 24 维 mean/std
+    required_for_complete_method: true
+    acquisition_status: cached_local
+    notes: 列名 PBSlen/Tm1/Tm2new/TmD/nGCcnt*。S03 快照见 _drafts/B/snapshots/DeepPrime_base_mean.csv。
+
+  - model_variant_id: DeepPrime.GuideRNA_existing
+    asset_kind: normalization_mean_std
+    url_or_local_path: https://raw.githubusercontent.com/Goosang-Yu/genet-models/main/genet_models/DeepPrime/DeepPrime_base/mean_231124.csv
+    version_or_commit: genet-models main 2026-09-17 读取
+    sha256_or_unknown: 'mean_231124 snapshot=ee788fdc60a517c8385cf781467d6550a39a64a4810f8ebe843cbc9dd003da6f; std_231124 snapshot=ee3aa8af18a962cdec182dd6e416b5bb6fe79557843751fae152809b22556203'
+    license_or_unknown: unknown
+    purpose: GenET 推理列名 mean/std（select_cols 对齐）
+    required_for_complete_method: true
+    acquisition_status: cached_local
+    notes: 785B 级 CSV，非权重仓库。本地 hkimlab 克隆无此文件名。数值与 mean.csv 相同、列名不同；Tm2new↔Tm3_RTT_cTarget_replaced。用错文件会错位。快照在 snapshots/。
+
+  - model_variant_id: DeepPrime.GuideRNA_existing
+    asset_kind: target_scale_dp_mean_std
+    url_or_local_path: workspace/wangheyi/external/DeepPrime/models/DeepPrime/DeepPrime_base/dp_mean.csv|dp_std.csv
+    version_or_commit: 同 DeepPrime_base
+    sha256_or_unknown: 'dp_mean=ef4b74d9d864d43633b041fbdb5ba000f1db2b6170b870997157eb7cb9c06a08; dp_std=47540d37eb4143657f9dc2bc901aaf29c965beba6dec18dcbba30286091469ca'
+    license_or_unknown: unknown
+    purpose: 标签侧缩放（训练可见）；与特征 mean/std 分列
+    required_for_complete_method: true
+    acquisition_status: cached_local
+    notes: dp_mean≈2.722, dp_std≈4.410。GenET 路径用 exp(mean)-1 而非论文 softplus；变换按入口冻结，不得混用。
+
+  - model_variant_id: DeepPrime.GuideRNA_existing
+    asset_kind: upstream_predictor
+    url_or_local_path: workspace/wangheyi/external/DeepPrime/models/DeepSpCas9/
+    version_or_commit: TF1 风格 PreTrain-Final-3-5-7-100-70-40-0.001-550-80-60
+    sha256_or_unknown: 'data=bc126d09b761594fe3a4e800269ad7cbc4e4fd9bfe7254bec958caf7f527488f; index=042104c20ce70b4a334e568433ebf79dc80e36329fc0f238ce6deab60355a61c; meta=e97e8d11a2f68a725820149bc51e15c627b44e23aa69c7ab270f1287db4548ad'
+    license_or_unknown: unknown
+    purpose: DeepSpCas9_score 特征
+    required_for_complete_method: true
+    acquisition_status: cached_local
+    notes: TensorFlow checkpoint，本步未用 TF 装载。缺此分数则 24 维输入不完整。
+
+  - model_variant_id: DeepPrime.GuideRNA_existing
+    asset_kind: native_structure_software
+    url_or_local_path: ViennaRNA（pip/conda 依赖，非本仓文件）
+    version_or_commit: 作者 req ViennaRNA==2.5.1；hkimlab clone req 2.5.0a5
+    sha256_or_unknown: unknown
+    license_or_unknown: unknown
+    purpose: MFE / 部分 Tm 相关特征
+    required_for_complete_method: true
+    acquisition_status: missing
+    notes: 本机默认 Python 3.13 与 .venv-pridict2 均未核到 ViennaRNA。未为探查安装。
+
+  - model_variant_id: DeepPrime.GuideRNA_existing
+    asset_kind: input_feature_schema
+    url_or_local_path: PE arena/可行性审计/原始资料/dp_utils_data.py
+    version_or_commit: pe_arena_feasibility_cache
+    sha256_or_unknown: unknown
+    license_or_unknown: unknown
+    purpose: 训练特征字典与列名
+    required_for_complete_method: true
+    acquisition_status: cached_local
+    notes: 与 Genet select_cols 列名不一致，见 mean vs mean_231124。
+
+  - model_variant_id: DeepPrime.GuideRNA_existing
+    asset_kind: official_weight_tree
+    url_or_local_path: https://github.com/Goosang-Yu/genet-models/tree/main/genet_models/DeepPrime/DeepPrime_base
+    version_or_commit: genet-models main 2026-09-17 API 列表
+    sha256_or_unknown: unknown
+    license_or_unknown: unknown
+    purpose: 官方同时提供 mean.csv 与 mean_231124.csv + model_0..4.pt
+    required_for_complete_method: true
+    acquisition_status: reconstructible_not_fetched
+    notes: 未再下载 .pt。个人克隆已有同名 .pt，是否字节等于 genet-models blob 未比。
+
+  # ---------- DeepPrime generate ----------
+  - model_variant_id: DeepPrime.DeepPrime_generate
+    asset_kind: inference_source_cache
+    url_or_local_path: PE arena/可行性审计/原始资料/genet_PrimeEditor.py
+    version_or_commit: pe_arena_feasibility_cache
+    sha256_or_unknown: unknown
+    license_or_unknown: GenET MIT seen_on_pypi
+    purpose: 生成入口 DeepPrime(seq)；生成后再评分
+    required_for_complete_method: true
+    acquisition_status: cached_local
+    notes: 完整方法资产与 GuideRNA 相同。不得用生成替代 B1 已有候选。
+
+  # ---------- DeepPrime FT family ----------
+  - model_variant_id: DeepPrime.base_and_FT_family
+    asset_kind: ensemble_checkpoint_family
+    url_or_local_path: workspace/wangheyi/external/DeepPrime/models/DeepPrime/DP_variant_*
+    version_or_commit: 个人克隆；18 个 FT 目录
+    sha256_or_unknown: unknown（未逐文件哈希全部 final_model_*）
+    license_or_unknown: unknown
+    purpose: 细胞×编辑器×scaffold 检查点；HEK PE2max 例见 final_model_0..19（20 成员）
+    required_for_complete_method: true
+    acquisition_status: cached_local
+    notes: 目录名 293T/A549/DLD1/HCT116/HeLa/MDA/NIH × PE2/PE2max/PE4max/NRCH/epegRNA。未逐成员装载。无完全匹配时不得静默改背景。
+
+  - model_variant_id: DeepPrime.base_and_FT_family
+    asset_kind: training_source_cache
+    url_or_local_path: PE arena/可行性审计/原始资料/dp_train_ft.py
+    version_or_commit: 对应 yumin-c/DeepPrime b97a1b77375bbdb56f828829e65562315d832616
+    sha256_or_unknown: unknown
+    license_or_unknown: unknown
+    purpose: FT 训练脚本线索
+    required_for_complete_method: false
+    acquisition_status: cached_local
+    notes: 训练代码可见 ≠ 已核部署权重由该脚本产生。n_models 与 20 个 final_model 对应关系未字节验收。
+
+  # ---------- DeepPrime Off ----------
+  - model_variant_id: DeepPrime.Off_specified_site
+    asset_kind: ensemble_checkpoint
+    url_or_local_path: workspace/wangheyi/external/DeepPrime/models/DeepPrime/DeepPrime_off/final_model_{0..4}.pt
+    version_or_commit: 个人克隆
+    sha256_or_unknown: '0=8e040440818b68e0a1b01ef17e654763ba1f16fe40a521690698d6aefe14ae84; 1=16bab4b795957d19b4d47dc5c740136739f69de087d052b7381573d3f49099f1; 2=0ed6fc32817e25d362b34ec18bda05b4b17b14662562069a396e035a7282bf74; 3=95e2fc9a85ec9b98e347a473c8876e56ab909999a922ff7c058f2f87bbc35822; 4=3ccdc9f3156eb56bffee23190f198440c3517b1cc79dd83a8afbbfefb820ff18'
+    license_or_unknown: unknown
+    purpose: 指定位点脱靶效率五成员
+    required_for_complete_method: true
+    acquisition_status: cached_local
+    notes: 未 keys-only。mean/std sha256 与 base 相同，不能据此断言 Off 与 base 特征合同相同。位点发现属 Cas-OFFinder，不计入本变体。
+
+  - model_variant_id: DeepPrime.Off_specified_site
+    asset_kind: inference_source
+    url_or_local_path: https://github.com/Goosang-Yu/genet/blob/main/genet/predict/functional.py
+    version_or_commit: genet 0.17.2 / 0d90bd10
+    sha256_or_unknown: unknown
+    license_or_unknown: MIT seen_on_pypi
+    purpose: 细胞×PE 到检查点目录映射（含 PE2-Off）
+    required_for_complete_method: true
+    acquisition_status: reconstructible_not_fetched
+    notes: 未把 genet 整包下载进 S03。缓存 genet_PrimeEditor.py 已读。
+
+  # ---------- PRIDICT 1.0 ----------
+  - model_variant_id: PRIDICT.v1_intended_unintended_unedited
+    asset_kind: ensemble_statedict
+    url_or_local_path: workspace/wangheyi/external/PRIDICT/trained_models/schwank_rnnattn/v3/train_val/run_{0..4}/model_statedict/
+    version_or_commit: 个人克隆；官方 release 线索 PRIDICT 1.0
+    sha256_or_unknown: unknown（未逐 pkl 哈希）
+    license_or_unknown: unknown
+    purpose: 每 run 11 个模块 pkl（encoder/attn/decoder 等）；W_mu (3,72) 与三类头一致观察
+    required_for_complete_method: true
+    acquisition_status: cached_local
+    notes: 仅 keys-only decoder.pkl（run_0）。完整方法=全部模块×所选 run。默认部署是否只用 run_0 未在本步用官方函数核验。
+
+  - model_variant_id: PRIDICT.v1_intended_unintended_unedited
+    asset_kind: model_config
+    url_or_local_path: workspace/wangheyi/external/PRIDICT/trained_models/schwank_rnnattn/v3/train_val/run_{0..4}/config/
+    version_or_commit: 个人克隆
+    sha256_or_unknown: unknown
+    license_or_unknown: unknown
+    purpose: exp_options.pkl / mconfig.pkl（含缩放等）
+    required_for_complete_method: true
+    acquisition_status: cached_local
+    notes: 未反序列化 config。跨版本 pickle ≠ 数值等价。
+
+  - model_variant_id: PRIDICT.v1_intended_unintended_unedited
+    asset_kind: official_repo
+    url_or_local_path: https://github.com/uzh-dqbm-cmi/PRIDICT
+    version_or_commit: not_pinned
+    sha256_or_unknown: unknown
+    license_or_unknown: unknown
+    purpose: 官方重建入口
+    required_for_complete_method: false
+    acquisition_status: reconstructible_not_fetched
+    notes: 未下载完整权重仓库。本地已有部分 statedict。
+
+  # ---------- PRIDICT2 ----------
+  - model_variant_id: PRIDICT2.deeppridict_existing_candidate
+    asset_kind: inference_source_cache
+    url_or_local_path: PE arena/可行性审计/原始资料/pridict2_predict.py
+    version_or_commit: pe_arena_feasibility_cache vs live c133c35e
+    sha256_or_unknown: unknown
+    license_or_unknown: MIT seen_on_github
+    purpose: 默认 run_ids=[0]；--use_5folds 平均 0-4
+    required_for_complete_method: true
+    acquisition_status: cached_local
+    notes: 另缓存 pridict2_dataset.py / process.py / README.md。缓存≠live。
+
+  - model_variant_id: PRIDICT2.deeppridict_existing_candidate
+    asset_kind: ensemble_statedict
+    url_or_local_path: workspace/wangheyi/external/PRIDICT2/trained_models/pridict1_{1,2}/exp_*/train_val/run_{0..4}/model_statedict/
+    version_or_commit: 个人克隆；live release 1.1 / commit c133c35e
+    sha256_or_unknown: unknown（未逐 pkl 哈希）
+    license_or_unknown: MIT seen_on_github
+    purpose: Model A=pridict1_1、Model B=pridict1_2；每 run 17 pkl（HEK/K562 双头）
+    required_for_complete_method: true
+    acquisition_status: cached_local
+    notes: 默认部署用 2023-08 实验 run_0。2023-12 额外 exp 不得自动当作发布部署。keys-only decoder_HEK run_0。W_mu (3,72)。未 forward。
+
+  - model_variant_id: PRIDICT2.deeppridict_existing_candidate
+    asset_kind: percentile_reference
+    url_or_local_path: workspace/wangheyi/external/PRIDICT2/dataset/20230913_Library_Diverse_Ranking_Percentile.csv
+    version_or_commit: 20230913；24135 行
+    sha256_or_unknown: 07225b63cbd00c134f1b3bfc7e17ed229fe3aa02318ea2f7315073835b2746f9
+    license_or_unknown: unknown
+    purpose: 文库百分位；不得在 PE Arena 测试集重定义
+    required_for_complete_method: true
+    acquisition_status: cached_local
+    notes: 相对效率头与百分位分列。
+
+  - model_variant_id: PRIDICT2.deeppridict_existing_candidate
+    asset_kind: upstream_predictor
+    url_or_local_path: workspace/wangheyi/external/PRIDICT2/trained_models/DeepCas9_Final/
+    version_or_commit: PreTrain-Final-False-3-5-7-100-70-40-0.001-550-True-80-60
+    sha256_or_unknown: unknown
+    license_or_unknown: unknown
+    purpose: 上游 Cas9 分数（与 DeepPrime DeepSpCas9 文件名不同）
+    required_for_complete_method: true
+    acquisition_status: cached_local
+    notes: 未用 TF 装载。不得与 DeepPrime DeepSpCas9 检查点混用直至哈希证明相同。
+
+  - model_variant_id: PRIDICT2.deeppridict_existing_candidate
+    asset_kind: native_structure_software
+    url_or_local_path: 特征流水线依赖（ViennaRNA/biopython 等，版本见 environment_spec）
+    version_or_commit: PRIDICT2 yml python 3.10.12 + torch 2.0.1 cpu 提案
+    sha256_or_unknown: unknown
+    license_or_unknown: unknown
+    purpose: Tm/结构特征
+    required_for_complete_method: true
+    acquisition_status: missing
+    notes: 未创建容器。本机 .venv-pridict2 有 torch 2.0.1 cpu，未验收数值等价。
+
+  - model_variant_id: PRIDICT2.pegRNA_design_generate
+    asset_kind: generation_entry
+    url_or_local_path: PE arena/可行性审计/原始资料/pridict2_predict.py
+    version_or_commit: pe_arena_feasibility_cache
+    sha256_or_unknown: unknown
+    license_or_unknown: MIT seen_on_github
+    purpose: single/batch 生成；权重与评分变体相同
+    required_for_complete_method: true
+    acquisition_status: cached_local
+    notes: B1 关闭会改产物的生成选项。
+
+  # ---------- DeepPE ----------
+  - model_variant_id: DeepPE.DeepPE_score
+    asset_kind: official_repo
+    url_or_local_path: https://github.com/hyungbumkim/DeepPE
+    version_or_commit: not_pinned
+    sha256_or_unknown: unknown
+    license_or_unknown: MIT seen_on_github
+    purpose: 主预测模块权重与 47 nt + 生物特征流水线
+    required_for_complete_method: true
+    acquisition_status: reconstructible_not_fetched
+    notes: PE Arena 与 wangheyi/external 未见原生 DeepPE 权重。PrimeNet/DeepPE/model_pth/deeppe.pth 是他模型目录，禁止冒充。
+
+  - model_variant_id: DeepPE.PE_type
+    asset_kind: weights
+    url_or_local_path: unknown_file_level
+    version_or_commit: unknown
+    sha256_or_unknown: unknown
+    license_or_unknown: MIT seen_on_repo
+    purpose: PE_type 专用权重
+    required_for_complete_method: true
+    acquisition_status: missing
+    notes: 不得并入 DeepPE_score 同一输出合同。
+
+  - model_variant_id: DeepPE.PE_position
+    asset_kind: weights
+    url_or_local_path: unknown_file_level
+    version_or_commit: unknown
+    sha256_or_unknown: unknown
+    license_or_unknown: MIT seen_on_repo
+    purpose: PE_position 专用权重
+    required_for_complete_method: true
+    acquisition_status: missing
+    notes: 独立变体。
+
+  - model_variant_id: DeepPE.quantification_scripts
+    asset_kind: quantification_code
+    url_or_local_path: DeepPE 补充 Code 定量脚本（未取回）
+    version_or_commit: unknown
+    sha256_or_unknown: unknown
+    license_or_unknown: MIT seen_on_github
+    purpose: 实验效率定量，不是预测模型
+    required_for_complete_method: false
+    acquisition_status: reconstructible_not_fetched
+    notes: inference_status=not_applicable。
+
+  # ---------- OptiPrime ----------
+  - model_variant_id: OptiPrime.PREDICT_PE
+    asset_kind: ode_weights
+    url_or_local_path: 官方仓库 weights/* 及 graphs/pe_model.rx（宣布；本地未见）
+    version_or_commit: not_pinned
+    sha256_or_unknown: unknown
+    license_or_unknown: unknown
+    purpose: RxModel 权重 model_1..5 + 图结构
+    required_for_complete_method: true
+    acquisition_status: reconstructible_not_fetched
+    notes: 未下载。文件名解析实验室/细胞不得作为 PE Arena 默认输入。
+
+  - model_variant_id: OptiPrime.DESIGN_PE
+    asset_kind: generation_plus_same_weights
+    url_or_local_path: 同 PREDICT 权重 + DESIGN_PE.py
+    version_or_commit: not_pinned
+    sha256_or_unknown: unknown
+    license_or_unknown: unknown
+    purpose: 设计入口；不得替代已有候选评分
+    required_for_complete_method: true
+    acquisition_status: reconstructible_not_fetched
+    notes: 本地无 OptiPrime 克隆。
+
+  # ---------- MinsePIE ----------
+  - model_variant_id: MinsePIE.relative_insertion
+    asset_kind: inference_source_cache
+    url_or_local_path: PE arena/可行性审计/原始资料/minsepie_modelling.py
+    version_or_commit: pe_arena_feasibility_cache；live MinsePIE v3.0.1
+    sha256_or_unknown: unknown
+    license_or_unknown: unknown
+    purpose: 相对插入（z / percIns）；≠ 绝对效率
+    required_for_complete_method: true
+    acquisition_status: cached_local
+    notes: 另缓存 dataprep.py / README.md。作者 split test_size=0.3 seed=0，不是五折。
+
+  - model_variant_id: MinsePIE.relative_insertion
+    asset_kind: xgboost_model
+    url_or_local_path: 官方 release/仓库模型文件（本地未见 .json/.ubj/.pkl）
+    version_or_commit: v3.0.1 宣布
+    sha256_or_unknown: unknown
+    license_or_unknown: unknown
+    purpose: 可执行相对插入模型
+    required_for_complete_method: true
+    acquisition_status: reconstructible_not_fetched
+    notes: 未下载权重。ViennaRNA 2.4.18 提案。load_status=not_attempted_missing_weights。
+
+  - model_variant_id: MinsePIE.relative_insertion
+    asset_kind: native_structure_software
+    url_or_local_path: ViennaRNA
+    version_or_commit: 作者 2.4.18（与 DeepPrime 2.5.x 不同）
+    sha256_or_unknown: unknown
+    license_or_unknown: unknown
+    purpose: 插入相关结构特征
+    required_for_complete_method: true
+    acquisition_status: missing
+    notes: 未安装。跨模型不得混用 ViennaRNA 小版本直至验收。
+
+  # ---------- OPED ----------
+  - model_variant_id: OPED.predict_core
+    asset_kind: weights
+    url_or_local_path: 官方入口（本步未取回本地权重）
+    version_or_commit: unknown
+    sha256_or_unknown: unknown
+    license_or_unknown: unknown
+    purpose: 核心预测权重与输入字典
+    required_for_complete_method: true
+    acquisition_status: reconstructible_not_fetched
+    notes: 无 PE Arena 缓存实现文件。完整方法资产清单仍 unknown 细节。
+
+  - model_variant_id: OPED.design_or_web
+    asset_kind: web_or_generate
+    url_or_local_path: unknown
+    version_or_commit: unknown
+    sha256_or_unknown: unknown
+    license_or_unknown: unknown
+    purpose: 设计/网页入口，与 predict_core 分列
+    required_for_complete_method: false
+    acquisition_status: unknown
+    notes: 未调查网页部署哈希。
+
+  # ---------- Easy-Prime ----------
+  - model_variant_id: EasyPrime.PE2_score
+    asset_kind: sklearn_or_py_model
+    url_or_local_path: 官方 model/PE2_model_final.py（宣布约 2.3MB）
+    version_or_commit: not_pinned
+    sha256_or_unknown: unknown
+    license_or_unknown: unknown
+    purpose: PE2 评分模型文件
+    required_for_complete_method: true
+    acquisition_status: reconstructible_not_fetched
+    notes: 本地无 Easy-Prime 克隆。未下载。
+
+  - model_variant_id: EasyPrime.PE3_combo_and_generate
+    asset_kind: sklearn_or_py_model
+    url_or_local_path: 官方 model/PE3_model_final.py
+    version_or_commit: not_pinned
+    sha256_or_unknown: unknown
+    license_or_unknown: unknown
+    purpose: PE3 组合/生成；与 PE2 分列
+    required_for_complete_method: true
+    acquisition_status: reconstructible_not_fetched
+    notes: 未取回。
+
+  # ---------- PrimeNet ----------
+  - model_variant_id: PrimeNet.with_epigenetics
+    asset_kind: torch_checkpoint
+    url_or_local_path: workspace/wangheyi/external/PrimeNet/PrimeNet.pth
+    version_or_commit: 个人克隆；GitHub 仍可重建
+    sha256_or_unknown: 0330a350faf201cfdedecf0b247a07c18cef2b4ee21aa57ffcbe01cf332cc67e
+    license_or_unknown: unknown
+    purpose: 有表观通道权重
+    required_for_complete_method: true
+    acquisition_status: cached_local
+    notes: torch.load 失败（zip 无 central directory；头 PrimeNet1/data.pkl）。当作不完整/LFS/损坏，不得当已装载。GitHub 重建入口仍有效。表观轨道未下载。
+
+  - model_variant_id: PrimeNet.no_epigenetics
+    asset_kind: torch_checkpoint
+    url_or_local_path: workspace/wangheyi/external/PrimeNet/PrimeNet_noEpigenetics.pth
+    version_or_commit: 个人克隆
+    sha256_or_unknown: 242bddcc34186fb4f909516026bce4caae3cdf73031ac768c539f06942508354
+    license_or_unknown: unknown
+    purpose: 无表观通道权重
+    required_for_complete_method: true
+    acquisition_status: cached_local
+    notes: 本步未对 noEpi 再 torch.load。完整方法仍需输入字典、归一化、结构/表观依赖分列。
+
+  - model_variant_id: PrimeNet.retrain_other_models_not_native
+    asset_kind: forbidden_standin
+    url_or_local_path: workspace/wangheyi/external/PrimeNet/{DeepPE,PRIDICT,deepprime,Distillation}/
+    version_or_commit: 个人克隆
+    sha256_or_unknown: 'Distillation/student.pth=9c23e7a58fa1f9f0f59a9f27e96bf881f65a37c65e3c70b5eac796f4a1d2648b'
+    license_or_unknown: unknown
+    purpose: 明确登记为非原版
+    required_for_complete_method: false
+    acquisition_status: cached_local
+    notes: 禁止用这些目录冒充 DeepPE / PRIDICT / DeepPrime 原版。
+
+  # ---------- ePRIDICT ----------
+  - model_variant_id: ePRIDICT.light
+    asset_kind: xgboost_json
+    url_or_local_path: https://github.com/uzh-dqbm-cmi/ePRIDICT （epridict_slim_xgboost_model.json 宣布）
+    version_or_commit: not_pinned
+    sha256_or_unknown: unknown
+    license_or_unknown: unknown
+    purpose: light 模型
+    required_for_complete_method: true
+    acquisition_status: reconstructible_not_fetched
+    notes: PE Arena 仅有 epridict_supp_README.md 与目录树缓存。模型 json 未取回。
+
+  - model_variant_id: ePRIDICT.light
+    asset_kind: chromatin_track
+    url_or_local_path: 官方宣布约 6 tracks / 5.3GB
+    version_or_commit: unknown
+    sha256_or_unknown: unknown
+    license_or_unknown: unknown
+    purpose: light 表观输入
+    required_for_complete_method: true
+    acquisition_status: missing
+    notes: 禁止为探查下载大轨道。load_status=not_attempted_missing_weights（轨道+模型均缺）。
+
+  - model_variant_id: ePRIDICT.full
+    asset_kind: xgboost_json
+    url_or_local_path: epridict_full_xgboost_model.json（宣布）
+    version_or_commit: not_pinned
+    sha256_or_unknown: unknown
+    license_or_unknown: unknown
+    purpose: full 模型
+    required_for_complete_method: true
+    acquisition_status: reconstructible_not_fetched
+    notes: 未取回。
+
+  - model_variant_id: ePRIDICT.full
+    asset_kind: chromatin_track
+    url_or_local_path: 官方宣布约 455 ENCODE / 624GB
+    version_or_commit: unknown
+    sha256_or_unknown: unknown
+    license_or_unknown: unknown
+    purpose: full 表观输入
+    required_for_complete_method: true
+    acquisition_status: missing
+    notes: 未下载。缺轨道则方法不完整。
+
+  # ---------- PrimeDesign ----------
+  - model_variant_id: PrimeDesign.rule_generate
+    asset_kind: rule_source
+    url_or_local_path: 官方 PrimeDesign 仓库/脚本（本步未钉）
+    version_or_commit: unknown
+    sha256_or_unknown: unknown
+    license_or_unknown: unknown
+    purpose: 规则生成；无拟合权重
+    required_for_complete_method: true
+    acquisition_status: reconstructible_not_fetched
+    notes: not_applicable 权重。生成 ≠ 效率预测。
+
+  # ---------- SimpleFixed ----------
+  - model_variant_id: SimpleFixed.R_random_equal_prob_without_replacement
+    asset_kind: rule_definition
+    url_or_local_path: S01 简单固定参照（只读）
+    version_or_commit: S01 草案
+    sha256_or_unknown: not_applicable
+    license_or_unknown: not_applicable
+    purpose: 无放回等概率随机
+    required_for_complete_method: true
+    acquisition_status: cached_local
+    notes: 无权重。工程试跑名单 ≠ 正式母集。
+
+  - model_variant_id: SimpleFixed.R_public_hash_order
+    asset_kind: rule_definition
+    url_or_local_path: S01 简单固定参照（只读）
+    version_or_commit: S01 草案
+    sha256_or_unknown: not_applicable
+    license_or_unknown: not_applicable
+    purpose: 公开哈希序
+    required_for_complete_method: true
+    acquisition_status: cached_local
+    notes: 无权重。
+
+  - model_variant_id: SimpleFixed.R_geometry_heuristic_v0
+    asset_kind: rule_definition
+    url_or_local_path: S01 简单固定参照（只读）
+    version_or_commit: S01 草案
+    sha256_or_unknown: not_applicable
+    license_or_unknown: not_applicable
+    purpose: 几何启发式 v0
+    required_for_complete_method: true
+    acquisition_status: cached_local
+    notes: 无权重。
+
+  # ---------- TFM ----------
+  - model_variant_id: TFM.unpublished_ordinary_baseline
+    asset_kind: public_package
+    url_or_local_path: none
+    version_or_commit: unknown
+    sha256_or_unknown: unknown
+    license_or_unknown: unknown
+    purpose: 未公开普通 baseline
+    required_for_complete_method: true
+    acquisition_status: missing
+    notes: asset_status=public_unavailable。研究内资产 unknown。无专属通道。图勾选不导入。baselines/模型输入输出格式整理.md 仅原材料。
+
+  # ---------- DeepPrime6 / 7 ----------
+  - model_variant_id: DeepPrime6.candidate
+    asset_kind: weights_archive
+    url_or_local_path: 'https://github.com/SKKUGE/deepprime6 （release v1.1 weights.zip）；Zenodo 10.5281/zenodo.22719979'
+    version_or_commit: v1.1 announced
+    sha256_or_unknown: ad16d3f267e73004310574982b1aefeec25456d513d654b410ec5d3b254e7e29
+    license_or_unknown: unknown
+    purpose: 候选方法权重（≠ 原版 DeepPrime）
+    required_for_complete_method: true
+    acquisition_status: reconstructible_not_fetched
+    notes: 未下载（约 595MB）。S02 记空壳；2026-09-17 live README 已有内容。仍不得冒充 Yu 2023 DeepPrime。
+
+  - model_variant_id: DeepPrime7.candidate
+    asset_kind: torch_checkpoint
+    url_or_local_path: 'https://github.com/yumin-c/DeepPrime7 宣布 models/deepprime7.pth + scaler（约 9.5MB）'
+    version_or_commit: live README 2026-09-17
+    sha256_or_unknown: unknown
+    license_or_unknown: unknown
+    purpose: 多头 CNN 候选；输出 DN/DC/DT/AN_M_EF
+    required_for_complete_method: true
+    acquisition_status: reconstructible_not_fetched
+    notes: 未取回。≠ PE7 数据对象。S02 空 README 与 live 已分叉，缓存与实时分开。
+
+  # ---------- S02 对齐的额外登记（非用户必做核心，但注册表有） ----------
+  - model_variant_id: NYGenome.ClinVar_design_tool
+    asset_kind: design_tool
+    url_or_local_path: unknown
+    version_or_commit: unknown
+    sha256_or_unknown: unknown
+    license_or_unknown: unknown
+    purpose: 设计工具，非效率模型
+    required_for_complete_method: false
+    acquisition_status: unknown
+    notes: 本步未深挖。
+
+  - model_variant_id: PrimeVar.design_database
+    asset_kind: database
+    url_or_local_path: unknown
+    version_or_commit: unknown
+    sha256_or_unknown: unknown
+    license_or_unknown: unknown
+    purpose: 设计库
+    required_for_complete_method: false
+    acquisition_status: unknown
+    notes: 本步未深挖。
+
+  - model_variant_id: PRIMEDel.paired_guide_generate
+    asset_kind: generator
+    url_or_local_path: unknown
+    version_or_commit: unknown
+    sha256_or_unknown: unknown
+    license_or_unknown: unknown
+    purpose: 成对 guide 生成
+    required_for_complete_method: false
+    acquisition_status: unknown
+    notes: 本步未深挖。

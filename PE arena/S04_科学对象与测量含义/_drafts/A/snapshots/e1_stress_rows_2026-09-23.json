@@ -1,0 +1,105 @@
+[
+  {
+    "set": "stress",
+    "family": "TP53",
+    "tag": "nonSNV_strand_+",
+    "peg_id": "peg_20268",
+    "variant_type": "INS",
+    "formula_match": true,
+    "PBS_RTT_5to3": "GGCTGCTCCCCCCGCTGGCCCCTGCACCAGCAGCT",
+    "predicted": "GGCTGCTCCCCCCGCTGGCCCCTGCACCAGCAGCT"
+  },
+  {
+    "set": "stress",
+    "family": "TP53",
+    "tag": "nonSNV_strand_-",
+    "peg_id": "peg_20265",
+    "variant_type": "INS",
+    "formula_match": true,
+    "PBS_RTT_5to3": "TGCAGGGGCCAGCGGGGGGAGCAGCCTCTGGCATTCTGGGAGCTT",
+    "predicted": "TGCAGGGGCCAGCGGGGGGAGCAGCCTCTGGCATTCTGGGAGCTT"
+  },
+  {
+    "set": "stress",
+    "family": "TP53",
+    "tag": "zero_aligned_not_measured_zero",
+    "peg_id": "peg_0",
+    "Reads_aligned_all_amplicons": 0,
+    "corr_perc": 0.0,
+    "WT_perc_backsub": 100.0,
+    "corr_perc_backsub": 0.0,
+    "interpretation": "file numeric 0 / WT_perc_backsub=100 is undefined measurement, not assayed zero edit"
+  },
+  {
+    "set": "stress",
+    "family": "TP53",
+    "tag": "positive_depth_identity",
+    "peg_id": "peg_4",
+    "aligned": 1698,
+    "WT": 1560,
+    "correct": 18,
+    "byproduct": 120,
+    "sum_ok": true
+  },
+  {
+    "set": "stress",
+    "family": "PRIDICT2",
+    "tag": "same_Name_distinct_windows",
+    "Name": "deletion_0",
+    "n_distinct_wide_initial_target_for_this_Name": 2,
+    "rows": [
+      {
+        "Name": "deletion_0",
+        "barcode": "ACGCCGCG",
+        "spacer": "GAGTGGGTAATCCTACTTAT",
+        "PBS": "AGTAGGATTACCC",
+        "RTT": "AAAATA",
+        "wide_initial_target": "GGCGTTTACAAGTGGGTAATCCTACTTATTGGACTTTCCCACATTTTACATATACTTTCTCATATGCCTATCAGAAAGCTATCACTTAGTAAAAAAATT",
+        "wide_mutated_target": "GGCGTTTACAAGTGGGTAATCCTACTTATTTTCCCACATTTTACATATACTTTCTCATATGCCTATCAGAAAGCTATCACTTAGTAAAAAAATTCTAGT"
+      },
+      {
+        "Name": "deletion_0",
+        "barcode": "CCTCCAAA",
+        "spacer": "GAGTGGGTAATCCTACTTAT",
+        "PBS": "AGTAGGATTACCC",
+        "RTT": "ATGTGGGAAAATA",
+        "wide_initial_target": "GGAGGTTACAAGTGGGTAATCCTACTTATTGGACTTTCCCACATTTTACATATACTTTCTCATATGCCTATCAGAAAGCTATCAAAAAAATTCTAGTTG",
+        "wide_mutated_target": "GGAGGTTACAAGTGGGTAATCCTACTTATTTTCCCACATTTTACATATACTTTCTCATATGCCTATCAGAAAGCTATCAAAAAAATTCTAGTTGGTTTA"
+      }
+    ]
+  },
+  {
+    "set": "stress",
+    "family": "PRIDICT2",
+    "tag": "spacer_20_extra_G",
+    "Name": "singlebpreplacement_0",
+    "spacer": "GCCAGTTAGCCACTGGCAAC",
+    "spacer_len": 20,
+    "starts_with_G": true,
+    "literal_len_19_would_reject": true
+  },
+  {
+    "set": "stress",
+    "family": "MinsePIE",
+    "tag": "percIns_ne_replicate_mean",
+    "name": "FANCF_10nt_seqs",
+    "experiment": "FANCF_293T_PE2_6",
+    "percIns_R1": 2.693361701800557,
+    "percIns_R2": 1.3125156290530815,
+    "percIns_R3": 0.0,
+    "percIns": 1.1462816646945242,
+    "arith_mean": 1.3352924436178795
+  },
+  {
+    "set": "stress",
+    "family": "DeepPrime",
+    "tag": "deletion_masked_edited74",
+    "No": 1,
+    "WT74_On": "GTGTTTTGGCGTGGAGGGAGGTCCAGGGGTGAAAATCATATCTATTCTGAAAGAAACAAACAGAGCAGGGATTA",
+    "Edited74_On": "xxxxxxxxxxGTGGAGGGAGGTCCGGGGTGAAAATxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+    "Edit_pos": 4,
+    "Edit_len": 1,
+    "Fold": "Test",
+    "Measured_PE_efficiency": 9.89010989
+  }
+]

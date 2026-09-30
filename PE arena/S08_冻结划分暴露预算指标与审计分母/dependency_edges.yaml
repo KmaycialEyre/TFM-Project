@@ -1,0 +1,706 @@
+# S08 正式交付（Agent C）。日期 2026-09-26。
+# 开发期协议登记（提案），不是 S13 封存。草稿路径引用，未改写草稿。
+# decision 仅提案/未验证。fit_executed 必须保持 false。task_eligible 必须保持 false。
+# bound_from: _drafts/A/dependency_edges.yaml
+# S08 Agent A 依赖边草稿。日期 2026-09-26。
+# decision: 提案 / 未验证。开发期协议登记，不是 S13 封存。
+# 每条边标明 existence=fact|protocol_selected，以及 isolation_selected。
+# 不把全部「相同背景」取传递闭包。不跑全库划分。不物化七表。
+# 普查数字与重合计数是独立观察，不是已验收 N。
+meta:
+  bound_from: _drafts/A/dependency_edges.yaml
+  integrator: Agent_C
+  authority: Agent_A
+  schema_version: S08_formal
+  document: dependency_edges
+  date: 2026-09-26
+  agent: S08-C
+  draft_agent: S08-A
+  status: S08_formal_unverified
+  decision: 提案
+  verification_status: 未验证
+  task_eligible: false
+  model_comparable: false
+  native_reproduction_claimed: false
+  protocol_id: PROT.S08.draft
+  protocol_status: 提案
+  benchmark_id: BM.S05.draft
+  benchmark_is_not_sealed_package: true
+  panel_id: unassigned
+  scientific_task_id_namespace: S01.ST.*
+  task_spec_id_namespace: S05.TS.*
+  do_not_use_T01_T15_as_task_id: true
+  fit_executed: false
+  batch_corrected: false
+  combat_run: false
+  global_zscore_used_as_scale_proof: false
+  did_not_run_datasail_or_groupkfold: true
+  did_not_materialize_seven_tables: true
+  did_not_download_sra: true
+  did_not_copy_feat8_fastq_weights: true
+  did_not_read_v1_0: true
+  census_counts_are_not_accepted_N: true
+  s06_directly_includable_is_not_accepted: true
+  companion_md: 依赖边与隔离规则.md
+  s07_compatibility_counts_for_reference_only:
+    可确定对应: 5
+    需要桥接: 5
+    分别评价: 28
+    合计边: 38
+    节点: 35
+    note: S07 兼容图计数，不是本文件边数，也不是已验收 N
+edge_type_catalog:
+  - edge_type_id: same_measurement
+    name_zh: 同一测量
+    definition: 同一次湿实验测量事件及其合法重定量／标签版本。共享 measurement_id。
+    default_isolation: 不得作为彼此独立的训练与查询证据；不得计为两份独立实验。
+    transitivity: 同一 measurement_id 的全部标签版本互相隔离。不沿细胞或来源传递。
+  - edge_type_id: technical_retest_or_reanalysis
+    name_zh: 技术重测／再分析
+    definition: 同一候选或同一文库的技术重复、重跑定量、文件同义列、作者 Fold 再切片。
+    default_isolation: 重测／再分析不增加独立训练或查询单位；Fold 不是生物重复。
+    transitivity: 只在同一设计×同一测量合同内闭合。不把同名 sheet 当新实验。
+  - edge_type_id: same_design
+    name_zh: 同一设计
+    definition: 角色化完整 pegRNA／插入组合（spacer、PBS、RTT、必要 ngRNA 角色）。
+    default_isolation: 同一设计的全部重复必须同进或同出查询池；不得拆成独立证据。
+    transitivity: 精确键相等才闭合。短片段或组件行不自动等于完整设计。
+  - edge_type_id: same_locus_or_near_sequence
+    name_zh: 同一实际位点／近缘序列
+    definition: 可核生物学位点或声明窗口内的近缘靶／同一目标编辑簇。
+    default_isolation: 新位点任务将相关位点／目标编辑整组隔离。
+    transitivity: 只按已声明比较片段闭合。禁止对「相同背景」或空位点取传递闭包。
+  - edge_type_id: shared_donor_or_batch
+    name_zh: 共同供体／批次
+    definition: 同一供体、转染批次、文库制备批次。MMR／细胞不是批次。
+    default_isolation: 已知共同供体／批次时，不得把两侧同时当作独立来源证据。
+    transitivity: 只在已证实批次键上闭合。禁止把细胞或修复背景当批次传递。
+  - edge_type_id: source_or_library_reuse
+    name_zh: 来源与文库复用
+    definition: 同一原生实验来源族或同一文库在另一论文／模型中被训练、调参或发表。
+    default_isolation: 复用不增加独立来源；已用于训练的文库不能改名为共同未见。
+    transitivity: 复用边不是桥接边。A 复用 B 且 B 复用 C 不自动证明 A 与 C 可联合。
+  - edge_type_id: cross_task_observation_ref
+    name_zh: 跨任务观测引用
+    definition: 同一 observation_id 被两个科学任务引用。换任务不铸造新实验。
+    default_isolation: 一项任务的最终查询不得经另一任务的标签、训练文件或上游拟合回流。
+    transitivity: 共享观测只证明同一实验对象，不证明两任务可共享拟合作用域。
+evidence_levels:
+  - level_id: source_explicit
+    meaning: 来源文件或 S04 合同直接给出身份键
+  - level_id: recovered_checked
+    meaning: S04／可行性审计已核回，仍不是已验收基准
+  - level_id: audit_clue
+    meaning: 精确重合或普查线索；不得推导「其余未见」
+  - level_id: protocol_rule
+    meaning: 本协议选取的隔离或非边规则，不是新湿实验事实
+  - level_id: unknown
+    meaning: 无法定位；保持 unknown，不得聚成一组
+isolation_requirement_catalog:
+  - isolation_id: ISO.NO_INDEPENDENT_TQ
+    applies_when: 同一测量、重定量或同一候选重复
+    rule: 一侧进入训练或支持，则另一侧不得作为独立最终查询证据
+  - isolation_id: ISO.NEW_LOCUS_WHOLE_CLUSTER
+    applies_when: 新位点泛化任务
+    rule: 相关位点与目标编辑整组留出；不得只按行或 Test 列切开
+  - isolation_id: ISO.KNOWN_LOCUS_RANGE
+    applies_when: 已知位点跨条件
+    rule: 允许训练见过源条件，必须写估计范围；不得写成 verified_unseen 新位点
+  - isolation_id: ISO.FAMILY_HOLDOUT_CHECK_SHARED
+    applies_when: 来源族留出
+    rule: 还须检查跨族共享位点／精确设计键；同来源许多新坐标 ≠ 许多独立位点
+  - isolation_id: ISO.REUSE_NOT_UNSEEN
+    applies_when: 文库或来源已被目标模型训练／调参／集使用
+    rule: 对要求未见训练来源的共同查询直接排除；随机重划不能洗掉
+  - isolation_id: ISO.CROSS_TASK_NO_BACKFLOW
+    applies_when: 同一研究配置中多任务共享观测
+    rule: 最终保留集按相关观测／设计关系统一保护
+  - isolation_id: ISO.FIT_SCOPE
+    applies_when: 桥接、校准、插补、特征选择、调参、早停
+    rule: 拟合成员必须是开发／支持合法集；禁止最终查询标签
+  - isolation_id: ISO.R0_AUTHOR_SPLIT_ONLY
+    applies_when: 作者 Test／Fold／逐 fold 分数
+    rule: 只用于 S01.ST.R0.native_replay_access_check；新泛化任务另行认证
+approximation_sequence_rule:
+  status: 提案
+  comparison_fragment: 目标编辑窗口与可核靶序列，不是短 PBS 或通用 scaffold
+  direction: 仅在 PE 取向已声明时比较对应链；取向未知则不连边
+  algorithm: 先精确键；近缘仅在已声明片段、覆盖与阈值下计算
+  coverage_and_threshold: 本步不填一个假的充分阈值；未声明则不连近缘边
+  does_not_form_locus_edge:
+    - 共享短 PBS
+    - 通用 scaffold
+    - 空 target_locus_id
+    - 仅 Name／HGVSp／ClinVar ID
+    - 仅 WT74 或 sensor 坐标冒充整合位点
+  empty_policy: 未知值不能哈希成同一个 LOCUS.UNKNOWN
+  no_hg38_fill: true
+datasail_and_groupkfold:
+  role: 辅助组织工具，不是领域身份
+  this_step_runs_full_library_split: false
+  if_used_later:
+    - 必须结合本文件的 PE 身份约束
+    - 必须报告因约束产生的样本损失
+    - 生成清单后反查 isolation_selected 为 true 的边
+    - 无法定位时按已证实的来源内对象关系使用
+    - 不能以随机行划分代替新位点证据
+    - 不能靠随机重划洗掉已登记的 seen
+hard_non_transitivity:
+  - 全部「相同背景」不得取传递闭包
+  - S07 局部可确定对应／需要桥接／分别评价边不自动传递到第三节点
+  - 相关高 ≠ 可互换测量
+  - HEK 与 K562 同 barcode 不是测量桥接边
+  - 四个审计研究族不是四个独立测试来源
+edges:
+  - edge_id: DE.FACT.MEAS.TP53.D16.UNF_BACKSUB
+    edge_type: same_measurement
+    existence: fact
+    isolation_selected: true
+    isolation_ids: [ISO.NO_INDEPENDENT_TQ]
+    evidence_level: recovered_checked
+    left: N.TP53.D16.UNF.A549
+    right: N.TP53.D16.BACKSUB.A549
+    s07_xref: E.DET.TP53.UNF_BACKSUB
+    scientific_task_ids:
+      - S01.ST.B1.exact_edit_candidate_selection
+      - S01.ST.B2.matched_endpoint_precise_edit_prediction
+    fact: D16 backsub 是同一测量的标签版本，不是新湿实验
+    protocol_use: 不得把 unfiltered 与 backsub 分置为独立训练与查询；同一 decision_unit 不得混用两 EC
+    must_not:
+      - 升格 B1
+      - 计为两份独立实验
+  - edge_id: DE.FACT.MEAS.TP53.D16.REPLICATES
+    edge_type: technical_retest_or_reanalysis
+    existence: fact
+    isolation_selected: true
+    isolation_ids: [ISO.NO_INDEPENDENT_TQ]
+    evidence_level: source_explicit
+    left: TP53.D16.R1
+    right: TP53.D16.R2_R3
+    scientific_task_ids:
+      - S01.ST.B1.exact_edit_candidate_selection
+      - S01.ST.B2.matched_endpoint_precise_edit_prediction
+    fact: D16 R1／R2／R3 是同一候选的三次 observation，不是三个 candidate
+    protocol_use: 任一重复进入支持或训练，全部重复从查询池移出
+  - edge_id: DE.FACT.MEAS.TP53.COUNTS_CORRPERC
+    edge_type: same_measurement
+    existence: fact
+    isolation_selected: true
+    isolation_ids: [ISO.NO_INDEPENDENT_TQ]
+    evidence_level: recovered_checked
+    left: TP53.D16.raw_counts
+    right: TP53.D16.corr_perc
+    s07_xref: E.DET.TP53.COUNTS_CORRPERC
+    scientific_task_ids:
+      - S01.ST.B2.matched_endpoint_precise_edit_prediction
+      - S01.ST.B6.product_purity
+    fact: 三类计数与 corr_perc 是同一测量的单位版本
+    protocol_use: 不得把一种分母换算成另一种后当独立标签
+    must_not:
+      - 把零对齐写成实测零
+  - edge_id: DE.FACT.MEAS.MP.RESULTS_SCREENDATA
+    edge_type: technical_retest_or_reanalysis
+    existence: fact
+    isolation_selected: true
+    isolation_ids: [ISO.NO_INDEPENDENT_TQ]
+    evidence_level: source_explicit
+    left: MinsePIE.results
+    right: MinsePIE.screendata
+    s07_xref: E.SEP.MP.RESULTS_SCREENDATA
+    scientific_task_ids:
+      - S01.ST.INS.relative_insertion_abundance
+    fact: screendata 是同族视图，不是新实验
+    protocol_use: 行数禁止相加；不得当两份独立训练规模
+    census_observation_not_N:
+      results_rows: 40436
+      screendata_rows: 27362
+  - edge_id: DE.FACT.MEAS.DP.FEAT8_REPROCESS
+    edge_type: technical_retest_or_reanalysis
+    existence: fact
+    isolation_selected: true
+    isolation_ids: [ISO.NO_INDEPENDENT_TQ, ISO.REUSE_NOT_UNSEEN]
+    evidence_level: source_explicit
+    left: DeepPrime.ClinVar.native_table
+    right: DeepPrime.ClinVar.Feat8_processed
+    scientific_task_ids:
+      - S01.ST.B2.matched_endpoint_precise_edit_prediction
+    fact: Feat8 处理后效率是同一公开表的处理版本
+    protocol_use: 不得与 D16 或 Diverse 百分数共同 MAE；AMB.DP.ZERO 单独登记
+  - edge_id: DE.FACT.MEAS.DP.SMALL.NO_DUPSEQ
+    edge_type: technical_retest_or_reanalysis
+    existence: fact
+    isolation_selected: true
+    isolation_ids: [ISO.NO_INDEPENDENT_TQ]
+    evidence_level: audit_clue
+    left: DeepPrime.Small.distinct_No
+    right: DeepPrime.Small.same_core_sequence_input
+    scientific_task_ids:
+      - S01.ST.B2.matched_endpoint_precise_edit_prediction
+    fact: Small 中不同 No. 可以对应相同序列输入而有不同测量值
+    protocol_use: 必须追溯重复实验／构建；不能凭不同编号当新设计，也不能自动平均
+  - edge_id: DE.FACT.REAN.P2.SPLITS_TRAINWIN
+    edge_type: technical_retest_or_reanalysis
+    existence: fact
+    isolation_selected: true
+    isolation_ids: [ISO.NO_INDEPENDENT_TQ]
+    evidence_level: recovered_checked
+    left: PRIDICT2.sheet2.physical_window
+    right: PRIDICT2.splits.misnamed_target
+    s07_xref: E.DET.P2.SPLITS_EQ_TRAINWIN
+    scientific_task_ids:
+      - S01.ST.R0.native_replay_access_check
+    fact: splits 列名同义仍只指向训练窗，不是新实验，也不是物理窗
+    protocol_use: 不得按名并入物理窗；R0 拟合窗保持 unknown 直至官方函数
+  - edge_id: DE.FACT.REAN.DP.FOLD_NOT_BIOREP
+    edge_type: technical_retest_or_reanalysis
+    existence: fact
+    isolation_selected: true
+    isolation_ids: [ISO.R0_AUTHOR_SPLIT_ONLY]
+    evidence_level: source_explicit
+    left: DeepPrime.ClinVar.Fold
+    right: DeepPrime.ClinVar.biological_replicate
+    scientific_task_ids:
+      - S01.ST.R0.native_replay_access_check
+    fact: Fold 是作者划分字段，不是生物重复
+    protocol_use: Fold 名不自动产生 verified_unseen
+  - edge_id: DE.FACT.REAN.P2.FIVEFOLD_MEAN
+    edge_type: technical_retest_or_reanalysis
+    existence: fact
+    isolation_selected: true
+    isolation_ids: [ISO.R0_AUTHOR_SPLIT_ONLY]
+    evidence_level: source_explicit
+    left: PRIDICT2.Diverse.per_fold_score
+    right: PRIDICT2.Diverse.five_fold_mean
+    scientific_task_ids:
+      - S01.ST.R0.native_replay_access_check
+    fact: Diverse 发布表含逐 fold 与五折平均分数
+    protocol_use: 逐 fold 留出分数只用于 R0；五折平均不是整体折外预测
+  - edge_id: DE.FACT.DES.TP53.PEG_ID
+    edge_type: same_design
+    existence: fact
+    isolation_selected: true
+    isolation_ids: [ISO.NO_INDEPENDENT_TQ]
+    evidence_level: source_explicit
+    left: TP53.peg_id
+    right: TP53.complete_pegRNA_roles
+    scientific_task_ids:
+      - S01.ST.B1.exact_edit_candidate_selection
+    fact: TP53 设计主键是 peg_id 角色化完整设计
+    protocol_use: 同一 peg 的全部重复同进同出
+  - edge_id: DE.FACT.DES.P2.DIV.BARCODE
+    edge_type: same_design
+    existence: fact
+    isolation_selected: true
+    isolation_ids: [ISO.NO_INDEPENDENT_TQ]
+    evidence_level: source_explicit
+    left: PRIDICT2.Diverse.barcode
+    right: PRIDICT2.Diverse.complete_window_pair
+    scientific_task_ids:
+      - S01.ST.B2.matched_endpoint_precise_edit_prediction
+      - S01.ST.B3.cross_cell_editor_source_regime
+    fact: Diverse 设计主键是 barcode；Name 不是 construct
+    protocol_use: 同 barcode 的 HEK／K562 是不同 observation，不是两个设计
+  - edge_id: DE.FACT.DES.DP.SMALL.SHARED_3914
+    edge_type: same_design
+    existence: fact
+    isolation_selected: true
+    isolation_ids: [ISO.FAMILY_HOLDOUT_CHECK_SHARED]
+    evidence_level: audit_clue
+    left: DeepPrime.Small.293T
+    right: DeepPrime.Small.A549
+    scientific_task_ids:
+      - S01.ST.B2.matched_endpoint_precise_edit_prediction
+      - S01.ST.B3.cross_cell_editor_source_regime
+    fact: 两个 Small 子表共享 3914 个 spacer／PBS／RTT 键
+    protocol_use: 跨表留出必须检查这些键；不能推导其余未见
+    census_observation_not_N:
+      shared_spacer_pbs_rtt_keys: 3914
+  - edge_id: DE.FACT.DES.DP.SMALL.TEST_11
+    edge_type: same_design
+    existence: fact
+    isolation_selected: true
+    isolation_ids: [ISO.R0_AUTHOR_SPLIT_ONLY, ISO.NO_INDEPENDENT_TQ]
+    evidence_level: audit_clue
+    left: DeepPrime.Small.Test
+    right: DeepPrime.Small.non_Test
+    scientific_task_ids:
+      - S01.ST.R0.native_replay_access_check
+      - S01.ST.B2.matched_endpoint_precise_edit_prediction
+    fact: 两个 Small 子表各有 11 条 Test 与非 Test 共享核心序列输入
+    protocol_use: Test 列不是 verified_unseen；排除精确键后剩余行仍不证明近缘未见
+    census_observation_not_N:
+      test_non_test_shared_per_small_table: 11
+  - edge_id: DE.FACT.DES.TP53.CLINVAR.SPACER2
+    edge_type: same_design
+    existence: fact
+    isolation_selected: true
+    isolation_ids: [ISO.FAMILY_HOLDOUT_CHECK_SHARED]
+    evidence_level: audit_clue
+    left: TP53.spacer_pbs_rtt
+    right: DeepPrime.ClinVar.spacer_pbs_rtt
+    scientific_task_ids:
+      - S01.ST.B2.matched_endpoint_precise_edit_prediction
+    fact: TP53 与 ClinVar 有 2 个完全相同 spacer／PBS／RTT 键
+    protocol_use: 来源族留出必须审查这些键；不得写成其余全部未见
+    census_observation_not_N:
+      exact_shared_keys: 2
+  - edge_id: DE.FACT.DES.DIV.CLINVAR.SPACER1
+    edge_type: same_design
+    existence: fact
+    isolation_selected: true
+    isolation_ids: [ISO.FAMILY_HOLDOUT_CHECK_SHARED]
+    evidence_level: audit_clue
+    left: PRIDICT2.Diverse.HEK293T.spacer_pbs_rtt
+    right: DeepPrime.ClinVar.spacer_pbs_rtt
+    scientific_task_ids:
+      - S01.ST.B2.matched_endpoint_precise_edit_prediction
+    fact: Diverse–HEK293T 与 ClinVar 有 1 个完全相同 spacer／PBS／RTT 键
+    protocol_use: 跨族共享位点检查的线索，不是其余未见证明
+    census_observation_not_N:
+      exact_shared_keys: 1
+  - edge_id: DE.FACT.DES.SMALL.CLINVAR.KEYS
+    edge_type: same_design
+    existence: fact
+    isolation_selected: true
+    isolation_ids: [ISO.FAMILY_HOLDOUT_CHECK_SHARED]
+    evidence_level: audit_clue
+    left: DeepPrime.Small.tables
+    right: DeepPrime.ClinVar
+    scientific_task_ids:
+      - S01.ST.B2.matched_endpoint_precise_edit_prediction
+    fact: Small 子表分别与 ClinVar 共享 1551、1529 个 spacer／PBS／RTT 键
+    protocol_use: 审计线索；n_strictly_unseen 保持 unknown
+    census_observation_not_N:
+      small_293T_clinvar_keys: 1551
+      small_A549_clinvar_keys: 1529
+  - edge_id: DE.FACT.DES.MAIN.TEST_28883
+    edge_type: same_design
+    existence: fact
+    isolation_selected: false
+    isolation_ids: []
+    evidence_level: audit_clue
+    left: DeepPrime.ClinVar.main.Test_28883
+    right: DeepPrime.ClinVar.main.non_Test_exact_key
+    scientific_task_ids:
+      - S01.ST.B2.matched_endpoint_precise_edit_prediction
+    fact: 主表 28883 条 Test 在两种精确关系下与非 Test 无重合
+    protocol_use: 记录事实，但本协议不把它选取为 verified_unseen；近缘位点与全部训练阶段仍 unknown
+    isolation_selected_reason: 精确无重合不是确认未见
+  - edge_id: DE.PROT.LOC.NEW_LOCUS_CLUSTER
+    edge_type: same_locus_or_near_sequence
+    existence: protocol_selected
+    isolation_selected: true
+    isolation_ids: [ISO.NEW_LOCUS_WHOLE_CLUSTER]
+    evidence_level: protocol_rule
+    left: related_locus_or_intended_edit
+    right: query_locus_cluster
+    scientific_task_ids:
+      - S01.ST.B2.matched_endpoint_precise_edit_prediction
+      - S01.ST.B1.exact_edit_candidate_selection
+    fact: 新位点任务需要整组隔离；比较片段见 approximation_sequence_rule
+    protocol_use: 相关位点／目标编辑整体留出；不得只按作者 Test 切开
+  - edge_id: DE.FACT.LOC.TP53.SINGLE_GENE
+    edge_type: same_locus_or_near_sequence
+    existence: fact
+    isolation_selected: true
+    isolation_ids: [ISO.NEW_LOCUS_WHOLE_CLUSTER, ISO.FAMILY_HOLDOUT_CHECK_SHARED]
+    evidence_level: source_explicit
+    left: TP53.sensor_library
+    right: TP53.gene
+    scientific_task_ids:
+      - S01.ST.B1.exact_edit_candidate_selection
+      - S01.ST.B2.matched_endpoint_precise_edit_prediction
+    fact: TP53 文库是单基因
+    protocol_use: 即使形成合格组也不能支持全基因组代表性；位点代理不得写成已核多样位点
+  - edge_id: DE.FACT.LOC.MP.FOUR_TARGETS
+    edge_type: same_locus_or_near_sequence
+    existence: fact
+    isolation_selected: true
+    isolation_ids: [ISO.NEW_LOCUS_WHOLE_CLUSTER]
+    evidence_level: source_explicit
+    left: MinsePIE.target_names
+    right: genomewide_loci
+    scientific_task_ids:
+      - S01.ST.INS.relative_insertion_abundance
+    fact: 靶点名不是基因组独立位点，也不是 14 个实验室
+    protocol_use: 不得外推 TwinPE／PASTE；不得把行数当未见规模
+  - edge_id: DE.PROT.LOC.CROSS_FAMILY_SHARED
+    edge_type: same_locus_or_near_sequence
+    existence: protocol_selected
+    isolation_selected: true
+    isolation_ids: [ISO.FAMILY_HOLDOUT_CHECK_SHARED]
+    evidence_level: protocol_rule
+    left: source_family_holdout
+    right: cross_family_shared_locus_or_design
+    scientific_task_ids:
+      - S01.ST.B2.matched_endpoint_precise_edit_prediction
+    fact: 来源族留出还需检查跨族共享位点
+    protocol_use: 同来源许多新坐标不自动等于许多独立位点
+  - edge_id: DE.FACT.BATCH.MP.SET1_SET2
+    edge_type: shared_donor_or_batch
+    existence: fact
+    isolation_selected: true
+    isolation_ids: [ISO.FIT_SCOPE]
+    evidence_level: source_explicit
+    left: MinsePIE.Set1
+    right: MinsePIE.Set2
+    s07_xref: E.BRG.MP.SET1_SET2
+    scientific_task_ids:
+      - S01.ST.INS.relative_insertion_abundance
+    fact: Set1／Set2 是文库批次／缩放处理关系，需要桥接且只挂 INS
+    protocol_use: 拟合成员未找回则不冻乘数；当前交集不得冒充历史拟合集；fit_executed 保持 false
+    multiplier_frozen: false
+  - edge_id: DE.FACT.BATCH.TP53.PLASMID_LIB
+    edge_type: shared_donor_or_batch
+    existence: fact
+    isolation_selected: true
+    isolation_ids: [ISO.NO_INDEPENDENT_TQ]
+    evidence_level: source_explicit
+    left: TP53.plasmid_library
+    right: TP53.D16.cellular_assay
+    s07_xref: E.DET.TP53.PLASMID_TERM
+    scientific_task_ids:
+      - S01.ST.B2.matched_endpoint_precise_edit_prediction
+    fact: 质粒表是文库组成对照，不是细胞效率
+    protocol_use: scoring_only；不得当独立 B2 查询
+  - edge_id: DE.PROT.BATCH.KNOWN_DONOR_ISOLATE
+    edge_type: shared_donor_or_batch
+    existence: protocol_selected
+    isolation_selected: true
+    isolation_ids: [ISO.NO_INDEPENDENT_TQ]
+    evidence_level: protocol_rule
+    left: known_shared_donor_or_transfection_batch
+    right: claimed_independent_source
+    scientific_task_ids:
+      - S01.ST.B2.matched_endpoint_precise_edit_prediction
+      - S01.ST.B4.fixed_support_information_budget
+    fact: 若未来恢复可追溯供体／批次键，本协议选取为禁止独立证据边
+    protocol_use: 未知批次保持 unknown，不得聚成一个 GLOBAL.BATCH
+  - edge_id: DE.FACT.REUSE.CLINVAR_P2_R015
+    edge_type: source_or_library_reuse
+    existence: fact
+    isolation_selected: true
+    isolation_ids: [ISO.REUSE_NOT_UNSEEN]
+    evidence_level: recovered_checked
+    left: DeepPrime.ClinVar
+    right: PRIDICT2.0.train_including_original_Test
+    s07_xref: E.SEP.CLINVAR_P2_SUPERVISION
+    scientific_task_ids:
+      - S01.ST.B2.matched_endpoint_precise_edit_prediction
+    fact: PRIDICT2.0 Model B 使用全部 288793 条 ClinVar，含 DeepPrime 原 Test
+    protocol_use: 对要求未见训练来源的共同 B2 直接排除；不是新监督，不是共同未见；不得随机重划洗掉
+    census_observation_not_N:
+      clinvar_rows_used: 288793
+  - edge_id: DE.FACT.REUSE.DIVERSE_P2_TRAIN
+    edge_type: source_or_library_reuse
+    existence: fact
+    isolation_selected: true
+    isolation_ids: [ISO.REUSE_NOT_UNSEEN, ISO.R0_AUTHOR_SPLIT_ONLY]
+    evidence_level: source_explicit
+    left: PRIDICT2.Diverse
+    right: PRIDICT2.0.native_train_and_tune
+    scientific_task_ids:
+      - S01.ST.R0.native_replay_access_check
+      - S01.ST.B2.matched_endpoint_precise_edit_prediction
+    fact: Diverse 是 PRIDICT2 原生训练／调参来源
+    protocol_use: 不能当作该模型的未见查询；来源内 B2 与 R0 分列，不升格共同未见
+  - edge_id: DE.FACT.REUSE.SMALL_DP_FT
+    edge_type: source_or_library_reuse
+    existence: fact
+    isolation_selected: true
+    isolation_ids: [ISO.REUSE_NOT_UNSEEN]
+    evidence_level: source_explicit
+    left: DeepPrime.Small.background_tables
+    right: DeepPrime-FT.train_code
+    scientific_task_ids:
+      - S01.ST.B2.matched_endpoint_precise_edit_prediction
+      - S01.ST.B3.cross_cell_editor_source_regime
+    fact: 训练代码指定这些背景表，Test 与非 Test 分开
+    protocol_use: 还要查基础训练与其他背景重用；Test 列只证明一次划分
+  - edge_id: DE.FACT.REUSE.SMALL_P2_PAPER_BENCH
+    edge_type: source_or_library_reuse
+    existence: fact
+    isolation_selected: true
+    isolation_ids: [ISO.REUSE_NOT_UNSEEN]
+    evidence_level: audit_clue
+    left: DeepPrime.Small
+    right: PRIDICT2.0.paper_external_benchmark
+    scientific_task_ids:
+      - S01.ST.B2.matched_endpoint_precise_edit_prediction
+    fact: Small 已作为 PRIDICT2.0 论文外部 benchmark 使用
+    protocol_use: 分开记录监督训练、公开性能评价与模型选择暴露；严格独立结论须进一步核查，现状多为 unknown
+  - edge_id: DE.FACT.REUSE.SHEET7_SAME_FAMILY
+    edge_type: source_or_library_reuse
+    existence: fact
+    isolation_selected: true
+    isolation_ids: [ISO.FAMILY_HOLDOUT_CHECK_SHARED]
+    evidence_level: source_explicit
+    left: PRIDICT2.sheet7
+    right: PRIDICT2.Diverse.library_family
+    s07_xref: E.SEP.P2.S7_VS_DIVERSE
+    scientific_task_ids:
+      - S01.ST.B2.matched_endpoint_precise_edit_prediction
+      - S01.ST.B5.sensor_to_endogenous_or_in_vivo_regime
+    fact: sheet7 相对 Diverse 文库不是新独立来源
+    protocol_use: 56／56／54 是风险索引，不是已验收配对数，三细胞不得相加
+  - edge_id: DE.FACT.REUSE.SHEET12_SAME_FAMILY
+    edge_type: source_or_library_reuse
+    existence: fact
+    isolation_selected: true
+    isolation_ids: [ISO.FAMILY_HOLDOUT_CHECK_SHARED]
+    evidence_level: source_explicit
+    left: PRIDICT2.sheet12
+    right: PRIDICT2.Diverse.library_family
+    scientific_task_ids:
+      - S01.ST.B5.sensor_to_endogenous_or_in_vivo_regime
+    fact: sheet12 不是新独立来源；整合 LUT 未认证
+    protocol_use: 不能当上千 guide 的 B1
+  - edge_id: DE.FACT.REUSE.FOUR_FAMILIES
+    edge_type: source_or_library_reuse
+    existence: fact
+    isolation_selected: true
+    isolation_ids: [ISO.FAMILY_HOLDOUT_CHECK_SHARED]
+    evidence_level: recovered_checked
+    left: four_audited_source_families
+    right: claimed_four_independent_test_sources
+    scientific_task_ids:
+      - S01.ST.B2.matched_endpoint_precise_edit_prediction
+    fact: 已取材料里原生实验来源族仍是 4 个
+    protocol_use: 四个可行性审计研究族不是四个独立测试来源，也不是全部领域
+    families:
+      - SF.PRIDICT2.MATHIS2024
+      - SF.DEEPPRIME.YU2023
+      - SF.TP53.GOULD2024
+      - SF.MINSEPIE.KOEPPEL2023
+  - edge_id: DE.FACT.XTSK.TP53.B1_B2_OBS
+    edge_type: cross_task_observation_ref
+    existence: fact
+    isolation_selected: true
+    isolation_ids: [ISO.CROSS_TASK_NO_BACKFLOW]
+    evidence_level: source_explicit
+    left: S01.ST.B1.exact_edit_candidate_selection
+    right: S01.ST.B2.matched_endpoint_precise_edit_prediction
+    scientific_task_ids:
+      - S01.ST.B1.exact_edit_candidate_selection
+      - S01.ST.B2.matched_endpoint_precise_edit_prediction
+    fact: TP53 同一 D16 observation_id 可被 B1 组与 B2 单设计引用
+    protocol_use: 换任务不铸造新实验；若一任务把该观测放入最终查询，另一任务不得用其标签训练或调参后仍称共同未见
+  - edge_id: DE.FACT.XTSK.DIV.B2_B3_BARCODE
+    edge_type: cross_task_observation_ref
+    existence: fact
+    isolation_selected: true
+    isolation_ids: [ISO.CROSS_TASK_NO_BACKFLOW]
+    evidence_level: source_explicit
+    left: S01.ST.B2.matched_endpoint_precise_edit_prediction
+    right: S01.ST.B3.cross_cell_editor_source_regime
+    scientific_task_ids:
+      - S01.ST.B2.matched_endpoint_precise_edit_prediction
+      - S01.ST.B3.cross_cell_editor_source_regime
+    fact: Diverse 同 barcode 的 HEK／K562 观测被 B2 与 B3 引用
+    protocol_use: B3 不铸造第二份数据；测量互换分别评价；允许带背景堆叠
+  - edge_id: DE.PROT.XTSK.Q_NO_BACKFLOW
+    edge_type: cross_task_observation_ref
+    existence: protocol_selected
+    isolation_selected: true
+    isolation_ids: [ISO.CROSS_TASK_NO_BACKFLOW, ISO.FIT_SCOPE]
+    evidence_level: protocol_rule
+    left: task_A.final_query
+    right: task_B.labels_or_train_files_or_upstream_fit
+    scientific_task_ids:
+      - S01.ST.B1.exact_edit_candidate_selection
+      - S01.ST.B2.matched_endpoint_precise_edit_prediction
+      - S01.ST.B3.cross_cell_editor_source_regime
+      - S01.ST.B4.fixed_support_information_budget
+      - S01.ST.B5.sensor_to_endogenous_or_in_vivo_regime
+      - S01.ST.B6.product_purity
+      - S01.ST.B6.offtarget_risk
+      - S01.ST.B7.scheme_or_ngRNA_selection
+      - S01.ST.INS.relative_insertion_abundance
+      - S01.ST.FUNC.functional_recovery
+      - S01.ST.SCREEN.enrichment_or_dropout
+      - S01.ST.CELL.edited_cell_fraction
+      - S01.ST.R0.native_replay_access_check
+    fact: 本协议选取的跨任务回流禁止边
+    protocol_use: 最终保留集按相关观测／设计关系统一保护；确需任务特异训练协议时，运行状态、资产和信息作用域分别隔离
+  - edge_id: DE.PROT.XTSK.B4_SUPPORT_NOT_Q
+    edge_type: cross_task_observation_ref
+    existence: protocol_selected
+    isolation_selected: true
+    isolation_ids: [ISO.FIT_SCOPE, ISO.CROSS_TASK_NO_BACKFLOW]
+    evidence_level: protocol_rule
+    left: S01.ST.B4.fixed_support_information_budget
+    right: underlying_task.final_query
+    scientific_task_ids:
+      - S01.ST.B4.fixed_support_information_budget
+    fact: B4 支持标签引用底层观测，但不增加独立实验
+    protocol_use: 支持对象按用途移出或隔离；不得把作者论文内部微调事后改称为本项目 B4
+explicit_non_edges:
+  - non_edge_id: NE.NO_LOCUS.SHORT_PBS
+    would_look_like: same_locus_or_near_sequence
+    why_not_an_edge: 共享短 PBS 不足以判为同位点
+  - non_edge_id: NE.NO_LOCUS.GENERIC_SCAFFOLD
+    would_look_like: same_locus_or_near_sequence
+    why_not_an_edge: 通用 scaffold 不形成位点边
+  - non_edge_id: NE.NO_LOCUS.EMPTY_TARGET_LOCUS
+    would_look_like: same_locus_or_near_sequence
+    why_not_an_edge: 空 target_locus_id 不得聚成一组
+  - non_edge_id: NE.NO_LOCUS.NAME_HGVSP_CLINVAR
+    would_look_like: same_design
+    why_not_an_edge: Name／HGVSp／ClinVar ID 不得并池
+  - non_edge_id: NE.NO_LOCUS.WT74_AS_GENOME
+    would_look_like: same_locus_or_near_sequence
+    why_not_an_edge: WT74 或 sensor 坐标不得冒充整合位点
+  - non_edge_id: NE.NO_TRANSITIVE.SAME_CONTEXT
+    would_look_like: shared_donor_or_batch
+    why_not_an_edge: 全部相同背景不得取传递闭包，否则合成无意义大组
+  - non_edge_id: NE.NO_BATCH.MMR
+    would_look_like: shared_donor_or_batch
+    why_not_an_edge: HAP1／dMLH1 或 Diverse MLH1dn 是修复背景，不是实验室批次；禁止 ComBat
+  - non_edge_id: NE.NO_BATCH.HEK_K562
+    would_look_like: same_measurement
+    why_not_an_edge: HEK 与 K562 测量互换分别评价；允许带背景堆叠为不同 observation；不得校正掉细胞，也不得说成禁止出现在同一带背景表
+  - non_edge_id: NE.NO_EQUIV.HEURISTIC74_WT74
+    would_look_like: same_design
+    why_not_an_edge: 启发式 74 nt ≠ DeepPrime WT74；禁止 hg38 补侧翼；该入口 required_missing，不是数据缺失
+  - non_edge_id: NE.NO_EQUIV.SHEET7_RATIO_VS_ENDO
+    would_look_like: same_measurement
+    why_not_an_edge: 比值列可确定重建 ≠ reporter 与内源已等价
+  - non_edge_id: NE.NO_EQUIV.PUBLIC_TM_NATIVE
+    would_look_like: same_design
+    why_not_an_edge: 公共 Tm 不得替换 DeepPrime 原生 Tm
+  - non_edge_id: NE.NO_EQUIV.HAP1_PRIMARY_T
+    would_look_like: same_locus_or_near_sequence
+    why_not_an_edge: Herger HAP1 ≠ 原代 T
+  - non_edge_id: NE.NO_EQUIV.PBS13
+    would_look_like: same_design
+    why_not_an_edge: OptiPrime PBS=13 不得推广为一般 PBS 身份
+  - non_edge_id: NE.NO_EQUIV.TWO_ZEROS
+    would_look_like: same_measurement
+    why_not_an_edge: AMB.DP.ZERO ≠ BLK.TP53.ZERO
+  - non_edge_id: NE.NO_EQUIV.CALIBRATION_VS_BRIDGE
+    would_look_like: same_measurement
+    why_not_an_edge: 同终点校准 ≠ 测量桥接
+  - non_edge_id: NE.NO_JOINT.PERCENT_MAE
+    would_look_like: same_measurement
+    why_not_an_edge: Feat8、D16、Diverse 百分数分别评价，禁止共同 MAE
+  - non_edge_id: NE.NO_NEW.EASYPRIME_FOUR_ROWS
+    would_look_like: same_design
+    why_not_an_edge: Easy-Prime 四行组件 ≠ 四个候选
+  - non_edge_id: NE.NO_NEW.BACKSUB_NEW_EXPERIMENT
+    would_look_like: source_or_library_reuse
+    why_not_an_edge: backsub 不是新来源
+  - non_edge_id: NE.NO_NEW.SPLITS_AS_SOURCE
+    would_look_like: source_or_library_reuse
+    why_not_an_edge: Diverse splits 不是新实验
+  - non_edge_id: NE.NO_EQUIV.PE3_AS_B7
+    would_look_like: cross_task_observation_ref
+    why_not_an_edge: PE3 是背景；ngRNA 可变才走 S01.ST.B7.scheme_or_ngRNA_selection
+counts:
+  edge_type_catalog: 7
+  edges_total: 35
+  edges_existence_fact: 30
+  edges_existence_protocol_selected: 5
+  edges_isolation_selected_true: 34
+  edges_isolation_selected_false: 1
+  explicit_non_edges: 20
+  note: 目录计数，不是已验收 N，也不是已认证配对数

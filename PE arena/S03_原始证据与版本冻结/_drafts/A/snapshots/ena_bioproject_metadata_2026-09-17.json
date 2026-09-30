@@ -1,0 +1,164 @@
+{
+  "acquisition_date": "2026-09-17",
+  "source": "ENA browser API XML via WebFetch; NCBI HTML timed out",
+  "fastq_not_downloaded": true,
+  "records": [
+    {
+      "accession": "PRJEB85691",
+      "secondary": "ERP169064",
+      "title": "HAP1_PE_PoC_Screens / Sequencing data for High-throughput screening of human genetic variants by pooled prime editing (Herger Kajba et al.)",
+      "center": "The Francis Crick Institute",
+      "status": "PUBLIC",
+      "first_public": "2025-02-11",
+      "maps_to": "SF.HERGER2025",
+      "priority": "P0.1",
+      "note": "HAP1 pooled PE; not primary T"
+    },
+    {
+      "accession": "PRJNA1073019",
+      "secondary": "SRP487966",
+      "geo": "GSE255003",
+      "title": "Improving prime editing with an endogenous small RNA-binding protein",
+      "center": "Marson, Gladstone-UCSF",
+      "pubmed": "38570691",
+      "status": "PUBLIC",
+      "overall_design": "Primary human T cells electroporated with PE7 or PEmax mRNA and synthetic pegRNAs. Related to GSE253424.",
+      "maps_to": "SF.PE7.YAN2024 LIB.PE7.PRIMARY_T",
+      "priority": "P0.2"
+    },
+    {
+      "accession": "PRJNA1071146",
+      "secondary": "SRP486884",
+      "title": "Prime editing using PE7 with RNA delivery in primary human CD34+ HSPCs",
+      "center": "Boston Children's Hospital",
+      "pubmed": "38570691",
+      "status": "PUBLIC",
+      "maps_to": "SF.PE7.YAN2024 LIB.PE7.HSPC",
+      "priority": "P0.2"
+    },
+    {
+      "accession": "PRJNA1065772",
+      "secondary": "SRP484149",
+      "geo": "GSE253424",
+      "title": "Improving prime editing with an endogenous small RNA-binding protein",
+      "center": "Adamson, Molecular Biology, Princeton University",
+      "pubmed": "38570691",
+      "status": "PUBLIC",
+      "overall_design": "K562 small RNA-seq (La KO vs parental) and mRNA-seq of PE7 vs PEmax vs PE7 mutant. Related to GSE255003. NOT a pegRNA HT efficiency library.",
+      "maps_to": "SF.PE7.YAN2024 LIB.PE7.OTHER_HTS",
+      "priority": "P1.3"
+    },
+    {
+      "accession": "PRJNA1055086",
+      "secondary": "SRP515313",
+      "title": "Systematic optimization of prime editing for the efficient functional correction of CFTR F508del in human airway epithelial cells",
+      "center": "Broad Institute of MIT and Harvard",
+      "status": "PUBLIC",
+      "maps_to": "SF.CFTR.SOUSA2024",
+      "priority": "P0.3"
+    },
+    {
+      "accession": "PRJNA1308257",
+      "secondary": "SRP609997",
+      "title": "Development of an ultra-efficient prime editing (UtPE) system in tomato",
+      "center": "Gyeongsang National University",
+      "status": "PUBLIC",
+      "maps_to": "SF.UTPE.VU2026",
+      "priority": "P0.4"
+    },
+    {
+      "accession": "PRJEB47501",
+      "secondary": "ERP131776",
+      "title": "Prime editing efficiency and fidelity are enhanced in the absence of mismatch repair",
+      "center": "Institute of Cancer Research, Medical University of Vienna",
+      "status": "PUBLIC",
+      "maps_to": "SF.FERREIRA2022.MMR",
+      "priority": "P0.5"
+    },
+    {
+      "accession": "PRJNA1055687",
+      "secondary": "SRP482058",
+      "title": "Homo sapiens Raw sequence reads (CRISPR large deletions including BE and PE; primary T and H9 hESC among others)",
+      "center": "Seoul National University College of Medicine",
+      "status": "PUBLIC",
+      "maps_to": "SF.LARGEDEL.2024",
+      "priority": "P0.6",
+      "note": "Cas9/BE/PE mixed; PE-only subset not extracted"
+    },
+    {
+      "accession": "PRJNA1025026",
+      "secondary": "SRP464925",
+      "title": "Prime editing efficiency prediction with sequence and chromatin context",
+      "center": "University of Zurich",
+      "status": "PUBLIC",
+      "description": "raw sequencing from HEK293T, K562, HepG2 and mouse in vivo hepatocytes for PRIDICT2.0 and ePRIDICT",
+      "maps_to": "SF.PRIDICT2.MATHIS2024",
+      "priority": "P1.1/P1.2",
+      "note": "sub-library to run mapping unverified; FASTQ not downloaded"
+    },
+    {
+      "accession": "PRJNA868581",
+      "secondary": "SRP391023",
+      "title": "Deep sequencing of prime editing at integrated sequence in human (and mouse) cells",
+      "center": "Yonsei University College of Medicine",
+      "status": "PUBLIC",
+      "description": "HT library screening of prime editing at various integrated target sites",
+      "maps_to": "SF.DEEPPRIME.YU2023",
+      "priority": "P1.4",
+      "note": "title suggests integrated-library HT; NOT a certified ClinVar vs Small vs FineTune run map"
+    },
+    {
+      "accession": "PRJNA906920",
+      "secondary": "SRP410567",
+      "title": "Prediction of editing efficiencies for diverse prime editing systems in multiple cell types",
+      "center": "Yonsei Univ. College of Medicine",
+      "status": "PUBLIC",
+      "description": "paper-level 335017 pairs / DeepPrime and DeepPrime-FT",
+      "maps_to": "SF.DEEPPRIME.YU2023",
+      "priority": "P1.4",
+      "note": "cannot treat FineTune conditions as mapped"
+    },
+    {
+      "accession": "PRJNA1211588",
+      "secondary": "SRP590918",
+      "title": "In vivo prime editing rescues alternating hemiplegia of childhood in mice",
+      "center": "Broad Institute of MIT and Harvard",
+      "status": "PUBLIC",
+      "first_public": "2025-07-20",
+      "maps_to": "SF.OPTIPRIME.HSU2026 derived reuse; native study is Sousa et al. Cell 2025 AHC/ATP1A3, not a new OptiPrime library",
+      "priority": "S02 leftover / not P0 native",
+      "note": "Do not open a new S02 source_family in this step; freeze identity only. OptiPrime reuse remains derived."
+    },
+    {
+      "accession": "PRJNA734350",
+      "secondary": "SRP322202",
+      "geo": "GSE175955",
+      "title": "Easy-Prime: a machine learning-based prime editor design tool",
+      "center": "Yong Cheng Lab, St. Jude",
+      "pubmed": "34412673",
+      "status": "PUBLIC",
+      "overall_design": "PE designs generated based on Easy-Prime prediction and PrimeDesign recommendation for four target mutations",
+      "maps_to": "SF.EASYPRIME.LI2021",
+      "priority": "P1.5",
+      "note": "GSM-level new-measure vs Anzalone reanalysis still not split; paper also used PRJNA565979 Anzalone files"
+    },
+    {
+      "accession": "PRJNA1314411",
+      "secondary": "SRP616764",
+      "title": "Deep sequencing of prime editing outcomes in human and mouse cells",
+      "center": "Broad Institute",
+      "status": "PUBLIC",
+      "description": "Hsu et al. OptiPrime new sequencing to evaluate ML pegRNA design",
+      "maps_to": "SF.OPTIPRIME.HSU2026 native Lib-MMR/Lib-CV",
+      "priority": "P4.4",
+      "note": "PBS=13 is a design constraint not a missing download"
+    },
+    {
+      "accession": "PRJNA1014453",
+      "title": "Gould TP53 (S02 registered; ENA XML not re-fetched this pass)",
+      "maps_to": "SF.TP53.GOULD2024",
+      "priority": "P3.1",
+      "note": "SRA registered in S02; files cached from GitHub processed tables not SRA"
+    }
+  ]
+}

@@ -1,0 +1,293 @@
+meta:
+  document: field_semantic_dictionary
+  date: 2026-09-23
+  agent: S04-A
+  decision: 提案
+  companion_md: field_semantic_dictionary.md
+mappings:
+  - id: F.TP53.PBS_RTT_5to3
+    native_field: PBS_RTT_5to3
+    object: design
+    subexperiment: SE.TP53_SINGLE_GENE_SENSOR
+    unit: nt string
+    direction: pegRNA 5to3 extension
+    computation: "plus: rev(RTT)+rev(PBS); minus: RTT+PBS"
+    value_range: len=PBS+RTT
+    missing: none in design table
+    evidence: p53_design.csv; snapshots independent_probe
+    target_field: extension_5to3
+    transform: reconstruct then match native column
+    evidence_grade: reconstructed
+  - id: F.TP53.PBS
+    native_field: PBS
+    object: design
+    subexperiment: SE.TP53_SINGLE_GENE_SENSOR
+    unit: nt
+    direction: display strand; plus needs reverse to 5to3
+    computation: as published
+    value_range: PBS_length matches strlen
+    missing: none
+    evidence: p53_design.csv
+    target_field: pbs_display
+    transform: keep native; do not concatenate as 5to3 on plus
+    evidence_grade: source_explicit
+  - id: F.P2.Extension_seq
+    native_field: Extension_seq
+    object: design
+    subexperiment: SE.DIVERSE_HEK293T_K562_BACKGROUNDS
+    unit: nt
+    direction: 5to3 as published
+    computation: null
+    value_range: string
+    missing: unknown if empty
+    evidence: pridict2_supplement.xlsx sheet 2
+    target_field: extension_5to3_native
+    transform: do not swap with RT-PBS
+    evidence_grade: source_explicit
+  - id: F.DP.RT-PBSlen
+    native_field: RT-PBSlen
+    object: design
+    subexperiment: SE.HT_CLINVAR_LIBRARY
+    unit: nt count
+    direction: RT then PBS naming
+    computation: PBSlen+RTlen
+    value_range: positive int
+    missing: none observed
+    evidence: Feat8 census
+    target_field: rt_pbs_len
+    transform: identity check only
+    evidence_grade: source_explicit
+  - id: F.TP53.RTT_length
+    native_field: RTT_length
+    object: design
+    subexperiment: SE.TP53_SINGLE_GENE_SENSOR
+    unit: nt
+    direction: length of RTT string including edit and overhang
+    computation: len(RTT)
+    value_range: matches strlen 28219/28219 observed
+    missing: none
+    evidence: p53_design.csv
+    target_field: rtt_len_native
+    transform: recompute from fragment if public length needed
+    evidence_grade: source_explicit
+  - id: F.P2.RTTlength
+    native_field: RTTlength
+    object: design
+    subexperiment: SE.DIVERSE_HEK293T_K562_BACKGROUNDS
+    unit: nt
+    direction: includes overhang separately as RTToverhanglength
+    computation: null
+    value_range: int
+    missing: unknown
+    evidence: sheet 2
+    target_field: rtt_len_native
+    transform: do not merge with DeepPrime RTlen
+    evidence_grade: source_explicit
+  - id: F.DP.RTlen
+    native_field: RTlen
+    object: design
+    subexperiment: SE.HT_CLINVAR_LIBRARY
+    unit: nt
+    direction: RT template length in Feat8
+    computation: null
+    value_range: int
+    missing: none
+    evidence: Feat8
+    target_field: rt_len_native
+    transform: not TP53 RTT_length
+    evidence_grade: source_explicit
+  - id: F.TP53.distance_to_nick
+    native_field: distance_to_nick
+    object: target_edit
+    subexperiment: SE.TP53_SINGLE_GENE_SENSOR
+    unit: bp
+    direction: plus-strand example matches 1-based nick arithmetic
+    computation: variant vs nick
+    value_range: positive int
+    missing: none in sampled
+    evidence: peg_0 reconstruction
+    target_field: distance_to_nick_native
+    transform: keep interval not scalar merge
+    evidence_grade: reconstructed
+  - id: F.P2.Editing_Position
+    native_field: Editing_Position
+    object: target_edit
+    subexperiment: SE.DIVERSE_HEK293T_K562_BACKGROUNDS
+    unit: index
+    direction: 0/1 origin undeclared
+    computation: null
+    value_range: int
+    missing: unknown
+    evidence: sheet 2 header
+    target_field: edit_index_native
+    transform: do not merge with Edit_pos
+    evidence_grade: ambiguous
+  - id: F.DP.Edit_pos
+    native_field: Edit_pos
+    object: target_edit
+    subexperiment: SE.HT_CLINVAR_LIBRARY
+    unit: index in WT74
+    direction: origin undeclared
+    computation: null
+    value_range: int
+    missing: none
+    evidence: Feat8
+    target_field: edit_pos_wt74
+    transform: window-local only
+    evidence_grade: source_explicit
+  - id: F.MP.cell_line
+    native_field: cell_line
+    object: context
+    subexperiment: SE.FOUR_SITES_THREE_LINES_3604_INSERTS
+    unit: null
+    direction: null
+    computation: null
+    value_range: "HEK293T,HAP1,HAP1dMLH1,rc"
+    missing: none
+    evidence: minsepie_results.tsv
+    target_field: cell_or_control
+    transform: "rc with experiment *rc_293T_barnacle is not a cell line"
+    evidence_grade: reconstructed
+  - id: F.DP.A549_Opti_filename
+    native_field: file name PE2max_Opti
+    object: context
+    subexperiment: SE.SMALL_A549
+    unit: null
+    direction: null
+    computation: null
+    value_range: null
+    missing: null
+    evidence: dp_DP_variant_A549_PE2max_Opti_221114.csv
+    target_field: context_id
+    transform: not SF.OPTIPRIME.HSU2026
+    evidence_grade: inferred
+  - id: F.P2.HEKaverageedited
+    native_field: HEKaverageedited
+    object: observation
+    subexperiment: SE.DIVERSE_HEK293T_K562_BACKGROUNDS
+    unit: percent native_label
+    direction: null
+    computation: author average after library processing
+    value_range: 0-100 or empty
+    missing: not_measured (7184 observed empties)
+    evidence: sheet 2
+    target_field: native_precise_edit_percent_HEK
+    transform: null stays not_measured; predictions isolated
+    evidence_grade: source_explicit
+  - id: F.DP.Measured_PE_efficiency
+    native_field: Measured_PE_efficiency
+    object: observation
+    subexperiment: SE.HT_CLINVAR_LIBRARY
+    unit: processed efficiency
+    direction: null
+    computation: author filter and correction; no class counts
+    value_range: non-negative; many zeros
+    missing: zeros are unknown_denominator not assayed zero
+    evidence: Feat8
+    target_field: native_processed_efficiency
+    transform: do not treat as TP53 corr_perc
+    evidence_grade: source_explicit
+  - id: F.TP53.corr_perc
+    native_field: corr_perc
+    object: observation
+    subexperiment: SE.TP53_SINGLE_GENE_SENSOR
+    unit: percent
+    direction: null
+    computation: "100*correct_edit/aligned"
+    value_range: 0-100
+    missing: "aligned 0 => undefined_no_coverage"
+    evidence: D16 unfiltered census
+    target_field: native_precise_over_aligned
+    transform: matches 100-read example first denominator
+    evidence_grade: reconstructed
+  - id: F.MP.percIns
+    native_field: percIns
+    object: observation
+    subexperiment: SE.FOUR_SITES_THREE_LINES_3604_INSERTS
+    unit: relative abundance
+    direction: null
+    computation: often mean of R1-3; sometimes library scaling
+    value_range: non-negative
+    missing: 0 is relative zero not B2
+    evidence: minsepie_results.tsv
+    target_field: native_relative_insertion
+    transform: never rename to absolute efficiency
+    evidence_grade: source_explicit
+  - id: F.TP53.PEGG_score
+    native_field: PEGG_score
+    object: design
+    subexperiment: SE.TP53_SINGLE_GENE_SENSOR
+    unit: score
+    direction: null
+    computation: author designer
+    value_range: numeric
+    missing: none
+    evidence: p53_design.csv
+    target_field: author_design_score
+    transform: not a measurement
+    evidence_grade: source_explicit
+  - id: F.P2.wide_initial_target
+    native_field: wide_initial_target
+    object: construct
+    subexperiment: SE.DIVERSE_HEK293T_K562_BACKGROUNDS
+    unit: nt
+    direction: physical reporter 99nt
+    computation: null
+    value_range: 99 nt complete rows
+    missing: 36 incomplete windows observed as 29803-29767
+    evidence: sheet 2 vs splits join
+    target_field: physical_wt_window
+    transform: not equal to splits column of same name
+    evidence_grade: source_explicit
+  - id: F.P2.wide_initial_train
+    native_field: wide_initial_train
+    object: construct
+    subexperiment: SE.DIVERSE_HEK293T_K562_BACKGROUNDS
+    unit: nt
+    direction: training view
+    computation: null
+    value_range: string
+    missing: null
+    evidence: sheet 2 equals splits wide_initial_target 22956/22956
+    target_field: train_wt_window
+    transform: keep separate from physical
+    evidence_grade: reconstructed
+  - id: F.P2.spacer
+    native_field: spacer
+    object: design
+    subexperiment: SE.DIVERSE_HEK293T_K562_BACKGROUNDS
+    unit: nt
+    direction: 20 nt including extra G
+    computation: G + 19 nt binding
+    value_range: len 20 complete rows
+    missing: none complete
+    evidence: sheet 2; genet_PrimeEditor.py MFE4
+    target_field: spacer_20
+    transform: "do not reject for len!=19"
+    evidence_grade: source_explicit
+  - id: F.DP.PE2_PEmax
+    native_field: PE2 / PE2max in filenames
+    object: context
+    subexperiment: SE.SMALL_HEK293T / SE.SMALL_A549
+    unit: null
+    direction: null
+    computation: null
+    value_range: null
+    missing: composition beyond name unknown
+    evidence: filenames
+    target_field: editor_label_author
+    transform: save author name; do not impute ngRNA or MMR
+    evidence_grade: inferred
+  - id: F.P2.PRIDICT_pred
+    native_field: PRIDICT2_0_editing_Score_deep_HEK
+    object: model_prediction
+    subexperiment: SE.DIVERSE_HEK293T_K562_BACKGROUNDS and sheet7
+    unit: score
+    direction: null
+    computation: model
+    value_range: numeric
+    missing: not a missing measurement
+    evidence: sheet 2 and 7
+    target_field: model_prediction
+    transform: never fill measurement
+    evidence_grade: source_explicit

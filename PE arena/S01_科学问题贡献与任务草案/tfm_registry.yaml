@@ -1,0 +1,118 @@
+# S01 TFM 普通模型登记（机器可读正式交付）。配套 TFM普通模型登记.md。
+# ordinary unpublished baseline；不得从图勾选导入能力。
+schema_version: S01_draft
+step_id: S01
+document_type: model_registry_card
+status: S01_formal_unverified
+not_a_native_reproduction: true
+not_a_training_task: true
+last_updated: '2026-09-16'
+evidence_cutoff: '2026-09-14'
+notes:
+- 本文件是 TFM 普通模型登记的机器可读草案，与同目录《TFM普通模型登记.md》配套。
+- 冲突时以更保守的 unknown 或 not_imported_from_figure 为准。
+- 架构图勾选与文献整理中的推荐 TFM 输入不得写入能力或接口事实。
+- S01 正式交付。关键能力保持 unknown；图勾选 not_imported_from_figure。不得写成已支持。
+model:
+  model_family_id: TFM
+  display_name: TFM
+  unpublished_disclosure_name: TFM（未公开）
+  figure_label_seen: TFM-X
+  figure_label_usage: orientation_only
+  role: ordinary_baseline
+  publication_status: unpublished
+  dedicated_channel: false
+  dedicated_features: false
+  dedicated_recovery_rules: false
+  dedicated_win_requirement: false
+  required_to_retrain_for_this_project: false
+  same_contract_as_other_models: true
+  platform_innovation_depends_on_tfm_outcome: false
+status_axes:
+  inference_status: unknown
+  learning_status: unknown
+  exposure_status: unknown
+  asset_status: unknown
+  training_completed_verified: unknown
+  native_equivalence_verified: false
+  comment: '项目路线将 TFM 定位为已经训练好、尚未发布的普通 baseline。
+
+    该定位不是权重、入口或原生推理的验收结论。可执行与可学习必须分列，
+
+    不得压成单一的支持或不支持。
+
+    '
+identity_fields_from_s02:
+  paper: unknown
+  official_code: unknown
+  version: unknown
+  deployment_entry: unknown
+  training_entry: unknown
+  weights: unknown
+  native_data_used_in_training: unknown
+  output_targets: unknown
+  historical_exposure: unknown
+  dependencies: unknown
+  license: unknown
+  trainable_conditions: unknown
+  reference_input_output_examples: unknown
+input_output_training:
+  input_contract: 依实际提供材料判断
+  output_contract: 依实际提供材料判断
+  training_history: 依实际提供材料判断
+  support_set_requirement: 依实际提供材料判断
+  do_not_infer_unpublished_structure: true
+  do_not_adopt_literature_recommended_tfm_schema_as_platform_input: true
+  literature_tfm_feature_suggestions: raw_material_only_not_imported
+figure_capability_imports:
+  PE2: not_imported_from_figure
+  PE3: not_imported_from_figure
+  PAM: not_imported_from_figure
+  greater_than_3bp: not_imported_from_figure
+  Cell: not_imported_from_figure
+  Purity: not_imported_from_figure
+  Off_target: not_imported_from_figure
+  tabular_representation: not_imported_from_figure
+unknown_items:
+- id: U01
+  item: 可核验权重、配置、特征字典、归一化参数与依赖锁定文件是否存在
+- id: U02
+  item: 推理入口、批处理单位、是否有状态或表格上下文
+- id: U03
+  item: 输入对象、序列方向、窗口、PAM、编辑类型与长度支持域
+- id: U04
+  item: 是否读取细胞、编辑器、MMR、时间、染色质或 ngRNA
+- id: U05
+  item: 输出头、原生单位、方向、有界性、集成与反变换
+- id: U06
+  item: 是否具备产物、纯度、脱靶或方案生成能力
+- id: U07
+  item: 监督训练成员、预训练、上游模型与选模暴露
+- id: U08
+  item: 对拟用查询的 seen / verified_unseen / unknown 暴露分类
+- id: U09
+  item: 是否存在可复现的继续学习或从头训练入口
+- id: U10
+  item: 许可、可重分发等级、参考样例与原生数值容差
+- id: U11
+  item: 架构图 PE2／PE3／PAM／大于3bp／Cell／Purity／Off-target 勾选对应的真实能力
+- id: U12
+  item: 文献整理建议的 TFM 统一输入输出列是否与未公开实现一致
+access_policy:
+  no_dedicated_channel: true
+  no_query_truth_privilege: true
+  information_budget_same_as_other_models: true
+  if_tabular_context_then_use_standard_s11_5_contract: true
+  if_per_candidate_then_stateless_acceptance: true
+failure_retained_conclusions:
+- if: 资产不可得
+  retain: asset_unavailable 缺口；平台主结论不依赖 TFM
+  do_not_rewrite_as: 能力外或从覆盖母集消失
+- if: 可推理但无训练入口
+  retain: Track A 可执行状态与 learning_status 未验证
+  do_not_rewrite_as: 已证明数据增量对 TFM 有益或无益
+- if: 核实后仅有排序分数
+  retain: 仅规划同终点选择任务
+  do_not_rewrite_as: 已具备绝对效率或纯度能力
+decision: 未验证
+evidence_level: feasibility

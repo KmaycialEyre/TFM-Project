@@ -1,0 +1,233 @@
+# S10 Agent A。日期 2026-09-30。
+# 对象进哪些面板、为什么不进。
+# materialization_grain = 带计数的规则行 + 例行 id，不是逐行已物化 17 万行。
+# 计数必须能回到 S09 parquet 复算。
+schema_version: S10_draft_A
+document: object_panel_membership
+step: S10
+agent: A
+date: '2026-09-30'
+decision: 提案
+verification_status: 未验证
+protocol_id: PROT.S08.draft
+eligibility_version: ELIG.S10.model.v0
+accepted_benchmark: false
+task_eligible: false
+fit_executed: false
+batch_corrected: false
+in_S: false
+in_S_status: not_yet_run
+materialization_grain: rule_row_plus_example_ids_and_counts
+pretend_row_materialized_n: false
+tp53_task_manifest_rows_not_copied: 339993
+minsepie_sealed_truth_rows_not_copied: 67798
+recountable_from_s09: true
+membership_rules:
+  - rule_id: MEM.S10.common.empty
+    panel_id: PAN.S10.common.prequalified.v0
+    membership: out
+    why: empty_prequalified_intersection
+    object_grain: prequalified_scientific_object_for_fixed_model_group
+    n: 0
+    example_ids: []
+    do_not_relax: true
+  - rule_id: MEM.S10.tp53.b2.unfiltered.in_special
+    panel_id: PAN.S10.special.TP53.B2.unfiltered
+    membership: in_proposal_not_accepted
+    snapshot_id: BM.S09.cand.TP53.D16/v0
+    source_table: eligibility.parquet
+    filter: s06_row==EL.TP.D16U.B2 and match_state==可直接纳入
+    object_grain: observation
+    n: 86022
+    not_accepted_N: true
+    example_ids:
+      - obs.TP53.D16.R1.unfiltered.peg_2
+    not_in_common_panel: true
+    deepprime_blocked_reason: required_missing
+    pridict2_blocked_reason: 当前不合格_entrance
+  - rule_id: MEM.S10.tp53.wt_sensor_none.out
+    panel_id: PAN.S10.special.TP53.B2.unfiltered
+    membership: out
+    why: missing_sensor_in_design_false
+    snapshot_id: BM.S09.cand.TP53.D16/v0
+    source_table: model_inputs.parquet
+    filter: WT_sensor is None and in_design==false and processing==unfiltered
+    object_grain: R1_unfiltered_row
+    n: 455
+    n_observations_across_R1R2R3: 1365
+    example_ids:
+      - obs.TP53.D16.R1.unfiltered.peg_20761
+      - obs.TP53.D16.R1.unfiltered.peg_20887
+      - obs.TP53.D16.R1.unfiltered.peg_20888
+    do_not_impute_sequence: true
+    not_a_4nt_biosensor: true
+    in_B1: false
+  - rule_id: MEM.S10.tp53.b1.candidate.in_special
+    panel_id: PAN.S10.special.TP53.B1.candidate
+    membership: in_proposal_not_accepted
+    snapshot_id: BM.S09.cand.TP53.D16/v0
+    source_table: task_manifest.parquet
+    filter: scientific_task_id==S01.ST.B1.exact_edit_candidate_selection and processing_version==unfiltered
+    object_grain: decision_unit_id
+    n: 3850
+    n_with_N_g_ge_2: 3740
+    n_with_N_g_eq_1: 110
+    match_state: 需确定性恢复
+    seeing_multicandidate_is_not_B1_established: true
+    example_ids:
+      - du.TP53.6fe4c6a6e78512a0.ctx.A549.D16.no_nutlin.unfiltered
+      - du.TP53.00334e7111a7b82a.ctx.A549.D16.no_nutlin.unfiltered
+    not_in_common_panel: true
+  - rule_id: MEM.S10.tp53.b1.N_g_eq_1.no_main_metric
+    panel_id: PAN.S10.special.TP53.B1.candidate
+    membership: in_group_pool_but_B1_main_metric_undefined_for_selection
+    why: N_g_lt_2_or_k_equals_N_g
+    object_grain: decision_unit_id
+    processing_version: unfiltered
+    n: 110
+    example_ids:
+      - du.TP53.01a71ab33669833b.ctx.A549.D16.no_nutlin.unfiltered
+    note: k=1 且 N_g=1 时完整评分方法都达观测最优，不能当有效证据
+  - rule_id: MEM.S10.tp53.aligned_filter.became_single
+    panel_id: PAN.S10.special.TP53.B1.candidate
+    membership: no_longer_supports_B1_main_metric
+    why: measured_pool_intersection_N_g_prime_eq_1
+    snapshot_id: BM.S09.cand.TP53.D16/v0
+    source_tables:
+      - task_manifest.parquet
+      - sealed_truth.parquet
+    filter: B1 unfiltered R1; keep candidates with aligned>0; groups with original N_g>=2 and N_g_prime==1
+    object_grain: decision_unit_id
+    n: 323
+    example_ids:
+      - du.TP53.019b2c4215e7f419.ctx.A549.D16.no_nutlin.unfiltered
+    rule: 输入或已测池交集把多候选组变成单候选后，该组不再支持 B1 主指标
+    forbid_min_k_N_g: true
+  - rule_id: MEM.S10.tp53.aligned_filter.became_zero
+    panel_id: PAN.S10.special.TP53.B1.candidate
+    membership: no_longer_supports_B1_main_metric
+    why: measured_pool_intersection_N_g_prime_eq_0
+    n: 363
+    object_grain: decision_unit_id
+    note: 与 323 分列；合计 686 个原 N_g≥2 组在 aligned>0 后不再支持 B1 主指标；3054 仍 ≥2
+  - rule_id: MEM.S10.tp53.deepprime.input_intersection
+    panel_id: PAN.S10.common.prequalified.v0
+    membership: out
+    why: required_missing
+    not_why: data_missing
+    does_not_move_B2_task_out_of_U: true
+    snapshot_id: BM.S09.cand.TP53.D16/v0
+    source_table: model_inputs.parquet
+    filter: deepprime_wt74_status==required_missing
+    n_model_input_rows: 113331
+    n_wt74_sequence_nonempty: 0
+    heuristic_74nt_written: false
+    public_Tm_injected: false
+    N_g_prime_all_unfiltered_B1_groups: 0
+    multi_candidate_groups_losing_B1_main_metric: 3740
+    example_ids:
+      - req.data.BM.S09.cand.TP53.D16.v0.B2.unfiltered.peg_2
+  - rule_id: MEM.S10.tp53.backsub.not_new_experiment
+    panel_id: PAN.S10.special.TP53.B2.backsub
+    membership: stratified_view_not_extra_independent_objects
+    why: requant_copy_same_measurement
+    snapshot_id: BM.S09.cand.TP53.D16/v0
+    n: 84657
+    example_ids:
+      - obs.TP53.D16.R1.backsub.peg_2
+    derived_from_example: obs.TP53.D16.R1.unfiltered.peg_2
+    do_not_add_to_unfiltered_as_new_panel_N: true
+    do_not_mix_groups_across_EC: true
+  - rule_id: MEM.S10.minsepie.results.in_ins_special
+    panel_id: PAN.S10.special.INS.MinsePIE.results
+    membership: in_proposal_not_accepted
+    snapshot_id: BM.S09.cand.INS.MinsePIE/v0
+    source_table: task_manifest.parquet
+    filter: processing_version==results
+    object_grain: observation
+    n: 40436
+    not_B1: true
+    not_B2: true
+    example_ids:
+      - obs.MINSEPIE.results.918a316a99a1db29
+      - du.MINSEPIE.918a316a99a1db29
+  - rule_id: MEM.S10.minsepie.screendata.in_ins_special
+    panel_id: PAN.S10.special.INS.MinsePIE.screendata
+    membership: in_proposal_not_accepted
+    snapshot_id: BM.S09.cand.INS.MinsePIE/v0
+    filter: processing_version==screendata
+    object_grain: observation
+    n: 27362
+    not_B1: true
+    not_B2: true
+    example_ids:
+      - du.MINSEPIE.918a316a99a1db29
+    note: 与 results 可共享 decision_unit_id 字符串（重叠 27362），不得塌缩成一个 N，也不得与 40436 相加得 67798 当已验收 N
+  - rule_id: MEM.S10.minsepie.out_of_b1_b2_common
+    panel_id: PAN.S10.common.prequalified.v0
+    membership: out
+    why: not_B1_not_B2_relative_abundance
+    n_results: 40436
+    n_screendata: 27362
+    do_not_add: true
+  - rule_id: MEM.S10.diverse.b1.blocked
+    panel_id: PAN.S10.special.Diverse.B1.blocked
+    membership: out
+    why: n_groups_ge2_eq_0
+    snapshot_id: BM.S09.cand.Diverse.B1/v0
+    n_groups_ge2: 0
+    n_task_manifest_rows: 1
+    example_ids:
+      - du.P2.diverse.full_window.undefined
+      - obs.P2.diverse.B1.blocked_full_window
+    metric_defined: false
+    do_not_reparse_xlsx: true
+    do_not_relax_flanks: true
+  - rule_id: MEM.S10.diverse.b2.cite_not_materialized
+    panel_id: PAN.S10.cite.Diverse.B2.not_reparsed
+    membership: citation_only
+    why: s09_did_not_reparse_xlsx
+    s06_row: EL.P2.DIV.B2
+    n_materialized_objects_this_step: 0
+    s06_observation_rows_not_accepted_N: 29803
+    do_not_parse_xlsx_to_fill_panel: true
+  - rule_id: MEM.S10.diverse.b3.cite_not_materialized
+    panel_id: PAN.S10.cite.Diverse.B3.not_reparsed
+    membership: citation_only
+    why: s09_did_not_reparse_xlsx
+    s06_row: EL.P2.DIV.B3
+    n_materialized_objects_this_step: 0
+    HEK_K562_must_not_merge: true
+    batch_corrected: false
+    B3_is_not_net_effect_proven: true
+  - rule_id: MEM.S10.clinvar.out_of_pridict2_unseen_and_common
+    panel_id: PAN.S10.r0.source_internal.not_common_unseen
+    membership: out_of_common_unseen
+    why: exposure_disqualified_R015
+    s06_row: EL.DP.CV.B2.P2UNSEEN
+    match_state: 当前不合格
+    source_internal_R0_may_be_separate_replay_panel: true
+    feat8_copied: false
+    not_materialized_in_s09_package_body: true
+  - rule_id: MEM.S10.optiprime.pbs13.special_only
+    panel_id: PAN.S10.special.TP53.B2.unfiltered
+    membership: does_not_shrink_main_panel
+    why: PBS=13_is_narrow_support_not_main_definition
+    object_grain: decision_unit_id
+    processing_version: unfiltered
+    n_groups_N_g_prime_ge_2_if_PBS13_applied: 2564
+    n_multi_became_single: 1074
+    n_multi_became_zero: 102
+    note: 只在 OptiPrime 专项收缩候选池时使用；禁止回写缩小主面板或 S09 基准本体
+recount_recipes:
+  tp53_N_g_unfiltered: >
+    tm=read_parquet(task_manifest);
+    b1=tm[(scientific_task_id==S01.ST.B1.exact_edit_candidate_selection)&(processing_version==unfiltered)];
+    N_g=b1.groupby(decision_unit_id).candidate_id.nunique()
+  tp53_455: >
+    mi=read_parquet(model_inputs);
+    ((WT_sensor.isna())&(in_design==False)&(processing==unfiltered)).sum()==455
+  minsepie_views: >
+    sealed_truth.view.value_counts() → results 40436, screendata 27362
+  diverse_ge2: >
+    task_manifest.n_groups_ge2_conservative_full_window.iloc[0]==0

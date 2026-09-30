@@ -1,0 +1,211 @@
+# S10 Agent B 草稿。日期 2026-09-30。decision 仅提案/未验证。
+# 只新建于 _drafts/B/。未改 S01–S09、指南、架构图、可行性审计、baselines、其他 workspace。
+# 未读目录名含 v1.0 的旧版。未 git commit。未跑模型、未下载权重、未数值拟合。
+# 未复制 Feat8 / FASTQ / xlsx / pt / pkl / sav，未把 S09 parquet 整包拷入。
+# 静态匹配 ≠ 原生运行已通过。S_m 本步不取得。task_eligible 不得 true。
+# C_task / C_end 未核定。k=[1,3,5]。delta=null。fit_executed=false。
+schema_version: S10_draft_B
+step_id: S10
+agent: B
+date: '2026-09-30'
+decision: 提案
+verification_status: 未验证
+document_type: information_ledger
+consumption_axis: static_expected
+actual_consumption: S11
+vocabulary:
+- encoded
+- routing_only
+- ignored_by_model
+- required_missing
+hard_rules:
+- TFM_unknown_read_is_not_ignored_by_model
+- public_Tm_does_not_replace_DeepPrime_native_Tm
+- TP53_60nt_ignored_is_not_74nt_encoded
+- ignore_does_not_delete_scientific_identity
+- this_step_is_not_actual_consumption
+entries:
+- model_variant_id: DeepPrime.GuideRNA_existing
+  field: WT_sensor_60nt
+  source: BM.S09.cand.TP53.D16
+  state: ignored_by_model
+  note: ignore_is_not_data_missing_and_is_not_74nt_recovered
+  consumption_status: static_expected
+  actual_consumption: S11_unverified
+- model_variant_id: DeepPrime.GuideRNA_existing
+  field: DeepPrime_WT74
+  source: BM.S09.cand.TP53.D16
+  state: required_missing
+  input_reason: required_missing_wt74
+  note: heuristic_74mer_is_not_WT74; hg38_fill_forbidden
+  consumption_status: static_expected
+  actual_consumption: S11_unverified
+- model_variant_id: DeepPrime.GuideRNA_existing
+  field: WT74_On_PBS_RTT
+  source: SRC.S06.ClinVar.Feat8
+  state: encoded
+  note: source_facts_sufficient; adapter_unwritten; not_a_native_run
+  consumption_status: static_expected
+  actual_consumption: S11_unverified
+- model_variant_id: DeepPrime.GuideRNA_existing
+  field: PF.F1.TM_PUBLIC
+  source: S07_public_contract
+  state: ignored_by_model
+  note: public_Tm_must_not_replace_NF.DP.Tm_native
+  consumption_status: static_expected
+  actual_consumption: S11_unverified
+- model_variant_id: DeepPrime.GuideRNA_existing
+  field: NF.DP.Tm1_PBS_to_deltaTm
+  source: native_contract
+  state: encoded
+  note: native_Tm_bundle; Tm4_historical_path_must_be_preserved_if_that_entry_is_used
+  consumption_status: static_expected
+  actual_consumption: S11_unverified
+- model_variant_id: DeepPrime.GuideRNA_existing
+  field: PF.F2.CELL_EDITOR
+  source: checkpoint_choice
+  state: routing_only
+  note: no_silent_swap_to_query_background_weights; unconditioned_if_no_matching_FT
+  consumption_status: static_expected
+  actual_consumption: S11_unverified
+- model_variant_id: DeepPrime.GuideRNA_existing
+  field: PRIDICT2_99nt_physical_or_train_window
+  source: BM.S09.cand.Diverse.B1
+  state: ignored_by_model
+  note: DeepPrime_needs_exactly_74nt; no_approved_99_to_74_slice; Diverse_B1_is_endpoint_unidentifiable
+  consumption_status: static_expected
+  actual_consumption: S11_unverified
+- model_variant_id: DeepPrime.base_and_FT_family
+  field: WT74_contract
+  source: same_as_GuideRNA
+  state: required_missing
+  input_reason: required_missing_wt74
+  note: FT_family_same_74nt_contract_on_TP53; family_stays_in_U
+  consumption_status: static_expected
+  actual_consumption: S11_unverified
+- model_variant_id: PRIDICT2.deeppridict_existing_candidate
+  field: declared_99nt_window
+  source: Diverse_not_this_B1_package_for_B2
+  state: encoded
+  note: one_request_encodes_one_declared_window; the_other_ignored; B1_package_has_zero_groups
+  consumption_status: static_expected
+  actual_consumption: S11_unverified
+- model_variant_id: PRIDICT2.deeppridict_existing_candidate
+  field: HEK_vs_K562_head
+  source: cell_axis
+  state: routing_only
+  note: routing_only_is_not_ComBat; not_two_independent_source_families
+  consumption_status: static_expected
+  actual_consumption: S11_unverified
+- model_variant_id: PRIDICT2.deeppridict_existing_candidate
+  field: TP53_WT_sensor_60nt
+  source: BM.S09.cand.TP53.D16
+  state: ignored_by_model
+  note: not_a_99nt_window; pad_forbidden
+  consumption_status: static_expected
+  actual_consumption: S11_unverified
+- model_variant_id: PRIDICT2.deeppridict_existing_candidate
+  field: ClinVar_PE_labels
+  source: SRC.S06.ClinVar.Feat8
+  state: required_missing
+  note: labels_are_seen_for_Model_B; cannot_encode_as_new_supervision; exposure_disqualified
+  consumption_status: static_expected
+  actual_consumption: S11_unverified
+- model_variant_id: MinsePIE.relative_insertion
+  field: insert_spacer_PBS_HA
+  source: BM.S09.cand.INS.MinsePIE
+  state: encoded
+  note: relative_target_only
+  consumption_status: static_expected
+  actual_consumption: S11_unverified
+- model_variant_id: MinsePIE.relative_insertion
+  field: mmr
+  source: cell_background
+  state: required_missing
+  note: unknown_mmr_must_not_fill_0; not_ignored
+  consumption_status: static_expected
+  actual_consumption: S11_unverified
+- model_variant_id: MinsePIE.relative_insertion
+  field: PF.F1.TM_PUBLIC
+  source: S07
+  state: ignored_by_model
+  note: must_not_replace_VF_RTT_z_or_loop1_intact
+  consumption_status: static_expected
+  actual_consumption: S11_unverified
+- model_variant_id: SimpleFixed.R_random_equal_prob_without_replacement
+  field: sequences
+  source: any
+  state: ignored_by_model
+  note: encodes_N_and_k_only
+  consumption_status: static_expected
+  actual_consumption: S11_unverified
+- model_variant_id: SimpleFixed.R_geometry_heuristic_v0
+  field: PBS_RTT_edit_length_homopolymer
+  source: BM.S09.cand.TP53.D16
+  state: encoded
+  note: public_F0_derived_not_native_Tm; PBS13_is_not_universal_optimum
+  consumption_status: static_expected
+  actual_consumption: S11_unverified
+- model_variant_id: ePRIDICT.light
+  field: spacer_PBS_RTT
+  source: any_efficiency_table
+  state: ignored_by_model
+  note: chromatin_scorer_ignores_guide_geometry; ignore_is_not_missing_design
+  consumption_status: static_expected
+  actual_consumption: S11_unverified
+- model_variant_id: ePRIDICT.light
+  field: actual_integration_or_hg38_edit_position
+  source: TRIP_or_endogenous
+  state: required_missing
+  note: LUT_unverified; sensor_source_coord_must_not_substitute
+  consumption_status: static_expected
+  actual_consumption: S11_unverified
+- model_variant_id: TFM.unpublished_ordinary_baseline
+  field: all_scientific_interfaces
+  source: any
+  state: required_missing
+  note: unknown_whether_read_MUST_NOT_be_ignored_by_model
+  consumption_status: static_expected
+  actual_consumption: S11_unverified
+- model_variant_id: DeepPrime6.candidate
+  field: all_scientific_interfaces
+  source: any
+  state: required_missing
+  note: do_not_fill_DeepPrime_74nt
+  consumption_status: static_expected
+  actual_consumption: S11_unverified
+- model_variant_id: DeepPrime7.candidate
+  field: all_scientific_interfaces
+  source: any
+  state: required_missing
+  note: not_the_PE7_primary_T_experiment_source
+  consumption_status: static_expected
+  actual_consumption: S11_unverified
+- model_variant_id: OptiPrime.PREDICT_PE
+  field: filename_lab_cell_shortcut
+  source: PREDICT_PE.py
+  state: required_missing
+  note: PE_Arena_forbids_filename_routing; CO_must_supply_reference_context_id
+  consumption_status: static_expected
+  actual_consumption: S11_unverified
+- model_variant_id: PrimeNet.with_epigenetics
+  field: unknown_epigenetic_tracks
+  source: any
+  state: required_missing
+  note: must_not_fill_0; sensor_genome_coord_ignored_by_model
+  consumption_status: static_expected
+  actual_consumption: S11_unverified
+- model_variant_id: EasyPrime.PE2_score
+  field: PE2_ngRNA_distance
+  source: PE2_contract
+  state: ignored_by_model
+  note: PE2_has_no_ngRNA_not_distance_0
+  consumption_status: static_expected
+  actual_consumption: S11_unverified
+- model_variant_id: DeepPrime.Off_specified_site
+  field: Cas-OFFinder_search_space
+  source: discovery_tools
+  state: ignored_by_model
+  note: searcher_is_not_this_variant_capability
+  consumption_status: static_expected
+  actual_consumption: S11_unverified

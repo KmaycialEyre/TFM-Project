@@ -1,0 +1,7 @@
+example_id	kind	native_file	native_id	observation_id	endpoint_contract_id	cited_by_tasks	note
+EX.TP53.D16.one_obs_two_tasks	one_subexperiment_two_views	p53_D16_R1_unfiltered.csv	peg_2	obs.TP53.D16.R1.unfiltered.peg_2	EC.TP53.D16.unfiltered_counts.v0	S01.ST.B1;S01.ST.B2	same construct as peg_4/peg_5; not accepted N
+EX.P2.ACGGGCAG.B2_plus_B3	one_source_B2_and_B3_axis	pridict2_supplement.xlsx#2	barcode=ACGGGCAG	obs.P2.diverse.HEK.barcode.ACGGGCAG|obs.P2.diverse.K562.barcode.ACGGGCAG	EC.PRIDICT2.DIVERSE.library_precise_edit.v0	S01.ST.B2;S01.ST.B3	not two endpoints; not Diverse B1
+EX.B2.layered.TP53	one_task_many_sources	p53_D16_R1_unfiltered.csv	peg_2	obs.TP53.D16.R1.unfiltered.peg_2	EC.TP53.D16.unfiltered_counts.v0	S01.ST.B2	no joint MAE
+EX.B2.layered.Diverse	one_task_many_sources	pridict2_supplement.xlsx#2	barcode=ACGGGCAG	obs.P2.diverse.HEK.barcode.ACGGGCAG	EC.PRIDICT2.DIVERSE.library_precise_edit.v0	S01.ST.B2	no joint MAE
+EX.B2.layered.Feat8	one_task_many_sources	Feat8 first row only not copied	No.=1 Fold=Test		EC.DEEPPRIME.CLINVAR.measured_pe_efficiency.v0	S01.ST.B2	R015 derived; not PRIDICT2 unseen
+EX.MINSEPIE.not_B1B2	candidate_pool	minsepie_results.tsv	Gly4 GGG/CCC FANCF_293T_PE2_3		EC.MINSEPIE.RESULTS.percIns.v0	S01.ST.INS	insertions change product; not B1/B2

@@ -1,0 +1,1465 @@
+# S05 投影合同（正式交付，Agent C）。日期 2026-09-23。decision: 提案/未验证。
+# P_m(CO) 投影合同。绑定 S04 正式 input_output_contracts.yaml 与 S01.ST.*。
+# 未改写已存在文件。未读 v1.0。未实现 adapter。未跑正式查询。未宣称原生已复现。
+# 未做 S06。未定正式母集。未统一全特征矩阵。未复制权重/Feat8/FASTQ。未 git commit。
+# P_m 四态听 B；用 A 的 S05.TS.* / CO.*.v1 / obs.* 绑定。B 起草时 agent_a_s05_drafts_present: false。
+schema_version: S05_formal
+step_id: S05
+agent: C
+integrator: Agent_C
+source_agent: B
+role: 模型侧投影合同（B 起草；C 绑定 A 的 TS/CO/obs）
+date: '2026-09-23'
+decision: 提案
+verification_status: 未验证
+native_reproduction_claimed: false
+adapter_implemented: false
+formal_query_run: false
+v1_0_read: false
+git_commit: false
+s06_eligibility_table: false
+formal_model_mother_set: false
+unified_feature_matrix: false
+agent_a_s05_drafts_present: true
+agent_a_s05_drafts_present_when_B_drafted: false
+bind_to:
+  s04_input_output: S04_科学对象与测量含义/input_output_contracts.yaml
+  s04_objects: S04_科学对象与测量含义/canonical_objects.yaml
+  s01_tasks: S01_科学问题贡献与任务草案/task_cards.yaml
+  s05_task_contracts: S05_任务CO与任务合同/task_contracts.yaml
+  s05_co_types: S05_任务CO与任务合同/co_types.yaml
+  s05_shared_identity: S05_任务CO与任务合同/shared_identity_dictionary.yaml
+  s05_eval_cards: S05_任务CO与任务合同/evaluation_task_cards.yaml
+  s05_a_snapshots: _drafts/A/snapshots/
+  s05_b_snapshots: _drafts/B/snapshots/
+n_variants_expected: 29
+n_variants_written: 29
+draft_source: _drafts/B/projection_contracts.yaml
+
+s05_a_binding:
+  drafted_when_agent_a_s05_absent: true
+  agent_a_now_bound: true
+  scientific_semantics_authority: A
+  four_state_projection_authority: B
+  task_spec_id_namespace: S05.TS.*
+  scientific_task_id_namespace: S01.ST.*
+  benchmark_id: BM.S05.draft
+  panel_id: unassigned
+  note: >
+    B 草稿原句「Agent A 的 S05 草稿本步不存在」已绑定，不是删除冲突。
+    挂 S05.TS.* 仅为提案，不是 S06 资格，不是任务已成立。
+    FUNC/SCREEN/CELL 收缩为扩展登记；模型侧不得为这些任务填默认真值。
+    组键听 A：TP53 construct=(WT_sensor, CorrectEdit_sensor)×A549×D16×同一EC。
+    普查组数（3740/3054/29767）是独立观察，不是已验收 N，不是资格。
+  scientific_task_to_task_spec:
+    S01.ST.B1.exact_edit_candidate_selection: S05.TS.B1.exact_edit_candidate_selection
+    S01.ST.B2.matched_endpoint_precise_edit_prediction: S05.TS.B2.matched_endpoint_precise_edit_prediction
+    S01.ST.B3.cross_cell_editor_source_regime: S05.TS.B3.cross_cell_editor_source_regime
+    S01.ST.B4.fixed_support_information_budget: S05.TS.B4.fixed_support_information_budget
+    S01.ST.B5.sensor_to_endogenous_or_in_vivo_regime: S05.TS.B5.sensor_to_endogenous_or_in_vivo_regime
+    S01.ST.B6.product_purity: S05.TS.B6.product_purity
+    S01.ST.B6.offtarget_risk: S05.TS.B6.offtarget_risk
+    S01.ST.B7.scheme_or_ngRNA_selection: S05.TS.B7.scheme_or_ngRNA_selection
+    S01.ST.INS.relative_insertion_abundance: S05.TS.INS.relative_insertion_abundance
+    S01.ST.FUNC.functional_recovery: S05.TS.FUNC.functional_recovery
+    S01.ST.SCREEN.enrichment_or_dropout: S05.TS.SCREEN.enrichment_or_dropout
+    S01.ST.CELL.edited_cell_fraction: S05.TS.CELL.edited_cell_fraction
+    S01.ST.R0.native_replay_access_check: S05.TS.R0.native_replay_access_check
+  task_spec_to_co_type:
+    S05.TS.B1.exact_edit_candidate_selection: CO.fixed_edit_candidate_group.v1
+    S05.TS.B2.matched_endpoint_precise_edit_prediction: CO.precise_edit_result.v1
+    S05.TS.B3.cross_cell_editor_source_regime: 底层任务CO不新建实验身份
+    S05.TS.B4.fixed_support_information_budget: 底层CO加授权support标签视图
+    S05.TS.B5.sensor_to_endogenous_or_in_vivo_regime: CO.precise_edit_result.v1
+    S05.TS.B6.product_purity: CO.product_purity.v1
+    S05.TS.B6.offtarget_risk: CO.offtarget.v1
+    S05.TS.B7.scheme_or_ngRNA_selection: CO.scheme_selection.v1
+    S05.TS.INS.relative_insertion_abundance: CO.relative_insertion.v1
+    S05.TS.FUNC.functional_recovery: CO.functional_recovery.v1
+    S05.TS.SCREEN.enrichment_or_dropout: CO.screen_enrichment.v1
+    S05.TS.CELL.edited_cell_fraction: CO.edited_cell_fraction.v1
+    S05.TS.R0.native_replay_access_check: CO.r0_native_replay.v1
+  contracted_tasks_no_default_model_truth:
+    - S05.TS.FUNC.functional_recovery
+    - S05.TS.SCREEN.enrichment_or_dropout
+    - S05.TS.CELL.edited_cell_fraction
+  observation_bindings:
+    - observation_id: obs.TP53.D16.R1.unfiltered.peg_2
+      snapshot: _drafts/A/snapshots/tp53_b1_b2_shared_observations_2026-09-23.json
+      group_key_authority: A
+      group_key: construct=(WT_sensor, CorrectEdit_sensor) × A549 × D16 未加 Nutlin × 同一 EC
+      independent_observation_groups_ge2: 3740
+      independent_observation_groups_ge2_aligned_gt0: 3054
+      not_accepted_N: true
+      not_eligibility: true
+      task_spec_ids:
+        - S05.TS.B1.exact_edit_candidate_selection
+        - S05.TS.B2.matched_endpoint_precise_edit_prediction
+      eval_card_example: B 评价卡用 peg_2 共享 B1+B2；正式听 A 组键；组数不是资格
+      proposed_variants:
+        - DeepPrime.GuideRNA_existing
+        - DeepPrime.base_and_FT_family
+        - PRIDICT2.deeppridict_existing_candidate
+        - OptiPrime.PREDICT_PE
+        - SimpleFixed.R_random_equal_prob_without_replacement
+        - SimpleFixed.R_public_hash_order
+        - SimpleFixed.R_geometry_heuristic_v0
+      four_state_note: DeepPrime 对 SF.TP53.GOULD2024 的 74nt=required_missing；60nt WT_sensor=ignored_by_model
+      not_task_eligible: true
+    - observation_id: obs.TP53.D16.R1.backsub.peg_2
+      snapshot: _drafts/A/snapshots/tp53_b1_b2_shared_observations_2026-09-23.json
+      derived_from: obs.TP53.D16.R1.unfiltered.peg_2
+      same_measurement: meas.TP53.D16.R1
+      task_spec_ids:
+        - S05.TS.B1.exact_edit_candidate_selection
+        - S05.TS.B2.matched_endpoint_precise_edit_prediction
+      note: 不得与 unfiltered 混组
+    - observation_id: obs.P2.diverse.HEK.barcode.ACGGGCAG
+      snapshot: _drafts/A/snapshots/diverse_b2_b3_shared_barcode_2026-09-23.json
+      task_spec_ids:
+        - S05.TS.B2.matched_endpoint_precise_edit_prediction
+        - S05.TS.B3.cross_cell_editor_source_regime
+      proposed_variants:
+        - PRIDICT2.deeppridict_existing_candidate
+      b1_on_conservative_full_window: 无定义
+      independent_observation_n_groups_ge2: 0
+      independent_observation_unique_99nt_pairs: 29767
+      not_accepted_N: true
+    - observation_id: obs.P2.diverse.K562.barcode.ACGGGCAG
+      snapshot: _drafts/A/snapshots/diverse_b2_b3_shared_barcode_2026-09-23.json
+      task_spec_ids:
+        - S05.TS.B2.matched_endpoint_precise_edit_prediction
+        - S05.TS.B3.cross_cell_editor_source_regime
+      proposed_variants:
+        - PRIDICT2.deeppridict_existing_candidate
+    - observation_id: obs.MINSEPIE.screendata.Gly4.FANCF_HEK293T
+      snapshot: _drafts/A/snapshots/minsepie_ins_not_b2_2026-09-23.json
+      task_spec_ids:
+        - S05.TS.INS.relative_insertion_abundance
+      forbidden_task_spec_ids:
+        - S05.TS.B2.matched_endpoint_precise_edit_prediction
+      proposed_variants:
+        - MinsePIE.relative_insertion
+  variant_to_task_spec_notes:
+    DeepPrime.GuideRNA_existing:
+      task_spec_ids: [S05.TS.B1.exact_edit_candidate_selection, S05.TS.B2.matched_endpoint_precise_edit_prediction, S05.TS.B3.cross_cell_editor_source_regime, S05.TS.R0.native_replay_access_check]
+      tp53_obs_74nt: required_missing
+      tp53_obs_60nt_sensor: ignored_by_model
+    PRIDICT2.deeppridict_existing_candidate:
+      task_spec_ids: [S05.TS.B1.exact_edit_candidate_selection, S05.TS.B2.matched_endpoint_precise_edit_prediction, S05.TS.B3.cross_cell_editor_source_regime, S05.TS.B5.sensor_to_endogenous_or_in_vivo_regime, S05.TS.R0.native_replay_access_check]
+      diverse_b1: 该窗无定义_听A
+    MinsePIE.relative_insertion:
+      task_spec_ids: [S05.TS.INS.relative_insertion_abundance, S05.TS.B7.scheme_or_ngRNA_selection, S05.TS.R0.native_replay_access_check]
+      not_b2: true
+    TFM.unpublished_ordinary_baseline:
+      task_spec_ids: [S05.TS.B1.exact_edit_candidate_selection, S05.TS.B2.matched_endpoint_precise_edit_prediction, S05.TS.R0.native_replay_access_check]
+      all_unknown_required_missing: true
+      must_not_borrow_74nt: true
+    FUNC_SCREEN_CELL:
+      no_variant_fills_default_truth: true
+      no_invented_observations: true
+interface_match_is_not_scientific_compatibility: true
+projection_lossy: true
+must_not_invert_tensor_to_full_co: true
+ignore_is_not_required_missing: true
+encoding_equivalence_is_not_new_knowledge: true
+encoding_equivalence_must_not_drop_candidates: true
+source_facts_present_adapter_absent: engineering_not_s06_data_fail
+proposed_tasks_are_not_eligibility: true
+four_states:
+  encoded: 进入序列、数值或原生特征；可逆部分独立反查；有损量按原生定义重算
+  routing_only: 按合法元数据选择原生资产/配置；保存规则；不冒充新特征
+  ignored_by_model: 模型不读取；保留科学身份与忽略状态
+  required_missing: 此入口必需的事实缺失；返回缺输入
+identity:
+  scientific_task_id: S01.ST.* 提案
+  benchmark_id_version: BM.S05.draft（占位，freeze=S08）
+  panel_id: unassigned（freeze=S10）
+  task_id: 本步可草案
+  request_id: 确定输入+合法信息配置；同一请求可对应多观测/重复
+  observation_id_authority: A
+  construct_id_authority: A
+  candidate_id_authority: B_layer3
+  decision_unit_id_authority: B_layer3
+hard_limits_not_missing_downloads:
+- Diverse 保守完整窗口 B1 无定义
+- MinsePIE 不等于 B2
+- DeepPrime ClinVar 不能当 PRIDICT2 新监督或共同未见
+- TP53 74nt 对 DeepPrime 为 required_missing；禁止 hg38 补侧翼
+- 接口匹配不等于科学兼容
+existing_candidate_scoring_must_keep:
+- spacer
+- PBS
+- RTT
+- scaffold
+- coedits
+- task_specified_ngRNA
+generator_alternative_design_is_not_original_request_success: true
+pe3_joint_guide_b7_separate: true
+two_guide_scores_product_is_not_joint_efficiency: true
+tfm_policy: 全部 unknown/required_missing；不得借用 DeepPrime 74nt；U01-U12 unknown
+co_field_catalog:
+- CO.design.spacer
+- CO.design.pbs_5to3_rna
+- CO.design.rtt_5to3_rna
+- CO.design.extension_5to3
+- CO.design.scaffold
+- CO.design.nicking_guide
+- CO.construct.sensor_wt_window
+- CO.construct.sensor_edited_window
+- CO.construct.physical_reporter_window
+- CO.construct.training_input_window
+- CO.construct.barcode_or_flank
+- CO.target_edit.intended_allele
+- CO.locus.reference_coord
+- CO.locus.actual_integration_coord
+- CO.context.cell_editor_mmr_delivery
+- CO.edit.type_len_pos
+- CO.measurement.endpoint_contract_id
+- native_feature_vector
+- chromatin_track_values
+labels_scoring_only_never_in_pm:
+- F.DP.Measured_PE_efficiency
+- F.TP53.corr_perc
+- F.P2.HEKaverageedited
+- F.MP.percIns
+- F.P2.PRIDICT_pred
+- F.TP53.PEGG_score
+scientific_task_ids:
+- S01.ST.B1.exact_edit_candidate_selection
+- S01.ST.B2.matched_endpoint_precise_edit_prediction
+- S01.ST.B3.cross_cell_editor_source_regime
+- S01.ST.B4.fixed_support_information_budget
+- S01.ST.B5.sensor_to_endogenous_or_in_vivo_regime
+- S01.ST.B6.product_purity
+- S01.ST.B6.offtarget_risk
+- S01.ST.B7.scheme_or_ngRNA_selection
+- S01.ST.INS.relative_insertion_abundance
+- S01.ST.R0.native_replay_access_check
+required_missing_index:
+  DeepPrime.GuideRNA_existing:
+  - TP53 DeepPrime兼容74nt（听A；禁止hg38）
+  - ViennaRNA未核
+  - 除model_0外集成未keys-only装入
+  - 官方函数可重复输出
+  DeepPrime.DeepPrime_generate:
+  - 生成默认参数是否改变请求产物 unknown
+  - 同GuideRNA的74nt/ViennaRNA缺件
+  DeepPrime.base_and_FT_family:
+  - 各FT检查点未逐文件装载
+  - FineTune runmap（BLK.FINETUNE.RUNMAP）
+  - TP53 74nt
+  DeepPrime.Off_specified_site:
+  - Off权重未load
+  - 指定脱靶74nt序列（若来源未提供）
+  - PE-tag终点是否同合同 unknown
+  PRIDICT.v1_intended_unintended_unedited:
+  - v1推理源码未进缓存
+  - 窗口合同（不得继承99nt）
+  - 完整11x5 pkl
+  - 约67个pegRNA特征函数
+  PRIDICT2.deeppridict_existing_candidate:
+  - R0未跑故不知拟合物理窗还是train窗
+  - Model B/K562/DeepCas9未load
+  - ePRIDICT轨道（不得乘进本变体）
+  PRIDICT2.pegRNA_design_generate:
+  - 各add-on是否改变target_edit_id
+  DeepPE.DeepPE_score:
+  - Code2文件-权重-窗口配对
+  DeepPE.PE_type:
+  - Code2文件-权重-窗口配对
+  DeepPE.PE_position:
+  - Code2文件-权重-窗口配对
+  DeepPE.quantification_scripts:
+  - Code1与补表对应（测量不是预测）
+  OptiPrime.PREDICT_PE:
+  - weights与pe_model.rx
+  - 背景回退初始化语义
+  OptiPrime.DESIGN_PE:
+  - DESIGN与PREDICT默认时间/背景是否一致
+  MinsePIE.relative_insertion:
+  - MinsePIE.sav
+  - 结构参照种子
+  - ViennaRNA
+  OPED.predict_core:
+  - 权重、k-mer字典、分支最大长度、raw BED
+  OPED.design_or_web:
+  - 网页后端权重
+  EasyPrime.PE2_score:
+  - 模型文件、rawX实测文件、新测/复分析拆分
+  EasyPrime.PE3_combo_and_generate:
+  - PE3模型文件
+  - 缺ngRNA时的联合组件
+  PrimeNet.with_epigenetics:
+  - 可读PrimeNet.pth
+  - 匹配表观轨道
+  - 实际整合位置（BLK.TRIP.LUT）
+  PrimeNet.no_epigenetics:
+  - 装载与输出合同核验
+  ePRIDICT.light:
+  - light json与轨道
+  - 实际整合位置
+  ePRIDICT.full:
+  - full json与轨道清单/许可
+  - 实际整合位置
+  PrimeDesign.rule_generate:
+  - 源码仍reconstructible
+  SimpleFixed.R_random_equal_prob_without_replacement: []
+  SimpleFixed.R_public_hash_order: []
+  SimpleFixed.R_geometry_heuristic_v0:
+  - S08长度区间未冻结
+  - pam_disrupted是否可确定
+  TFM.unpublished_ordinary_baseline:
+  - U01-U12全部unknown
+  DeepPrime6.candidate:
+  - 论文/权重/窗口/头；不得填74nt
+  DeepPrime7.candidate:
+  - 论文/权重/窗口/头；不得继承ClinVar配方
+variants:
+- model_variant_id: DeepPrime.GuideRNA_existing
+  family: DeepPrime
+  decision: 提案
+  window: 恰好74nt target/WT74_On；不是60nt WT_sensor；不是99nt reporter
+  chain_direction: RC(pbs)==target[21-len(pbs):21]；rtpbs=rtt+pbs；TP53 Gould仅本源 + → rev(RTT)+rev(PBS) 非RC，− → RTT+PBS
+  transform: spacer=target[24-spacer_len:24]；(x-mean)/std对齐mean/std文件名；ensemble后exp(mean)-1；softplus是另一入口
+  evidence: S04 input_output_contracts.yaml；genet_PrimeEditor.py；S03 keys-only model_0；A 74nt裁定
+  scientific_task_attachments:
+  - S01.ST.B1.exact_edit_candidate_selection
+  - S01.ST.B2.matched_endpoint_precise_edit_prediction
+  - S01.ST.B3.cross_cell_editor_source_regime
+  - S01.ST.R0.native_replay_access_check
+  task_spec_attachments:
+  - S05.TS.B1.exact_edit_candidate_selection
+  - S05.TS.B2.matched_endpoint_precise_edit_prediction
+  - S05.TS.B3.cross_cell_editor_source_regime
+  - S05.TS.R0.native_replay_access_check
+  not_attached:
+  - S01.ST.B6.product_purity
+  four_state:
+    CO.design.spacer: encoded
+    CO.design.pbs_5to3_rna: encoded
+    CO.design.rtt_5to3_rna: encoded
+    CO.design.extension_5to3: encoded
+    CO.design.scaffold: encoded
+    CO.design.nicking_guide: ignored_by_model
+    CO.construct.sensor_wt_window: ignored_by_model
+    CO.construct.sensor_edited_window: ignored_by_model
+    CO.construct.physical_reporter_window: ignored_by_model
+    CO.construct.training_input_window: ignored_by_model
+    CO.construct.barcode_or_flank: ignored_by_model
+    CO.target_edit.intended_allele: encoded
+    CO.locus.reference_coord: ignored_by_model
+    CO.locus.actual_integration_coord: ignored_by_model
+    CO.context.cell_editor_mmr_delivery: routing_only
+    CO.edit.type_len_pos: encoded
+    CO.measurement.endpoint_contract_id: ignored_by_model
+    native_feature_vector: encoded
+    chromatin_track_values: ignored_by_model
+    DeepPrime_74nt_target: encoded
+  source_overrides:
+    SF.TP53.GOULD2024:
+      DeepPrime_74nt_target: required_missing
+      CO.construct.sensor_wt_window: ignored_by_model
+      note: 60nt忽略不等于74nt已恢复；禁止hg38
+    SF.DEEPPRIME.YU2023:
+      DeepPrime_74nt_target: encoded
+      note: Feat8 WT74_On为工程身份线索；非正式查询
+  legal_missing: 无法确定性恢复74nt则required_missing；无匹配检查点不得静默换背景；Tm/MFE不得填0
+  required_missing:
+  - TP53 DeepPrime兼容74nt
+  - ViennaRNA未核
+  - 除model_0外集成未keys-only装入
+  - 官方函数可重复输出
+  engineering_not_s06: Feat8已有74nt且Gould方向已核回但adapter未写=工程
+  labels_must_not_joint_mae:
+  - EC.DEEPPRIME.CLINVAR.measured_pe_efficiency.v0
+  - EC.TP53.D16.unfiltered_counts.v0
+- model_variant_id: DeepPrime.DeepPrime_generate
+  family: DeepPrime
+  decision: 提案
+  window: 生成器内部再构造74nt；生成空间不等于训练空间
+  chain_direction: 同GuideRNA
+  transform: 生成后再评分；B1禁用生成替代已有候选
+  evidence: S04 DeepPrime.DeepPrime_generate；S01 B7 vs B1
+  scientific_task_attachments:
+  - S01.ST.B7.scheme_or_ngRNA_selection
+  - S01.ST.R0.native_replay_access_check
+  task_spec_attachments:
+  - S05.TS.B7.scheme_or_ngRNA_selection
+  - S05.TS.R0.native_replay_access_check
+  not_attached:
+  - S01.ST.B1.exact_edit_candidate_selection
+  four_state:
+    CO.design.spacer: encoded
+    CO.design.pbs_5to3_rna: encoded
+    CO.design.rtt_5to3_rna: encoded
+    CO.design.extension_5to3: encoded
+    CO.design.scaffold: encoded
+    CO.design.nicking_guide: ignored_by_model
+    CO.construct.sensor_wt_window: ignored_by_model
+    CO.construct.sensor_edited_window: ignored_by_model
+    CO.construct.physical_reporter_window: ignored_by_model
+    CO.construct.training_input_window: ignored_by_model
+    CO.construct.barcode_or_flank: ignored_by_model
+    CO.target_edit.intended_allele: encoded
+    CO.locus.reference_coord: ignored_by_model
+    CO.locus.actual_integration_coord: ignored_by_model
+    CO.context.cell_editor_mmr_delivery: routing_only
+    CO.edit.type_len_pos: encoded
+    CO.measurement.endpoint_contract_id: ignored_by_model
+    native_feature_vector: encoded
+    chromatin_track_values: ignored_by_model
+    DeepPrime_74nt_target: encoded
+    original_measured_pbs_rtt_for_b1_success: ignored_by_model
+  source_overrides:
+    SF.TP53.GOULD2024:
+      DeepPrime_74nt_target: required_missing
+  legal_missing: 超出edit_len 1-3不能改长度后宣称支持
+  required_missing:
+  - 生成默认参数是否改变请求产物 unknown
+  note: 另出可实现同一编辑的设计不等于原请求成功
+- model_variant_id: DeepPrime.base_and_FT_family
+  family: DeepPrime
+  decision: 提案
+  window: 同GuideRNA 74nt
+  chain_direction: 同GuideRNA
+  transform: routing_only选独立检查点；禁止混用softplus与exp-1；不得混用不同mean/std文件名
+  evidence: S04 DeepPrime.base_and_FT_family；EC.DEEPPRIME.FINETUNE.unknown_missing_runmap.v0
+  scientific_task_attachments:
+  - S01.ST.B1.exact_edit_candidate_selection
+  - S01.ST.B2.matched_endpoint_precise_edit_prediction
+  - S01.ST.B3.cross_cell_editor_source_regime
+  - S01.ST.R0.native_replay_access_check
+  task_spec_attachments:
+  - S05.TS.B1.exact_edit_candidate_selection
+  - S05.TS.B2.matched_endpoint_precise_edit_prediction
+  - S05.TS.B3.cross_cell_editor_source_regime
+  - S05.TS.R0.native_replay_access_check
+  four_state:
+    CO.design.spacer: encoded
+    CO.design.pbs_5to3_rna: encoded
+    CO.design.rtt_5to3_rna: encoded
+    CO.design.extension_5to3: encoded
+    CO.design.scaffold: encoded
+    CO.design.nicking_guide: ignored_by_model
+    CO.construct.sensor_wt_window: ignored_by_model
+    CO.construct.sensor_edited_window: ignored_by_model
+    CO.construct.physical_reporter_window: ignored_by_model
+    CO.construct.training_input_window: ignored_by_model
+    CO.construct.barcode_or_flank: ignored_by_model
+    CO.target_edit.intended_allele: encoded
+    CO.locus.reference_coord: ignored_by_model
+    CO.locus.actual_integration_coord: ignored_by_model
+    CO.context.cell_editor_mmr_delivery: routing_only
+    CO.edit.type_len_pos: encoded
+    CO.measurement.endpoint_contract_id: ignored_by_model
+    native_feature_vector: encoded
+    chromatin_track_values: ignored_by_model
+    DeepPrime_74nt_target: encoded
+  source_overrides:
+    SF.TP53.GOULD2024:
+      DeepPrime_74nt_target: required_missing
+  required_missing:
+  - 各FT检查点未逐文件哈希/装载
+  - FineTune runmap
+  - TP53 74nt
+- model_variant_id: DeepPrime.Off_specified_site
+  family: DeepPrime
+  decision: 提案
+  window: 在靶74nt + 指定脱靶74nt；不是全基因组发现
+  chain_direction: 同74nt合同
+  transform: 不得由在靶效率头补造脱靶
+  evidence: S04 DeepPrime.Off；I.L1.OFF.PETAG
+  scientific_task_attachments:
+  - S01.ST.B6.offtarget_risk
+  - S01.ST.R0.native_replay_access_check
+  task_spec_attachments:
+  - S05.TS.B6.offtarget_risk
+  - S05.TS.R0.native_replay_access_check
+  four_state:
+    CO.design.spacer: encoded
+    CO.design.pbs_5to3_rna: encoded
+    CO.design.rtt_5to3_rna: encoded
+    CO.design.extension_5to3: encoded
+    CO.design.scaffold: encoded
+    CO.design.nicking_guide: ignored_by_model
+    CO.construct.sensor_wt_window: ignored_by_model
+    CO.construct.sensor_edited_window: ignored_by_model
+    CO.construct.physical_reporter_window: ignored_by_model
+    CO.construct.training_input_window: ignored_by_model
+    CO.construct.barcode_or_flank: ignored_by_model
+    CO.target_edit.intended_allele: encoded
+    CO.locus.reference_coord: ignored_by_model
+    CO.locus.actual_integration_coord: ignored_by_model
+    CO.context.cell_editor_mmr_delivery: routing_only
+    CO.edit.type_len_pos: encoded
+    CO.measurement.endpoint_contract_id: ignored_by_model
+    native_feature_vector: encoded
+    chromatin_track_values: ignored_by_model
+    off_context_74nt: encoded
+  legal_missing: 未验证位点不得当真阴性；缺off序列=required_missing
+  required_missing:
+  - Off权重未load
+  - PE-tag终点是否同合同 unknown
+- model_variant_id: PRIDICT.v1_intended_unintended_unedited
+  family: PRIDICT
+  decision: 提案
+  window: unknown_file_level；不得继承PRIDICT2 99nt
+  chain_direction: 物理窗口vs训练视图未逐入口冻结
+  transform: 禁止把PRIDICT2头/维度当作v1；W_mu(3,72)形状相同不等于科学相同
+  evidence: S04 PRIDICT.v1；S03 decoder.pkl W_mu (3,72) keys-only
+  scientific_task_attachments:
+  - S01.ST.B1.exact_edit_candidate_selection
+  - S01.ST.B2.matched_endpoint_precise_edit_prediction
+  - S01.ST.B6.product_purity
+  - S01.ST.R0.native_replay_access_check
+  task_spec_attachments:
+  - S05.TS.B1.exact_edit_candidate_selection
+  - S05.TS.B2.matched_endpoint_precise_edit_prediction
+  - S05.TS.B6.product_purity
+  - S05.TS.R0.native_replay_access_check
+  four_state:
+    CO.design.spacer: required_missing
+    CO.design.pbs_5to3_rna: required_missing
+    CO.design.rtt_5to3_rna: required_missing
+    CO.design.extension_5to3: required_missing
+    CO.design.scaffold: required_missing
+    CO.design.nicking_guide: ignored_by_model
+    CO.construct.sensor_wt_window: ignored_by_model
+    CO.construct.sensor_edited_window: ignored_by_model
+    CO.construct.physical_reporter_window: ignored_by_model
+    CO.construct.training_input_window: ignored_by_model
+    CO.construct.barcode_or_flank: ignored_by_model
+    CO.target_edit.intended_allele: required_missing
+    CO.locus.reference_coord: ignored_by_model
+    CO.locus.actual_integration_coord: ignored_by_model
+    CO.context.cell_editor_mmr_delivery: routing_only
+    CO.edit.type_len_pos: required_missing
+    CO.measurement.endpoint_contract_id: ignored_by_model
+    native_feature_vector: required_missing
+    chromatin_track_values: ignored_by_model
+    wt_edited_sequence_pair: required_missing
+  note: 序列对拟encoded但窗口未冻故当前required_missing；纯度仅当三类互斥同分母
+  required_missing:
+  - v1推理源码未进PE Arena缓存
+  - 完整11x5 pkl
+  - 窗口合同
+  - 特征函数
+- model_variant_id: PRIDICT2.deeppridict_existing_candidate
+  family: PRIDICT2
+  decision: 提案
+  window: 一次request必须声明F.P2.wide_initial_target或F.P2.wide_initial_train；wsize默认20上限150bp；短窗禁止补碱基
+  chain_direction: 表内5-to-3；spacer 20nt额外G vs location[10,29] 19nt
+  transform: deeppridict绕开生成重选；非MLP exp，MLP expm1；默认run_ids=[0]不等于五折；不得挑相关更高窗
+  evidence: S04代表行CGGTGCAT；AMB.WINDOW.TRAIN；BLK.DIVERSE.B1.FULLWIN；BLK.CLINVAR.JOINT_UNSEEN
+  scientific_task_attachments:
+  - S01.ST.B1.exact_edit_candidate_selection
+  - S01.ST.B2.matched_endpoint_precise_edit_prediction
+  - S01.ST.B3.cross_cell_editor_source_regime
+  - S01.ST.B5.sensor_to_endogenous_or_in_vivo_regime
+  - S01.ST.R0.native_replay_access_check
+  task_spec_attachments:
+  - S05.TS.B1.exact_edit_candidate_selection
+  - S05.TS.B2.matched_endpoint_precise_edit_prediction
+  - S05.TS.B3.cross_cell_editor_source_regime
+  - S05.TS.B5.sensor_to_endogenous_or_in_vivo_regime
+  - S05.TS.R0.native_replay_access_check
+  blocked_by_hard_limit:
+  - 保守完整窗口B1无定义
+  four_state:
+    CO.design.spacer: encoded
+    CO.design.pbs_5to3_rna: encoded
+    CO.design.rtt_5to3_rna: encoded
+    CO.design.extension_5to3: encoded
+    CO.design.scaffold: encoded
+    CO.design.nicking_guide: ignored_by_model
+    CO.construct.sensor_wt_window: ignored_by_model
+    CO.construct.sensor_edited_window: ignored_by_model
+    CO.construct.physical_reporter_window: encoded
+    CO.construct.training_input_window: encoded
+    CO.construct.barcode_or_flank: routing_only
+    CO.target_edit.intended_allele: encoded
+    CO.locus.reference_coord: ignored_by_model
+    CO.locus.actual_integration_coord: ignored_by_model
+    CO.context.cell_editor_mmr_delivery: routing_only
+    CO.edit.type_len_pos: encoded
+    CO.measurement.endpoint_contract_id: ignored_by_model
+    native_feature_vector: encoded
+    chromatin_track_values: ignored_by_model
+    DeepPrime_74nt_target: ignored_by_model
+  request_view_rule: 一次request只encoded所选窗；另一窗对本请求ignored_by_model；两列分存
+  legal_missing: 缺完整物理窗不等于自动全不合格；无对应细胞头=未条件化外推
+  required_missing:
+  - 官方函数未跑故不知默认读哪一窗
+  - Model B/K562/DeepCas9未load
+  endpoint_ref: EC.PRIDICT2.DIVERSE.library_precise_edit.v0
+- model_variant_id: PRIDICT2.pegRNA_design_generate
+  family: PRIDICT2
+  decision: 提案
+  window: editseq标记；常见生成99nt不是硬限制
+  chain_direction: editseq标记
+  transform: B1必须关闭；允许共同优化走B7
+  evidence: S04 PRIDICT2.pegRNA_design_generate
+  scientific_task_attachments:
+  - S01.ST.B7.scheme_or_ngRNA_selection
+  - S01.ST.R0.native_replay_access_check
+  task_spec_attachments:
+  - S05.TS.B7.scheme_or_ngRNA_selection
+  - S05.TS.R0.native_replay_access_check
+  four_state:
+    CO.design.spacer: encoded
+    CO.design.pbs_5to3_rna: encoded
+    CO.design.rtt_5to3_rna: encoded
+    CO.design.extension_5to3: encoded
+    CO.design.scaffold: encoded
+    CO.design.nicking_guide: encoded
+    CO.construct.sensor_wt_window: ignored_by_model
+    CO.construct.sensor_edited_window: ignored_by_model
+    CO.construct.physical_reporter_window: ignored_by_model
+    CO.construct.training_input_window: ignored_by_model
+    CO.construct.barcode_or_flank: ignored_by_model
+    CO.target_edit.intended_allele: encoded
+    CO.locus.reference_coord: ignored_by_model
+    CO.locus.actual_integration_coord: ignored_by_model
+    CO.context.cell_editor_mmr_delivery: routing_only
+    CO.edit.type_len_pos: encoded
+    CO.measurement.endpoint_contract_id: ignored_by_model
+    native_feature_vector: encoded
+    chromatin_track_values: ignored_by_model
+    editseq: encoded
+  required_missing:
+  - 各add-on是否改变请求产物
+  note: ngRNA选项不是PE3效率头；未测保持未知
+- model_variant_id: DeepPE.DeepPE_score
+  family: DeepPE
+  decision: 提案
+  window: 文献47nt叙事文件级未核；不得借用74或99
+  chain_direction: unknown
+  transform: 三子模型不得拼成同一output_contract
+  evidence: S04 DeepPE；I.L1.DEEPPE.WINDOW
+  scientific_task_attachments:
+  - S01.ST.B1.exact_edit_candidate_selection
+  - S01.ST.B2.matched_endpoint_precise_edit_prediction
+  - S01.ST.R0.native_replay_access_check
+  task_spec_attachments:
+  - S05.TS.B1.exact_edit_candidate_selection
+  - S05.TS.B2.matched_endpoint_precise_edit_prediction
+  - S05.TS.R0.native_replay_access_check
+  four_state:
+    CO.design.spacer: required_missing
+    CO.design.pbs_5to3_rna: required_missing
+    CO.design.rtt_5to3_rna: required_missing
+    CO.design.extension_5to3: required_missing
+    CO.design.scaffold: required_missing
+    CO.design.nicking_guide: ignored_by_model
+    CO.construct.sensor_wt_window: ignored_by_model
+    CO.construct.sensor_edited_window: ignored_by_model
+    CO.construct.physical_reporter_window: ignored_by_model
+    CO.construct.training_input_window: ignored_by_model
+    CO.construct.barcode_or_flank: ignored_by_model
+    CO.target_edit.intended_allele: required_missing
+    CO.locus.reference_coord: ignored_by_model
+    CO.locus.actual_integration_coord: ignored_by_model
+    CO.context.cell_editor_mmr_delivery: ignored_by_model
+    CO.edit.type_len_pos: required_missing
+    CO.measurement.endpoint_contract_id: ignored_by_model
+    native_feature_vector: required_missing
+    chromatin_track_values: ignored_by_model
+    DeepPrime_74nt_target: ignored_by_model
+  required_missing:
+  - Code2文件-权重配对
+  note: PrimeNet仓内deeppe.pth禁止冒充
+- model_variant_id: DeepPE.PE_type
+  family: DeepPE
+  decision: 提案
+  window: unknown；不得借用74或99
+  chain_direction: unknown
+  transform: 不得与另两子模型混输出
+  evidence: S04 DeepPE.PE_type
+  scientific_task_attachments:
+  - S01.ST.B1.exact_edit_candidate_selection
+  - S01.ST.R0.native_replay_access_check
+  task_spec_attachments:
+  - S05.TS.B1.exact_edit_candidate_selection
+  - S05.TS.R0.native_replay_access_check
+  four_state:
+    CO.design.spacer: required_missing
+    CO.design.pbs_5to3_rna: required_missing
+    CO.design.rtt_5to3_rna: required_missing
+    CO.design.extension_5to3: required_missing
+    CO.design.scaffold: required_missing
+    CO.design.nicking_guide: ignored_by_model
+    CO.construct.sensor_wt_window: ignored_by_model
+    CO.construct.sensor_edited_window: ignored_by_model
+    CO.construct.physical_reporter_window: ignored_by_model
+    CO.construct.training_input_window: ignored_by_model
+    CO.construct.barcode_or_flank: ignored_by_model
+    CO.target_edit.intended_allele: required_missing
+    CO.locus.reference_coord: ignored_by_model
+    CO.locus.actual_integration_coord: ignored_by_model
+    CO.context.cell_editor_mmr_delivery: ignored_by_model
+    CO.edit.type_len_pos: required_missing
+    CO.measurement.endpoint_contract_id: ignored_by_model
+    native_feature_vector: required_missing
+    chromatin_track_values: ignored_by_model
+    DeepPrime_74nt_target: ignored_by_model
+  required_missing:
+  - Code2文件-权重配对
+- model_variant_id: DeepPE.PE_position
+  family: DeepPE
+  decision: 提案
+  window: unknown；不得借用74或99
+  chain_direction: unknown
+  transform: 不得与另两子模型混输出
+  evidence: S04 DeepPE.PE_position
+  scientific_task_attachments:
+  - S01.ST.B1.exact_edit_candidate_selection
+  - S01.ST.R0.native_replay_access_check
+  task_spec_attachments:
+  - S05.TS.B1.exact_edit_candidate_selection
+  - S05.TS.R0.native_replay_access_check
+  four_state:
+    CO.design.spacer: required_missing
+    CO.design.pbs_5to3_rna: required_missing
+    CO.design.rtt_5to3_rna: required_missing
+    CO.design.extension_5to3: required_missing
+    CO.design.scaffold: required_missing
+    CO.design.nicking_guide: ignored_by_model
+    CO.construct.sensor_wt_window: ignored_by_model
+    CO.construct.sensor_edited_window: ignored_by_model
+    CO.construct.physical_reporter_window: ignored_by_model
+    CO.construct.training_input_window: ignored_by_model
+    CO.construct.barcode_or_flank: ignored_by_model
+    CO.target_edit.intended_allele: required_missing
+    CO.locus.reference_coord: ignored_by_model
+    CO.locus.actual_integration_coord: ignored_by_model
+    CO.context.cell_editor_mmr_delivery: ignored_by_model
+    CO.edit.type_len_pos: required_missing
+    CO.measurement.endpoint_contract_id: ignored_by_model
+    native_feature_vector: required_missing
+    chromatin_track_values: ignored_by_model
+    DeepPrime_74nt_target: ignored_by_model
+  required_missing:
+  - Code2文件-权重配对
+- model_variant_id: DeepPE.quantification_scripts
+  family: DeepPE
+  decision: 提案
+  window: n/a
+  chain_direction: n/a
+  transform: 不得当作DeepPE_score
+  evidence: S02 inference_status=not_applicable
+  scientific_task_attachments:
+  - S01.ST.R0.native_replay_access_check
+  task_spec_attachments:
+  - S05.TS.R0.native_replay_access_check
+  four_state:
+    CO.design.spacer: ignored_by_model
+    CO.design.pbs_5to3_rna: ignored_by_model
+    CO.design.rtt_5to3_rna: ignored_by_model
+    CO.design.extension_5to3: ignored_by_model
+    CO.design.scaffold: ignored_by_model
+    CO.design.nicking_guide: ignored_by_model
+    CO.construct.sensor_wt_window: ignored_by_model
+    CO.construct.sensor_edited_window: ignored_by_model
+    CO.construct.physical_reporter_window: ignored_by_model
+    CO.construct.training_input_window: ignored_by_model
+    CO.construct.barcode_or_flank: ignored_by_model
+    CO.target_edit.intended_allele: ignored_by_model
+    CO.locus.reference_coord: ignored_by_model
+    CO.locus.actual_integration_coord: ignored_by_model
+    CO.context.cell_editor_mmr_delivery: ignored_by_model
+    CO.edit.type_len_pos: ignored_by_model
+    CO.measurement.endpoint_contract_id: routing_only
+    native_feature_vector: ignored_by_model
+    chromatin_track_values: ignored_by_model
+  required_missing:
+  - Code1与补表对应
+  note: 定量脚本不是预测模型
+- model_variant_id: OptiPrime.PREDICT_PE
+  family: OptiPrime
+  decision: 提案
+  window: 编辑前后序列按作者表；非DeepPrime 74nt
+  chain_direction: 序列5-to-3按作者表；未核则隔离
+  transform: 文件名捷径forbidden；不得按测试挑实验室因子
+  evidence: S04 OptiPrime.PREDICT_PE；I.L1.OPTIPRIME.CTX；I.L1.OPTIPRIME.PBS13
+  scientific_task_attachments:
+  - S01.ST.B1.exact_edit_candidate_selection
+  - S01.ST.B2.matched_endpoint_precise_edit_prediction
+  - S01.ST.B3.cross_cell_editor_source_regime
+  - S01.ST.R0.native_replay_access_check
+  task_spec_attachments:
+  - S05.TS.B1.exact_edit_candidate_selection
+  - S05.TS.B2.matched_endpoint_precise_edit_prediction
+  - S05.TS.B3.cross_cell_editor_source_regime
+  - S05.TS.R0.native_replay_access_check
+  four_state:
+    CO.design.spacer: encoded
+    CO.design.pbs_5to3_rna: encoded
+    CO.design.rtt_5to3_rna: encoded
+    CO.design.extension_5to3: encoded
+    CO.design.scaffold: encoded
+    CO.design.nicking_guide: ignored_by_model
+    CO.construct.sensor_wt_window: ignored_by_model
+    CO.construct.sensor_edited_window: ignored_by_model
+    CO.construct.physical_reporter_window: ignored_by_model
+    CO.construct.training_input_window: ignored_by_model
+    CO.construct.barcode_or_flank: ignored_by_model
+    CO.target_edit.intended_allele: encoded
+    CO.locus.reference_coord: ignored_by_model
+    CO.locus.actual_integration_coord: ignored_by_model
+    CO.context.cell_editor_mmr_delivery: routing_only
+    CO.edit.type_len_pos: encoded
+    CO.measurement.endpoint_contract_id: ignored_by_model
+    native_feature_vector: encoded
+    chromatin_track_values: ignored_by_model
+    filename_stem: forbidden
+  hard_limit_pbs13: true
+  required_missing:
+  - weights与反应图reconstructible_not_fetched
+  - 背景回退初始化语义
+  output_unit: 100*c6(t) 不等于 percIns 或 corr_perc
+- model_variant_id: OptiPrime.DESIGN_PE
+  family: OptiPrime
+  decision: 提案
+  window: unedited须从protospacer上游4bp起
+  chain_direction: 作者约定
+  transform: B1不得用DESIGN替换已测池
+  evidence: S04 DESIGN_PE
+  scientific_task_attachments:
+  - S01.ST.B7.scheme_or_ngRNA_selection
+  - S01.ST.R0.native_replay_access_check
+  task_spec_attachments:
+  - S05.TS.B7.scheme_or_ngRNA_selection
+  - S05.TS.R0.native_replay_access_check
+  four_state:
+    CO.design.spacer: encoded
+    CO.design.pbs_5to3_rna: encoded
+    CO.design.rtt_5to3_rna: encoded
+    CO.design.extension_5to3: encoded
+    CO.design.scaffold: encoded
+    CO.design.nicking_guide: ignored_by_model
+    CO.construct.sensor_wt_window: ignored_by_model
+    CO.construct.sensor_edited_window: ignored_by_model
+    CO.construct.physical_reporter_window: ignored_by_model
+    CO.construct.training_input_window: ignored_by_model
+    CO.construct.barcode_or_flank: ignored_by_model
+    CO.target_edit.intended_allele: encoded
+    CO.locus.reference_coord: ignored_by_model
+    CO.locus.actual_integration_coord: ignored_by_model
+    CO.context.cell_editor_mmr_delivery: routing_only
+    CO.edit.type_len_pos: encoded
+    CO.measurement.endpoint_contract_id: ignored_by_model
+    native_feature_vector: encoded
+    chromatin_track_values: ignored_by_model
+  required_missing:
+  - DESIGN与PREDICT默认时间/背景是否一致
+- model_variant_id: MinsePIE.relative_insertion
+  family: MinsePIE
+  decision: 提案
+  window: 插入序列+spacer/PBS/HA；四命名靶点不是全基因组locus
+  chain_direction: 插入与RTT按作者dataprep；未核回则隔离
+  transform: 标签z按axis_name；禁止查询集重算z；禁止mmr=0掩盖未知背景
+  evidence: S04 MinsePIE；BLK.MINSEPIE.B2；EC.MINSEPIE.RESULTS.percIns.v0
+  scientific_task_attachments:
+  - S01.ST.INS.relative_insertion_abundance
+  - S01.ST.B7.scheme_or_ngRNA_selection
+  - S01.ST.R0.native_replay_access_check
+  task_spec_attachments:
+  - S05.TS.INS.relative_insertion_abundance
+  - S05.TS.B7.scheme_or_ngRNA_selection
+  - S05.TS.R0.native_replay_access_check
+  not_attached:
+  - S01.ST.B2.matched_endpoint_precise_edit_prediction
+  four_state:
+    CO.design.spacer: encoded
+    CO.design.pbs_5to3_rna: encoded
+    CO.design.rtt_5to3_rna: encoded
+    CO.design.extension_5to3: encoded
+    CO.design.scaffold: ignored_by_model
+    CO.design.nicking_guide: ignored_by_model
+    CO.construct.sensor_wt_window: ignored_by_model
+    CO.construct.sensor_edited_window: ignored_by_model
+    CO.construct.physical_reporter_window: ignored_by_model
+    CO.construct.training_input_window: ignored_by_model
+    CO.construct.barcode_or_flank: ignored_by_model
+    CO.target_edit.intended_allele: encoded
+    CO.locus.reference_coord: ignored_by_model
+    CO.locus.actual_integration_coord: ignored_by_model
+    CO.context.cell_editor_mmr_delivery: encoded
+    CO.edit.type_len_pos: encoded
+    CO.measurement.endpoint_contract_id: ignored_by_model
+    native_feature_vector: encoded
+    chromatin_track_values: ignored_by_model
+    insertion_sequence: encoded
+    DeepPrime_74nt_target: ignored_by_model
+  context_note: MMR仅当来源明确才encoded；F.MP.cell_line=rc不是细胞系
+  required_missing:
+  - MinsePIE.sav reconstructible_not_fetched
+  - 结构参照种子
+  - ViennaRNA
+- model_variant_id: OPED.predict_core
+  family: OPED
+  decision: 提案
+  window: 含20nt protospacer的靶DNA；分支k-mer；不得填74/99
+  chain_direction: 分支相关，不得通用BED解析器
+  transform: 忽略StartLocation；A(/T)不等于(A/T)；改变批次不得无声明改padding
+  evidence: S04 OPED；EC.OPED.BED.parse_unknown_no_raw.v0；BLK.OPED.RAW
+  scientific_task_attachments:
+  - S01.ST.B1.exact_edit_candidate_selection
+  - S01.ST.R0.native_replay_access_check
+  task_spec_attachments:
+  - S05.TS.B1.exact_edit_candidate_selection
+  - S05.TS.R0.native_replay_access_check
+  four_state:
+    CO.design.spacer: required_missing
+    CO.design.pbs_5to3_rna: required_missing
+    CO.design.rtt_5to3_rna: required_missing
+    CO.design.extension_5to3: required_missing
+    CO.design.scaffold: ignored_by_model
+    CO.design.nicking_guide: ignored_by_model
+    CO.construct.sensor_wt_window: ignored_by_model
+    CO.construct.sensor_edited_window: ignored_by_model
+    CO.construct.physical_reporter_window: ignored_by_model
+    CO.construct.training_input_window: ignored_by_model
+    CO.construct.barcode_or_flank: ignored_by_model
+    CO.target_edit.intended_allele: required_missing
+    CO.locus.reference_coord: ignored_by_model
+    CO.locus.actual_integration_coord: ignored_by_model
+    CO.context.cell_editor_mmr_delivery: ignored_by_model
+    CO.edit.type_len_pos: encoded
+    CO.measurement.endpoint_contract_id: ignored_by_model
+    native_feature_vector: required_missing
+    chromatin_track_values: ignored_by_model
+    BED_StartLocation: ignored_by_model
+  required_missing:
+  - 权重、k-mer字典、分支最大长度、raw
+- model_variant_id: OPED.design_or_web
+  family: OPED
+  decision: 提案
+  window: unknown
+  chain_direction: unknown
+  transform: 网页坐标不等于核心BED自动等同；设计数量不计实验量
+  evidence: S04 OPED.design_or_web
+  scientific_task_attachments:
+  - S01.ST.B7.scheme_or_ngRNA_selection
+  task_spec_attachments:
+  - S05.TS.B7.scheme_or_ngRNA_selection
+  four_state:
+    CO.design.spacer: required_missing
+    CO.design.pbs_5to3_rna: required_missing
+    CO.design.rtt_5to3_rna: required_missing
+    CO.design.extension_5to3: required_missing
+    CO.design.scaffold: required_missing
+    CO.design.nicking_guide: required_missing
+    CO.construct.sensor_wt_window: ignored_by_model
+    CO.construct.sensor_edited_window: ignored_by_model
+    CO.construct.physical_reporter_window: ignored_by_model
+    CO.construct.training_input_window: ignored_by_model
+    CO.construct.barcode_or_flank: ignored_by_model
+    CO.target_edit.intended_allele: required_missing
+    CO.locus.reference_coord: ignored_by_model
+    CO.locus.actual_integration_coord: ignored_by_model
+    CO.context.cell_editor_mmr_delivery: ignored_by_model
+    CO.edit.type_len_pos: required_missing
+    CO.measurement.endpoint_contract_id: ignored_by_model
+    native_feature_vector: required_missing
+    chromatin_track_values: ignored_by_model
+  required_missing:
+  - 网页后端权重
+- model_variant_id: EasyPrime.PE2_score
+  family: EasyPrime
+  decision: 提案
+  window: rawX组件坐标；不是自动改名后的同名chr
+  chain_direction: 逐组件strand
+  transform: 四行聚合为一条候选；topX已筛选不能替代完整B1池
+  evidence: S04 EasyPrime.PE2；BLK.EASYPRIME.RAWX；EC.EASYPRIME.rawX.parse_unknown_no_raw.v0
+  scientific_task_attachments:
+  - S01.ST.B1.exact_edit_candidate_selection
+  - S01.ST.B2.matched_endpoint_precise_edit_prediction
+  - S01.ST.R0.native_replay_access_check
+  task_spec_attachments:
+  - S05.TS.B1.exact_edit_candidate_selection
+  - S05.TS.B2.matched_endpoint_precise_edit_prediction
+  - S05.TS.R0.native_replay_access_check
+  four_state:
+    CO.design.spacer: required_missing
+    CO.design.pbs_5to3_rna: required_missing
+    CO.design.rtt_5to3_rna: required_missing
+    CO.design.extension_5to3: required_missing
+    CO.design.scaffold: required_missing
+    CO.design.nicking_guide: ignored_by_model
+    CO.construct.sensor_wt_window: ignored_by_model
+    CO.construct.sensor_edited_window: ignored_by_model
+    CO.construct.physical_reporter_window: ignored_by_model
+    CO.construct.training_input_window: ignored_by_model
+    CO.construct.barcode_or_flank: ignored_by_model
+    CO.target_edit.intended_allele: required_missing
+    CO.locus.reference_coord: ignored_by_model
+    CO.locus.actual_integration_coord: ignored_by_model
+    CO.context.cell_editor_mmr_delivery: ignored_by_model
+    CO.edit.type_len_pos: required_missing
+    CO.measurement.endpoint_contract_id: ignored_by_model
+    native_feature_vector: required_missing
+    chromatin_track_values: ignored_by_model
+  ngRNA_note: PE2无ngRNA不得填距离0；ignored_by_model=设计不适用不是缺必需
+  required_missing:
+  - 模型文件、rawX实测文件、新测/复分析拆分
+- model_variant_id: EasyPrime.PE3_combo_and_generate
+  family: EasyPrime
+  decision: 提案
+  window: pegRNA-ngRNA组合
+  chain_direction: 逐组件
+  transform: 生成与评分分列；两条guide分数不得相乘当联合效率
+  evidence: S01 B7；S04 EasyPrime PE3
+  scientific_task_attachments:
+  - S01.ST.B1.exact_edit_candidate_selection
+  - S01.ST.B7.scheme_or_ngRNA_selection
+  task_spec_attachments:
+  - S05.TS.B1.exact_edit_candidate_selection
+  - S05.TS.B7.scheme_or_ngRNA_selection
+  four_state:
+    CO.design.spacer: required_missing
+    CO.design.pbs_5to3_rna: required_missing
+    CO.design.rtt_5to3_rna: required_missing
+    CO.design.extension_5to3: required_missing
+    CO.design.scaffold: required_missing
+    CO.design.nicking_guide: required_missing
+    CO.construct.sensor_wt_window: ignored_by_model
+    CO.construct.sensor_edited_window: ignored_by_model
+    CO.construct.physical_reporter_window: ignored_by_model
+    CO.construct.training_input_window: ignored_by_model
+    CO.construct.barcode_or_flank: ignored_by_model
+    CO.target_edit.intended_allele: required_missing
+    CO.locus.reference_coord: ignored_by_model
+    CO.locus.actual_integration_coord: ignored_by_model
+    CO.context.cell_editor_mmr_delivery: ignored_by_model
+    CO.edit.type_len_pos: required_missing
+    CO.measurement.endpoint_contract_id: ignored_by_model
+    native_feature_vector: required_missing
+    chromatin_track_values: ignored_by_model
+    PE2_score_as_PE3: ignored_by_model
+  required_missing:
+  - PE3模型文件
+  - 四角色完整组件（rawX blocked）
+- model_variant_id: PrimeNet.with_epigenetics
+  family: PrimeNet
+  decision: 提案
+  window: 序列窗+实际被编辑物理位置上的表观
+  chain_direction: 序列窗5-to-3
+  transform: 表观字母Y编为1其他为0则未知会被静默当无信号→禁止填0；mutated表观隔离
+  evidence: S04 PrimeNet.with_epigenetics；I.L1.PRIMENET.MUT_EPI；BLK.TRIP.LUT
+  scientific_task_attachments:
+  - S01.ST.B1.exact_edit_candidate_selection
+  - S01.ST.B2.matched_endpoint_precise_edit_prediction
+  - S01.ST.B5.sensor_to_endogenous_or_in_vivo_regime
+  - S01.ST.B6.product_purity
+  - S01.ST.R0.native_replay_access_check
+  task_spec_attachments:
+  - S05.TS.B1.exact_edit_candidate_selection
+  - S05.TS.B2.matched_endpoint_precise_edit_prediction
+  - S05.TS.B5.sensor_to_endogenous_or_in_vivo_regime
+  - S05.TS.B6.product_purity
+  - S05.TS.R0.native_replay_access_check
+  four_state:
+    CO.design.spacer: encoded
+    CO.design.pbs_5to3_rna: encoded
+    CO.design.rtt_5to3_rna: encoded
+    CO.design.extension_5to3: encoded
+    CO.design.scaffold: ignored_by_model
+    CO.design.nicking_guide: ignored_by_model
+    CO.construct.sensor_wt_window: ignored_by_model
+    CO.construct.sensor_edited_window: ignored_by_model
+    CO.construct.physical_reporter_window: encoded
+    CO.construct.training_input_window: ignored_by_model
+    CO.construct.barcode_or_flank: ignored_by_model
+    CO.target_edit.intended_allele: encoded
+    CO.locus.reference_coord: ignored_by_model
+    CO.locus.actual_integration_coord: required_missing
+    CO.context.cell_editor_mmr_delivery: routing_only
+    CO.edit.type_len_pos: encoded
+    CO.measurement.endpoint_contract_id: ignored_by_model
+    native_feature_vector: encoded
+    chromatin_track_values: required_missing
+    DeepPrime_74nt_target: ignored_by_model
+  required_missing:
+  - 可读PrimeNet.pth
+  - 匹配轨道
+  - 实际整合位置
+- model_variant_id: PrimeNet.no_epigenetics
+  family: PrimeNet
+  decision: 提案
+  window: 序列与位置注释，不含DNase/甲基化通道
+  chain_direction: 同序列窗
+  transform: 不得借用含表观权重；不得对with_epigenetics填零
+  evidence: S04 PrimeNet.no_epigenetics
+  scientific_task_attachments:
+  - S01.ST.B1.exact_edit_candidate_selection
+  - S01.ST.B2.matched_endpoint_precise_edit_prediction
+  - S01.ST.R0.native_replay_access_check
+  task_spec_attachments:
+  - S05.TS.B1.exact_edit_candidate_selection
+  - S05.TS.B2.matched_endpoint_precise_edit_prediction
+  - S05.TS.R0.native_replay_access_check
+  four_state:
+    CO.design.spacer: encoded
+    CO.design.pbs_5to3_rna: encoded
+    CO.design.rtt_5to3_rna: encoded
+    CO.design.extension_5to3: encoded
+    CO.design.scaffold: ignored_by_model
+    CO.design.nicking_guide: ignored_by_model
+    CO.construct.sensor_wt_window: ignored_by_model
+    CO.construct.sensor_edited_window: ignored_by_model
+    CO.construct.physical_reporter_window: encoded
+    CO.construct.training_input_window: ignored_by_model
+    CO.construct.barcode_or_flank: ignored_by_model
+    CO.target_edit.intended_allele: encoded
+    CO.locus.reference_coord: ignored_by_model
+    CO.locus.actual_integration_coord: ignored_by_model
+    CO.context.cell_editor_mmr_delivery: routing_only
+    CO.edit.type_len_pos: encoded
+    CO.measurement.endpoint_contract_id: ignored_by_model
+    native_feature_vector: encoded
+    chromatin_track_values: ignored_by_model
+  required_missing:
+  - 装载与输出合同核验
+- model_variant_id: ePRIDICT.light
+  family: ePRIDICT
+  decision: 提案
+  window: hg38 0-based half-open 多尺度100/1000/2000/5000bp；不是pegRNA效率窗
+  chain_direction: n/a
+  transform: 不得与PRIDICT2分数相乘称原生模型；位置缺失不得借轨道
+  evidence: S04 ePRIDICT.light；BLK.TRIP.LUT；EC.PRIDICT2.SHEET12.TRIP_unverified_LUT.v0
+  scientific_task_attachments:
+  - S01.ST.B5.sensor_to_endogenous_or_in_vivo_regime
+  - S01.ST.R0.native_replay_access_check
+  task_spec_attachments:
+  - S05.TS.B5.sensor_to_endogenous_or_in_vivo_regime
+  - S05.TS.R0.native_replay_access_check
+  four_state:
+    CO.design.spacer: ignored_by_model
+    CO.design.pbs_5to3_rna: ignored_by_model
+    CO.design.rtt_5to3_rna: ignored_by_model
+    CO.design.extension_5to3: ignored_by_model
+    CO.design.scaffold: ignored_by_model
+    CO.design.nicking_guide: ignored_by_model
+    CO.construct.sensor_wt_window: ignored_by_model
+    CO.construct.sensor_edited_window: ignored_by_model
+    CO.construct.physical_reporter_window: ignored_by_model
+    CO.construct.training_input_window: ignored_by_model
+    CO.construct.barcode_or_flank: ignored_by_model
+    CO.target_edit.intended_allele: ignored_by_model
+    CO.locus.reference_coord: ignored_by_model
+    CO.locus.actual_integration_coord: required_missing
+    CO.context.cell_editor_mmr_delivery: routing_only
+    CO.edit.type_len_pos: ignored_by_model
+    CO.measurement.endpoint_contract_id: ignored_by_model
+    native_feature_vector: ignored_by_model
+    chromatin_track_values: required_missing
+  required_missing:
+  - light json与轨道
+  - 实际整合位置
+- model_variant_id: ePRIDICT.full
+  family: ePRIDICT
+  decision: 提案
+  window: 同light，轨道集合更大
+  chain_direction: n/a
+  transform: 不得用light冒充full
+  evidence: S04 ePRIDICT.full
+  scientific_task_attachments:
+  - S01.ST.B5.sensor_to_endogenous_or_in_vivo_regime
+  - S01.ST.R0.native_replay_access_check
+  task_spec_attachments:
+  - S05.TS.B5.sensor_to_endogenous_or_in_vivo_regime
+  - S05.TS.R0.native_replay_access_check
+  four_state:
+    CO.design.spacer: ignored_by_model
+    CO.design.pbs_5to3_rna: ignored_by_model
+    CO.design.rtt_5to3_rna: ignored_by_model
+    CO.design.extension_5to3: ignored_by_model
+    CO.design.scaffold: ignored_by_model
+    CO.design.nicking_guide: ignored_by_model
+    CO.construct.sensor_wt_window: ignored_by_model
+    CO.construct.sensor_edited_window: ignored_by_model
+    CO.construct.physical_reporter_window: ignored_by_model
+    CO.construct.training_input_window: ignored_by_model
+    CO.construct.barcode_or_flank: ignored_by_model
+    CO.target_edit.intended_allele: ignored_by_model
+    CO.locus.reference_coord: ignored_by_model
+    CO.locus.actual_integration_coord: required_missing
+    CO.context.cell_editor_mmr_delivery: routing_only
+    CO.edit.type_len_pos: ignored_by_model
+    CO.measurement.endpoint_contract_id: ignored_by_model
+    native_feature_vector: ignored_by_model
+    chromatin_track_values: required_missing
+  required_missing:
+  - full json与轨道清单/许可
+  - 实际整合位置
+- model_variant_id: PrimeDesign.rule_generate
+  family: PrimeDesign
+  decision: 提案
+  window: 标记编辑字符串
+  chain_direction: 标记序列
+  transform: B1编码参考时关闭会改变产物的选项；ClinVar计算库designed_unmeasured
+  evidence: S04 PrimeDesign.rule_generate
+  scientific_task_attachments:
+  - S01.ST.B7.scheme_or_ngRNA_selection
+  - S01.ST.R0.native_replay_access_check
+  task_spec_attachments:
+  - S05.TS.B7.scheme_or_ngRNA_selection
+  - S05.TS.R0.native_replay_access_check
+  four_state:
+    CO.design.spacer: encoded
+    CO.design.pbs_5to3_rna: encoded
+    CO.design.rtt_5to3_rna: encoded
+    CO.design.extension_5to3: encoded
+    CO.design.scaffold: encoded
+    CO.design.nicking_guide: encoded
+    CO.construct.sensor_wt_window: ignored_by_model
+    CO.construct.sensor_edited_window: ignored_by_model
+    CO.construct.physical_reporter_window: ignored_by_model
+    CO.construct.training_input_window: ignored_by_model
+    CO.construct.barcode_or_flank: ignored_by_model
+    CO.target_edit.intended_allele: encoded
+    CO.locus.reference_coord: ignored_by_model
+    CO.locus.actual_integration_coord: ignored_by_model
+    CO.context.cell_editor_mmr_delivery: ignored_by_model
+    CO.edit.type_len_pos: encoded
+    CO.measurement.endpoint_contract_id: ignored_by_model
+    native_feature_vector: ignored_by_model
+    chromatin_track_values: ignored_by_model
+    CFD_cas9_specificity: ignored_by_model
+  required_missing:
+  - 源码未取回仍reconstructible
+- model_variant_id: SimpleFixed.R_random_equal_prob_without_replacement
+  family: SimpleFixed
+  decision: 提案
+  window: n/a
+  chain_direction: n/a
+  transform: 禁止用行号破并列；N<k不得改min(k,N)
+  evidence: S01 简单固定参照；BLK.DIVERSE.B1.FULLWIN
+  scientific_task_attachments:
+  - S01.ST.B1.exact_edit_candidate_selection
+  - S01.ST.B3.cross_cell_editor_source_regime
+  - S01.ST.B4.fixed_support_information_budget
+  - S01.ST.B5.sensor_to_endogenous_or_in_vivo_regime
+  task_spec_attachments:
+  - S05.TS.B1.exact_edit_candidate_selection
+  - S05.TS.B3.cross_cell_editor_source_regime
+  - S05.TS.B4.fixed_support_information_budget
+  - S05.TS.B5.sensor_to_endogenous_or_in_vivo_regime
+  four_state:
+    CO.design.spacer: ignored_by_model
+    CO.design.pbs_5to3_rna: ignored_by_model
+    CO.design.rtt_5to3_rna: ignored_by_model
+    CO.design.extension_5to3: ignored_by_model
+    CO.design.scaffold: ignored_by_model
+    CO.design.nicking_guide: ignored_by_model
+    CO.construct.sensor_wt_window: ignored_by_model
+    CO.construct.sensor_edited_window: ignored_by_model
+    CO.construct.physical_reporter_window: ignored_by_model
+    CO.construct.training_input_window: ignored_by_model
+    CO.construct.barcode_or_flank: ignored_by_model
+    CO.target_edit.intended_allele: ignored_by_model
+    CO.locus.reference_coord: ignored_by_model
+    CO.locus.actual_integration_coord: ignored_by_model
+    CO.context.cell_editor_mmr_delivery: ignored_by_model
+    CO.edit.type_len_pos: ignored_by_model
+    CO.measurement.endpoint_contract_id: ignored_by_model
+    native_feature_vector: ignored_by_model
+    chromatin_track_values: ignored_by_model
+    decision_unit_N_and_k: encoded
+  required_missing: []
+  formula_undefined_when: Diverse保守窗无多候选组（硬限制不是序列required_missing）
+- model_variant_id: SimpleFixed.R_public_hash_order
+  family: SimpleFixed
+  decision: 提案
+  window: n/a
+  chain_direction: n/a
+  transform: 不读取标签；缺ID不得用行号
+  evidence: S01 R_public_hash_order
+  scientific_task_attachments:
+  - S01.ST.B1.exact_edit_candidate_selection
+  task_spec_attachments:
+  - S05.TS.B1.exact_edit_candidate_selection
+  four_state:
+    CO.design.spacer: ignored_by_model
+    CO.design.pbs_5to3_rna: ignored_by_model
+    CO.design.rtt_5to3_rna: ignored_by_model
+    CO.design.extension_5to3: ignored_by_model
+    CO.design.scaffold: ignored_by_model
+    CO.design.nicking_guide: ignored_by_model
+    CO.construct.sensor_wt_window: ignored_by_model
+    CO.construct.sensor_edited_window: ignored_by_model
+    CO.construct.physical_reporter_window: ignored_by_model
+    CO.construct.training_input_window: ignored_by_model
+    CO.construct.barcode_or_flank: ignored_by_model
+    CO.target_edit.intended_allele: ignored_by_model
+    CO.locus.reference_coord: ignored_by_model
+    CO.locus.actual_integration_coord: ignored_by_model
+    CO.context.cell_editor_mmr_delivery: ignored_by_model
+    CO.edit.type_len_pos: ignored_by_model
+    CO.measurement.endpoint_contract_id: ignored_by_model
+    native_feature_vector: ignored_by_model
+    chromatin_track_values: ignored_by_model
+    decision_unit_id: encoded
+    candidate_id: encoded
+  required_missing: []
+- model_variant_id: SimpleFixed.R_geometry_heuristic_v0
+  family: SimpleFixed
+  decision: 提案
+  window: n/a
+  chain_direction: 依赖已恢复PBS/RTT方向
+  transform: 不读取效率标签、来源、作者分数；禁止故意反转TP53
+  evidence: S01 R_geometry_heuristic_v0
+  scientific_task_attachments:
+  - S01.ST.B1.exact_edit_candidate_selection
+  task_spec_attachments:
+  - S05.TS.B1.exact_edit_candidate_selection
+  four_state:
+    CO.design.spacer: encoded
+    CO.design.pbs_5to3_rna: encoded
+    CO.design.rtt_5to3_rna: encoded
+    CO.design.extension_5to3: encoded
+    CO.design.scaffold: ignored_by_model
+    CO.design.nicking_guide: ignored_by_model
+    CO.construct.sensor_wt_window: ignored_by_model
+    CO.construct.sensor_edited_window: ignored_by_model
+    CO.construct.physical_reporter_window: ignored_by_model
+    CO.construct.training_input_window: ignored_by_model
+    CO.construct.barcode_or_flank: ignored_by_model
+    CO.target_edit.intended_allele: ignored_by_model
+    CO.locus.reference_coord: ignored_by_model
+    CO.locus.actual_integration_coord: ignored_by_model
+    CO.context.cell_editor_mmr_delivery: ignored_by_model
+    CO.edit.type_len_pos: encoded
+    CO.measurement.endpoint_contract_id: ignored_by_model
+    native_feature_vector: ignored_by_model
+    chromatin_track_values: ignored_by_model
+    pam_disrupted: encoded
+  required_missing:
+  - S08长度区间未冻结
+  - pam_disrupted是否可确定
+- model_variant_id: TFM.unpublished_ordinary_baseline
+  family: TFM
+  decision: 提案
+  window: unknown；不得借用DeepPrime 74nt或PRIDICT2窗
+  chain_direction: unknown
+  transform: not_imported_from_figure；不得用默认值填满接口
+  evidence: S01-S04 TFM登记；本步无新内部材料
+  scientific_task_attachments:
+  - S01.ST.B1.exact_edit_candidate_selection
+  - S01.ST.B2.matched_endpoint_precise_edit_prediction
+  - S01.ST.R0.native_replay_access_check
+  task_spec_attachments:
+  - S05.TS.B1.exact_edit_candidate_selection
+  - S05.TS.B2.matched_endpoint_precise_edit_prediction
+  - S05.TS.R0.native_replay_access_check
+  attachment_note: 提案挂任务不等于资格；无材料则不能声称可评；核实前不预接入B2或B6
+  four_state:
+    CO.design.spacer: required_missing
+    CO.design.pbs_5to3_rna: required_missing
+    CO.design.rtt_5to3_rna: required_missing
+    CO.design.extension_5to3: required_missing
+    CO.design.scaffold: required_missing
+    CO.design.nicking_guide: required_missing
+    CO.construct.sensor_wt_window: required_missing
+    CO.construct.sensor_edited_window: required_missing
+    CO.construct.physical_reporter_window: required_missing
+    CO.construct.training_input_window: required_missing
+    CO.construct.barcode_or_flank: required_missing
+    CO.target_edit.intended_allele: required_missing
+    CO.locus.reference_coord: required_missing
+    CO.locus.actual_integration_coord: required_missing
+    CO.context.cell_editor_mmr_delivery: required_missing
+    CO.edit.type_len_pos: required_missing
+    CO.measurement.endpoint_contract_id: required_missing
+    native_feature_vector: required_missing
+    chromatin_track_values: required_missing
+  do_not_register_ignored_by_model: true
+  reason_no_ignored: 未知是否读取；写成ignored会假装已知模型不读
+  required_missing:
+  - U01-U12仍unknown
+  u01_u12: unknown
+- model_variant_id: DeepPrime6.candidate
+  family: DeepPrime6
+  decision: 提案
+  window: unknown；不得填DeepPrime 74nt默认
+  chain_direction: unknown
+  transform: 无默认值
+  evidence: S02/S03/S04 DeepPrime6；I.L1.DP67
+  scientific_task_attachments: []
+  task_spec_attachments: []
+  four_state:
+    CO.design.spacer: required_missing
+    CO.design.pbs_5to3_rna: required_missing
+    CO.design.rtt_5to3_rna: required_missing
+    CO.design.extension_5to3: required_missing
+    CO.design.scaffold: required_missing
+    CO.design.nicking_guide: required_missing
+    CO.construct.sensor_wt_window: required_missing
+    CO.construct.sensor_edited_window: required_missing
+    CO.construct.physical_reporter_window: required_missing
+    CO.construct.training_input_window: required_missing
+    CO.construct.barcode_or_flank: required_missing
+    CO.target_edit.intended_allele: required_missing
+    CO.locus.reference_coord: required_missing
+    CO.locus.actual_integration_coord: required_missing
+    CO.context.cell_editor_mmr_delivery: required_missing
+    CO.edit.type_len_pos: required_missing
+    CO.measurement.endpoint_contract_id: required_missing
+    native_feature_vector: required_missing
+    chromatin_track_values: required_missing
+    DeepPrime_74nt_target: required_missing
+  required_missing:
+  - 论文/权重/窗口/头
+- model_variant_id: DeepPrime7.candidate
+  family: DeepPrime7
+  decision: 提案
+  window: unknown；不得填DeepPrime 74nt默认
+  chain_direction: unknown
+  transform: 不得继承DeepPrime ClinVar配方
+  evidence: S02/S03/S04 DeepPrime7；不等于PE7原代实验来源
+  scientific_task_attachments: []
+  task_spec_attachments: []
+  four_state:
+    CO.design.spacer: required_missing
+    CO.design.pbs_5to3_rna: required_missing
+    CO.design.rtt_5to3_rna: required_missing
+    CO.design.extension_5to3: required_missing
+    CO.design.scaffold: required_missing
+    CO.design.nicking_guide: required_missing
+    CO.construct.sensor_wt_window: required_missing
+    CO.construct.sensor_edited_window: required_missing
+    CO.construct.physical_reporter_window: required_missing
+    CO.construct.training_input_window: required_missing
+    CO.construct.barcode_or_flank: required_missing
+    CO.target_edit.intended_allele: required_missing
+    CO.locus.reference_coord: required_missing
+    CO.locus.actual_integration_coord: required_missing
+    CO.context.cell_editor_mmr_delivery: required_missing
+    CO.edit.type_len_pos: required_missing
+    CO.measurement.endpoint_contract_id: required_missing
+    native_feature_vector: required_missing
+    chromatin_track_values: required_missing
+    DeepPrime_74nt_target: required_missing
+  required_missing:
+  - 论文/权重/窗口/头
+uninvestigated:
+- Agent A S05科学CO定稿文本：正式包已绑定 task_contracts.yaml / co_types.yaml（B 起草时目录不存在；原句保留为已绑定）
+- R0官方函数输出；PRIDICT2拟合窗；decoder三维名称；exp-1 vs softplus所用检查点
+- PrimeNet mutated表观合法性；DeepPE文件-权重-窗口；OptiPrime回退因子
+- 哪些决策组最终有多候选（S06/S09）
+- 正式Um/共同面板（S08/S10/S13）
+- 四族以外来源×模型暴露
+self_check:
+  n_variants: 29
+  four_state_on_every_variant: true
+  tfm_no_ignored_claim: true
+  did_not_modify_existing_files: true
+  did_not_read_v1_0: true
+  did_not_implement_adapter: true
+  did_not_run_formal_query: true
+  did_not_claim_native_reproduction: true
+  did_not_write_s06: true
+  did_not_freeze_mother_set: true
+  decision_only_proposal_or_unverified: true

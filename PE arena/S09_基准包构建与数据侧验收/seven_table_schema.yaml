@@ -1,0 +1,341 @@
+# S09 Agent B 草稿。日期 2026-09-29。decision 仅提案/未验证。
+# 七表必需列、粒度、基数。书面合同：第一层 S09.2–S09.3；第二层 S09；第三层 S09。
+# 合成固件不是真实基准、不是已验收母集、不是任何模型表现。
+# 本步不物化 TP53／MinsePIE 全库（Agent A）。不填真实模型调用。
+schema_version: S09_draft_B
+step_id: S09
+agent: B
+document_type: seven_table_schema
+status: S09_draft_unverified
+decision: 提案
+date: '2026-09-29'
+task_eligible: false
+panel_id: unassigned
+batch_corrected: false
+fit_executed: false
+this_step_produces_scope_model_rows: false
+this_step_generates_common_panel_members: false
+this_step_scores_formal_models: false
+this_step_materializes_real_source_libraries: false
+not_a_native_reproduction: true
+not_an_accepted_benchmark: true
+engineering_firmware_is_not_formal_mother_set: true
+interface_match_is_not_scientific_compatibility: true
+personal_clone_is_not_frozen_warehouse: true
+written_contract_overrides_architecture_ticks: true
+pandas_merge_validate_cannot_replace_scientific_identity: true
+empty_keys_must_not_match: true
+k_report: [1, 3, 5]
+delta: null
+majority_numeric_threshold: unset
+model_family_ids_reused_from_s02:
+  - DeepPrime
+  - PRIDICT
+  - PRIDICT2
+  - DeepPE
+  - OptiPrime
+  - MinsePIE
+  - OPED
+  - EasyPrime
+  - PrimeNet
+  - ePRIDICT
+  - PrimeDesign
+  - SimpleFixedReference
+  - TFM
+  - DeepPrime6
+  - DeepPrime7
+  - NYGenomePrimeEdit
+  - PrimeVar
+  - PRIMEDel
+hard_limits:
+  - Diverse 保守完整窗口 B1 组数为 0 时指标无定义，不得用桥接凑组
+  - MinsePIE ≠ B1/B2
+  - ClinVar ≠ PRIDICT2 新监督
+  - 启发式 74 nt ≠ WT74；禁止 hg38 补侧翼
+  - 公共 Tm 不得替换 DeepPrime 原生 Tm
+  - 校准修不了分母
+  - Feat8/D16/Diverse 禁止共同 MAE
+  - 两种零分列
+  - PBS=13
+  - HAP1 ≠ 原代 T
+  - 禁止 batch_corrected: true
+  - 不按某模型成功预测集缩减基准本体
+  - 不宣称任务合格已验收、模型可比较、原生已复现、主分析已开放
+s09_scope_rules:
+  scope_data:
+    model_id_present: false
+    note: scope=data 无模型 ID 是正常粒度，不是缺键错误
+    join_policy: 先按 scope 分区；不得用空 model_variant_id 互相匹配
+  scope_model:
+    model_variant_id: 必须非空
+    produced_in_s09: false
+    produced_in: S10 独立不可变评价资格版本，引用同一数据快照
+    empty_model_key_join: 禁止
+seven_master_tables:
+  - name: task_manifest.parquet
+    role: 科学任务／基准／实例、决策组、候选、请求与观测关系；推理端只取无标签投影
+    grain: 关系行，不是强制一行一个 guide
+    primary_key: [task_relation_id]
+    required_columns:
+      - task_relation_id
+      - benchmark_id
+      - benchmark_version
+      - protocol_id
+      - scientific_task_id
+      - task_id
+      - task_instance_id
+      - decision_unit_id
+      - candidate_id
+      - request_id
+      - observation_id
+      - endpoint_contract_id
+      - input_view_id
+      - source_family_id
+      - target_locus_id
+      - panel_id
+    unlabeled_projection_for_inference: true
+    forbidden_in_inference_projection:
+      - y
+      - y_native
+      - measured_efficiency
+      - allele_counts
+      - read_depth
+      - train_test_index
+      - split_role_as_feature
+      - result_path
+    cardinality:
+      - {left: request_id, right: candidate_id, relation: n:1, note: 同一候选可有多种合法信息配置；每种配置一个 request_id}
+      - {left: request_id, right: observation_id, relation: 1:n, note: 技术重复不增加候选数；生物重复按合同先保留再聚合}
+      - {left: candidate_id, right: decision_unit_id, relation: n:1, note: 固定已测池内多名候选对一个决策组}
+      - {left: task_id, right: request_id, relation: n:n, note: 同一请求可复用于多个任务；复用记关系行，不得按复制行扩增预测数}
+      - {left: decision_unit_id, right: candidate_id, relation: 1:n}
+    join_keys_must_be_nonempty:
+      - task_relation_id
+      - request_id
+      - candidate_id
+      - decision_unit_id
+      - observation_id
+    notes:
+      - 主键按声明粒度，不强求每行一个 guide
+      - 原生张量相同的不同科学对象仍保留身份
+      - 禁止按行序或通用 score 列名连接
+  - name: model_inputs.parquet
+    role: 经 input_view_id／input_spec_id 限定的预测前事实、原生特征与受控资产引用
+    grain: request_id × 合法输入视图／规格
+    primary_key: [request_id, input_view_id, input_spec_id]
+    required_columns:
+      - request_id
+      - input_view_id
+      - input_spec_id
+      - native_asset_ref
+    allowed_content_classes:
+      - pre_prediction 设计序列与组件
+      - 已核实构建窗口（不得 hg38 补侧翼）
+      - 实验前背景（语义合同，禁止文件名捷径）
+      - 白名单原生特征资产引用（哈希／对象映射／许可）
+    cardinality:
+      - {left: request_id, right: input_view_id, relation: 1:n, note: 同一请求可有多视图；执行进程只挂载本次授权视图}
+      - {left: request_id, right: task_manifest.request_id, relation: n:1, note: 输入行从属于已声明请求}
+    cannot_mount_arbitrary_source_directories: true
+    scorer_does_not_temporarily_add_prediction_features: true
+    columns_forbidden_in_model_inputs:
+      - Measured_PE_efficiency
+      - corr_perc
+      - corr_perc_backsub
+      - percIns
+      - percIns_z
+      - HEKaverageedited
+      - K562averageedited
+      - intended_efficiency_label
+      - product_purity_label
+      - offtarget_label
+      - allele_counts
+      - read_depth
+      - plasmid_control_counts
+      - y
+      - y_native
+      - sealed_truth
+      - result_path
+      - truth_path
+      - output_path
+      - full_source_result_table
+      - Fold
+      - Test
+      - train_test_index
+      - split_role
+      - filename_or_paper_name
+      - source_family_id_as_feature
+      - query_pool_mean
+      - query_pool_variance
+      - test_set_percentile
+      - PEGG_score_as_truth
+    forbidden_name_substrings:
+      - efficiency
+      - averageedited
+      - percins
+      - corr_perc
+      - result_path
+      - truth_path
+      - sealed_truth
+    forbidden_value_substrings:
+      - Feat8
+      - .fastq
+      - .pt
+      - .pkl
+      - .sav
+      - sealed_truth
+    notes:
+      - 磁盘上与标签同表 ≠ 预测前可得
+      - 测量对照 scoring_only，默认不进本表
+      - 公共 Tm 不得替换 DeepPrime 原生 Tm
+      - 启发式 74 nt ≠ WT74
+  - name: sealed_truth.parquet
+    role: 结果、终点、重复、计数及测量状态；最终 Q 仅评分端读
+    grain: observation × endpoint_contract（含重复／测量状态）
+    primary_key: [observation_id, endpoint_contract_id, measurement_id]
+    required_columns:
+      - observation_id
+      - endpoint_contract_id
+      - measurement_id
+      - y_native
+      - y_unit
+      - replicate_level
+      - measurement_status
+      - denominator_contract_id
+    cardinality:
+      - {left: observation_id, right: request_id, relation: n:1, note: 经 task_manifest 关系连接，不按顺序对接}
+      - {left: observation_id, right: measurement_id, relation: 1:n, note: 混池表 measurement_id 可重复出现；唯一约束落在观测粒度}
+      - {left: endpoint_contract_id, right: observation_id, relation: 1:n}
+    visible_to:
+      scoring: true
+      inference: false
+      training: false
+    trusted_materializer_may_export:
+      - 授权训练标签投影
+      - 授权验证标签投影
+      - 授权支持标签投影
+    final_q_never_exported_to_training_or_inference: true
+    missing_not_filled_as_zero_efficiency: true
+    two_kinds_of_zero_kept_separate: true
+    notes:
+      - 执行进程不得挂载整个含本表的目录
+      - Feat8／D16／Diverse 禁止共同 MAE；不同分母不进同一误差面板
+      - 校准不能把分母不同的读数修成同一个真值
+  - name: eligibility.parquet
+    role: 数据资格（S09）或模型评价资格（S10，新版本）
+    grain: 按 scope 分区后的规则判定行
+    primary_key: [eligibility_id]
+    required_columns:
+      - eligibility_id
+      - scope
+      - scientific_task_id
+      - source_family_id
+      - object_kind
+      - object_id
+      - data_eligibility_state
+      - task_eligible
+      - reason_code
+      - evidence_pointer
+      - model_variant_id
+    scope_enum: [data, model]
+    cardinality:
+      - {left: scope_data_row, right: model_variant_id, relation: n:1, note: 基数不适用；scope=data 无模型 ID 是正常粒度，该列应为空且不得作为连接键}
+      - {left: scientific_task_id, right: object_id, relation: n:n, note: 同一对象可进入多项任务资格审查，不复制独立实验}
+      - {left: scope_model_row, right: model_variant_id, relation: n:1, note: S10 才产生；每行必须有非空 model_variant_id}
+    s09_allowed_scope: [data]
+    s09_forbidden_scope: [model]
+    task_eligible_this_step: false
+    empty_model_keys_must_not_match: true
+    prior_eligibility_not_updated_by_prediction_success: true
+    notes:
+      - 事前资格不以预测成功更新
+      - 不得按某模型成功预测集缩减基准本体
+      - adapter 未写 ≠ 数据不合格
+  - name: split_manifest.parquet
+    role: 训练／开发／支持／查询角色、成员及独立性约束
+    grain: 协议 × 对象
+    primary_key: [split_row_id]
+    required_columns:
+      - split_row_id
+      - split_protocol_id
+      - object_kind
+      - object_id
+      - role
+      - independence_constraint_id
+    role_enum: [train, development, support, query, unused]
+    cardinality:
+      - {left: object_id, right: role, relation: n:1, note: 同一 split_protocol 内一对象一角色；跨协议另计}
+      - {left: query_object, right: train_object, relation: n:n, note: 禁止边由 independence_constraint_id 声明，不靠空键}
+    current_use_must_be_legal_before_execution: true
+    notes:
+      - 多折身份独立
+      - 最终 Q 不得经另一任务回流为训练／支持
+  - name: support_manifest.parquet
+    role: 支持成员、用途、预算、顺序与上下文配置；无支持须显式状态
+    grain: 支持集 × 成员 × 用途
+    primary_key: [support_row_id]
+    required_columns:
+      - support_row_id
+      - support_id
+      - budget_id
+      - member_object_id
+      - purpose
+      - order_index
+      - context_config_id
+      - no_support_explicit
+      - authorized_scope
+    cardinality:
+      - {left: support_id, right: member_object_id, relation: 1:n}
+      - {left: member_object_id, right: purpose, relation: 1:n, note: 同一标签多种用途逐项记账，获取量仍计一次}
+      - {left: query_object, right: support_member, relation: n:n, note: 查询不得出现在支持成员中}
+    empty_support_is_explicit_empty_table_not_missing_file: true
+    final_q_cannot_be_support: true
+    notes:
+      - 没有合法支持的协议输出有固定 schema 的空支持表
+      - 标签获取与多重使用分开记账
+  - name: lineage.parquet
+    role: 原资产／行列 → 对象／字段 → 转换活动／派生资产；拟合成员与版本证据
+    grain: 来源链事件
+    primary_key: [lineage_event_id]
+    required_columns:
+      - lineage_event_id
+      - entity_id
+      - entity_kind
+      - activity_id
+      - parent_entity_id
+      - transform_id
+      - fit_members_id
+      - version_digest
+      - used_for
+      - visible_to_inference
+    cardinality:
+      - {left: parent_entity_id, right: entity_id, relation: n:n, note: 一源多派生、一对象多父；不靠复制增加独立实验数}
+    fit_executed_this_step: false
+    result_paths_not_visible_to_inference: true
+    notes:
+      - 来源镜像和同实验跨论文复用不增加来源权重
+      - 从完整目标数据学习的变换禁止标成确定性清洗
+      - 最终查询结果路径不暴露给推理
+engineering_records_not_master_tables:
+  - request_mapping.parquet
+  - input_validation.parquet
+derived_audit_not_master_table:
+  - label_usage_manifest
+join_policy:
+  partition_by_scope_first: true
+  refuse_empty_keys_before_merge: true
+  pandas_merge_validate:
+    may_check_declared_cardinality: true
+    cannot_replace_scientific_identity: true
+    cannot_stop_empty_key_matches: true
+  do_not_join_on:
+    - row_order
+    - generic_score_column_name
+    - empty_model_variant_id
+    - null_target_locus_id_as_global_locus
+synthetic_firmware:
+  purpose: 证明空键拦截、泄漏拒绝、失败不填零、指标公式与 N_g<k 政策
+  not_real_model_performance: true
+  not_accepted_baseline: true
+  not_official_s09_scoring: true
+  not_tp53_or_minsepie_materialization: true
