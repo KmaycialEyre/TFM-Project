@@ -1,0 +1,422 @@
+{
+  "created_utc": "2026-09-24T08:21:30.464240+00:00",
+  "status": "NO_NEW_PRIMER_SEQUENCE_DEFECT_DETECTED; TEMPLATE_SEQUENCE_WARNINGS_RECORDED",
+  "sequence_5to3": "ACACTCTTTCCCTACACGACG",
+  "original_source_hashes_rechecked": {
+    "交付文件/PCR条码设计_20260831/design_release.json": "c2bc1e780b930f4effa9b15ba09f1c76c445f835b7a1c1940decce71265f8085",
+    "分析过程/PCR通用Handle设计过程_20260915/handle_release.json": "98756222e0f9af6ed211ba3a05c203bd7672bfbbb395b153c0a135de93cfd6b5",
+    "分析过程/Sanger分析_20260923/primer_and_method_audit.json": "867f87e60cdbb28939ef94828939f7e6d955debd5d4a748e98dd5ee18227f307",
+    "最终引物.xls": "3c7fb512634825583f0558931066cfb254bdbf9730fae29e25bbc56d1c2b4d3d"
+  },
+  "loci": [
+    {
+      "locus": "FANCF",
+      "template_binding_checks": [
+        {
+          "allele": "WT",
+          "full_exact_sites": [
+            {
+              "direction": "F",
+              "start_1": 1
+            }
+          ],
+          "non_intended_full_windows_with_at_most_2_mismatches": [],
+          "longest_other_contiguous_3prime_match_nt": 4,
+          "non_intended_3prime_Tm_C": 15.336047698914228
+        },
+        {
+          "allele": "EDIT",
+          "full_exact_sites": [
+            {
+              "direction": "F",
+              "start_1": 1
+            }
+          ],
+          "non_intended_full_windows_with_at_most_2_mismatches": [],
+          "longest_other_contiguous_3prime_match_nt": 4,
+          "non_intended_3prime_Tm_C": 15.336047698914228
+        }
+      ],
+      "edit_overlaps_sequencing_primer": false,
+      "full_product_length_bp": 287,
+      "edit_extension_position_1": 125,
+      "bases_after_edit": 141,
+      "WT_features": {
+        "homopolymers_at_least_4nt": [
+          {
+            "base": "G",
+            "count": 4,
+            "extension_start_1": 64,
+            "extension_end_1": 67
+          },
+          {
+            "base": "A",
+            "count": 4,
+            "extension_start_1": 114,
+            "extension_end_1": 117
+          }
+        ],
+        "tandem_repeats_period_2_to_4_at_least_3_copies": [
+          {
+            "motif": "GC",
+            "copies": 3,
+            "extension_start_1": 31,
+            "extension_end_1": 36,
+            "entirely_before_edit": true
+          },
+          {
+            "motif": "CT",
+            "copies": 3,
+            "extension_start_1": 194,
+            "extension_end_1": 199,
+            "entirely_before_edit": false
+          }
+        ],
+        "highest_GC_50nt_window_before_edit": {
+          "GC_percent": 80.0,
+          "full_product_start_1": 42,
+          "full_product_end_1": 91,
+          "extension_start_1": 21,
+          "extension_end_1": 70
+        },
+        "target_41nt": "GAAGCTCGGAAAAGCGATCCAGGTGCTGCAGAAGGGATTCC"
+      },
+      "EDIT_features": {
+        "homopolymers_at_least_4nt": [
+          {
+            "base": "G",
+            "count": 4,
+            "extension_start_1": 64,
+            "extension_end_1": 67
+          },
+          {
+            "base": "A",
+            "count": 4,
+            "extension_start_1": 114,
+            "extension_end_1": 117
+          }
+        ],
+        "tandem_repeats_period_2_to_4_at_least_3_copies": [
+          {
+            "motif": "GC",
+            "copies": 3,
+            "extension_start_1": 31,
+            "extension_end_1": 36,
+            "entirely_before_edit": true
+          },
+          {
+            "motif": "CT",
+            "copies": 3,
+            "extension_start_1": 194,
+            "extension_end_1": 199,
+            "entirely_before_edit": false
+          }
+        ],
+        "highest_GC_50nt_window_before_edit": {
+          "GC_percent": 80.0,
+          "full_product_start_1": 42,
+          "full_product_end_1": 91,
+          "extension_start_1": 21,
+          "extension_end_1": 70
+        },
+        "target_41nt": "GAAGCTCGGAAAAGCGATCCCGGTGCTGCAGAAGGGATTCC"
+      }
+    },
+    {
+      "locus": "HEK3",
+      "template_binding_checks": [
+        {
+          "allele": "WT",
+          "full_exact_sites": [
+            {
+              "direction": "F",
+              "start_1": 1
+            }
+          ],
+          "non_intended_full_windows_with_at_most_2_mismatches": [],
+          "longest_other_contiguous_3prime_match_nt": 5,
+          "non_intended_3prime_Tm_C": 16.429692375882496
+        },
+        {
+          "allele": "EDIT",
+          "full_exact_sites": [
+            {
+              "direction": "F",
+              "start_1": 1
+            }
+          ],
+          "non_intended_full_windows_with_at_most_2_mismatches": [],
+          "longest_other_contiguous_3prime_match_nt": 5,
+          "non_intended_3prime_Tm_C": 16.429692375882496
+        }
+      ],
+      "edit_overlaps_sequencing_primer": false,
+      "full_product_length_bp": 274,
+      "edit_extension_position_1": 130,
+      "bases_after_edit": 123,
+      "WT_features": {
+        "homopolymers_at_least_4nt": [
+          {
+            "base": "T",
+            "count": 7,
+            "extension_start_1": 71,
+            "extension_end_1": 77
+          },
+          {
+            "base": "G",
+            "count": 4,
+            "extension_start_1": 111,
+            "extension_end_1": 114
+          },
+          {
+            "base": "T",
+            "count": 4,
+            "extension_start_1": 183,
+            "extension_end_1": 186
+          },
+          {
+            "base": "G",
+            "count": 4,
+            "extension_start_1": 195,
+            "extension_end_1": 198
+          }
+        ],
+        "tandem_repeats_period_2_to_4_at_least_3_copies": [],
+        "highest_GC_50nt_window_before_edit": {
+          "GC_percent": 66.0,
+          "full_product_start_1": 101,
+          "full_product_end_1": 150,
+          "extension_start_1": 80,
+          "extension_end_1": 129
+        },
+        "target_41nt": "TGGGGCCCAGACTGAGCACGTGATGGCAGAGGAAAGGAAGC"
+      },
+      "EDIT_features": {
+        "homopolymers_at_least_4nt": [
+          {
+            "base": "T",
+            "count": 7,
+            "extension_start_1": 71,
+            "extension_end_1": 77
+          },
+          {
+            "base": "G",
+            "count": 4,
+            "extension_start_1": 111,
+            "extension_end_1": 114
+          },
+          {
+            "base": "T",
+            "count": 4,
+            "extension_start_1": 183,
+            "extension_end_1": 186
+          },
+          {
+            "base": "G",
+            "count": 4,
+            "extension_start_1": 195,
+            "extension_end_1": 198
+          }
+        ],
+        "tandem_repeats_period_2_to_4_at_least_3_copies": [],
+        "highest_GC_50nt_window_before_edit": {
+          "GC_percent": 66.0,
+          "full_product_start_1": 101,
+          "full_product_end_1": 150,
+          "extension_start_1": 80,
+          "extension_end_1": 129
+        },
+        "target_41nt": "TGGGGCCCAGACTGAGCACGAGATGGCAGAGGAAAGGAAGC"
+      }
+    },
+    {
+      "locus": "EMX1",
+      "template_binding_checks": [
+        {
+          "allele": "WT",
+          "full_exact_sites": [
+            {
+              "direction": "F",
+              "start_1": 1
+            }
+          ],
+          "non_intended_full_windows_with_at_most_2_mismatches": [],
+          "longest_other_contiguous_3prime_match_nt": 4,
+          "non_intended_3prime_Tm_C": 1.4781363679915103
+        },
+        {
+          "allele": "EDIT",
+          "full_exact_sites": [
+            {
+              "direction": "F",
+              "start_1": 1
+            }
+          ],
+          "non_intended_full_windows_with_at_most_2_mismatches": [],
+          "longest_other_contiguous_3prime_match_nt": 4,
+          "non_intended_3prime_Tm_C": 1.4781363679915103
+        }
+      ],
+      "edit_overlaps_sequencing_primer": false,
+      "full_product_length_bp": 286,
+      "edit_extension_position_1": 143,
+      "bases_after_edit": 122,
+      "WT_features": {
+        "homopolymers_at_least_4nt": [
+          {
+            "base": "C",
+            "count": 4,
+            "extension_start_1": 36,
+            "extension_end_1": 39
+          },
+          {
+            "base": "G",
+            "count": 4,
+            "extension_start_1": 191,
+            "extension_end_1": 194
+          }
+        ],
+        "tandem_repeats_period_2_to_4_at_least_3_copies": [
+          {
+            "motif": "GGA",
+            "copies": 3,
+            "extension_start_1": 106,
+            "extension_end_1": 114,
+            "entirely_before_edit": true
+          },
+          {
+            "motif": "AGA",
+            "copies": 3,
+            "extension_start_1": 132,
+            "extension_end_1": 140,
+            "entirely_before_edit": true
+          },
+          {
+            "motif": "GAA",
+            "copies": 3,
+            "extension_start_1": 133,
+            "extension_end_1": 141,
+            "entirely_before_edit": true
+          },
+          {
+            "motif": "AAG",
+            "copies": 3,
+            "extension_start_1": 134,
+            "extension_end_1": 142,
+            "entirely_before_edit": true
+          },
+          {
+            "motif": "CCCT",
+            "copies": 3,
+            "extension_start_1": 37,
+            "extension_end_1": 48,
+            "entirely_before_edit": true
+          }
+        ],
+        "highest_GC_50nt_window_before_edit": {
+          "GC_percent": 68.0,
+          "full_product_start_1": 54,
+          "full_product_end_1": 103,
+          "extension_start_1": 33,
+          "extension_end_1": 82
+        },
+        "target_41nt": "AGTCCGAGCAGAAGAAGAAGGGCTCCCATCACATCAACCGG"
+      },
+      "EDIT_features": {
+        "homopolymers_at_least_4nt": [
+          {
+            "base": "C",
+            "count": 4,
+            "extension_start_1": 36,
+            "extension_end_1": 39
+          },
+          {
+            "base": "G",
+            "count": 4,
+            "extension_start_1": 191,
+            "extension_end_1": 194
+          }
+        ],
+        "tandem_repeats_period_2_to_4_at_least_3_copies": [
+          {
+            "motif": "GGA",
+            "copies": 3,
+            "extension_start_1": 106,
+            "extension_end_1": 114,
+            "entirely_before_edit": true
+          },
+          {
+            "motif": "AGA",
+            "copies": 3,
+            "extension_start_1": 132,
+            "extension_end_1": 140,
+            "entirely_before_edit": true
+          },
+          {
+            "motif": "GAA",
+            "copies": 3,
+            "extension_start_1": 133,
+            "extension_end_1": 141,
+            "entirely_before_edit": true
+          },
+          {
+            "motif": "AAG",
+            "copies": 3,
+            "extension_start_1": 134,
+            "extension_end_1": 142,
+            "entirely_before_edit": true
+          },
+          {
+            "motif": "CCCT",
+            "copies": 3,
+            "extension_start_1": 37,
+            "extension_end_1": 48,
+            "entirely_before_edit": true
+          }
+        ],
+        "highest_GC_50nt_window_before_edit": {
+          "GC_percent": 68.0,
+          "full_product_start_1": 54,
+          "full_product_end_1": 103,
+          "extension_start_1": 33,
+          "extension_end_1": 82
+        },
+        "target_41nt": "AGTCCGAGCAGAAGAAGAAGTGCTCCCATCACATCAACCGG"
+      }
+    }
+  ],
+  "reverse_handle_comparison": {
+    "status": "COMPARISON_ONLY_NOT_AN_ORDER",
+    "sequence_5to3": "GTGACTGGAGTTCAGACGTGT",
+    "Tm_C": 59.93278801119453,
+    "hairpin": {
+      "structure_found": true,
+      "ascii_structure": null,
+      "tm": 46.17661832286234,
+      "dg": -692.5714578462656,
+      "dh": -24100.0,
+      "ds": -75.47131562841766
+    },
+    "homodimer": {
+      "structure_found": true,
+      "ascii_structure": null,
+      "tm": 5.106349512869372,
+      "dg": -5324.238602457272,
+      "dh": -51400.0,
+      "ds": -148.5596046994768
+    },
+    "edit_extension_positions": {
+      "FANCF": 121,
+      "HEK3": 103,
+      "EMX1": 102
+    }
+  },
+  "limitations": [
+    "Checks cover intended reconstructed WT/EDIT products, not all laboratory molecules.",
+    "Primer lies entirely in an artificial PCR handle; these checks are not whole-genome specificity certification.",
+    "Short repeats and local GC enrichment are risk flags, not proof of slippage or failed sequencing.",
+    "No claim that all full-template secondary structures have been excluded.",
+    "Stored-template purity, residual primers, concentration, degradation and chemistry require vendor QC.",
+    "Sequencing-primer matching cannot reverse allelic bias introduced during the original PCR."
+  ]
+}

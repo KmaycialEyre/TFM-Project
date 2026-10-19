@@ -1,0 +1,40 @@
+{
+  "kind": "paired technical readout comparison",
+  "n_per_locus": 10,
+  "sequenced_samples": 30,
+  "comparison": "Initial Handle_F vs repeat new_F, same PCR products.",
+  "quality": "Median Phred Q within shared reference positions of each paired read.",
+  "mixed_definition": "Second-largest processed channel / largest channel >= 0.2.",
+  "matched_positions": "Exclude first 35 and last 20 amplicon positions and target ±10 bp.",
+  "boxes": "25th to 75th percentiles; orange median; whiskers within 1.5 IQR.",
+  "line": "Same sample across sequencing rounds, not independent biological replicates.",
+  "summaries": {
+    "FANCF": {
+      "initial_quality_Q": 17.0,
+      "repeat_quality_Q": 62.0,
+      "initial_mixed_positions_pct": 63.19444444444444,
+      "repeat_mixed_positions_pct": 0.0
+    },
+    "HEK3": {
+      "initial_quality_Q": 13.5,
+      "repeat_quality_Q": 62.0,
+      "initial_mixed_positions_pct": 57.19476744186046,
+      "repeat_mixed_positions_pct": 0.0
+    },
+    "EMX1": {
+      "initial_quality_Q": 26.0,
+      "repeat_quality_Q": 62.0,
+      "initial_mixed_positions_pct": 45.45454545454545,
+      "repeat_mixed_positions_pct": 0.6993006993006993
+    }
+  },
+  "statistics": "descriptive; no significance tests",
+  "stem": "W05_Sanger读出质量_同一样品初次与重测对比",
+  "title": null,
+  "text_language": "English",
+  "png_dpi": 300,
+  "figure_size_inches": [
+    20.0,
+    8.0
+  ]
+}
