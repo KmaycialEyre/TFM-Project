@@ -1,0 +1,54 @@
+{
+  "deepprime": {
+    "counts": {
+      "on_target": 381035,
+      "mismatch": 29496,
+      "source_declared_unknown_mismatch_rows": 432
+    },
+    "source_recalculation_checks": {
+      "source_rha_mismatch": 0,
+      "library_off_rows_with_additional_rtt_mismatch": 15005
+    }
+  },
+  "pridict2": {
+    "counts": {
+      "sheet2_designs": 29803,
+      "sheet2_observations": 83623,
+      "wide_target_recovered_from_train_pair": 36,
+      "sheet7_designs": 146,
+      "sheet7_observations": 422
+    }
+  },
+  "chromatin_context": {
+    "rows": 1202,
+    "pe_labels": 1182,
+    "invalid_pe_labels": 0,
+    "columns": 1837
+  },
+  "task_rows": {
+    "pegRNA_on_target": 465080,
+    "mismatch_off_target": 29496,
+    "chromatin_context": 1202
+  },
+  "quarantine_rows": 13,
+  "quarantine_by_source": {
+    "DeepPrime": 12,
+    "PRIDICT2": 1
+  },
+  "quarantine_by_stage_code": [
+    {
+      "failure_stage": "canonicalization",
+      "failure_code": "declared_edit_absent",
+      "rows": 12
+    },
+    {
+      "failure_stage": "label",
+      "failure_code": "absolute_efficiency_out_of_range",
+      "rows": 1
+    }
+  ],
+  "unique_designs": 343460,
+  "unique_target_loci": 107576,
+  "deterministic_recovery_rows": 36,
+  "repair_policy": "strict_redundant_source_fields_only_no_heuristics"
+}

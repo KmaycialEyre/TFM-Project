@@ -1,0 +1,100 @@
+version: 1
+experiment_id: mechanism_signal_dissection_v1
+frozen_before_feature_level_validation: true
+frozen_at: "2026-08-15T17:00:00+08:00"
+
+paths:
+  wide_table: research/team/data/prime_editing_training_wide_v1.1.parquet
+  pair_signals: research/team/experiments/tfm_next_step_validation/10_interpretable_signal_discovery/runs/same_locus_v1/pair_signals.parquet
+  run_root: research/team/experiments/tfm_next_step_validation/11_mechanism_signal_dissection/runs/mechanism_v1
+  report_root: research/team/experiments/tfm_next_step_validation/11_mechanism_signal_dissection/reports/mechanism_v1
+
+analysis:
+  exact_context_only: true
+  bootstrap_iterations: 500
+  bootstrap_seed: 20260815
+  ridge_alphas: [0.001, 0.01, 0.1, 1.0, 10.0, 100.0]
+  cross_validation_folds: 5
+  minimum_validation_contrasts: 30
+  minimum_validation_loci: 20
+  minimum_cells_same_direction: 2
+  ci_level: 0.95
+  unit_columns: [cell, target_locus_id, condition_id, source_dataset_id, edit_type]
+
+processes:
+  entry_binding: delta_log_rate_pe_on
+  reverse_transcription: delta_log_rate_syn
+  early_productive: early_productive
+  repair_choice: repair_choice
+  mmr_escape: mmr_escape
+
+hypotheses:
+  - id: pbs_hybridization
+    label_cn: PBS热稳定性→PBS结合
+    primary_feature: tm_pbs_rna_dna
+    expected_direction: positive
+    intended_process: entry_binding
+    competing_processes: [reverse_transcription, repair_choice, mmr_escape]
+    module_features: [tm_pbs_rna_dna, pbs_length, gc_fraction_pbs, mfe_pbs]
+    nuisance_features: [pbs_length, gc_fraction_pbs]
+    rationale: PBS熔解温度升高应优先改变从未编辑态到PBS结合态的进入速率。
+    wet_test: 固定靶位点、RTT和编辑类型，构造PBS长度梯度，并尽量匹配RNA折叠；测量早期逆转录产物和最终编辑率。
+
+  - id: rtt_synthesis
+    label_cn: RTT结构与组成→逆转录合成
+    primary_feature: mfe_rtt
+    expected_direction: negative
+    intended_process: reverse_transcription
+    competing_processes: [entry_binding, repair_choice, mmr_escape]
+    module_features: [mfe_rtt, rtt_length, gc_fraction_rtt, tm_rtt_rna_dna, right_homology_arm_length]
+    nuisance_features: [rtt_length, gc_fraction_rtt, tm_rtt_rna_dna]
+    rationale: RTT折叠能量与syn信号相关，但可能只是RTT长度或碱基组成的代理。
+    wet_test: 固定PBS、编辑和RTT长度，使用同义或沉默改变调节RTT折叠能量；测量早期逆转录产物与最终编辑率。
+
+  - id: extension_structure
+    label_cn: 延伸区结构→早期有效路径
+    primary_feature: mfe_extension_plain
+    expected_direction: negative
+    intended_process: early_productive
+    competing_processes: [repair_choice, mmr_escape]
+    module_features: [mfe_extension_plain, mfe_extension_deepprime_poly_u6, extension_length, gc_fraction_extension, poly_t_max_run_spacer_extension]
+    nuisance_features: [extension_length, gc_fraction_extension, poly_t_max_run_spacer_extension]
+    rationale: 整段延伸区折叠可能同时影响pegRNA可用性与逆转录，而不局限于单一步骤。
+    wet_test: 固定PBS、RTT长度和编辑，改变延伸区内部互补性；同步测量pegRNA丰度、早期逆转录产物和最终编辑率。
+
+  - id: edit_geometry
+    label_cn: 编辑几何→修复/MMR分流
+    primary_feature: edit_position
+    expected_direction: positive
+    intended_process: mmr_escape
+    competing_processes: [entry_binding, reverse_transcription]
+    module_features: [edit_position, edit_length, right_homology_arm_length, delta_tm_edited_original, tm_rtt_dna_dna_mismatch, pam_disrupted]
+    nuisance_features: [edit_length, right_homology_arm_length, delta_tm_edited_original]
+    rationale: 编辑位置可能改变异源双链被错配修复逆转的概率，但现有同位点变化覆盖较低。
+    wet_test: 在可容许沉默改变的位点构造编辑位置和异源臂长度的正交组合；测量异源双链中间体及MLH1抑制前后的编辑率。
+
+decision_rules:
+  process_mapping:
+    - discovery_and_validation_same_expected_sign
+    - validation_cluster_ci_excludes_zero
+    - minimum_validation_contrasts_and_loci_met
+  conditional_mapping:
+    - process_mapping
+    - nuisance_adjusted_validation_ci_excludes_zero
+  stage_specific_mapping:
+    - conditional_mapping
+    - competing_process_adjusted_validation_ci_excludes_zero
+  biological_clue:
+    - conditional_mapping
+    - measured_efficiency_validation_sign_matches_process_path
+    - at_least_two_cells_have_expected_process_direction
+
+# Added only after the frozen validation analysis had completed. This audit does
+# not change the pre-registered pass/fail calls; it asks whether the data contain
+# truly orthogonal contrasts that can separate a focal feature from its proxies.
+posthoc_matched_sensitivity:
+  status: added_after_validation
+  pbs_hybridization: [pbs_length, gc_fraction_pbs]
+  rtt_synthesis: [rtt_length, gc_fraction_rtt]
+  extension_structure: [extension_length, gc_fraction_extension, poly_t_max_run_spacer_extension]
+  edit_geometry: [edit_length, right_homology_arm_length]

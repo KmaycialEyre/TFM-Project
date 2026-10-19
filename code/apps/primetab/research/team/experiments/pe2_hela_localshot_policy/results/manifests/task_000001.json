@@ -1,0 +1,107 @@
+{
+  "baseline": "tabpfn3_hela_localshot_policy_per_query_ctx1000",
+  "candidate_rows": 612,
+  "checksums": {
+    "generation_candidates": "ae19850b7bb1cc2cb829f9e6e12603899ae44b618abe5f3a60aca3def9d4a595",
+    "generation_features": "1a97a7cd47a628c61e2b68bae773dd140f024fadef55f8bbd1093a1f1901f4da",
+    "model": "311ce18d97e9533d8585eaadafe040fbdd8070533209ed8696641dadc97a7301",
+    "selected_k": "fc66504a1d94315719df8b158b77914c69aade603f1452ca989d719b6edc1524",
+    "transformer": "ea72699af2ffb4e92425f33b3e9a17371c1a47915627ed87a56b8801e2ba4d1e"
+  },
+  "device": "cuda:0",
+  "elapsed_seconds": 246.17844844795763,
+  "format": "team.pe2_hela_localshot_task_scores.v1",
+  "policy": {
+    "context_budget": 1000,
+    "floor_fraction": 0.25,
+    "hela_neighbor_depth": 512,
+    "label_weight": 0.5,
+    "query_fraction": 0.75,
+    "random_state": 42,
+    "source_label_bins": 8,
+    "source_neighbor_depth": 1024
+  },
+  "policy_signature": "0545f9efccbcbc44d08cba6e7b79fc174bbf83c9c1fde01123e3552215f4ebb8",
+  "quotas": {
+    "context": 1000,
+    "hela_shots": 16,
+    "source_floor": 246,
+    "source_query": 554,
+    "source_shot_xy": 184,
+    "source_total": 984
+  },
+  "retrieval": {
+    "hela_knn": {
+      "elapsed_seconds": 1.3707729680463672,
+      "neighbors": 512,
+      "peak_memory_allocated_bytes": 28540928,
+      "peak_memory_reserved_bytes": 46137344,
+      "rows": 612
+    },
+    "hela_shots": "per-query feature kNN after target-locus exclusion",
+    "query_labels_used": false,
+    "shot_labels_used": true,
+    "source_floor": "label-stratified deterministic floor",
+    "source_knn": {
+      "elapsed_seconds": 0.17179171717725694,
+      "neighbors": 1024,
+      "peak_memory_allocated_bytes": 1647261696,
+      "peak_memory_reserved_bytes": 1841299456,
+      "rows": 612
+    },
+    "source_query": "per-query feature kNN",
+    "source_shot_xy": "depthwise allocation over labeled HeLa shots in feature+label space"
+  },
+  "score_range": {
+    "maximum": 0.7104321718215942,
+    "minimum": 0.0011826485861092806
+  },
+  "selected_k": 16,
+  "source_files": {
+    "assets_dir": "./research/team/logs/generator_ranker/pe2_four_rnas_20260821_tabpfn3_hela_localshot_policy_gpu0_3/assets",
+    "generation_dir": "./research/team/logs/generator_ranker/pe2_four_rnas_20260821_gpu0_3/outputs/task_000001",
+    "neighbor_cache": "./research/team/logs/generator_ranker/pe2_four_rnas_20260821_tabpfn3_hela_localshot_policy_gpu0_3/cache/hela_source_neighbors.npz",
+    "selected_k": "./research/team/logs/generator_ranker/pe2_four_rnas_20260821_tabpfn3_hela_localshot_policy_gpu0_3/validation/selected_k.json",
+    "source_scaled": "./research/team/experiments/hek293t_cross_cell_adaptation/runs/formal_v1/tfm/features/source_scaled.npy",
+    "transformer": "./research/team/experiments/hek293t_cross_cell_adaptation/runs/formal_v1/tfm/features/transformer.npz"
+  },
+  "source_task_row": 1,
+  "tabpfn": {
+    "actual_batch_sizes": [
+      56,
+      56,
+      56,
+      56,
+      56,
+      56,
+      56,
+      56,
+      56,
+      56,
+      52
+    ],
+    "elapsed_seconds": 238.42580562201329,
+    "final_batch_limit": 56,
+    "forward_seconds": 37.737287322990596,
+    "model_forward_count": 11,
+    "model_path": "models/tabpfn-v3-regressor-v3_default.ckpt",
+    "model_seed": 42,
+    "n_estimators": 1,
+    "peak_memory_allocated_bytes": 27991176192,
+    "peak_memory_reserved_bytes": 32604422144,
+    "preprocessing_seconds": 191.12700199941173,
+    "requested_pair_batch_size": 56,
+    "tabpfn_version": "8.2.0"
+  },
+  "target_exclusion": {
+    "applied_to_every_candidate": true,
+    "excluded_hek293t_rows": 0,
+    "excluded_hela_rows": 0,
+    "task_canonical_target_locus_ids": [
+      "target_165865e8cc891ab287be0434986da1efc6263cec9159b0bf6ab74e800344a2cb",
+      "target_725a0f803b104131b66e307a0d3b4bc8a9e1ffff6b5dcb71fd2b581dffc58196",
+      "target_84d22b39c70cf9c8423936afbc77abf0ad647f993cf4b93f3cfcbe8bd825913c",
+      "target_b1f0786c2f6770e1c0c8bceaa1877aa933814de2adcc57d25157f2b4ec195e64"
+    ]
+  }
+}

@@ -1,0 +1,250 @@
+schema_version: S12_draft_B
+step_id: S12
+agent: B
+date: '2026-10-05'
+decision: 提案
+verification_status: 未验证
+document_type: reference_results
+task_eligible: false
+accepted_benchmark: false
+fit_executed: false
+native_run_claimed: false
+comparable_models_claimed: false
+primary_analysis_open: false
+scientific_leaderboard_generated: false
+complete_benchmark_claimed: false
+C_task: 未核定
+C_end: 未核定
+k:
+- 1
+- 3
+- 5
+delta: null
+majority_threshold: unset
+metric_status_vocab:
+- incomplete
+- invalid_contract
+- not_applicable
+- ok
+- undefined
+run_status_vocab:
+- abstain
+- missing_input
+- ok
+- runtime_error
+- timeout
+- unsupported_input
+metric_status_does_not_overwrite_run_status: true
+worked_examples_are_not_model_scores: true
+tfm_scored_this_step: false
+script_passed: true
+script_exit: 0
+hard_defaults:
+  task_eligible: false
+  C_task: 未核定
+  C_end: 未核定
+  k:
+  - 1
+  - 3
+  - 5
+  delta: null
+  majority_threshold: unset
+  test_set_percentile_as_success_threshold: false
+  different_endpoint_mae_directly_averaged: false
+  decision_vocab:
+  - 提案
+  - 未验证
+  comparable_models_claimed: false
+  primary_analysis_open: false
+  native_reproduced: false
+  scientific_leaderboard_generated: false
+  fit_executed: false
+  worked_examples_are_not_model_scores: true
+  complete_benchmark_claimed: false
+cases:
+- id: hand_example_2_5_20_40
+  not_a_real_model: true
+  y_percentage_points:
+  - 2.0
+  - 5.0
+  - 20.0
+  - 40.0
+  k: 2
+  note_k_in_example_only: worked example uses k=2; reported k remains [1,3,5]
+  selected_percentage_points:
+  - 5.0
+  - 20.0
+  best_measured_at_k: 20.0
+  observed_regret_percentage_points: 20.0
+  E_random_best_closed_form: 27.5
+  E_random_best_enumeration: 27.5
+  gain_over_random_percentage_points: -7.5
+  n_combinations: 6
+  pair_bests:
+  - 5.0
+  - 20.0
+  - 40.0
+  - 20.0
+  - 40.0
+  - 40.0
+  metric_status: ok
+- id: constant_scores
+  not_a_real_model: true
+  E_best_measured_equals_random: 27.5
+  orders_checked:
+  - - 0
+    - 1
+    - 2
+    - 3
+  - - 3
+    - 2
+    - 1
+    - 0
+  - - 2
+    - 0
+    - 3
+    - 1
+  - - 1
+    - 3
+    - 0
+    - 2
+  naive_row_order_bests_depend_on_order:
+  - 5.0
+  - 40.0
+  - 20.0
+  - 40.0
+  spearman:
+    metric_status: undefined
+    value: null
+    reason: constant_predictions
+    filled_zero: false
+- id: tied_success_0_100
+  not_a_real_model: true
+  y_percentage_points:
+  - 0.0
+  - 100.0
+  all_tied: true
+  k: 1
+  tau_percentage_points: 75.0
+  tau_source: frozen_scenario_example_not_test_percentile
+  expected_success_at_k: 0.5
+  random_success_at_k: 0.5
+  threshold_of_expected_max_would_be: 0.0
+  used_threshold_of_expected_max: false
+  metric_status: ok
+- id: monotone_and_mae_unit
+  not_a_real_model: true
+  selected_indices:
+  - 1
+  - 2
+  selection_unchanged_under_exp: true
+  MAE_percentage_points: 4.25
+  MAE_if_forgot_times_100: 0.0425
+  internal_unit: fraction
+  display_unit: percentage_points
+- id: boundaries_N_k_zero_labels
+  not_a_real_model: true
+  N_lt_k:
+    N_g: 2
+    k: 3
+    metric_status: not_applicable
+    used_min_k_N_g: false
+    primary_value: null
+  k_equals_N:
+    N_g: 3
+    k: 3
+    gain_over_random_at_k: 0.0
+    observed_regret_at_k: 0.0
+    not_method_effectiveness_evidence: true
+  all_zero_labels:
+    gain_over_random_at_k: 0.0
+    spearman:
+      metric_status: undefined
+      value: null
+      reason: constant_labels
+    ndcg:
+      metric_status: undefined
+      value: null
+      reason: all_zero_gain
+- id: completeness_failure
+  not_a_real_model: true
+  deleted_prediction:
+    metric_status: incomplete
+    primary_value: null
+    N_g: 4
+    pool_shrunk: false
+    ranking_produced: false
+  lost_required_head:
+    metric_status: incomplete
+    primary_value: null
+    N_g: 4
+    pool_shrunk: false
+  duplicate_prediction_key:
+    metric_status: incomplete
+    primary_value: null
+    N_g: 4
+    pool_shrunk: false
+    duplicated_prediction_ids:
+    - c1
+  failure_score_is_not_zero: true
+- id: locus_vs_row_mae
+  not_a_real_model: true
+  locus_equal_weight_MAE_percentage_points: 25.0
+  row_equal_weight_MAE_percentage_points: 0.49504950495049505
+  row_equal_weight_MAE_fraction_string: 50/101
+  names:
+    locus_equal_weight_MAE: mean of per-locus MAE_g
+    row_equal_weight_MAE: MAE over concatenated candidates
+  must_not_mix_names: true
+- id: rmse_aggregates
+  not_a_real_model: true
+  mean_group_RMSE_percentage_points: 25.0
+  pooled_equal_group_weight_RMSE_percentage_points: 35.35533905932738
+  pooled_closed_form: 50/sqrt(2)
+  pooled_approx: 35.355
+  must_not_call_pooled_mean_group_RMSE: true
+- id: minsepie_and_incompatible_mae
+  not_a_real_model: true
+  rejected:
+  - p_endpoint: relative_insertion
+    metric_status: invalid_contract
+    value: null
+  - p_endpoint: purity
+    metric_status: invalid_contract
+    value: null
+  - p_endpoint: event_probability
+    metric_status: invalid_contract
+    value: null
+  cross_endpoint_mean_MAE:
+    metric_status: invalid_contract
+    value: null
+  legal_same_endpoint_still_has_a_number: true
+- id: synthetic_missing_input_group
+  not_a_real_model: true
+  group_id: SYNTH.engineering.missing_input.g1
+  N_g: 3
+  planned_ids:
+  - s1
+  - s2
+  - s3
+  pool_ids:
+  - s1
+  - s2
+  - s3
+  pool_shrunk: false
+  prediction_run_status: missing_input
+  scores:
+  - null
+  - null
+  - null
+  primary_metric: gain_over_random_at_k
+  metric_status: incomplete
+  primary_value: null
+  ranking_produced: false
+  k_for_primary: 1
+  k_equals_N_still_incomplete: true
+  k_equals_5_still_not_applicable_on_fixed_pool: true
+  empty_string_score_also_incomplete: true
+  run_states_not_overwritten: true
+  not_agent_a_tp53_panel: true
+  not_a_scientific_leaderboard: true

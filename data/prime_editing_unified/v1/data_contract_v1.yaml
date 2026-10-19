@@ -1,0 +1,103 @@
+version: 1
+package_name: prime_editing_unified
+package_version: v1
+
+inputs:
+  deepprime:
+    default_path: data/raw/DeepPrime/1-s2.0-S0092867423003318-mmc2.xlsx
+    bytes: 84548442
+    sha256: 22d996020e5ddbb05da5eb1b6b2e26ab5bef7d70e4b61f32e736d8c44ed32673
+    sheet_count: 31
+    summary_sheet: Summary
+    summary_header_row: 5
+    data_header_row: 4
+    expected_rows:
+      total: 410531
+      on_target_sheets_1_20: 381035
+      mismatch_sheets_21_30: 29496
+  pridict2:
+    default_path: data/raw/PRIDICT2/41587_2024_2268_MOESM3_ESM.xlsx
+    bytes: 63547345
+    sha256: 4ecaef896047a96605f232d26525883052d28322494a459ca34c79f67db9ee12
+    sheet_count: 13
+    overview_sheet: Overview
+    overview_header_row: 4
+    data_header_row: 1
+    expected_rows:
+      sheet_2_designs: 29803
+      sheet_2_observations: 83623
+      sheet_7_designs: 146
+      sheet_7_observations: 422
+      sheet_12_rows: 1202
+      sheet_12_pe_labels: 1182
+
+canonical_sequence:
+  alphabet: ACGT
+  spacer_direction: targeting_5_to_3
+  pbs_direction: pegRNA_transcript_5_to_3
+  rtt_direction: pegRNA_transcript_5_to_3
+  extension: RTT+PBS
+  edit_position_origin: first_base_after_primary_nick_is_1
+  deepprime_nick_index_in_74nt_window: 21
+  deepprime_sheet_20:
+    role: Library-Off on-target reference rows
+    alignment_policy: retain designed RTT mismatches outside the intended edit interval and count them in the normalization audit
+
+context_evidence:
+  deepprime:
+    workbook_fields:
+      cell_line: Summary.Cell line
+      editor_system: Summary.PE system
+      scaffold_class: Summary.Scaffold
+    derived_from_editor_definition:
+      pam_family: NRCH editor names imply NRCH; otherwise NGG
+      mmr_status: PE4 systems include MMR inhibition; otherwise unknown
+    conservative_unknown_fields:
+      - assay_type
+      - target_context
+      - delivery_context
+  pridict2:
+    publication: "Mathis et al., Nature Biotechnology 2024, doi:10.1038/s41587-024-02268-2"
+    sheet_2:
+      assay: Library-Diverse target-matched integrated reporter screen
+      mmr: HEK293T deficient; K562 proficient; K562-MLH1dn inhibited; mouse hepatocytes functional/proficient
+      in_vivo_target_caveat: AAV targets may be Sleeping-Beauty-integrated or episomal
+      delivery: plasmid electroporation/transfection or AAV+Sleeping Beauty library with AdV5 editor
+      edit_position_source_origin: zero_based; add 1 after exact edit-sequence validation
+    sheet_7:
+      assay: arrayed paired endogenous and integrated-reporter validation
+      editor: PE2 plasmid
+      mmr: HEK293T deficient; K562 proficient; HepG2 unknown
+      edit_position_source_origin: one_based; retain after exact edit-sequence validation
+
+task_views:
+  pegRNA_on_target:
+    expected_observations: 465080
+    sources:
+      - DeepPrime:1-20
+      - PRIDICT2:2
+      - PRIDICT2:7
+  mismatch_off_target:
+    expected_rows: 29496
+    sources:
+      - DeepPrime:21-30
+  chromatin_context:
+    expected_rows: 1202
+    sources:
+      - PRIDICT2:12
+
+row_policy:
+  preserve_raw_rows: true
+  heuristic_repairs: false
+  invalid_row_action: quarantine
+  duplicate_observation_action: retain
+  overwrite_existing_package: false
+
+forbidden_feature_roles:
+  - id
+  - lineage
+  - label
+  - prediction
+  - upstream_split
+  - upstream_fold
+  - upstream_model

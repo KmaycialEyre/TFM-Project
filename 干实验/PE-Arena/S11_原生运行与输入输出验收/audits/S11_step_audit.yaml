@@ -1,0 +1,439 @@
+# S11 步审计正式记录。step=S11。status=提案。
+# 原生运行与输入输出验收合同，不是原生已复现，不是 S12 评分闭环，不是 S13 封存，不是 S14 正式结果。
+# decision 仅为 提案 或 未验证。
+# 覆盖 C1（新信息是否进入接口；拒绝是否留在分母）听 A
+# 与 C2（合法输出；失败空分；单例拒绝不是批量覆盖）听 B。
+schema_version: S11_formal
+step: S11
+step_id: S11
+language: zh-CN
+status: 提案
+protocol_id: PROT.S08.draft
+protocol_status: 提案
+this_step_is_not_s13_seal: true
+this_step_is_not_s12_task_aware_scoring: true
+this_step_is_not_s14_native_track: true
+this_step_is_io_acceptance_contract_not_native_reproduction: true
+this_step_is_not_common_comparison_open: true
+this_step_rejection_is_not_model_performance: true
+c_task_computed: false
+c_end_computed: false
+c_task: 未核定
+c_end: 未核定
+actual_evaluable_coverage_reported: false
+evidence_level_this_step: reference_cases_prediction_contract_and_family_attempt_rows
+integrator: Agent_C
+retrieval_date: '2026-10-04'
+recount_method: >
+  yaml.safe_load of formal reference_cases.yaml, information_consumption.yaml,
+  prediction_contract.yaml, run_status_policy.yaml, attempted_runs.yaml plus
+  pandas.read_parquet of S09 TP53 sealed_truth/model_inputs in place with venv
+  python; not oral copy; S09 files not written; drafts not written.
+decision_policy:
+  allowed:
+  - 提案
+  - 未验证
+  forbidden_at_S11:
+  - 支持
+  - 部分支持
+  - 不支持
+  note: >
+    S11 相关 claim 的 decision 只能是提案或未验证。
+    本步是输入输出验收合同，不是原生已复现。
+    拒绝结果不能当成模型表现。不宣称任务合格已验收、模型可比较或主分析已开放。
+    fit_executed 必须保持 false。禁止 batch_corrected=true。
+    不报告已计算的 C_task／C_end。不报告可评覆盖百分比。
+c1_c2_questions_this_step:
+- 新信息是否真正进入输入、路由或监督接口
+- 拒绝是否仍留在分母里而不是被伪造输出补齐
+- 合法输出是否都还在合同里并可用于相应任务
+- 工程失败有没有被填成零效率
+- 单例拒绝是否被写成批量覆盖
+- 未知或未实现项是否保留，而不是靠改赛道和删分母使主张变强
+scientific_task_id_namespace: S01.ST.*
+task_spec_id_namespace: S05.TS.*
+do_not_use_T01_T15_as_task_id: true
+layer1_reference_cases_consumption_request_identity_authority: Agent_A
+layer2_prediction_contract_run_status_attempts_calibration_tfm_authority: Agent_B
+juxtaposition_kept_in_readme_section_6: true
+feat8_copied: false
+feat8_sha256: 7d530875fc8242579e15f00f2658f06e7b759fb05d8fa73f45a3aa67d6b16263
+xlsx_source_tables_copied: false
+xlsx_reparsed: false
+weights_or_pt_pkl_sav_pth_copied: false
+fastq_copied: false
+s09_full_library_parquet_copied: false
+sra_downloaded: false
+read_or_cited_v1_0_archive: false
+git_commit_created: false
+models_run: false
+adapters_implemented: false
+numerical_fit_executed: false
+native_reproduction_not_claimed: true
+source_code_observation_is_not_already_ran: true
+model_comparable: false
+one_bp_or_few_indel_rows_do_not_stamp_all_edit_types: true
+engineering_trial_is_not_formal_mother_set: true
+interface_match_is_not_scientific_compatibility: true
+personal_clone_not_pe_arena_frozen_warehouse: true
+missing_weights_are_not_intrinsic_capability_limit: true
+public_tm_does_not_replace_native_tm: true
+minsepie_did_not_emit_absolute_efficiency: true
+deepprime_60nt_ignored_is_entry_contract_not_tfm: true
+unknown_read_must_not_be_ignored_by_model: true
+hg38_flank_fill_forbidden: true
+truth_must_not_enter_model_inputs: true
+forbid_min_k_N_g: true
+k:
+- 1
+- 3
+- 5
+delta: null
+fit_executed: false
+batch_corrected: false
+task_eligible: false
+common_panel:
+  panel_id_from_s10: PAN.S10.common.prequalified.v0
+  status: empty_prequalified_intersection
+  n_prequalified_objects: 0
+  a_draft_panel_id: unassigned
+  juxtaposition_kept_in_readme_section_6: true
+peg_2_s09_in_place:
+  observation_id: obs.TP53.D16.R1.unfiltered.peg_2
+  aligned: 1431
+  WT: 1216
+  correct_edit: 23
+  byproduct_all: 192
+  identity_aligned_eq_sum: true
+  corr_perc: 1.607267645003494
+  not_a_model_score: true
+  not_entered_model_inputs: true
+deepprime_wt74_tp53:
+  model_inputs_rows: 113331
+  required_missing_rows: 113331
+  wt74_sequence_nonempty: 0
+  expected_status: missing_input
+  expected_reason_code: required_missing_wt74
+  score: null
+  not_data_missing: true
+  hg38_forbidden: true
+reference_cases_A:
+  n_cases: 9
+  authority: Agent_A
+  this_step_status_ok_nonempty_model_score_count: 0
+  consumption_evidence: not_run_no_weights
+  n_information_consumption_entries: 18
+  case_ids:
+  - REF.S11.A.TP53.peg_2
+  - REF.S11.A.TP53.plus_strand.peg_7047
+  - REF.S11.A.Diverse.extra_G
+  - REF.S11.A.TP53.INS.peg_21075
+  - REF.S11.A.TP53.DEL.peg_26392
+  - REF.S11.A.PE2.no_ngRNA
+  - REF.S11.A.EasyPrime.four_component_rows
+  - REF.S11.A.unknown_MMR
+  - REF.S11.A.BLK.TP53.ZERO.peg_0
+attempted_runs_B:
+  authority: Agent_B
+  n_s02_families: 18
+  n_s02_variants: 33
+  n_family_attempt_rows: 18
+  n_extra_interaction_rows: 1
+  n_runs_total: 19
+  this_step_real_ok_nonempty_score_count: 0
+  prediction_rows: []
+  status_counts_all_runs:
+    ok: 0
+    unsupported_input: 0
+    missing_input: 1
+    runtime_error: 14
+    timeout: 0
+    abstain: 4
+  status_counts_family_rows:
+    ok: 0
+    unsupported_input: 0
+    missing_input: 0
+    runtime_error: 14
+    timeout: 0
+    abstain: 4
+  extra_row:
+    attempt_id: S11.B.DeepPrime.TP53.wt74
+    status: missing_input
+    reason_code: required_missing_wt74
+    score: null
+  synthetic_ok_only: SYNTH.engineering_only
+  real_model_ok_nonempty_score_is_zero: true
+validator:
+  script: scripts/validate_prediction_contract.py
+  ran_on_formal_copy: true
+  exit_code: 0
+  all_checks_passed: true
+  ok_nonempty_score_in_attempted_runs: 0
+  does_not_write_drafts: true
+hard_limits:
+- peg_2 aligned=1431 correct=23 corr_perc≈1.607; truth not in inputs
+- DeepPrime TP53 expected missing_input + required_missing_wt74; score empty; hg38 forbidden
+- attempted_runs has no real-model status=ok with nonempty score
+- synthetic ok belongs only to SYNTH.engineering_only
+- missing weights are asset failure not capability-out; score is not 0
+- do not claim native reproduction; source observation ≠ already ran
+- 1 bp or few indel rows do not stamp all edit types
+- common panel still empty; task_eligible false; C_task/C_end unset; fit_executed false
+- TFM no dedicated channel; U01–U12 unknown; unknown read is not ignored_by_model
+- DeepPrime 60 nt ignored is that entry's existing contract, not TFM
+- MinsePIE did not emit absolute efficiency
+- public Tm did not replace native Tm
+- this step's rejections are not model performance; S12 does scoring; S13 seals; S14 runs native track
+forbidden_outcomes:
+- outcome: fabricated_model_scores
+  occurred: false
+- outcome: claimed_native_reproduction
+  occurred: false
+- outcome: treated_source_observation_as_already_ran
+  occurred: false
+- outcome: filled_wt74_from_hg38
+  occurred: false
+- outcome: wrote_truth_into_model_inputs
+  occurred: false
+- outcome: real_ok_nonempty_score_nonzero
+  occurred: false
+  note: ok_nonempty_count=0
+- outcome: treated_missing_weights_as_intrinsic_capability_limit
+  occurred: false
+- outcome: filled_failure_score_with_zero
+  occurred: false
+- outcome: set_task_eligible_true
+  occurred: false
+- outcome: computed_C_task_or_C_end
+  occurred: false
+- outcome: fit_executed_true_or_wrote_fitted_b
+  occurred: false
+- outcome: replaced_native_tm_with_public_tm
+  occurred: false
+- outcome: treated_minsepie_as_absolute_efficiency
+  occurred: false
+- outcome: wrote_tfm_unknown_read_as_ignored_by_model
+  occurred: false
+- outcome: promoted_deepprime_60nt_ignored_to_tfm
+  occurred: false
+- outcome: stamped_all_edit_types_from_1bp_or_few_indel_rows
+  occurred: false
+- outcome: treated_this_step_rejection_as_model_performance
+  occurred: false
+- outcome: wrote_decision_as_support_partial_or_not_support
+  occurred: false
+- outcome: copied_feat8_xlsx_fastq_weights
+  occurred: false
+- outcome: git_commit_or_modified_drafts_or_s01_s10
+  occurred: false
+- outcome: read_or_cited_v1_0_archive
+  occurred: false
+artifact_inventory:
+- README.md
+- 参考案例.md
+- reference_cases.yaml
+- information_consumption.yaml
+- request_identity.md
+- 预测合同.md
+- prediction_contract.yaml
+- run_status_policy.yaml
+- attempted_runs.yaml
+- calibration_not_fit.md
+- TFM普通模型登记.md
+- TFM登记_S11.md
+- tfm_registry.yaml
+- 创新审计_S11.md
+- audits/S11_step_audit.yaml
+- snapshots/README.md
+- scripts/validate_prediction_contract.py
+- scripts/recount_s11_formal.py
+draft_path_refs:
+- _drafts/A/
+- _drafts/B/
+- _drafts/A/snapshots/
+- _drafts/B/snapshots/
+self_check:
+  delivery_complete: true
+  modified_any_preexisting_file_outside_s11_formal_new_files: false
+  modified_drafts_A_or_B: false
+  modified_s01_through_s10: false
+  modified_four_guides: false
+  modified_architecture_figures: false
+  modified_feasibility_cache: false
+  modified_baselines: false
+  modified_other_member_workspace: false
+  read_or_cited_v1_0_archive: false
+  copied_feat8_or_xlsx_or_pt_pkl_sav_pth_or_fastq_into_S11: false
+  downloaded_sra: false
+  numerical_fit_executed: false
+  ran_real_model_or_loaded_weights: false
+  claimed_native_reproduction: false
+  treated_source_observation_as_already_ran: false
+  treated_census_or_peg2_as_model_score: false
+  filled_wt74_from_hg38: false
+  wrote_truth_into_inputs: false
+  replaced_native_tm_with_public_tm: false
+  treated_minsepie_as_absolute_efficiency: false
+  wrote_tfm_unknown_read_as_ignored_by_model: false
+  promoted_deepprime_60nt_ignored_to_tfm: false
+  set_task_eligible_true: false
+  computed_c_task_or_c_end: false
+  fit_executed_any: false
+  set_batch_corrected_true: false
+  real_ok_nonempty_score_count: 0
+  treated_rejection_as_model_performance: false
+  any_decision_written_as_support: false
+  yaml_safe_load_checked_after_write: true
+  validator_exit_0: true
+  git_commit_created: false
+  drafts_preserved: true
+  scientific_task_id_remains_S01_ST: true
+  copied_with_cp_not_rewritten: true
+  nested_agents_spawned: false
+claims:
+- claim_id: S11.C1.peg2_truth_isolated
+  question: peg_2 封存真值是否被写成模型分数，或进入模型输入？
+  evidence: >
+    S09 sealed_truth 就地复算：aligned=1431，WT=1216，correct_edit=23，
+    byproduct_all=192，corr_perc=1.607267645003494。model_inputs 无效率列。
+    听 A。
+  decision: 提案
+  limitation: >
+    真值核回不是原生已复现，也不是模型分数。
+
+- claim_id: S11.C1.deepprime_wt74_missing_input
+  question: TP53×DeepPrime 是否被写成 data_missing、整族能力外，或用 hg38 补侧翼？
+  evidence: >
+    model_inputs 113331/113331 deepprime_wt74_status=required_missing；
+    wt74_sequence 非空 0。预期 status=missing_input，reason_code=required_missing_wt74，
+    score 空。听 A 的案例、B 的政策与 TP53 另记行。
+  decision: 提案
+  limitation: >
+    启发式 74 nt ≠ WT74。60 nt ignored ≠ 74 nt 已恢复。
+
+- claim_id: S11.C1.n_reference_cases
+  question: 本步参考案例数是否被口头抄写或扩成已物化原生参考集？
+  evidence: >
+    reference_cases.yaml 复算 n_cases=9。B 写明 S11.1 真实原生参考集未物化。
+    两句并置见 README 第 6 节。
+  decision: 提案
+  limitation: >
+    9 条是数据侧合法投影，不是作者输出参考集。
+
+- claim_id: S11.C1.consumption_not_actual
+  question: 静态字段账是否被写成模型已经消费？
+  evidence: >
+    information_consumption.yaml 18 条；consumption_evidence=not_run_no_weights。
+    public_Tm_replaced_native_Tm=false。听 A。
+  decision: 未验证
+  limitation: >
+    实际读取未发生。源码观察 ≠ 已经跑通。
+
+- claim_id: S11.C1.rejections_kept_in_denominator
+  question: 拒绝是否被伪造输出补齐或从分母删掉？
+  evidence: >
+    peg_2 预期 missing_input、score 空。BLK.TP53.ZERO 不是实测零。
+    缺权重 asset_unavailable。验收脚本拒绝失败行 score=0。
+  decision: 提案
+  limitation: >
+    本步拒绝不能当成模型表现。
+
+- claim_id: S11.C1.one_bp_does_not_stamp_indels
+  question: 1 bp 或少数 indel 行是否给全部编辑类型盖章？
+  evidence: >
+    peg_2 覆盖标签为 substitution_SNV。INS peg_21075 与 DEL peg_26392 另账。
+    Diverse extra_G 与 Easy-Prime 实例未覆盖。
+  decision: 提案
+  limitation: >
+    未覆盖行保持未覆盖。
+
+- claim_id: S11.C2.no_real_ok_nonempty_score
+  question: attempted_runs 是否存在真实模型 status=ok 且 score 非空？
+  evidence: >
+    复算 19 行：ok=0，unsupported_input=0，missing_input=1，runtime_error=14，
+    timeout=0，abstain=4。ok_nonempty_count=0。合成 ok 仅 SYNTH.engineering_only。
+  decision: 提案
+  limitation: >
+    合成 PASS 不是科学排行榜。
+
+- claim_id: S11.C2.family_attempt_status_counts
+  question: 18 族尝试行状态是否被写成已经跑通？
+  evidence: >
+    族行 18：runtime_error 14、abstain 4、ok 0。18 族均非 ok，score 全空。
+    族 ID 复用 S02 的 18 个 family / 33 个 variant。
+  decision: 提案
+  limitation: >
+    源码观察 ≠ 已经跑通。
+
+- claim_id: S11.C2.missing_weights_not_capability_out
+  question: 缺权重是否被改成 intrinsic_capability_limit 或 score=0？
+  evidence: >
+    DeepPrime 族行 runtime_error + asset_unavailable，not_capability_out=true。
+    政策 missing_weights_are_not_capability_out=true。失败 score 空。
+  decision: 提案
+  limitation: >
+    缺权重是资产失败，不是能力外。
+
+- claim_id: S11.C2.single_rejection_not_batch
+  question: TP53 缺 74 nt 是否被写成整族 unsupported_input？
+  evidence: >
+    族行 runtime_error/asset_unavailable；另记 missing_input/required_missing_wt74。
+    政策禁止因一个来源缺字段把整族标为 unsupported_input。
+  decision: 提案
+  limitation: >
+    两行并存，不是互相覆盖。
+
+- claim_id: S11.C2.legal_heads_remain_in_contract
+  question: 四类 output_kind 与 B7 独立交付是否仍在合同？是否已产出真实行？
+  evidence: >
+    prediction_contract.yaml 保留 ranking_score／expected_fraction／
+    class_probability／interval；B7 不塞进四类词表。本步真实预测行 0。
+  decision: 未验证
+  limitation: >
+    YAML 已写 ≠ 评分器已接通。S12 才做任务感知评分闭环。
+
+- claim_id: S11.C2.minsepie_not_absolute
+  question: MinsePIE 是否被写成已产出绝对效率，或公共 Tm 是否替换原生 Tm？
+  evidence: >
+    MinsePIE 族行 this_step_emitted_absolute_efficiency=false。
+    consumption public_Tm_replaced_native_Tm=false。
+  decision: 提案
+  limitation: >
+    相对插入不是 B1／B2。
+
+- claim_id: S11.C2.tfm_u01_u12_unknown
+  question: TFM 在 S11 的 U01–U12 是否升格，未知读取是否写成 ignored，60 nt ignored 是否推广成 TFM？
+  evidence: >
+    TFM普通模型登记.md 与 tfm_registry.yaml：ordinary unpublished；
+    公开 public_unavailable；研究内 unknown；U01–U12 s11_status=unknown。
+    TFM 尝试行 asset_unavailable，score 空。无专属通道。
+  decision: 未验证
+  limitation: >
+    DeepPrime 60 nt ignored 是该入口既有合同，不要推广成 TFM。
+
+- claim_id: S11.C2.calibration_not_fit
+  question: 校准公式是否被拟合成已执行，或 C_task／C_end 是否被填 0／100？
+  evidence: >
+    calibration_not_fit.md：fit_executed=false；b 未拟合。
+    C_task／C_end 未核定。正式区间／上下文是 S14／S15。
+  decision: 提案
+  limitation: >
+    严格单调不提高组内排序。校准修不了分母。
+
+- claim_id: S11.C1.C2.common_panel_task_eligible_unset
+  question: 共同面板是否被开放，或 task_eligible／C_task／C_end 是否被核定？
+  evidence: >
+    共同面板仍 empty_prequalified_intersection，事先合格对象 0。
+    task_eligible 全 false。C_task／C_end 未核定。
+  decision: 提案
+  limitation: >
+    本步不开放主分析。
+
+- claim_id: S11.C2.validator_passed_not_native
+  question: 薄验收器通过是否被写成原生已复现或正式评分？
+  evidence: >
+    scripts/validate_prediction_contract.py 正式副本 exit 0，ALL CHECKS PASSED。
+    ok_nonempty_score_in_attempted_runs: 0。人工例只验证指标函数。
+  decision: 提案
+  limitation: >
+    工程通过支持接通；学习收益仍待 S15。S12 才评分。

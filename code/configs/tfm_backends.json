@@ -1,0 +1,41 @@
+{
+  "version": 1,
+  "updated": "2026-08-11",
+  "network": {
+    "proxy": "disabled",
+    "huggingface_endpoint": "https://hf-mirror.com"
+  },
+  "backends": {
+    "tabpfn3": {
+      "source_root": "本地资源/第三方源码/TabPFN",
+      "default_device": "cuda:0",
+      "weights": {
+        "classification": "本地资源/模型/checkpoints/TabPFN/tabpfn-v3-classifier-v3_default.ckpt",
+        "regression": "本地资源/模型/checkpoints/TabPFN/tabpfn-v3-regressor-v3_default.ckpt"
+      }
+    },
+    "tabfm": {
+      "source_root": "本地资源/第三方源码/TabFM/source",
+      "python_packages": "本地资源/第三方源码/TabFM/python_packages",
+      "checkpoint_root": "本地资源/模型/checkpoints/TabFM/tabfm-1.0.0-pytorch",
+      "huggingface_home": "本地资源/模型/checkpoints/TabFM/huggingface",
+      "default_device": "cuda:0",
+      "default_dtype": "float32",
+      "estimator_defaults": {
+        "use_amp": false
+      },
+      "source_revision": "b15593e4c1111ddb5f4f30dd2957df2edbaa04ca",
+      "weight_revision": "77cb9cc1b4fd3a9c77fbb9552c218200bb4dab83"
+    },
+    "limix16m": {
+      "source_root": "本地资源/第三方源码/LimiX",
+      "python_packages": "本地资源/运行依赖/python_packages",
+      "checkpoint": "本地资源/模型/checkpoints/LimiX/LimiX-16M.ckpt",
+      "default_device": "cuda:0",
+      "inference_configs": {
+        "classification": "本地资源/第三方源码/LimiX/config/cls_default_noretrieval.json",
+        "regression": "本地资源/第三方源码/LimiX/config/reg_default_noretrieval.json"
+      }
+    }
+  }
+}

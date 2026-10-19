@@ -1,0 +1,43 @@
+{
+  "experiment": "E05",
+  "figure": "G7",
+  "units": "percentage points",
+  "queries": 1536,
+  "conditions": 4,
+  "context": "frozen per query",
+  "colormap_range": [
+    0,
+    4.5
+  ],
+  "missing_cells": "diagonal and lower triangle intentionally masked; not zeros",
+  "error_bars": null,
+  "validation": "All six effects and fifteen interactions checked for fraction-to-percentage-point conversion",
+  "title": null,
+  "statistical_significance_annotations": {
+    "status": "none",
+    "results": null,
+    "explanation": "See 统计检验说明.md outside image",
+    "tests": []
+  },
+  "png_pixels": [
+    6000,
+    3000
+  ],
+  "sources": [
+    {
+      "path": "results/G7_feature_effects.csv",
+      "sha256": "49f62d26e4984ab943dfb0c82679cc72e1a856c59800762a2b0dbd9d3233c0f3"
+    },
+    {
+      "path": "results/G7_feature_interactions.csv",
+      "sha256": "e1796c6ae9ff155f0f1ace21e2092f0beda3c567054019e6ae2c1c08df2e81ef"
+    }
+  ],
+  "revision": "2026-10-01",
+  "figure_footer": null,
+  "units_note": "The displayed (%) uses the editing-efficiency percentage scale: absolute differences and MAE are fraction x 100, numerically percentage-point differences rather than relative percent changes. Spearman rho is dimensionless.",
+  "y_label": "Mean absolute prediction change (%)",
+  "colorbar_label": "Mean absolute interaction effect (%)",
+  "colormap": "coolwarm; blue low values, white midpoint, red high values",
+  "heatmap_annotation": "All numeric values, without significance symbols."
+}

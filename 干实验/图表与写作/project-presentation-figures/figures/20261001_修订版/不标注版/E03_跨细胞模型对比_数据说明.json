@@ -1,0 +1,50 @@
+{
+  "experiment": "E03",
+  "metric": "Spearman rank correlation",
+  "unit": "dimensionless",
+  "aggregation": "equal-weight average of 8 cell conditions within each seed, then mean of 5 seeds",
+  "excluded_from_macro": "HepG2 (12 target samples)",
+  "target_samples_per_condition": 64,
+  "seed_ids": [
+    42,
+    43,
+    44,
+    45,
+    46
+  ],
+  "bar": "mean of seeds",
+  "dots": null,
+  "model_order": [
+    "PrimeTab",
+    "XGBoost",
+    "DeepPrime",
+    "PRIDICT2",
+    "MLP",
+    "OPED"
+  ],
+  "source_model_mapping": {
+    "PrimeTab": "tabpfn3_policy_per_query_ctx1000",
+    "XGBoost": "xgboost",
+    "DeepPrime": "deepprime",
+    "PRIDICT2": "pridict2_74bp",
+    "MLP": "mlp",
+    "OPED": "oped"
+  },
+  "colors": [
+    "#C5DFF7",
+    "#85C684",
+    "#BEADCB",
+    "#FBC48F",
+    "#FFF59A",
+    "#E8B3BF"
+  ],
+  "title": null,
+  "png_pixels": [
+    3840,
+    2280
+  ],
+  "sources": [
+    "results/G1_retrained_overall.csv",
+    "results/G1_macro_by_seed.csv"
+  ]
+}

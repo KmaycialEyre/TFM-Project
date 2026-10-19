@@ -1,0 +1,85 @@
+{
+  "config": {
+    "output": ".-unify-uni-pe-20260914/results/real_gpu_20260914_recovery",
+    "data": "./research/team/experiments/cheap_to_expensive_optimization/raw/41587_2026_3261_MOESM3_ESM.xlsx",
+    "gpus": [
+      0,
+      1,
+      2
+    ],
+    "n_loci": 0,
+    "min_candidates": 30,
+    "seeds": [
+      42,
+      123,
+      456
+    ],
+    "batch_size": 4,
+    "rounds": 5,
+    "strategies": [
+      "cheap_greedy",
+      "standard_ucb",
+      "random",
+      "uni_pe_mechanism",
+      "target_only_ucb"
+    ],
+    "model_path": "models/tabpfn-v3-regressor-v3_default.ckpt",
+    "n_estimators": 8,
+    "backend": "resident",
+    "precision": "float32",
+    "initial_policy": "common top source batch",
+    "constant_feature_policy": "observed outcome mean and empirical 10th-90th percentile half-width; explicit per-round backend annotation",
+    "uncertainty": "central 80% predictive interval half-width",
+    "target_access": "observed batches only; full target vector is simulator/evaluation-only",
+    "conflict_weight": "(1 - observed source/target Spearman)/2, >=4 variable observations; heuristic, not a calibrated probability",
+    "unavailable_biophysics": "No fabricated lambda/r/true-trap inputs; RIC and calibrated PCS not evaluated",
+    "target_only_control": "target_only_ucb uses only already observed HeLa measurements",
+    "standard_ucb_and_mechanism": "same HEK293T source data and observed HeLa context"
+  },
+  "dataset": {
+    "dataset": "OptiPrime Supplementary Table 4 LibMMR",
+    "synthetic": false,
+    "input_path": "./research/team/experiments/cheap_to_expensive_optimization/raw/41587_2026_3261_MOESM3_ESM.xlsx",
+    "input_sha256": "3889066b3753b32195e3adfe826f86cb83d6d5f3daea4f5dbda7f18b76ec2800",
+    "source_cell": "HEK293T PE2",
+    "target_cell": "HeLa PE2",
+    "label_unit": "percent",
+    "raw_rows": 10000,
+    "paired_rows": 8672,
+    "excluded_unpaired_rows": 1328,
+    "features": [
+      "pbs_length",
+      "homology_length",
+      "spacer_gc",
+      "pbs_gc",
+      "homology_gc",
+      "cat_Contiguous SNPs",
+      "cat_Endogenous",
+      "cat_Indel, del",
+      "cat_Indel, ins",
+      "cat_Non-contiguous SNPs",
+      "cat_PAM SNP + indel, del",
+      "cat_PAM SNP + indel, ins",
+      "cat_Single SNP"
+    ],
+    "group_column": "Name, spacer-target",
+    "group_count": 207,
+    "group_definition": "spacer-target group; a group can contain multiple intended edits",
+    "eligible_loci": 179,
+    "eligible_candidates": 8286
+  },
+  "code_sha256": "767a1231b32af7e24f2d5b7df8cb15b78fd44f6e89402779b74c991674dea3c8",
+  "model_sha256": "311ce18d97e9533d8585eaadafe040fbdd8070533209ed8696641dadc97a7301",
+  "run_signature": "d23beb8313b2618ce779b81bce63210d14299ffed74988a324b6381a21269397",
+  "created_at": "2026-09-14T09:19:35.935392+00:00",
+  "git_commit": "ef1e06f71e7824cca8694d82979c210b7d86fd8c",
+  "versions": {
+    "torch": "2.8.0",
+    "tabpfn": "8.2.0",
+    "numpy": "2.4.6",
+    "pandas": "2.3.3",
+    "scikit-learn": "1.9.0"
+  },
+  "expected_tasks": 2685,
+  "cuda_visible_devices": "0,1,2"
+}

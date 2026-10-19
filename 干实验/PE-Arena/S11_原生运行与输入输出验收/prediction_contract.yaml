@@ -1,0 +1,283 @@
+# S11 Agent B 草稿。日期 2026-10-04。decision 仅提案/未验证。
+# 只新建于 _drafts/B/。未改 S01–S10、指南、架构图、可行性审计、baselines、其他 workspace。
+# 未读目录名含 v1.0 的旧版。未 git commit。未跑真实模型、未下载权重、未数值拟合 b。
+# 未复制 Feat8 / FASTQ / xlsx / pt / pkl / sav / pth。未从个人克隆拷权重。
+# 书面合同优于架构图勾选。工程试跑 ≠ 正式母集。接口匹配 ≠ 科学兼容。
+# 个人克隆不是冻结仓。本步不宣称原生已复现、模型可比较、主分析已开放。
+schema_version: S11_draft_B
+step_id: S11
+agent: B
+date: '2026-10-04'
+decision: 提案
+verification_status: 未验证
+document_type: prediction_contract
+task_eligible: false
+accepted_benchmark: false
+fit_executed: false
+batch_corrected: false
+native_run_claimed: false
+comparable_models_claimed: false
+primary_analysis_open: false
+C_task: 未核定
+C_end: 未核定
+S_status: not_yet_obtained
+in_S: false
+engineering_trial_is_not_formal_mother_set: true
+interface_match_is_not_scientific_compatibility: true
+personal_clone_is_not_frozen_warehouse: true
+public_tm_does_not_replace_native_tm: true
+this_step_emits_real_prediction_rows: false
+this_step_ok_nonempty_score_allowed: false
+family_ids_source: S02_数据来源与模型注册/model_registry.yaml
+family_ids_not_invented: true
+predictions_table: predictions.parquet
+unique_key:
+  required:
+  - run_id
+  - request_id
+  - model_variant_id
+  - output_kind
+  - output_target
+  add_when_same_target_has_multiple_specs:
+  - output_spec_id
+  empty_model_variant_id_is_not_joinable: true
+  empty_request_id_is_not_joinable: true
+output_kind_allowed:
+- ranking_score
+- expected_fraction
+- class_probability
+- interval
+output_kind_not_in_predictions_table:
+- design_proposals
+- strategy_trace
+- measurement_not_prediction
+- unknown
+note_on_non_prediction_kinds: B7 的 design_proposals/strategy_trace 独立交付，不强行填 score。unknown
+  头在核实前不得塞进四类词表冒充已接通。定量脚本不是模型预测。
+status_allowed:
+- ok
+- unsupported_input
+- missing_input
+- runtime_error
+- timeout
+- abstain
+fields:
+  score:
+    success: finite_native_value
+    failure: empty_not_zero
+    interval_point_may_be_empty: true
+    nan_inf: failure
+    finite_out_of_range_native_regression: retain_and_bear_error_if_ever_truly_emitted
+    this_step_does_not_fabricate_oor_or_ok_scores: true
+  output_kind:
+    vocab: four_kinds_only
+    scientific_target_is_output_target_not_kind: true
+  output_target:
+    must_name_scientific_endpoint_or_event: true
+    head_index_or_fuzzy_efficiency_is_not_enough: true
+  output_spec_id:
+    required_when_multiple_interval_levels_or_output_specs: true
+  unit:
+    examples:
+    - native_score
+    - z_score
+    - fraction
+    - percent
+  direction:
+    fixed_before_seeing_query_results: true
+    higher_is_better_after_contract_orientation: true
+  status: six_run_states
+  reason_code: see_run_status_policy.yaml
+  domain_status:
+  - in_domain
+  - unseen_context
+  - unknown
+  domain_axes_optional:
+  - sequence
+  - edit
+  - cell
+  - editor
+  - measurement_context
+  support_digest: empty_when_no_support
+  adapter_version: bind_actual_transform
+  input_digest: bind_actual_input
+  artifact_digest: bind_complete_native_assets
+  run_id_binds:
+  - realization_id
+  - state_digest
+  - protocol
+  - assets
+  - environment
+  - seed
+  - actual_train_or_support_state
+  lower_upper_coverage_level:
+    interval_unit_matches_target: true
+    lower_leq_upper: true
+    ensemble_std_is_not_an_interval: true
+    nan_interval_forbidden: true
+    unbounded_only_if_preregistered_finite_sample_rule: true
+join_policy:
+  start_from_planned_prediction_keys: true
+  left_join_predictions_onto_planned_keys: true
+  forbid_inner_join_success_as_universe: true
+  forbid_row_number_truth_join: true
+  forbid_first_array_column_as_identity: true
+  forbid_first_duplicate_id_as_identity: true
+  shuffle_must_preserve_request_id: true
+  native_internal_id_rewrite_must_keep_request_mapping: true
+  missing_planned_key_becomes_failure_row_score_empty: true
+  all_legal_native_heads_exported: true
+  task_consumes_only_required_heads: true
+  do_not_delete_other_heads_for_one_task: true
+decode_policy:
+  decode_does_not_read_hidden_truth: true
+  decode_does_not_topk: true
+  decode_does_not_score_performance: true
+validate_input_policy:
+  checks_scientific_facts_and_entry_range_before_encode: true
+  reject_if_efficiency_or_truth_columns_present_in_model_input: true
+  forbidden_input_field_names:
+  - efficiency
+  - measured_efficiency
+  - editing_efficiency
+  - precise_editing_rate
+  - y
+  - truth
+  - label
+  - intended_edit_percentage
+  - corr_perc
+  - Validly_Edited
+  - Unedited
+  - Erroneously_Edited
+  - percIns
+  - observed_rate
+  note: percIns_predicted 是合法输出名，不得作为输入真值列。PrimeNet 占位标签不得泄漏进无标签推理。
+score_empty_tokens:
+- null
+- ~
+- ''
+not_score_empty:
+- 0
+- 0.0
+- '0'
+nan_inf_are_not_empty_success: true
+native_reference_set:
+  s11_1_status: not_materialized
+  reason: PE Arena 内没有冻结权重；真实原生输入/中间特征/原始输出参考集本步不编造
+  synthetic_cases: engineering_properties_only_not_native_equivalence
+  typical_1bp_substitution_does_not_stamp_all_indels: true
+encoding_priority:
+- native_existing_candidate_entry
+- thin_wrap_of_native_internal_feature_or_infer_fn
+- proven_native_enumeration_that_exactly_matches_request
+missing_request_records_gap_does_not_pick_nearest_design: true
+worker_isolation:
+  independent_env_workdir_output: true
+  inputs_and_native_assets_read_only: true
+  cache_enabled_this_step: false
+  partial_or_failed_results_not_marked_success: true
+  feature_key_formula: SHA256(actual_object_and_context + feature_spec + dependent_assets
+    + required_rng_state)
+  prediction_key_formula: SHA256(ordered_input_and_features + model_assets + adapter_version
+    + output_contract + numeric_env + realization_or_state_digest + support_retrieval_context_and_order
+    + required_rng_state)
+  do_not_use_process_randomized_hash: true
+  same_sequence_different_locus_or_context_must_not_share_mismatched_cache: true
+calibration_and_context:
+  formula_registered_in: calibration_not_fit.md
+  fit_executed: false
+  b_not_fit: true
+  formal_interval_and_context_steps:
+  - S14
+  - S15
+  this_step_does_not_run_them: true
+  strictly_monotonic_within_group_does_not_improve_ranking: true
+  calibration_does_not_repair_denominator: true
+hard_defaults:
+  task_eligible: false
+  C_task: 未核定
+  C_end: 未核定
+  S: not_yet_obtained
+  native_reproduced: false
+  models_comparable: false
+  primary_analysis_open: false
+  batch_corrected: false
+  fit_executed: false
+  decision_vocab:
+  - 提案
+  - 未验证
+planned_family_output_kinds_not_emitted:
+# 复用 S02 family id；下列是合同规划，不是本步已产出的真实模型行。
+- model_family_id: DeepPrime
+  planned_output_kind: ranking_score
+  planned_output_target: precise_edit_efficiency_score
+  unit_unfrozen: native_score_exp_mean_minus_1_or_softplus_unfrozen
+  public_tm_must_not_replace_native_tm: true
+  tp53_wt74: required_missing_wt74
+- model_family_id: PRIDICT
+  planned_output_kind: class_probability
+  planned_output_target: p_intended_p_unintended_p_no_edit
+  purity_derived_only_if_exclusive_same_denominator: true
+- model_family_id: PRIDICT2
+  planned_output_kind: ranking_score
+  planned_output_target: cell_head_relative_efficiency
+  percentile_must_use_author_reference_file: true
+- model_family_id: DeepPE
+  planned_output_kind: ranking_score
+  planned_output_target: DeepPE_prediction_score
+  quantification_scripts_are_not_this_head: true
+- model_family_id: OptiPrime
+  planned_output_kind: expected_fraction
+  planned_output_target: predicted_editing_fraction
+  filename_must_not_enter_default_input: true
+- model_family_id: MinsePIE
+  planned_output_kind: ranking_score
+  planned_output_target: relative_insertion_zscore
+  not_absolute_efficiency: true
+- model_family_id: OPED
+  planned_output_kind: ranking_score
+  planned_output_target: oped_editing_score
+- model_family_id: EasyPrime
+  planned_output_kind: ranking_score
+  planned_output_target: predicted_PE2_or_PE3_efficiency
+  pe2_pe3_must_be_separate_specs: true
+- model_family_id: PrimeNet
+  planned_output_kind: class_probability
+  planned_output_target: valid_unedited_erroneous
+  no_epigenetics_variant_is_separate: true
+- model_family_id: ePRIDICT
+  planned_output_kind: ranking_score
+  planned_output_target: epridict_score
+  not_pegrna_efficiency: true
+  must_not_multiply_with_pridict2_as_native: true
+- model_family_id: PrimeDesign
+  predictions_table_output_kind: not_applicable
+  separate_delivery: design_proposals
+  do_not_force_fill_score: true
+- model_family_id: SimpleFixedReference
+  planned_output_kind: ranking_score
+  planned_output_target: within_group_reference_order
+  not_a_pe_efficiency_model: true
+- model_family_id: TFM
+  planned_output_kind: unassigned
+  must_not_invent_kind_from_figure_or_baselines: true
+- model_family_id: DeepPrime6
+  planned_output_kind: unassigned
+- model_family_id: DeepPrime7
+  planned_output_kind: unassigned
+- model_family_id: NYGenomePrimeEdit
+  predictions_table_output_kind: not_applicable
+  separate_delivery: design_proposals
+- model_family_id: PrimeVar
+  predictions_table_output_kind: not_applicable
+  separate_delivery: design_proposals
+- model_family_id: PRIMEDel
+  planned_output_kind: unassigned
+  scoring_entry_sparse: true
+k:
+- 1
+- 3
+- 5
+delta: null
+N_g_lt_k: not_applicable
+forbid_min_k_N_g: true

@@ -1,0 +1,523 @@
+{
+  "policy": "source values are audit-only and never copied into F0/F1",
+  "interpretation": {
+    "length_gc_geometry": "expected to agree after direction/unit normalization",
+    "deepprime_tm": "source defaults and legacy Tm3 behavior differ from frozen v1 parameters",
+    "pridict2_tm": "source values use Wallace Tm and are not definition-compatible with v1 Tm_NN",
+    "pridict2_spacer": "source spacer may carry a U6-leading-G adjustment; v1 restores the target-matched spacer",
+    "pridict2_base_after_edit": "for multi-base replacements, source baseafter is adjacent to the first edited base, while unified base_after_edit is the base after the complete replaced span; this registered semantic difference is not a sequence reconstruction failure",
+    "mfe": "source values are rounded and may use another ViennaRNA version"
+  },
+  "metrics": {
+    "DeepPrime.PBSlen__vs__pbs_length": {
+      "comparison_type": "numeric",
+      "source_non_null": 381023,
+      "recalculated_non_null": 381023,
+      "compared": 381023,
+      "within_tolerance": 381023,
+      "max_absolute_difference": 0.0,
+      "tolerance": 0.0,
+      "mean_absolute_difference": 0.0,
+      "mismatch_count": 0
+    },
+    "DeepPrime.RTlen__vs__rtt_length": {
+      "comparison_type": "numeric",
+      "source_non_null": 381023,
+      "recalculated_non_null": 381023,
+      "compared": 381023,
+      "within_tolerance": 381023,
+      "max_absolute_difference": 0.0,
+      "tolerance": 0.0,
+      "mean_absolute_difference": 0.0,
+      "mismatch_count": 0
+    },
+    "DeepPrime.RT-PBSlen__vs__extension_length": {
+      "comparison_type": "numeric",
+      "source_non_null": 381023,
+      "recalculated_non_null": 381023,
+      "compared": 381023,
+      "within_tolerance": 381023,
+      "max_absolute_difference": 0.0,
+      "tolerance": 0.0,
+      "mean_absolute_difference": 0.0,
+      "mismatch_count": 0
+    },
+    "DeepPrime.Edit_pos__vs__edit_position": {
+      "comparison_type": "numeric",
+      "source_non_null": 381023,
+      "recalculated_non_null": 381023,
+      "compared": 381023,
+      "within_tolerance": 381023,
+      "max_absolute_difference": 0.0,
+      "tolerance": 0.0,
+      "mean_absolute_difference": 0.0,
+      "mismatch_count": 0
+    },
+    "DeepPrime.Edit_len__vs__edit_length": {
+      "comparison_type": "numeric",
+      "source_non_null": 381023,
+      "recalculated_non_null": 381023,
+      "compared": 381023,
+      "within_tolerance": 381023,
+      "max_absolute_difference": 0.0,
+      "tolerance": 0.0,
+      "mean_absolute_difference": 0.0,
+      "mismatch_count": 0
+    },
+    "DeepPrime.RHA_len__vs__right_homology_arm_length": {
+      "comparison_type": "numeric",
+      "source_non_null": 381023,
+      "recalculated_non_null": 381023,
+      "compared": 381023,
+      "within_tolerance": 381023,
+      "max_absolute_difference": 0.0,
+      "tolerance": 0.0,
+      "mean_absolute_difference": 0.0,
+      "mismatch_count": 0
+    },
+    "DeepPrime.type_sub__vs__edit_type_substitution": {
+      "comparison_type": "numeric",
+      "source_non_null": 381023,
+      "recalculated_non_null": 381023,
+      "compared": 381023,
+      "within_tolerance": 381023,
+      "max_absolute_difference": 0.0,
+      "tolerance": 0.0,
+      "mean_absolute_difference": 0.0,
+      "mismatch_count": 0
+    },
+    "DeepPrime.type_ins__vs__edit_type_insertion": {
+      "comparison_type": "numeric",
+      "source_non_null": 381023,
+      "recalculated_non_null": 381023,
+      "compared": 381023,
+      "within_tolerance": 381023,
+      "max_absolute_difference": 0.0,
+      "tolerance": 0.0,
+      "mean_absolute_difference": 0.0,
+      "mismatch_count": 0
+    },
+    "DeepPrime.type_del__vs__edit_type_deletion": {
+      "comparison_type": "numeric",
+      "source_non_null": 381023,
+      "recalculated_non_null": 381023,
+      "compared": 381023,
+      "within_tolerance": 381023,
+      "max_absolute_difference": 0.0,
+      "tolerance": 0.0,
+      "mean_absolute_difference": 0.0,
+      "mismatch_count": 0
+    },
+    "DeepPrime.nGCcnt1__vs__gc_count_pbs": {
+      "comparison_type": "numeric",
+      "source_non_null": 381023,
+      "recalculated_non_null": 381023,
+      "compared": 381023,
+      "within_tolerance": 381023,
+      "max_absolute_difference": 0.0,
+      "tolerance": 0.0,
+      "mean_absolute_difference": 0.0,
+      "mismatch_count": 0
+    },
+    "DeepPrime.nGCcnt2__vs__gc_count_rtt": {
+      "comparison_type": "numeric",
+      "source_non_null": 381023,
+      "recalculated_non_null": 381023,
+      "compared": 381023,
+      "within_tolerance": 381023,
+      "max_absolute_difference": 0.0,
+      "tolerance": 0.0,
+      "mean_absolute_difference": 0.0,
+      "mismatch_count": 0
+    },
+    "DeepPrime.nGCcnt3__vs__gc_count_extension": {
+      "comparison_type": "numeric",
+      "source_non_null": 381023,
+      "recalculated_non_null": 381023,
+      "compared": 381023,
+      "within_tolerance": 381023,
+      "max_absolute_difference": 0.0,
+      "tolerance": 0.0,
+      "mean_absolute_difference": 0.0,
+      "mismatch_count": 0
+    },
+    "DeepPrime.fGCcont1__vs__gc_fraction_pbs": {
+      "comparison_type": "numeric",
+      "source_non_null": 381023,
+      "recalculated_non_null": 381023,
+      "compared": 381023,
+      "within_tolerance": 381023,
+      "max_absolute_difference": 4.705891232248405e-11,
+      "tolerance": 1e-10,
+      "mean_absolute_difference": 1.8842696651032286e-11,
+      "mismatch_count": 0
+    },
+    "DeepPrime.fGCcont2__vs__gc_fraction_rtt": {
+      "comparison_type": "numeric",
+      "source_non_null": 381023,
+      "recalculated_non_null": 381023,
+      "compared": 381023,
+      "within_tolerance": 381023,
+      "max_absolute_difference": 4.893629945712519e-11,
+      "tolerance": 1e-10,
+      "mean_absolute_difference": 2.0011385649459328e-11,
+      "mismatch_count": 0
+    },
+    "DeepPrime.fGCcont3__vs__gc_fraction_extension": {
+      "comparison_type": "numeric",
+      "source_non_null": 381023,
+      "recalculated_non_null": 381023,
+      "compared": 381023,
+      "within_tolerance": 381023,
+      "max_absolute_difference": 4.91803264779378e-11,
+      "tolerance": 1e-10,
+      "mean_absolute_difference": 2.20845312970868e-11,
+      "mismatch_count": 0
+    },
+    "DeepPrime.Tm1__vs__tm_pbs_rna_dna": {
+      "comparison_type": "numeric",
+      "source_non_null": 381023,
+      "recalculated_non_null": 381023,
+      "compared": 381023,
+      "within_tolerance": 269469,
+      "max_absolute_difference": 38.72735662586854,
+      "tolerance": 1e-08,
+      "mean_absolute_difference": 1.550071464288609,
+      "mismatch_count": 111554
+    },
+    "DeepPrime.Tm2new__vs__tm_rtt_dna_dna_original": {
+      "comparison_type": "numeric",
+      "source_non_null": 381023,
+      "recalculated_non_null": 381023,
+      "compared": 381023,
+      "within_tolerance": 378142,
+      "max_absolute_difference": 4.9947118441195926e-08,
+      "tolerance": 1e-08,
+      "mean_absolute_difference": 2.666367348222208e-09,
+      "mismatch_count": 2881
+    },
+    "DeepPrime.Tm3__vs__tm_rtt_dna_dna_mismatch": {
+      "comparison_type": "numeric",
+      "source_non_null": 381023,
+      "recalculated_non_null": 197552,
+      "compared": 197552,
+      "within_tolerance": 0,
+      "max_absolute_difference": 7781.011504287057,
+      "tolerance": 1e-08,
+      "mean_absolute_difference": 387.0645378739718,
+      "mismatch_count": 197552
+    },
+    "DeepPrime.Tm4__vs__tm_rtt_rna_dna": {
+      "comparison_type": "numeric",
+      "source_non_null": 381023,
+      "recalculated_non_null": 381023,
+      "compared": 381023,
+      "within_tolerance": 286953,
+      "max_absolute_difference": 38.727356602355655,
+      "tolerance": 1e-08,
+      "mean_absolute_difference": 1.2958640045703864,
+      "mismatch_count": 94070
+    },
+    "DeepPrime.MFE3__vs__mfe_extension_deepprime_poly_u6": {
+      "comparison_type": "numeric",
+      "source_non_null": 381023,
+      "recalculated_non_null": 381023,
+      "compared": 381023,
+      "within_tolerance": 380662,
+      "max_absolute_difference": 1.9000003814697273,
+      "tolerance": 0.051,
+      "mean_absolute_difference": 0.0009407286375277559,
+      "mismatch_count": 361
+    },
+    "DeepPrime.MFE4__vs__mfe_spacer_u6": {
+      "comparison_type": "numeric",
+      "source_non_null": 381023,
+      "recalculated_non_null": 381023,
+      "compared": 381023,
+      "within_tolerance": 367192,
+      "max_absolute_difference": 9.800000381469726,
+      "tolerance": 0.051,
+      "mean_absolute_difference": 0.06138399600956774,
+      "mismatch_count": 13831
+    },
+    "PRIDICT2.PBSlength__vs__pbs_length": {
+      "comparison_type": "numeric",
+      "source_non_null": 23887,
+      "recalculated_non_null": 23887,
+      "compared": 23887,
+      "within_tolerance": 23887,
+      "max_absolute_difference": 0.0,
+      "tolerance": 0.0,
+      "mean_absolute_difference": 0.0,
+      "mismatch_count": 0
+    },
+    "PRIDICT2.RTTlength__vs__rtt_length": {
+      "comparison_type": "numeric",
+      "source_non_null": 23887,
+      "recalculated_non_null": 23887,
+      "compared": 23887,
+      "within_tolerance": 23887,
+      "max_absolute_difference": 0.0,
+      "tolerance": 0.0,
+      "mean_absolute_difference": 0.0,
+      "mismatch_count": 0
+    },
+    "PRIDICT2.Editing_Position_plus_1__vs__edit_position": {
+      "comparison_type": "numeric",
+      "source_non_null": 23741,
+      "recalculated_non_null": 23741,
+      "compared": 23741,
+      "within_tolerance": 23741,
+      "max_absolute_difference": 0.0,
+      "tolerance": 0.0,
+      "mean_absolute_difference": 0.0,
+      "mismatch_count": 0
+    },
+    "PRIDICT2.Correction_Length__vs__edit_length": {
+      "comparison_type": "numeric",
+      "source_non_null": 23741,
+      "recalculated_non_null": 23741,
+      "compared": 23741,
+      "within_tolerance": 23741,
+      "max_absolute_difference": 0.0,
+      "tolerance": 0.0,
+      "mean_absolute_difference": 0.0,
+      "mismatch_count": 0
+    },
+    "PRIDICT2.RTToverhanglength__vs__right_homology_arm_length": {
+      "comparison_type": "numeric",
+      "source_non_null": 23887,
+      "recalculated_non_null": 23887,
+      "compared": 23887,
+      "within_tolerance": 23887,
+      "max_absolute_difference": 0.0,
+      "tolerance": 0.0,
+      "mean_absolute_difference": 0.0,
+      "mismatch_count": 0
+    },
+    "PRIDICT2.Spacer_GC_count__vs__gc_count_spacer": {
+      "comparison_type": "numeric",
+      "source_non_null": 23741,
+      "recalculated_non_null": 23741,
+      "compared": 23741,
+      "within_tolerance": 10033,
+      "max_absolute_difference": 1.0,
+      "tolerance": 0.0,
+      "mean_absolute_difference": 0.5773977507265912,
+      "mismatch_count": 13708
+    },
+    "PRIDICT2.PBS_GC_count__vs__gc_count_pbs": {
+      "comparison_type": "numeric",
+      "source_non_null": 23741,
+      "recalculated_non_null": 23741,
+      "compared": 23741,
+      "within_tolerance": 23741,
+      "max_absolute_difference": 0.0,
+      "tolerance": 0.0,
+      "mean_absolute_difference": 0.0,
+      "mismatch_count": 0
+    },
+    "PRIDICT2.RT_GC_count__vs__gc_count_rtt": {
+      "comparison_type": "numeric",
+      "source_non_null": 23741,
+      "recalculated_non_null": 23741,
+      "compared": 23741,
+      "within_tolerance": 23741,
+      "max_absolute_difference": 0.0,
+      "tolerance": 0.0,
+      "mean_absolute_difference": 0.0,
+      "mismatch_count": 0
+    },
+    "PRIDICT2.Extension_GC_count__vs__gc_count_extension": {
+      "comparison_type": "numeric",
+      "source_non_null": 23741,
+      "recalculated_non_null": 23741,
+      "compared": 23741,
+      "within_tolerance": 23741,
+      "max_absolute_difference": 0.0,
+      "tolerance": 0.0,
+      "mean_absolute_difference": 0.0,
+      "mismatch_count": 0
+    },
+    "PRIDICT2.Spacer_GC_content__vs__gc_fraction_spacer": {
+      "comparison_type": "numeric",
+      "source_non_null": 23741,
+      "recalculated_non_null": 23741,
+      "compared": 23741,
+      "within_tolerance": 10033,
+      "max_absolute_difference": 0.050000000000000044,
+      "tolerance": 1e-10,
+      "mean_absolute_difference": 0.02886988753632957,
+      "mismatch_count": 13708
+    },
+    "PRIDICT2.PBS_GC_content__vs__gc_fraction_pbs": {
+      "comparison_type": "numeric",
+      "source_non_null": 23741,
+      "recalculated_non_null": 23741,
+      "compared": 23741,
+      "within_tolerance": 23741,
+      "max_absolute_difference": 8.604228440844963e-16,
+      "tolerance": 1e-10,
+      "mean_absolute_difference": 5.896957942662253e-16,
+      "mismatch_count": 0
+    },
+    "PRIDICT2.RT_GC_content__vs__gc_fraction_rtt": {
+      "comparison_type": "numeric",
+      "source_non_null": 23741,
+      "recalculated_non_null": 23741,
+      "compared": 23741,
+      "within_tolerance": 23741,
+      "max_absolute_difference": 9.43689570931383e-16,
+      "tolerance": 1e-10,
+      "mean_absolute_difference": 3.2352004624112405e-16,
+      "mismatch_count": 0
+    },
+    "PRIDICT2.Extension_GC_content__vs__gc_fraction_extension": {
+      "comparison_type": "numeric",
+      "source_non_null": 23741,
+      "recalculated_non_null": 23741,
+      "compared": 23741,
+      "within_tolerance": 23741,
+      "max_absolute_difference": 9.43689570931383e-16,
+      "tolerance": 1e-10,
+      "mean_absolute_difference": 3.6100252422489386e-16,
+      "mismatch_count": 0
+    },
+    "PRIDICT2.PBSmt__vs__tm_pbs_rna_dna": {
+      "comparison_type": "numeric",
+      "source_non_null": 23741,
+      "recalculated_non_null": 23741,
+      "compared": 23741,
+      "within_tolerance": 0,
+      "max_absolute_difference": 21.351863338035344,
+      "tolerance": 1e-08,
+      "mean_absolute_difference": 7.845371138807684,
+      "mismatch_count": 23741
+    },
+    "PRIDICT2.RTmt__vs__tm_rtt_rna_dna": {
+      "comparison_type": "numeric",
+      "source_non_null": 23741,
+      "recalculated_non_null": 23741,
+      "compared": 23741,
+      "within_tolerance": 0,
+      "max_absolute_difference": 143.5741804613165,
+      "tolerance": 1e-08,
+      "mean_absolute_difference": 15.654048232873924,
+      "mismatch_count": 23741
+    },
+    "PRIDICT2.MFE_extension__vs__mfe_extension_plain": {
+      "comparison_type": "numeric",
+      "source_non_null": 23741,
+      "recalculated_non_null": 23741,
+      "compared": 23741,
+      "within_tolerance": 23654,
+      "max_absolute_difference": 3.0,
+      "tolerance": 0.051,
+      "mean_absolute_difference": 0.0038962131578407526,
+      "mismatch_count": 87
+    },
+    "PRIDICT2.MFE_protospacer__vs__mfe_spacer_canonical": {
+      "comparison_type": "numeric",
+      "source_non_null": 23741,
+      "recalculated_non_null": 23741,
+      "compared": 23741,
+      "within_tolerance": 17480,
+      "max_absolute_difference": 4.600000202655789,
+      "tolerance": 0.051,
+      "mean_absolute_difference": 0.30237563704379633,
+      "mismatch_count": 6261
+    },
+    "PRIDICT2.MFE_rt__vs__mfe_rtt": {
+      "comparison_type": "numeric",
+      "source_non_null": 23741,
+      "recalculated_non_null": 23741,
+      "compared": 23741,
+      "within_tolerance": 23685,
+      "max_absolute_difference": 2.100000023841866,
+      "tolerance": 0.051,
+      "mean_absolute_difference": 0.002480940100800991,
+      "mismatch_count": 56
+    },
+    "PRIDICT2.MFE_pbs__vs__mfe_pbs": {
+      "comparison_type": "numeric",
+      "source_non_null": 23741,
+      "recalculated_non_null": 23741,
+      "compared": 23741,
+      "within_tolerance": 23707,
+      "max_absolute_difference": 1.600000023841858,
+      "tolerance": 0.051,
+      "mean_absolute_difference": 0.001116212459772428,
+      "mismatch_count": 34
+    },
+    "PRIDICT2.PAMbefore__vs__pam_before": {
+      "comparison_type": "categorical",
+      "source_non_null": 23741,
+      "recalculated_non_null": 23741,
+      "compared": 23741,
+      "exact_match": 23741,
+      "mismatch_count": 0
+    },
+    "PRIDICT2.PAMafter__vs__pam_after": {
+      "comparison_type": "categorical",
+      "source_non_null": 23741,
+      "recalculated_non_null": 23741,
+      "compared": 23741,
+      "exact_match": 23741,
+      "mismatch_count": 0
+    },
+    "PRIDICT2.basebefore__vs__base_before_edit": {
+      "comparison_type": "categorical",
+      "source_non_null": 23741,
+      "recalculated_non_null": 23741,
+      "compared": 23741,
+      "exact_match": 23741,
+      "mismatch_count": 0
+    },
+    "PRIDICT2.baseafter__vs__base_after_edit": {
+      "comparison_type": "categorical",
+      "source_non_null": 23741,
+      "recalculated_non_null": 23741,
+      "compared": 23741,
+      "exact_match": 20315,
+      "mismatch_count": 3426
+    },
+    "PRIDICT2.nickbasebefore__vs__base_before_nick": {
+      "comparison_type": "categorical",
+      "source_non_null": 23741,
+      "recalculated_non_null": 23741,
+      "compared": 23741,
+      "exact_match": 23741,
+      "mismatch_count": 0
+    },
+    "PRIDICT2.nickbaseafter__vs__base_after_nick": {
+      "comparison_type": "categorical",
+      "source_non_null": 23741,
+      "recalculated_non_null": 23741,
+      "compared": 23741,
+      "exact_match": 23741,
+      "mismatch_count": 0
+    },
+    "PRIDICT2.Edit_position__vs__edit_position": {
+      "comparison_type": "numeric",
+      "source_non_null": 146,
+      "recalculated_non_null": 146,
+      "compared": 146,
+      "within_tolerance": 146,
+      "max_absolute_difference": 0.0,
+      "tolerance": 0.0,
+      "mean_absolute_difference": 0.0,
+      "mismatch_count": 0
+    },
+    "PRIDICT2.Edit_length__vs__edit_length": {
+      "comparison_type": "numeric",
+      "source_non_null": 146,
+      "recalculated_non_null": 146,
+      "compared": 146,
+      "within_tolerance": 146,
+      "max_absolute_difference": 0.0,
+      "tolerance": 0.0,
+      "mean_absolute_difference": 0.0,
+      "mismatch_count": 0
+    }
+  }
+}

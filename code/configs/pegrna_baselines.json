@@ -1,0 +1,54 @@
+{
+  "version": 1,
+  "policy": {
+    "use_published_weights": false,
+    "selection_metric": "spearman",
+    "allowed_cuda_devices": [4, 5],
+    "context_budget": 8023
+  },
+  "baselines": {
+    "deepprime": {
+      "source_dir": "../../本地资源/第三方源码/DeepPrime",
+      "commit": "99272383d1420576551d271d865b9972a63466c0",
+      "license": "NOASSERTION",
+      "usage": "architecture_reference_only",
+      "published_weights_enabled": false
+    },
+    "easyprime": {
+      "source_dir": "../../本地资源/第三方源码/easy_prime",
+      "commit": "e9b9c33779913f03a668c74f490cb52f71f9b8db",
+      "license": "MIT",
+      "usage": "feature_definition_only",
+      "published_weights_enabled": false
+    },
+    "oped": {
+      "source_dir": "../../本地资源/第三方源码/OPED",
+      "commit": "511b5c6dd2a18928c72ea7d938f5271676edbfb7",
+      "license": "GPL-3.0",
+      "training_source": "pegRNA_PredictingCodes/train_model.py",
+      "published_weights_enabled": false
+    },
+    "pridict2": {
+      "source_dir": "../../本地资源/第三方源码/PRIDICT2",
+      "commit": "c133c35e205062e766bf515d1766169167e993b9",
+      "license": "MIT",
+      "entrypoint": "pridict2_pegRNA_design.py",
+      "published_weights_enabled": false
+    },
+    "epridict": {
+      "source_dir": "../../本地资源/第三方源码/epridict",
+      "commit": "ddcdba360c969469a536343dd89e29179961e367",
+      "license": "MIT",
+      "light_feature_names": "misc/ePRIDICT_slim_model_column_names.txt",
+      "full_feature_names": "misc/ePRIDICT_full_model_column_names.txt",
+      "published_weights_enabled": false,
+      "light_track_download_size_gb": 5.3,
+      "full_track_download_size_gb": 624
+    },
+    "optiprime": {
+      "source_dir": "../../本地资源/第三方源码/OptiPrime",
+      "status": "no_public_training_code_or_weights_found",
+      "published_weights_enabled": false
+    }
+  }
+}

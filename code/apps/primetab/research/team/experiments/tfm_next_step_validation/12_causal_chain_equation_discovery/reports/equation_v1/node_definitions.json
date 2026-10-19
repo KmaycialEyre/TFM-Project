@@ -1,0 +1,111 @@
+{
+  "drivers": {
+    "A_pbs_thermal": {
+      "alpha": 1.0,
+      "coefficients": {
+        "delta__gc_fraction_pbs@A549": 6.073254869687738,
+        "delta__gc_fraction_pbs@HeLa": -10.298669548903737,
+        "delta__gc_fraction_pbs@K562": -6.009387684181503,
+        "delta__pbs_length@A549": 47.48639066076992,
+        "delta__pbs_length@HeLa": 54.53292386387714,
+        "delta__pbs_length@K562": 5.538982589661986
+      }
+    },
+    "B_rtt_structure": {
+      "alpha": 10.0,
+      "coefficients": {
+        "delta__gc_fraction_rtt@A549": 0.5228510313546699,
+        "delta__gc_fraction_rtt@HeLa": 0.34462864318214986,
+        "delta__gc_fraction_rtt@K562": 0.007769368952738159,
+        "delta__rtt_length@A549": 2.098595213730724,
+        "delta__rtt_length@HeLa": 2.2927372291359736,
+        "delta__rtt_length@K562": 0.45932522638353396,
+        "delta__tm_rtt_rna_dna@A549": -0.23561947500074348,
+        "delta__tm_rtt_rna_dna@HeLa": -0.2589977881049333,
+        "delta__tm_rtt_rna_dna@K562": -0.029847507880277745
+      }
+    },
+    "C_extension_availability": {
+      "alpha": 1.0,
+      "coefficients": {
+        "delta__extension_length@A549": 2.2587761687981636,
+        "delta__extension_length@HeLa": 2.509436599993491,
+        "delta__extension_length@K562": 1.7466033585310738,
+        "delta__gc_fraction_extension@A549": 0.30541737983898426,
+        "delta__gc_fraction_extension@HeLa": 0.3313858953809612,
+        "delta__gc_fraction_extension@K562": 0.6320928737752386,
+        "delta__poly_t_max_run_spacer_extension@A549": 0.2050704773097565,
+        "delta__poly_t_max_run_spacer_extension@HeLa": 0.2680151986675937,
+        "delta__poly_t_max_run_spacer_extension@K562": 0.08072775509339372
+      }
+    },
+    "D_edit_geometry": {
+      "alpha": 100.0,
+      "coefficients": {
+        "delta__delta_tm_edited_original@A549": 0.006852145006545063,
+        "delta__delta_tm_edited_original@HeLa": 0.012385616206922781,
+        "delta__delta_tm_edited_original@K562": 0.0055630269495125775,
+        "delta__edit_length@A549": 0.0,
+        "delta__edit_length@HeLa": -0.03144906802310696,
+        "delta__edit_length@K562": -0.8664273234911379,
+        "delta__right_homology_arm_length@A549": 0.014912700430435353,
+        "delta__right_homology_arm_length@HeLa": 0.08933692733461619,
+        "delta__right_homology_arm_length@K562": -0.04606622493447785
+      }
+    }
+  },
+  "nodes": {
+    "C_extension_availability": {
+      "interpretation": "direct RNA-availability node; no OptiPrime mediator",
+      "source": "driver__C_extension_availability"
+    },
+    "E_entry": {
+      "alpha": 100.0,
+      "coefficients": {
+        "mmr_escape@A549": -0.1303904970413636,
+        "mmr_escape@HeLa": -0.15561324912517288,
+        "mmr_escape@K562": 0.06129375820714568,
+        "repair_choice@A549": -0.0730729858509892,
+        "repair_choice@HeLa": -0.26917317261302587,
+        "repair_choice@K562": 0.03075074707197199,
+        "reverse_transcription@A549": 0.11351174469074854,
+        "reverse_transcription@HeLa": 0.20183033064877584,
+        "reverse_transcription@K562": 0.016397563306625555
+      }
+    },
+    "R_repair": {
+      "alpha": 100.0,
+      "coefficients": {
+        "entry_binding@A549": -0.009700084612131456,
+        "entry_binding@HeLa": -0.02653824438254057,
+        "entry_binding@K562": 0.017154618404217902,
+        "reverse_transcription@A549": 0.03487527960645648,
+        "reverse_transcription@HeLa": 0.03883969234035795,
+        "reverse_transcription@K562": 1.6167725207798533e-05
+      }
+    },
+    "S_synthesis": {
+      "alpha": 100.0,
+      "coefficients": {
+        "entry_binding@A549": 0.007258234593513452,
+        "entry_binding@HeLa": 0.01333735951251949,
+        "entry_binding@K562": 0.001717751997263438,
+        "mmr_escape@A549": 0.03388514834911148,
+        "mmr_escape@HeLa": 0.03429584477988692,
+        "mmr_escape@K562": 0.0006402162418992626,
+        "repair_choice@A549": 0.013928266950292024,
+        "repair_choice@HeLa": 0.009267305243310143,
+        "repair_choice@K562": -0.0009403657249805193
+      }
+    }
+  },
+  "scales": {
+    "driver__A_pbs_thermal": 40.797364510781144,
+    "driver__B_rtt_structure": 1.841949006929946,
+    "driver__C_extension_availability": 2.2324325586564484,
+    "driver__D_edit_geometry": 1.6627465168514088,
+    "node__E_entry": 2.266508928014399,
+    "node__R_repair": 0.21584000019103305,
+    "node__S_synthesis": 0.16138786067602195
+  }
+}

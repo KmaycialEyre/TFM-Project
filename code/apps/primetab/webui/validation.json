@@ -1,0 +1,93 @@
+{
+  "date": "2026-09-21",
+  "unit_tests": {
+    "passed": 19,
+    "duration_seconds": 12.56,
+    "command": "python -m pytest -q webui/test_webui.py"
+  },
+  "browser": {
+    "automatic_real_runs": 2,
+    "rows_per_run": 4,
+    "generation_seconds": [
+      3.77681303024292,
+      3.79833722114563
+    ],
+    "scoring_seconds": [
+      15.280112028121948,
+      15.274522304534912
+    ],
+    "repeated_prediction_max_difference": 0.0,
+    "browser_export_download": true,
+    "expanded_parameters_preserve_values": true,
+    "refresh_restores_result": true,
+    "invalid_sequence_returns_to_input": true,
+    "cancel_during_generation": true,
+    "responsive_css_widths": [
+      333,
+      433,
+      1085
+    ],
+    "no_page_horizontal_overflow": true,
+    "final_console_errors": 0
+  },
+  "http_checks": {
+    "invalid_design": 400,
+    "cross_origin_write": 403,
+    "scoring_without_resources": 400,
+    "generate_without_scoring_resources": true,
+    "generated_candidates_are_valid_scoring_input": true,
+    "auto_scoring_without_resources_preserves_candidates": true
+  },
+  "model_weights_included": false,
+  "training_data_included": false,
+  "prior_scoring_validation": {
+    "date": "2026-09-19",
+    "offline_inference": {
+      "completed": true,
+      "rows": 24,
+      "outbound_network_attempts": 0,
+      "prediction_max_abs_diff": 0.0,
+      "local_resource_files": true
+    }
+  },
+  "prior_version_recording": "../../demo/primetab-webui.mp4",
+  "interface": "continuous composer / computation panel / result morph",
+  "prior_long_example_validation": {
+    "date": "2026-09-22",
+    "reference_bases": 601,
+    "flanking_bases_per_side": 300,
+    "flank_extension": "synthetic demonstration sequence",
+    "pbs_lengths": "7-15",
+    "rt_overhang_lengths": "3-19",
+    "length_combinations": 153,
+    "generated_candidates": 612,
+    "unique_spacers": 4,
+    "unique_designs": 612,
+    "valid_scoring_input": true,
+    "unit_tests_passed": 19,
+    "unit_test_seconds": 15.82,
+    "browser_example_fill_verified": true,
+    "displayed_reference_length_nt": 601
+  },
+  "default_example_validation": {
+    "date": "2026-09-28",
+    "target": "HEK4 G>T",
+    "reference_bases": 401,
+    "flanking_bases_per_side": 200,
+    "rows": 1377,
+    "unique_spacers": 9,
+    "min_percent": 0.12688484275713,
+    "median_percent": 5.38764558732509,
+    "max_percent": 40.46169221401214,
+    "generation_seconds": 8.015341997146606,
+    "scoring_seconds": 613.2171535750385,
+    "complete": true,
+    "scores_clipped": false,
+    "pair_batch_size": 4,
+    "model_seed": 42,
+    "pbs_lengths": "7-15",
+    "rt_overhang_lengths": "3-19",
+    "unit_tests_passed": 19,
+    "unit_test_seconds": 15.51
+  }
+}

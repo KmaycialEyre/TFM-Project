@@ -1,0 +1,304 @@
+# S11 Agent B 草稿。日期 2026-10-04。decision 仅提案/未验证。
+# 对 S02 已登记族各写一行本步尝试结果；DeepPrime×TP53 另记 required_missing_wt74。
+# PE Arena 无冻结权重：不得 status=ok 且 score 非空。失败键仍留在账里。
+# 不要为了填满而调用不存在的权重路径再编一个数。
+schema_version: S11_draft_B
+step_id: S11
+agent: B
+date: '2026-10-04'
+decision: 提案
+verification_status: 未验证
+document_type: attempted_runs
+task_eligible: false
+accepted_benchmark: false
+fit_executed: false
+batch_corrected: false
+native_run_claimed: false
+comparable_models_claimed: false
+primary_analysis_open: false
+C_task: 未核定
+C_end: 未核定
+S_status: not_yet_obtained
+in_S: false
+engineering_trial_is_not_formal_mother_set: true
+interface_match_is_not_scientific_compatibility: true
+personal_clone_is_not_frozen_warehouse: true
+public_tm_does_not_replace_native_tm: true
+weights_downloaded: false
+weights_copied_from_personal_clone: false
+this_step_emits_real_prediction_rows: false
+this_step_real_ok_nonempty_score_count: 0
+family_ids_source: S02_数据来源与模型注册/model_registry.yaml
+n_s02_families: 18
+n_s02_variants: 33
+n_family_attempt_rows: 18
+n_extra_interaction_rows: 1
+prediction_rows: []
+runs:
+- attempt_id: S11.B.DeepPrime.family
+  model_family_id: DeepPrime
+  model_variant_ids:
+  - DeepPrime.GuideRNA_existing
+  - DeepPrime.DeepPrime_generate
+  - DeepPrime.base_and_FT_family
+  - DeepPrime.Off_specified_site
+  native_run: false
+  weights_loaded: false
+  status: runtime_error
+  score: null
+  output_kind: ranking_score
+  output_target: precise_edit_efficiency_score
+  reason_code: asset_unavailable
+  reason: PE Arena 无冻结权重；asset_unavailable；未调用不存在的权重路径；缺权重不是 intrinsic_capability_limit，DeepPrime 仍留在 U
+  not_capability_out: true
+  public_tm_replaced_native_tm: false
+- attempt_id: S11.B.DeepPrime.TP53.wt74
+  model_family_id: DeepPrime
+  interaction: TP53
+  candidate_package_id: BM.S09.cand.TP53.D16
+  model_variant_ids:
+  - DeepPrime.GuideRNA_existing
+  - DeepPrime.base_and_FT_family
+  native_run: false
+  weights_loaded: false
+  status: missing_input
+  score: null
+  output_kind: ranking_score
+  output_target: precise_edit_efficiency_score
+  reason_code: required_missing_wt74
+  reason: missing_input + required_missing_wt74；60 nt sensor 是 ignored_by_model 不是已恢复 WT74；启发式 74 nt ≠ WT74；禁止 hg38 补侧翼；D16 表未被删掉；不是把整个 DeepPrime 划出 U
+  not_data_missing: true
+  not_unsupported_input: true
+  family_remains_in_U: true
+  also_asset_unavailable: true
+- attempt_id: S11.B.PRIDICT.family
+  model_family_id: PRIDICT
+  model_variant_ids:
+  - PRIDICT.v1_intended_unintended_unedited
+  native_run: false
+  weights_loaded: false
+  status: runtime_error
+  score: null
+  output_kind: class_probability
+  output_target: p_intended_p_unintended_p_no_edit
+  reason_code: asset_unavailable
+  reason: 权重 announced_not_loaded；asset_unavailable；三类头未产出；不得继承 PRIDICT2.0 输出维度；失败 score 为空不是 0
+  this_step_emitted_purity_head: false
+- attempt_id: S11.B.PRIDICT2.family
+  model_family_id: PRIDICT2
+  model_variant_ids:
+  - PRIDICT2.deeppridict_existing_candidate
+  - PRIDICT2.pegRNA_design_generate
+  native_run: false
+  weights_loaded: false
+  status: runtime_error
+  score: null
+  output_kind: ranking_score
+  output_target: cell_head_relative_efficiency
+  reason_code: asset_unavailable
+  reason: 无冻结 A/B/run 权重；asset_unavailable；未把 ClinVar 当新监督；未与 ePRIDICT 分数相乘
+- attempt_id: S11.B.DeepPE.family
+  model_family_id: DeepPE
+  model_variant_ids:
+  - DeepPE.quantification_scripts
+  - DeepPE.DeepPE_score
+  - DeepPE.PE_type
+  - DeepPE.PE_position
+  native_run: false
+  weights_loaded: false
+  status: runtime_error
+  score: null
+  output_kind: ranking_score
+  output_target: DeepPE_prediction_score
+  reason_code: asset_unavailable
+  reason: 预测模块权重 missing / 未装载；asset_unavailable；定量脚本不是预测入口；PrimeNet 重训目录不是原版
+- attempt_id: S11.B.OptiPrime.family
+  model_family_id: OptiPrime
+  model_variant_ids:
+  - OptiPrime.PREDICT_PE
+  - OptiPrime.DESIGN_PE
+  native_run: false
+  weights_loaded: false
+  status: runtime_error
+  score: null
+  output_kind: expected_fraction
+  output_target: predicted_editing_fraction
+  reason_code: asset_unavailable
+  reason: weights/* 与反应图未装载；asset_unavailable；PE Arena 论文名/文件名不进入默认预测输入；未挑有利实验室因子
+- attempt_id: S11.B.MinsePIE.family
+  model_family_id: MinsePIE
+  model_variant_ids:
+  - MinsePIE.relative_insertion
+  native_run: false
+  weights_loaded: false
+  status: runtime_error
+  score: null
+  output_kind: ranking_score
+  output_target: relative_insertion_zscore
+  reason_code: asset_unavailable
+  reason: MinsePIE.sav 等未装载；asset_unavailable；原生若将来跑出也是相对插入 z-score / 合法 percIns_predicted，本步未产出绝对效率
+  this_step_emitted_absolute_efficiency: false
+  not_b2_absolute_rate: true
+- attempt_id: S11.B.OPED.family
+  model_family_id: OPED
+  model_variant_ids:
+  - OPED.predict_core
+  - OPED.design_or_web
+  native_run: false
+  weights_loaded: false
+  status: runtime_error
+  score: null
+  output_kind: ranking_score
+  output_target: oped_editing_score
+  reason_code: asset_unavailable
+  reason: 部署权重与 k-mer 字典未装载；asset_unavailable；网页范围不替代预测核心
+- attempt_id: S11.B.EasyPrime.family
+  model_family_id: EasyPrime
+  model_variant_ids:
+  - EasyPrime.PE2_score
+  - EasyPrime.PE3_combo_and_generate
+  native_run: false
+  weights_loaded: false
+  status: runtime_error
+  score: null
+  output_kind: ranking_score
+  output_target: predicted_PE2_or_PE3_efficiency
+  reason_code: asset_unavailable
+  reason: PE2/PE3 模型未装载；asset_unavailable；缺失 ngRNA 不得填距离 0；topX 不能替代完整 B1 池
+- attempt_id: S11.B.PrimeNet.family
+  model_family_id: PrimeNet
+  model_variant_ids:
+  - PrimeNet.with_epigenetics
+  - PrimeNet.no_epigenetics
+  - PrimeNet.retrain_other_models_not_native
+  native_run: false
+  weights_loaded: false
+  status: runtime_error
+  score: null
+  output_kind: class_probability
+  output_target: valid_unedited_erroneous
+  reason_code: asset_unavailable
+  reason: 未拷贝 .pth；asset_unavailable；不对含表观权重填零冒充；重训目录不是 DeepPE/PRIDICT/DeepPrime 原版
+- attempt_id: S11.B.ePRIDICT.family
+  model_family_id: ePRIDICT
+  model_variant_ids:
+  - ePRIDICT.light
+  - ePRIDICT.full
+  native_run: false
+  weights_loaded: false
+  status: runtime_error
+  score: null
+  output_kind: ranking_score
+  output_target: epridict_score
+  reason_code: asset_unavailable
+  reason: 模型与 bigWig 轨道未下载；asset_unavailable；light 不得冒充 full；染色质分数不是 pegRNA 效率
+- attempt_id: S11.B.PrimeDesign.family
+  model_family_id: PrimeDesign
+  model_variant_ids:
+  - PrimeDesign.rule_generate
+  native_run: false
+  weights_loaded: false
+  status: abstain
+  score: null
+  output_kind: null
+  output_target: design_proposals
+  reason_code: missing_pe_efficiency_head
+  reason: 无 PE 效率头；missing efficiency contract；CFD 不是 PE 效率；design_proposals 未物化；score 空不是 0
+  do_not_force_fill_score: true
+- attempt_id: S11.B.SimpleFixedReference.family
+  model_family_id: SimpleFixedReference
+  model_variant_ids:
+  - SimpleFixed.R_random_equal_prob_without_replacement
+  - SimpleFixed.R_public_hash_order
+  - SimpleFixed.R_geometry_heuristic_v0
+  native_run: false
+  weights_loaded: false
+  status: abstain
+  score: null
+  output_kind: ranking_score
+  output_target: within_group_reference_order
+  reason_code: missing_formal_planned_keys
+  reason: missing formal planned_prediction_keys（S10 行数 0）；闭式指标函数只在合成验收中检查，不是真实模型分数，也不是本步正式评分
+  weights_not_applicable: true
+- attempt_id: S11.B.TFM.family
+  model_family_id: TFM
+  model_variant_ids:
+  - TFM.unpublished_ordinary_baseline
+  native_run: false
+  weights_loaded: false
+  status: runtime_error
+  score: null
+  output_kind: null
+  output_target: unassigned
+  reason_code: asset_unavailable
+  reason: 公开可分发包 public_unavailable；asset_unavailable；研究内 unknown；无专属通道；U01–U12 仍 unknown；不因缺席退出分母
+  dedicated_channel: false
+  U01_to_U12: unknown
+  does_not_exit_denominator_due_to_absence: true
+  must_not_borrow_deepprime_wt74: true
+- attempt_id: S11.B.DeepPrime6.family
+  model_family_id: DeepPrime6
+  model_variant_ids:
+  - DeepPrime6.candidate
+  native_run: false
+  weights_loaded: false
+  status: runtime_error
+  score: null
+  output_kind: null
+  output_target: unassigned
+  reason_code: asset_unavailable
+  reason: 仓库稀疏，未见权重；asset_unavailable；能力 unknown 行保留，不删出分母
+  in_U: unknown
+- attempt_id: S11.B.DeepPrime7.family
+  model_family_id: DeepPrime7
+  model_variant_ids:
+  - DeepPrime7.candidate
+  native_run: false
+  weights_loaded: false
+  status: runtime_error
+  score: null
+  output_kind: null
+  output_target: unassigned
+  reason_code: asset_unavailable
+  reason: 空 README 手稿仓库，未见权重；asset_unavailable；与 PE7 实验来源不是同一对象
+  in_U: unknown
+- attempt_id: S11.B.NYGenomePrimeEdit.family
+  model_family_id: NYGenomePrimeEdit
+  model_variant_ids:
+  - NYGenome.ClinVar_design_tool
+  native_run: false
+  weights_loaded: false
+  status: abstain
+  score: null
+  output_kind: null
+  output_target: design_proposals
+  reason_code: missing_pe_efficiency_head
+  reason: missing efficiency contract；designed_unmeasured；PBS13/RTT16/NGG 不是普遍最优；未重新下载批量文件
+- attempt_id: S11.B.PrimeVar.family
+  model_family_id: PrimeVar
+  model_variant_ids:
+  - PrimeVar.design_database
+  native_run: false
+  weights_loaded: false
+  status: abstain
+  score: null
+  output_kind: null
+  output_target: design_proposals
+  reason_code: missing_pe_efficiency_head
+  reason: missing efficiency truth；计算目录不是观测；score 空
+- attempt_id: S11.B.PRIMEDel.family
+  model_family_id: PRIMEDel
+  model_variant_ids:
+  - PRIMEDel.paired_guide_generate
+  native_run: false
+  weights_loaded: false
+  status: runtime_error
+  score: null
+  output_kind: null
+  output_target: unassigned
+  reason_code: asset_unavailable
+  reason: 入口稀疏、权重 missing；asset_unavailable；不得把成对效率拆成两条单 guide 真值
+notes:
+- 合成验收表里的 ok 行只存在于 validate_prediction_contract.py，族 ID 为 SYNTH.engineering_only，不代表任何 S02 模型。
+- 有限越界原生回归值若将来真的跑出来须保留并担误差；本步不编造这种值。
+- 禁止用成功行 inner join 当任务全集。禁止按行号回接真值。

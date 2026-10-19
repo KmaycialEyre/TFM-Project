@@ -1,0 +1,424 @@
+# S03 正式交付 · file_subexperiment_audit
+# 日期 2026-09-17。integrator: Agent C。decision: 提案/未验证。
+# 逐文件/子实验事实承接 _drafts/A/。行数不是基准。四族范围未扩大。
+meta:
+  document: file_subexperiment_audit
+  agent: S03-C
+  acquisition_date: 2026-09-17
+  decision: 提案
+  row_counts_not_baselines: true
+  status: S03_formal_unverified
+  inherits_draft: _drafts/A/file_subexperiment_audit.yaml
+  data_identity_authority: Agent_A
+  four_audit_families_scope_unchanged: true
+  weights_location_note: 'A: 权重不在数据侧完成。B: 个人克隆 本地资源/第三方源码 做了 keys-only 与部分 SHA-256。正式：数据清单不把个人克隆当冻结仓；模型清单
+    acquisition_status=personal_clone_inspected_not_frozen。禁止写成 PE Arena 已冻结权重。'
+audits:
+- audit_id: AUD.P2.SUPP
+  asset_id: A.CACHE.026
+  file: pridict2_supplement.xlsx
+  source_family_id: SF.PRIDICT2.MATHIS2024
+  obtained: true
+  sheets:
+  - sheet: Overview
+    role: index
+    provision_kind: metadata
+    native_ids: []
+    units: n/a
+    notes: Tab-Name/Content; inventory only captured first feature row in head_rows
+  - sheet: 1
+    role: feature_dictionary
+    provision_kind: author_feature
+    native_ids:
+    - Feature name
+    units: n/a
+    notes: definitions for sequence ML features; not measurements
+  - sheet: 2
+    role: Diverse_HT
+    provision_kind: measured_design_result
+    native_ids:
+    - Name
+    - spacer
+    - PBS
+    - RTT
+    - barcode
+    units: HEK/K562/AdV averageedited percent-like; also author features and windows
+    notes: same-name target windows exist in different contexts (physical reporter vs training). Conservative full-window
+      B1=0 is a hard limit. Inventory max_row not a baseline.
+  - sheet: 3-6
+    role: oligos_primers_TRIP_inserts
+    provision_kind: design_only
+    native_ids:
+    - Oligoname
+    units: Sequence (5to3)
+    notes: sheets 5-6 TRIP-related oligos; not a complete integration LUT
+  - sheet: 7
+    role: reporter_endogenous_pairing
+    provision_kind: measured_design_result
+    native_ids:
+    - pegRNA_sequence
+    - original_target
+    units: K562/HEK293T/HepG2 edited_percentage endogenous vs reporter and ratio; ALSO PRIDICT1/2 prediction columns
+    notes: P1.1 pairing keys present. Prediction columns must not fill missing measurements. Completeness/task eligibility
+      not certified.
+  - sheet: 8
+    role: non_PE_controls
+    provision_kind: metadata
+    native_ids:
+    - sgRNA_sequence
+    - editor
+    units: edited_percentage for ABE8e/BE4max etc
+    notes: native_non_pe_control; exclude from PE B2 truth
+  - sheet: 9-11
+    role: ENCODE_track_lists
+    provision_kind: metadata
+    native_ids:
+    - Accession
+    - ID
+    units: file metadata
+    notes: ePRIDICT track catalog, not PE measurements
+  - sheet: 12
+    role: TRIP_processed
+    provision_kind: measured_design_result
+    native_ids:
+    - barcode
+    - chromosome
+    - position
+    units: PE/ABE/BE/Cas9 editing_efficiency plus ENCODE window averages
+    notes: 'P1.2: barcode+position exist but NOT certified as complete actual-integration lookup vs source-genome coordinates.
+      Mixed PE and non-PE editors.'
+  missing: []
+  s01_task_ids:
+  - S01.ST.B2.matched_endpoint_precise_edit_prediction
+  - S01.ST.B5.sensor_to_endogenous_or_in_vivo_regime
+  - S01.ST.R0.native_replay_access_check
+  model_variant_crossref_ids:
+  - PRIDICT2.deeppridict_existing_candidate
+  - PRIDICT2.pegRNA_design_generate
+- audit_id: AUD.P2.DIVERSE_SPLITS
+  file: pridict2_diverse_splits.xlsx
+  obtained: true
+  source_family_id: SF.PRIDICT2.MATHIS2024
+  sheets:
+  - sheet: final_df_with_splits
+    provision_kind: measured_design_result
+    native_ids:
+    - Name
+    - spacer
+    - PBS
+    - RTT
+    units: HEKaverageedited/K562averageedited
+    notes: includes split metadata; splits are not extra experiments
+  missing:
+  - SRA FASTQ from PRJNA1025026
+  - sub-library to run map
+  s01_task_ids:
+  - S01.ST.B2.matched_endpoint_precise_edit_prediction
+  model_variant_crossref_ids:
+  - PRIDICT2.deeppridict_existing_candidate
+  - PRIDICT2.pegRNA_design_generate
+- audit_id: AUD.DP.FEAT8
+  file: dp_DeepPrime_dataset_final_Feat8.csv
+  obtained: true
+  source_family_id: SF.DEEPPRIME.YU2023
+  sheets:
+  - sheet: (single csv)
+    provision_kind: measured_design_result
+    native_ids:
+    - No.
+    - WT74_On
+    - Edited74_On
+    units: Measured_PE_efficiency; Fold {0-4,Test}; 74 nt windows
+    notes: also author_feature Tm/MFE/DeepSpCas9. NOT copied to S03. n=288793 inventory only. This is the ClinVar-style table
+      reused by PRIDICT2.0.
+  missing:
+  - raw FASTQ
+  - FineTune BioProject run map
+  s01_task_ids:
+  - S01.ST.B2.matched_endpoint_precise_edit_prediction
+  - S01.ST.R0.native_replay_access_check
+  model_variant_crossref_ids:
+  - DeepPrime.GuideRNA_existing
+  - DeepPrime.DeepPrime_generate
+  - DeepPrime.base_and_FT_family
+  - DeepPrime.Off_specified_site
+- audit_id: AUD.DP.SMALL
+  file: dp_DP_variant_293T_PE2_Conv_220428.csv + A549 Opti
+  obtained: true
+  source_family_id: SF.DEEPPRIME.YU2023
+  sheets:
+  - sheet: same 34-col schema
+    provision_kind: measured_design_result
+    native_ids:
+    - No.
+    units: Measured_PE_efficiency 74 nt
+    notes: same-study Small backgrounds, not extra source_families
+  missing:
+  - ClinVar vs Small vs FineTune SRA mapping
+  s01_task_ids:
+  - S01.ST.B3.cross_cell_editor_source_regime
+  model_variant_crossref_ids:
+  - DeepPrime.GuideRNA_existing
+  - DeepPrime.DeepPrime_generate
+  - DeepPrime.base_and_FT_family
+  - DeepPrime.Off_specified_site
+- audit_id: AUD.TP53.DESIGN
+  file: p53_design.csv
+  obtained: true
+  source_family_id: SF.TP53.GOULD2024
+  sheets:
+  - sheet: (csv)
+    provision_kind: design_only
+    native_ids:
+    - peg_id
+    - variant_index
+    - HGVSp
+    units: PEGG_score is DESIGN score; PBS_RTT_5to3 as labeled
+    notes: Must not be used as edit truth. clean/final in filename ≠ eligibility.
+  missing: []
+  s01_task_ids:
+  - S01.ST.B1.exact_edit_candidate_selection
+  model_variant_crossref_ids: []
+- audit_id: AUD.TP53.D16_COUNTS
+  file: p53_D16_R{1,2,3}_{backsub,unfiltered}.csv + plasmid_unfiltered
+  obtained: true
+  source_family_id: SF.TP53.GOULD2024
+  sheets:
+  - sheet: (csv)
+    provision_kind: measured_design_result
+    native_ids:
+    - peg_id
+    units: reads and percents; backsub may be negative
+    notes: SAMPLE COUNTS. backsub is requant_copy of unfiltered, not a new experiment. Join to design via peg_id.
+  missing:
+  - SRA FASTQ PRJNA1014453
+  s01_task_ids:
+  - S01.ST.B2.matched_endpoint_precise_edit_prediction
+  model_variant_crossref_ids: []
+- audit_id: AUD.TP53.D3_PERREAD
+  file: p53_D3_A549_sensor.csv / p53_D3_endogenous.csv
+  obtained: true
+  source_family_id: SF.TP53.GOULD2024
+  sheets:
+  - sheet: (csv)
+    provision_kind: measured_design_result
+    native_ids:
+    - read_id
+    units: per-read classification, not aggregated efficiency
+    notes: Format viewed, not requantified (feasibility README). Large files not copied to S03.
+  missing:
+  - requantified D3 efficiencies
+  s01_task_ids:
+  - S01.ST.B5.sensor_to_endogenous_or_in_vivo_regime
+  model_variant_crossref_ids: []
+- audit_id: AUD.TP53.NUTLIN_SCREEN
+  file: 'NOT IN CACHE: MAGeCK analysis/*NUT* , screen_cell_counts/, competition_asay_data_FULL/'
+  obtained: false
+  source_family_id: SF.TP53.GOULD2024
+  sheets: []
+  missing:
+  - D16_NUT_D4_w_controls.sgrna_summary.txt
+  - D25_NUT_*
+  - D34_NUT_*
+  - d16nut_d4/
+  - screen_cell_counts/
+  - competition_asay_data_FULL/
+  notes_extra: FUNCTIONAL SCREEN directory on GitHub HEAD 3516f34. Distinct from unselected D16 edit counts. Reconstructible
+    from samgould2 repo; files not hashed in feasibility cache. Do not fill with PEGG_score or D16 corr_perc.
+  s01_task_ids:
+  - S01.ST.FUNC.functional_recovery
+  - S01.ST.SCREEN.enrichment_or_dropout
+  model_variant_crossref_ids: []
+- audit_id: AUD.MINSEPIE
+  file: minsepie_sequences.tsv / results.tsv / screendata.csv / guides.xlsx
+  obtained: true
+  source_family_id: SF.MINSEPIE.KOEPPEL2023
+  sheets:
+  - sheet: sequences.tsv
+    provision_kind: design_only
+    native_ids:
+    - name
+    - set
+    units: insert_sequence
+  - sheet: results.tsv
+    provision_kind: measured_design_result
+    native_ids:
+    - name
+    - experiment
+    - cell_line
+    - target
+    units: percIns relative abundance
+  - sheet: screendata.csv
+    provision_kind: measured_design_result
+    native_ids:
+    - name
+    - experiment
+    units: percIns; HA/PBS/spacer present
+  - sheet: ST5/ST6
+    provision_kind: design_only
+    native_ids:
+    - target
+    - name
+    units: sequences
+  missing:
+  - SRA/ENA (none found in Data availability)
+  notes_extra: 'Hard limit: relative insertion ≠ B2. Four sites. results.tsv has extra experiments vs screendata.'
+  s01_task_ids:
+  - S01.ST.INS.relative_insertion_abundance
+  model_variant_crossref_ids:
+  - MinsePIE.relative_insertion
+- audit_id: AUD.EASYPRIME.RAWX
+  file: rawX/topX/X/X_p not obtained
+  obtained: false
+  source_family_id: SF.EASYPRIME.LI2021
+  sheets:
+  - sheet: rawX format (README)
+    provision_kind: design_only
+    native_ids:
+    - sample_ID
+    - type
+    units: optional predicted efficiency
+    notes: 4 rows (sgRNA/PBS/RTT/ngRNA) = 1 candidate
+  missing:
+  - rawX_pegRNAs.csv.gz
+  - topX_pegRNAs.csv
+  - X_p_pegRNAs.csv.gz
+  - GSE175955 GSM split new vs Anzalone reanalysis
+  s01_task_ids:
+  - S01.ST.R0.native_replay_access_check
+  model_variant_crossref_ids:
+  - EasyPrime.PE2_score
+  - EasyPrime.PE3_combo_and_generate
+- audit_id: AUD.P0.HERGER
+  file: Zenodo processed + ENA FASTQ not obtained
+  obtained: false
+  source_family_id: SF.HERGER2025
+  sheets: []
+  missing:
+  - Zenodo 10.5281/zenodo.14843845 processed tables
+  - ENA PRJEB85691 FASTQ (do not bulk-download)
+  - surrogate vs functional score tables
+  notes_extra: 'License freeze: GitHub code MIT (Crick 2024). Data: ENA PUBLIC 2025-02-11. HAP1 not primary T. Screen ≠ B2.'
+  s01_task_ids:
+  - S01.ST.SCREEN.enrichment_or_dropout
+  - S01.ST.FUNC.functional_recovery
+  model_variant_crossref_ids: []
+- audit_id: AUD.P0.PE7
+  file: GEO/SRA not obtained
+  obtained: false
+  source_family_id: SF.PE7.YAN2024
+  sheets: []
+  missing:
+  - GSE255003 processed matrices
+  - PRJNA1071146 HSPC processed
+  - GSE253424 small RNA/mRNA processed tables
+  notes_extra: 'GSE253424 identity frozen: K562 La-related small RNA-seq + PE7 mRNA-seq, related to GSE255003; not pegRNA
+    HT.'
+  s01_task_ids:
+  - S01.ST.B5.sensor_to_endogenous_or_in_vivo_regime
+  model_variant_crossref_ids: []
+- audit_id: AUD.P0.CFTR
+  file: not obtained
+  obtained: false
+  source_family_id: SF.CFTR.SOUSA2024
+  sheets: []
+  missing:
+  - PRJNA1055086 counts
+  - functional correction tables separate from DNA edit
+  s01_task_ids:
+  - S01.ST.FUNC.functional_recovery
+  - S01.ST.B2.matched_endpoint_precise_edit_prediction
+  model_variant_crossref_ids: []
+- audit_id: AUD.P0.UTPE
+  file: not obtained
+  obtained: false
+  source_family_id: SF.UTPE.VU2026
+  sheets: []
+  missing:
+  - author source XLSX
+  - PRJNA1308257 processed; callus vs T0 denominators
+  s01_task_ids:
+  - S01.ST.CELL.edited_cell_fraction
+  - S01.ST.B5.sensor_to_endogenous_or_in_vivo_regime
+  model_variant_crossref_ids: []
+- audit_id: AUD.P0.FERREIRA
+  file: not obtained
+  obtained: false
+  source_family_id: SF.FERREIRA2022.MMR
+  sheets: []
+  missing:
+  - ENA PRJEB47501 processed/Source Data
+  s01_task_ids:
+  - S01.ST.B3.cross_cell_editor_source_regime
+  model_variant_crossref_ids: []
+- audit_id: AUD.P0.LARGEDEL
+  file: not obtained
+  obtained: false
+  source_family_id: SF.LARGEDEL.2024
+  sheets: []
+  missing:
+  - PRJNA1055687 long-read tables; PE vs Cas9/BE split
+  s01_task_ids:
+  - S01.ST.B6.offtarget_risk
+  - S01.ST.B6.product_purity
+  model_variant_crossref_ids: []
+- audit_id: AUD.P1.TRIP_LUT
+  file: complete integration lookup not certified
+  obtained: false
+  source_family_id: SF.PRIDICT2.MATHIS2024
+  sheets: []
+  missing:
+  - barcode→actual genomic integration complete LUT distinct from source-genome coordinates
+  notes_extra: Sheet12 is a processed TRIP table with barcode+chr+pos, evidence_grade reconstructed/unverified as complete
+    LUT.
+  s01_task_ids:
+  - S01.ST.B5.sensor_to_endogenous_or_in_vivo_regime
+  model_variant_crossref_ids:
+  - PRIDICT2.deeppridict_existing_candidate
+  - PRIDICT2.pegRNA_design_generate
+  - ePRIDICT.light
+  - ePRIDICT.full
+- audit_id: AUD.DEEPPE.SRA
+  file: own SRA unknown
+  obtained: false
+  source_family_id: SF.DEEPPE.KIM2021
+  sheets: []
+  missing:
+  - DeepPE own SRA/GEO
+  - Supplementary Tables 3–4 files
+  notes_extra: Do not substitute PRJNA624815. PrimeNet retrain is not original.
+  s01_task_ids:
+  - S01.ST.B2.matched_endpoint_precise_edit_prediction
+  model_variant_crossref_ids:
+  - DeepPE.DeepPE_score
+  - DeepPE.PE_type
+  - DeepPE.PE_position
+  - DeepPE.quantification_scripts
+- audit_id: AUD.PRJNA1211588
+  file: native study identity now metadata-frozen; files not obtained
+  obtained: false
+  source_family_id: SF.OPTIPRIME.HSU2026
+  sheets: []
+  missing:
+  - native processed tables of Sousa 2025 AHC paper
+  - confirmation that OptiPrime used which runs
+  notes_extra: 'ENA title: In vivo prime editing rescues alternating hemiplegia of childhood in mice. Broad. Derived reuse
+    only.'
+  s01_task_ids:
+  - S01.ST.R0.native_replay_access_check
+  model_variant_crossref_ids:
+  - OptiPrime.PREDICT_PE
+  - OptiPrime.DESIGN_PE
+- audit_id: AUD.WEIGHTS
+  file: model weights not data-side
+  obtained: false
+  source_family_id: CROSSREF.MODEL_SIDE
+  sheets: []
+  missing:
+  - DeepPrime/PRIDICT2/OptiPrime/Easy-Prime/PrimeNet/DeepPE weight files and hashes
+  notes_extra: 'Cross-ref S02 model_registry: weights_announced_not_loaded. Absence is an asset problem, not a reason to invent
+    labels.'
+  s01_task_ids:
+  - S01.ST.R0.native_replay_access_check
+  model_variant_crossref_ids: []
+  formal_note: Agent C 2026-09-17：模型侧 keys-only 探查见 load_probe_log；个人克隆 inspected_not_frozen，不等于 PE Arena 冻结仓，也不等于原生复现。

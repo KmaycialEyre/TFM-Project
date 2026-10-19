@@ -1,0 +1,340 @@
+{
+  "created_at_utc": "2026-08-13T08:21:31.373070+00:00",
+  "run_dir": "./research/team/experiments/optiprime_eval/runs/corrected_v2_seedwise",
+  "seeds": [
+    42,
+    43
+  ],
+  "completed_tasks": 18,
+  "missing_tasks": [],
+  "protocol_definitions": {
+    "strict_held_out": "DeepPrime rows marked Test in the source study; these are the defensible released-model held-out evaluation rows.",
+    "training_source_overlap": "DeepPrime Train rows that overlap a data source used to train OptiPrime.",
+    "nested_cv_unresolved": "PRIDICT2 Library-Diverse rows. OptiPrime used nested cross-validation, but the released checkpoints do not expose the exact row-to-fold mapping.",
+    "arrayed_source_overlap_unknown": "PRIDICT2 arrayed-validation rows whose relationship to the released OptiPrime checkpoints is not documented precisely enough for a strict claim.",
+    "all_rows_descriptive": "All frozen test rows, reported descriptively and not called leakage-free."
+  },
+  "protocol_macro": {
+    "strict_held_out": {
+      "optiprime_spearman": 0.6468182928706853,
+      "policy_spearman": 0.7645613275573065,
+      "optiprime_mae": 0.03246421583715072,
+      "policy_mae": 0.041532561961954165,
+      "cells": [
+        "A549",
+        "HCT116",
+        "HeLa",
+        "MDA-MB-231",
+        "NIH3T3"
+      ],
+      "cell_count": 5,
+      "cell_seed_evaluations": 10,
+      "mean_rows_per_cell_seed": 500.4
+    },
+    "training_source_overlap": {
+      "optiprime_spearman": 0.6097804409871134,
+      "policy_spearman": 0.7429417969184559,
+      "optiprime_mae": 0.03283783528533466,
+      "policy_mae": 0.037332308800623895,
+      "cells": [
+        "A549",
+        "HCT116",
+        "HeLa",
+        "MDA-MB-231",
+        "NIH3T3"
+      ],
+      "cell_count": 5,
+      "cell_seed_evaluations": 10,
+      "mean_rows_per_cell_seed": 2499.6
+    },
+    "nested_cv_unresolved": {
+      "optiprime_spearman": 0.6020937336589957,
+      "policy_spearman": 0.7725021808475891,
+      "optiprime_mae": 0.09300264469430114,
+      "policy_mae": 0.20093250865046106,
+      "cells": [
+        "K562",
+        "K562-MLH1dn",
+        "mouse_hepatocyte_in_vivo"
+      ],
+      "cell_count": 3,
+      "cell_seed_evaluations": 6,
+      "mean_rows_per_cell_seed": 2991.3333333333335
+    },
+    "arrayed_source_overlap_unknown": {
+      "optiprime_spearman": 0.24100998456975303,
+      "policy_spearman": 0.21197787667573545,
+      "optiprime_mae": 0.13356016804799772,
+      "policy_mae": 0.3297693836204578,
+      "cells": [
+        "HepG2",
+        "K562"
+      ],
+      "cell_count": 2,
+      "cell_seed_evaluations": 4,
+      "mean_rows_per_cell_seed": 44.75
+    },
+    "all_rows_descriptive": {
+      "optiprime_spearman": 0.5536224288781266,
+      "policy_spearman": 0.7095673719558658,
+      "optiprime_mae": 0.06308993078881037,
+      "policy_mae": 0.13193237504284416,
+      "cells": [
+        "A549",
+        "HCT116",
+        "HeLa",
+        "HepG2",
+        "K562",
+        "K562-MLH1dn",
+        "MDA-MB-231",
+        "NIH3T3",
+        "mouse_hepatocyte_in_vivo"
+      ],
+      "cell_count": 9,
+      "cell_seed_evaluations": 18,
+      "mean_rows_per_cell_seed": 2673.722222222222
+    }
+  },
+  "per_cell": [
+    {
+      "protocol": "all_rows_descriptive",
+      "cell": "A549",
+      "optiprime_spearman": 0.5790188592995841,
+      "policy_spearman": 0.6443813692715208,
+      "optiprime_mae": 0.03461068968476829,
+      "policy_mae": 0.043587658705536256,
+      "mean_rows_per_seed": 3000.0,
+      "completed_seeds": 2
+    },
+    {
+      "protocol": "all_rows_descriptive",
+      "cell": "HCT116",
+      "optiprime_spearman": 0.6476795412484091,
+      "policy_spearman": 0.7843914710731821,
+      "optiprime_mae": 0.023401532389637825,
+      "policy_mae": 0.03311327697169732,
+      "mean_rows_per_seed": 3000.0,
+      "completed_seeds": 2
+    },
+    {
+      "protocol": "all_rows_descriptive",
+      "cell": "HeLa",
+      "optiprime_spearman": 0.6638347797532389,
+      "policy_spearman": 0.82580561216489,
+      "optiprime_mae": 0.016431923384208905,
+      "policy_mae": 0.03479980392565206,
+      "mean_rows_per_seed": 3000.0,
+      "completed_seeds": 2
+    },
+    {
+      "protocol": "all_rows_descriptive",
+      "cell": "HepG2",
+      "optiprime_spearman": 0.09730307434015248,
+      "policy_spearman": 0.3386673910391206,
+      "optiprime_mae": 0.12441153349950163,
+      "policy_mae": 0.39389111570280977,
+      "mean_rows_per_seed": 63.5,
+      "completed_seeds": 2
+    },
+    {
+      "protocol": "all_rows_descriptive",
+      "cell": "K562",
+      "optiprime_spearman": 0.6281736454312168,
+      "policy_spearman": 0.740439552608833,
+      "optiprime_mae": 0.08398760945049269,
+      "policy_mae": 0.2060355448019989,
+      "mean_rows_per_seed": 3000.0,
+      "completed_seeds": 2
+    },
+    {
+      "protocol": "all_rows_descriptive",
+      "cell": "K562-MLH1dn",
+      "optiprime_spearman": 0.6686429936247293,
+      "policy_spearman": 0.9350236236449387,
+      "optiprime_mae": 0.1029525706682049,
+      "policy_mae": 0.12678514437497068,
+      "mean_rows_per_seed": 3000.0,
+      "completed_seeds": 2
+    },
+    {
+      "protocol": "all_rows_descriptive",
+      "cell": "MDA-MB-231",
+      "optiprime_spearman": 0.5111329714767503,
+      "policy_spearman": 0.7126152288656955,
+      "optiprime_mae": 0.04183990186039269,
+      "policy_mae": 0.04190521392950135,
+      "mean_rows_per_seed": 3000.0,
+      "completed_seeds": 2
+    },
+    {
+      "protocol": "all_rows_descriptive",
+      "cell": "NIH3T3",
+      "optiprime_spearman": 0.6771420260661961,
+      "policy_spearman": 0.7665764647052647,
+      "optiprime_mae": 0.047601929166994364,
+      "policy_mae": 0.036752119339265726,
+      "mean_rows_per_seed": 3000.0,
+      "completed_seeds": 2
+    },
+    {
+      "protocol": "all_rows_descriptive",
+      "cell": "mouse_hepatocyte_in_vivo",
+      "optiprime_spearman": 0.5096739686628633,
+      "policy_spearman": 0.638205634229347,
+      "optiprime_mae": 0.09257168699509205,
+      "policy_mae": 0.27052149763416516,
+      "mean_rows_per_seed": 3000.0,
+      "completed_seeds": 2
+    },
+    {
+      "protocol": "arrayed_source_overlap_unknown",
+      "cell": "HepG2",
+      "optiprime_spearman": 0.09730307434015248,
+      "policy_spearman": 0.3386673910391206,
+      "optiprime_mae": 0.12441153349950163,
+      "policy_mae": 0.39389111570280977,
+      "mean_rows_per_seed": 63.5,
+      "completed_seeds": 2
+    },
+    {
+      "protocol": "arrayed_source_overlap_unknown",
+      "cell": "K562",
+      "optiprime_spearman": 0.38471689479935356,
+      "policy_spearman": 0.08528836231235033,
+      "optiprime_mae": 0.14270880259649382,
+      "policy_mae": 0.2656476515381059,
+      "mean_rows_per_seed": 26.0,
+      "completed_seeds": 2
+    },
+    {
+      "protocol": "nested_cv_unresolved",
+      "cell": "K562",
+      "optiprime_spearman": 0.6279642386893944,
+      "policy_spearman": 0.7442772846684816,
+      "optiprime_mae": 0.08348367641960647,
+      "policy_mae": 0.20549088394224738,
+      "mean_rows_per_seed": 2974.0,
+      "completed_seeds": 2
+    },
+    {
+      "protocol": "nested_cv_unresolved",
+      "cell": "K562-MLH1dn",
+      "optiprime_spearman": 0.6686429936247293,
+      "policy_spearman": 0.9350236236449387,
+      "optiprime_mae": 0.1029525706682049,
+      "policy_mae": 0.12678514437497068,
+      "mean_rows_per_seed": 3000.0,
+      "completed_seeds": 2
+    },
+    {
+      "protocol": "nested_cv_unresolved",
+      "cell": "mouse_hepatocyte_in_vivo",
+      "optiprime_spearman": 0.5096739686628633,
+      "policy_spearman": 0.638205634229347,
+      "optiprime_mae": 0.09257168699509205,
+      "policy_mae": 0.27052149763416516,
+      "mean_rows_per_seed": 3000.0,
+      "completed_seeds": 2
+    },
+    {
+      "protocol": "strict_held_out",
+      "cell": "A549",
+      "optiprime_spearman": 0.6430910042674572,
+      "policy_spearman": 0.6661553261131503,
+      "optiprime_mae": 0.037080519836925764,
+      "policy_mae": 0.047774216865869204,
+      "mean_rows_per_seed": 509.0,
+      "completed_seeds": 2
+    },
+    {
+      "protocol": "strict_held_out",
+      "cell": "HCT116",
+      "optiprime_spearman": 0.6634988743532408,
+      "policy_spearman": 0.7926634370565676,
+      "optiprime_mae": 0.020977452152905727,
+      "policy_mae": 0.03527975416752828,
+      "mean_rows_per_seed": 493.5,
+      "completed_seeds": 2
+    },
+    {
+      "protocol": "strict_held_out",
+      "cell": "HeLa",
+      "optiprime_spearman": 0.6708944060347262,
+      "policy_spearman": 0.852589758074989,
+      "optiprime_mae": 0.014921552384145872,
+      "policy_mae": 0.03783331756599063,
+      "mean_rows_per_seed": 500.5,
+      "completed_seeds": 2
+    },
+    {
+      "protocol": "strict_held_out",
+      "cell": "MDA-MB-231",
+      "optiprime_spearman": 0.5591327871880231,
+      "policy_spearman": 0.7265311138689199,
+      "optiprime_mae": 0.04289201562415679,
+      "policy_mae": 0.047672527616098706,
+      "mean_rows_per_seed": 494.0,
+      "completed_seeds": 2
+    },
+    {
+      "protocol": "strict_held_out",
+      "cell": "NIH3T3",
+      "optiprime_spearman": 0.6974743925099791,
+      "policy_spearman": 0.7848670026729057,
+      "optiprime_mae": 0.04644953918761945,
+      "policy_mae": 0.03910299359428402,
+      "mean_rows_per_seed": 505.0,
+      "completed_seeds": 2
+    },
+    {
+      "protocol": "training_source_overlap",
+      "cell": "A549",
+      "optiprime_spearman": 0.5662869900519182,
+      "policy_spearman": 0.6398157797394286,
+      "optiprime_mae": 0.034106648734853015,
+      "policy_mae": 0.04273499959908321,
+      "mean_rows_per_seed": 2491.0,
+      "completed_seeds": 2
+    },
+    {
+      "protocol": "training_source_overlap",
+      "cell": "HCT116",
+      "optiprime_spearman": 0.6449392247962786,
+      "policy_spearman": 0.7824679852280956,
+      "optiprime_mae": 0.023877331129895464,
+      "policy_mae": 0.03268936388723624,
+      "mean_rows_per_seed": 2506.5,
+      "completed_seeds": 2
+    },
+    {
+      "protocol": "training_source_overlap",
+      "cell": "HeLa",
+      "optiprime_spearman": 0.6632886386642429,
+      "policy_spearman": 0.8197680385139825,
+      "optiprime_mae": 0.016733697122321672,
+      "policy_mae": 0.034189964320561365,
+      "mean_rows_per_seed": 2499.5,
+      "completed_seeds": 2
+    },
+    {
+      "protocol": "training_source_overlap",
+      "cell": "MDA-MB-231",
+      "optiprime_spearman": 0.5011857315330721,
+      "policy_spearman": 0.7095662450373199,
+      "optiprime_mae": 0.041635044571105534,
+      "policy_mae": 0.04077107363067822,
+      "mean_rows_per_seed": 2506.0,
+      "completed_seeds": 2
+    },
+    {
+      "protocol": "training_source_overlap",
+      "cell": "NIH3T3",
+      "optiprime_spearman": 0.673201619890055,
+      "policy_spearman": 0.7630909360734526,
+      "optiprime_mae": 0.047836454868497615,
+      "policy_mae": 0.03627614256556043,
+      "mean_rows_per_seed": 2495.0,
+      "completed_seeds": 2
+    }
+  ]
+}

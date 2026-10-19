@@ -1,0 +1,1261 @@
+# S04 正式交付（Agent C）。日期 2026-09-23。decision: 提案/未验证。
+# 承接 _drafts/B/input_output_contracts.yaml。B 起草时 A 正式目录未落盘；本文件用 A 的对象名与 EC.* 绑定。
+# 非原生复现。非 adapter。非正式查询。不定稿 S05/S06。未复制权重/Feat8/FASTQ。
+schema_version: S04_formal
+step_id: S04
+agent: B
+integrator: Agent_C
+role: 模型侧合同代理（B 起草；C 绑定 A 对象与 EC.*）
+date: '2026-09-23'
+decision: 提案
+verification_status: 未验证
+native_reproduction_claimed: false
+adapter_implemented: false
+formal_query_run: false
+v1_0_read: false
+git_commit: false
+first_layer_s04_formal_directory_present: true
+identity_boundary:
+  layer1_rules: 科学对象、实际构建、终点分子/分母、方向恢复、E1
+  layer2_this_draft: 模型消费哪些事实、预测何种量、input_contract/output_contract 提案
+  layer3_this_draft: 评价单位与状态字典对评分器的约束；不修补标签或组键
+  does_not_finalize:
+  - S05 投影合同
+  - S06 资格表
+  - 七表
+  - U_m
+  - 共同面板
+  interface_match_is_not_scientific_compatibility: true
+
+layer1_formal_binding:
+  drafted_when_layer1_formal_absent: true
+  authority:
+    scientific_identity_construct_direction_endpoint_e1_blocks: A
+    input_output_eval_units_status_representative_rows: B
+  tp53_74nt_ruling: follow_A
+  tp53_74nt_note: >
+    启发式 74 nt ≠ DeepPrime WT74；WT_sensor 恒 60 nt；完整 CorrectEdit_sensor
+    不是 oligo 连续子串；装配 hg19 为 reconstructed。DeepPrime 兼容 74 nt 产物本步未恢复。
+    模型侧对该来源 74 nt 入口保持 required_missing。禁止 hg38 补侧翼。
+  pridict2_window_ruling: two_columns_stored_separately_R0_window_unknown
+  pridict2_window_note: >
+    物理 wide_initial_target 与训练 wide_initial_train 分列。R0 未跑，live 权重拟合哪一列 unknown。
+    不得挑相关更高者。
+  zero_alignment_ruling: do_not_merge_two_zeros
+  zero_alignment_note: >
+    AMB.DP.ZERO = Feat8 处理后 0，unknown_denominator。
+    BLK.TP53.ZERO = D16 零对齐，定义未知；backsub WT%=100 不是实测全野生型。
+  co_field_to_layer1:
+    - proposal: CO.design.spacer
+      layer1_object: design_id
+    - proposal: CO.design.pbs_5to3_rna
+      layer1_object: design_id
+      recovered_rule_Gould_only: "plus: rev(RTT)+rev(PBS); minus: RTT+PBS"
+    - proposal: CO.design.rtt_5to3_rna
+      layer1_object: design_id
+    - proposal: CO.design.extension_5to3
+      layer1_object: design_id
+      native_field_Gould: PBS_RTT_5to3
+    - proposal: CO.design.scaffold
+      layer1_object: design_id
+    - proposal: CO.design.nicking_guide
+      layer1_object: design_id
+      four_family_ngRNA_column: absent
+    - proposal: CO.construct.sensor_wt_window
+      layer1_object: construct_id
+      tp53_native: WT_sensor_60nt
+    - proposal: CO.construct.sensor_edited_window
+      layer1_object: construct_id
+      tp53_native: CorrectEdit_sensor
+    - proposal: CO.construct.physical_reporter_window
+      layer1_object: construct_id
+      native_field: wide_initial_target
+      field_id: F.P2.wide_initial_target
+    - proposal: CO.construct.training_input_window
+      layer1_object: construct_id
+      native_field: wide_initial_train
+      field_id: F.P2.wide_initial_train
+    - proposal: CO.construct.barcode_or_flank
+      layer1_object: construct_id
+    - proposal: CO.target_edit.intended_allele
+      layer1_object: target_edit_id
+    - proposal: CO.locus.reference_coord
+      layer1_object: target_locus_id
+    - proposal: CO.locus.actual_integration_coord
+      layer1_object: construct_id
+      block: BLK.TRIP.LUT
+    - proposal: CO.context.cell_editor_mmr_delivery
+      layer1_object: context_id
+    - proposal: CO.edit.type_len_pos
+      layer1_object: design_id
+    - proposal: CO.measurement.endpoint_contract_id
+      layer1_object: endpoint_contract_id
+  variant_endpoint_contract_refs:
+    DeepPrime.GuideRNA_existing:
+      training_label_contract: EC.DEEPPRIME.CLINVAR.measured_pe_efficiency.v0
+      must_not_joint_mae_with: EC.TP53.D16.unfiltered_counts.v0
+      tp53_74nt: required_missing
+      tp53_direction_gould: recovered_proposal_not_task
+    DeepPrime.base_and_FT_family:
+      training_label_contracts:
+        - EC.DEEPPRIME.CLINVAR.measured_pe_efficiency.v0
+        - EC.DEEPPRIME.SMALL.293T_PE2_Conv.v0
+        - EC.DEEPPRIME.SMALL.A549_PE2max_Opti.v0
+      finetune: EC.DEEPPRIME.FINETUNE.unknown_missing_runmap.v0
+    PRIDICT2.deeppridict_existing_candidate:
+      physical_window_contract: EC.PRIDICT2.DIVERSE.library_precise_edit.v0
+      training_window_field: F.P2.wide_initial_train
+      r0_fitted_window: unknown
+      clinvar_supervision: BLK.CLINVAR.JOINT_UNSEEN
+      b1_full_window: BLK.DIVERSE.B1.FULLWIN
+    MinsePIE.relative_insertion:
+      contracts:
+        - EC.MINSEPIE.RESULTS.percIns.v0
+        - EC.MINSEPIE.SCREENDATA.percIns.v0
+      block: BLK.MINSEPIE.B2
+    OPED.predict_core:
+      parse_contract: EC.OPED.BED.parse_unknown_no_raw.v0
+    EasyPrime.PE2_score:
+      parse_contract: EC.EASYPRIME.rawX.parse_unknown_no_raw.v0
+      block: BLK.EASYPRIME.RAWX
+    ePRIDICT.light:
+      sheet12_contract: EC.PRIDICT2.SHEET12.TRIP_unverified_LUT.v0
+      block: BLK.TRIP.LUT
+    OptiPrime.PREDICT_PE:
+      pbs13_hard_limit: true
+      measurement_table_this_step: absent
+    TFM.unpublished_ordinary_baseline:
+      u01_u12: unknown
+  i_l1_to_a:
+    I.L1.WINDOW.PRIDICT2: AMB.WINDOW.TRAIN
+    I.L1.GROUP.DIVERSE:
+      - BLK.DIVERSE.B1.FULLWIN
+      - BLK.DIVERSE.NAME
+    I.L1.DIR.TP53: A_direction_recovered_Gould_only
+    I.L1.74NT.TP53: A_74nt_not_DeepPrime_WT74_required_missing
+    I.L1.EP.FEAT8:
+      - EC.DEEPPRIME.CLINVAR.measured_pe_efficiency.v0
+      - EC.TP53.D16.unfiltered_counts.v0
+    I.L1.EP.MINSEPIE: BLK.MINSEPIE.B2
+    I.L1.ZERO.D16: BLK.TP53.ZERO
+    I.L1.TRIP.LUT: BLK.TRIP.LUT
+    I.L1.PAIR.SHEET7: EC.PRIDICT2.SHEET7.reporter_endogenous_pairing.v0
+    I.L1.OPED.BED: EC.OPED.BED.parse_unknown_no_raw.v0
+    I.L1.EASYPRIME.RAWx: EC.EASYPRIME.rawX.parse_unknown_no_raw.v0
+    I.L1.CLINVAR.OBJ: BLK.CLINVAR.JOINT_UNSEEN
+    I.L1.TFM: follow_B_and_S03
+    I.L1.DP67: follow_B
+    I.L1.OPTIPRIME.PBS13: hard_limit_PBS13
+    I.L1.PRIMENET.MUT_EPI: keep_B_isolation
+    I.L1.DEEPPE.WINDOW: keep_B_isolation
+    I.L1.OPTIPRIME.CTX: keep_B_isolation
+    I.L1.OFF.PETAG: keep_B_isolation
+    I.L1.PRIDICT2.W_MU3: keep_B_isolation
+  feat8_zero_vs_d16_zero:
+    AMB.DP.ZERO: unknown_denominator
+    BLK.TP53.ZERO: undefined_no_coverage
+    do_not_merge: true
+
+asset_location_rules:
+  personal_clone: 本地资源/第三方源码 只读引用时 acquisition_status=personal_clone_inspected_not_frozen
+  s03_keys_only: keys-only 不等于原生复现
+  not_copied:
+  - weights
+  - Feat8 全表
+  - FASTQ
+  - xlsx 全表
+  feasibility_cache: PE arena/可行性审计/原始资料/ = pe_arena_feasibility_cache
+hard_limits_not_missing_downloads:
+- Diverse 保守完整 WT/产物窗口 0 多候选组
+- MinsePIE 不等于 B2 绝对效率
+- DeepPrime ClinVar 不能当 PRIDICT2.0 新监督或共同未见
+- 工程试跑不等于正式母集
+- 输出归一化不能解决分母错配
+- 选错列也可能保持高相关
+- 模型输入等价类只解释分辨力，不减少实际候选
+- 评分器不自行修补标签或组键
+- 无法确定的事实交回第一层隔离，不用通用默认值填接口
+co_field_proposals:
+  note: 以下为第二层提案名，指向本目录已落盘的第一层对象名与 endpoint_contract_id。不得把提案名写成已冻结身份或任务合格。B 起草时 A 正式目录未落盘，本正式包完成绑定。
+  fields:
+  - proposal: CO.design.spacer
+    points_to: design_id 的 spacer 合成形式（含额外 G）
+  - proposal: CO.design.pbs_5to3_rna
+    points_to: 实际 pegRNA PBS 片段，5-to-3 RNA/DNA 转录约定
+  - proposal: CO.design.rtt_5to3_rna
+    points_to: 实际 pegRNA RTT 片段
+  - proposal: CO.design.extension_5to3
+    points_to: PBS_RTT_5to3 一类已恢复延伸
+  - proposal: CO.design.scaffold
+    points_to: 方法级明确 scaffold；猜测则 unknown
+  - proposal: CO.design.nicking_guide
+    points_to: ngRNA；缺失是设计不适用，不得填距离 0
+  - proposal: CO.construct.sensor_wt_window
+    points_to: construct_id 上实际 sensor/reporter WT 序列窗
+  - proposal: CO.construct.sensor_edited_window
+    points_to: 预期产物 sensor 窗
+  - proposal: CO.construct.physical_reporter_window
+    points_to: PRIDICT2 正式表物理 reporter 窗（wide_initial_target 在正式补表）
+  - proposal: CO.construct.training_input_window
+    points_to: PRIDICT2 wide_initial_train / 另存表同名 wide_initial_target
+  - proposal: CO.construct.barcode_or_flank
+    points_to: barcode、载体接头；属构建身份
+  - proposal: CO.target_edit.intended_allele
+    points_to: target_edit_id 预期最终等位基因
+  - proposal: CO.locus.reference_coord
+    points_to: target_locus_id 参考装配坐标；可空
+  - proposal: CO.locus.actual_integration_coord
+    points_to: TRIP/reporter 实际整合位置
+  - proposal: CO.context.cell_editor_mmr_delivery
+    points_to: context_id
+  - proposal: CO.edit.type_len_pos
+    points_to: 设计几何；坐标系必须声明
+  - proposal: CO.measurement.endpoint_contract_id
+    points_to: 第一层按子实验冻结的分子/分母；本草案只引用不裁定
+postprocess_order_vocabulary:
+- native_forward
+- ensemble_mean_over_members_or_runs
+- native_inverse_transform
+- optional_library_percentile_lookup
+- optional_rank_within_author_pool
+- display_only_derived
+proposed_tasks_are_not_eligibility: true
+n_variants_expected: 29
+variants:
+- model_variant_id: DeepPrime.GuideRNA_existing
+  decision: 提案
+  s03_load_status_ceiling: keys-only 或 source_inspected 或 missing；不等于原生复现
+  complete_method_assets: 集成 model_0..4；mean/std；DeepSpCas9；ViennaRNA。权重 personal_clone_inspected_not_frozen。S03
+    keys-only 仅 model_0。
+  input_contract:
+  - co_field_proposal: CO.construct.sensor_wt_window 经第一层恢复的 74 nt 靶窗
+    native_field: target / Target / WT74_On
+    actual_object: DeepPrimeGuideRNA 强制 74 nt 靶序列窗，不是 74 个特征，不是 TP53 60 nt sensor，不是内源扩增子，不是用 hg38 补 reporter 载体侧翼
+    strand_direction: target 以入口 5-to-3 编码；PBS 必须满足 reverse_complement(pbs)==target[21-len(pbs):21]
+    coordinate_basis: 74 nt 字符串 0-based 索引；edit_pos 为入口标量（README 1-40，未按权重验收）
+    length_or_interval: 恰好 74 nt
+    requiredness: required
+    legal_missing: 无法确定性恢复 74 nt 则 required_missing，不得编造碱基
+    transform: 第一层用 oligo/链方向恢复；adapter 不重猜。GenET spacer=target[24-spacer_len:24]
+    evidence: 可行性审计/原始资料/genet_PrimeEditor.py L256-297, L350; 可行性审计 5.2B；S03 artifact_manifest
+  - co_field_proposal: CO.design.pbs_5to3_rna
+    native_field: pbs / PBS
+    actual_object: 与 74 nt 靶窗配对的 PBS；TP53 展示列 PBS 在正链为显示方向，不是直接 RNA 5-to-3
+    strand_direction: 入口内部 back_transcribe 后当作 DNA；须与 target 反向互补配对
+    coordinate_basis: 相对 nick/target[21]
+    length_or_interval: 所查入口 PBS 1-17（生成默认 7-15）；已有 guide 按实际长度
+    requiredness: required
+    legal_missing: 方向未核回则隔离，不得默认 reverse
+    transform: TP53：正链 PBS_RTT_5to3=reverse(RTT)+reverse(PBS)；负链 =RTT+PBS。再拆成 rtt+pbs 喂给 rtpbs=rtt+pbs
+    evidence: p53_design.csv peg_0/peg_2；审计 5.2A；genet L299 rtpbs=rtt+pbs
+  - co_field_proposal: CO.design.rtt_5to3_rna
+    native_field: rtt / RTT / RTlen
+    actual_object: RTT 合成片段，含编辑信息
+    strand_direction: 同 PBS 恢复规则
+    coordinate_basis: 相对 nick；RHA_len 由 edit_type/pos/len 派生
+    length_or_interval: 已有 guide 按实际
+    requiredness: required
+    legal_missing: 无
+    transform: 与 PBS 同时恢复方向；禁止只按列名交换拼接顺序
+    evidence: genet L299-304; 第一层指南 S04.3
+  - co_field_proposal: CO.edit.type_len_pos
+    native_field: edit_type, edit_len, edit_pos
+    actual_object: sub/ins/del 与 1-3 bp；大于 3 bp 不得截短通过检查
+    strand_direction: n/a
+    coordinate_basis: 入口 edit_pos 标量，不是 VRS 区间
+    length_or_interval: edit_len in {1,2,3}
+    requiredness: required
+    legal_missing: 超范围 = unsupported_input，不是填 3
+    transform: 无默认截断
+    evidence: genet L295-304
+  - co_field_proposal: CO.context.cell_editor_mmr_delivery
+    native_field: pe_system, cell_type 用于检查点目录
+    actual_object: routing_only：选择 FT/base 权重，不是新序列特征
+    strand_direction: n/a
+    coordinate_basis: n/a
+    length_or_interval: n/a
+    requiredness: 无匹配检查点不得静默换背景
+    legal_missing: 无匹配则外推变体或 missing_input
+    transform: 按预测前核实的细胞×编辑器选资产；禁止按测试表现挑权重
+    evidence: S02 DeepPrime.base_and_FT_family; S01 预测前信息边界
+  - co_field_proposal: 原生特征资产（非 CO 新信息）
+    native_field: select_cols 24 维 + seq_concat(WT74, Edited74)
+    actual_object: Tm/MFE/GC/DeepSpCas9；列名 mean.csv 不等于 mean_231124.csv
+    strand_direction: MFE_Spacer 使用 G+spacer[1:]
+    coordinate_basis: 特征列顺序必须与所用 mean/std 对齐
+    length_or_interval: 24 连续特征 + 序列张量
+    requiredness: 完整方法必需；ViennaRNA/DeepSpCas9 缺则 required_missing
+    legal_missing: 不得把缺失 Tm/MFE 填 0 冒充无结构
+    transform: (x-mean)/std；GenET 读 mean_231124.csv（PBS_len 等列名）；训练脚本 dp_utils_data.select_cols 为 PBSlen/Tm2new
+    evidence: genet L415-442, L1115-1121; dp_utils_data.py L52-55; S03 snapshots DeepPrime_base_mean.csv vs mean_231124.csv
+  output_contract:
+    head_name: PE2max_score 或 {pe_system}_score（DataFrame 插入列）
+    training_target: Feat8 Measured_PE_efficiency（作者筛选/校正后效率；ClinVar 主表配方 b97a1b7 排除字面 Test）
+    numerator_denominator: 引用 EC.DEEPPRIME.CLINVAR.measured_pe_efficiency.v0（提案，无类别计数，不可反演）；不得假定等于 EC.TP53.D16.unfiltered_counts.v0 的 corr_perc=correct/aligned
+    measurement_range: 处理后效率；原生回归可越界
+    native_transform_and_fit_range: 所查 GenET：成员平均后 exp(mean)-1。论文 softplus 是另一入口。dp_mean/dp_std 为标签侧缩放，不得与特征 mean/std
+      混用。
+    output_unit: 原生连续效率分数，不是已验收百分比合同，不是文库百分位
+    postprocess_order:
+    - load_each_pt
+    - forward
+    - mean_over_ensemble_files_in_dir
+    - exp(mean)-1
+    - insert_score_column
+    proposed_tasks_only:
+    - S01.ST.B1.exact_edit_candidate_selection
+    - S01.ST.B2.matched_endpoint_precise_edit_prediction
+    - S01.ST.B3.cross_cell_editor_source_regime
+    - S01.ST.R0.native_replay_access_check
+    not_proposed_without_more_facts:
+    - S01.ST.B6.product_purity（单头不能造纯度）
+    - 把 Test 列当独立科学测试
+  required_missing:
+  - ViennaRNA 本机未核
+  - 除 model_0 外集成未 keys-only 装入架构
+  - 官方函数可重复输出未取得
+  - 74 nt 对所有来源的 nick 换算交第一层
+  isolation_to_layer1:
+  - Feat8 终点分子/分母/窗口 vs D16 计数合同
+  - sensor 74 nt 恢复是否 E1 通过
+  - ClinVar 行的实际构建 vs 参考位点
+  layer1_formal_resolution_C:
+    feat8_contract: EC.DEEPPRIME.CLINVAR.measured_pe_efficiency.v0
+    d16_contract: EC.TP53.D16.unfiltered_counts.v0
+    joint_mae: forbidden
+    tp53_74nt: required_missing
+    tp53_74nt_not_deepprime_wt74: true
+    hg38_flank_fill: forbidden
+    gould_direction: recovered_proposal_this_source_only
+    clinvar_construct_vs_locus: still_I.L1.CLINVAR.OBJ
+- model_variant_id: DeepPrime.DeepPrime_generate
+  decision: 提案
+  s03_load_status_ceiling: keys-only 或 source_inspected 或 missing；不等于原生复现
+  input_contract:
+  - co_field_proposal: 含目标编辑标记的上下游序列
+    native_field: DeepPrime(seq) 生成路径
+    actual_object: 生成器内部再构造 74 nt target 与 PBS/RTT 组合；生成空间不等于训练空间
+    strand_direction: 同 GuideRNA
+    coordinate_basis: 生成参数 pbs_min/max 等
+    length_or_interval: 仍受 edit_len 1-3
+    requiredness: required for generate
+    legal_missing: 超出范围不能改长度后宣称支持
+    transform: 生成后再评分；B1 禁用生成替代已有候选
+    evidence: genet DeepPrime.get_all_RT_PBS; S01 B7 vs B1
+  output_contract:
+    head_name: 候选表 + DeepPrime 分数
+    training_target: 无新监督；分数来自同一套 GuideRNA 权重
+    numerator_denominator: 未测候选不是实验真值
+    measurement_range: n/a for unmeasured designs
+    native_transform_and_fit_range: 同 GuideRNA
+    output_unit: design_proposals；计算候选数不等于实验量
+    postprocess_order:
+    - enumerate_pbs_rtt
+    - score_each
+    proposed_tasks_only:
+    - S01.ST.B7.scheme_or_ngRNA_selection
+    - S01.ST.R0.native_replay_access_check
+  required_missing:
+  - 生成默认参数是否改变请求产物：unknown
+  isolation_to_layer1:
+  - 允许产物集合与共编辑是否改变 target_edit_id
+- model_variant_id: DeepPrime.base_and_FT_family
+  decision: 提案
+  s03_load_status_ceiling: keys-only 或 source_inspected 或 missing；不等于原生复现
+  input_contract:
+  - co_field_proposal: 同 GuideRNA 74 nt 合同 + context 路由
+    native_field: 检查点目录名 / pe_system / cell_type
+    actual_object: 细胞×编辑器×scaffold 独立权重；HEK PE2max 常见 20 个 final_model_*，不得与 base 五成员混记
+    strand_direction: 同 GuideRNA
+    coordinate_basis: 同 GuideRNA
+    length_or_interval: 同 GuideRNA
+    requiredness: 每个组合独立资产
+    legal_missing: 无匹配检查点=外推或 missing，禁止静默改成目标背景模型
+    transform: routing_only
+    evidence: S02/S03 DeepPrime.base_and_FT_family
+  output_contract:
+    head_name: 单一连续效率分数（入口变换绑定该检查点）
+    training_target: base：ClinVar；FT：Small 子表配方线索，非正式权重认证
+    numerator_denominator: 同 GuideRNA 未冻结
+    measurement_range: 同入口
+    native_transform_and_fit_range: 不得混用 softplus 与 exp-1；不得混用不同 mean/std 文件名
+    output_unit: 原生分数
+    postprocess_order:
+    - select_checkpoint
+    - ensemble_that_checkpoint
+    - native_inverse
+    proposed_tasks_only:
+    - S01.ST.B1.exact_edit_candidate_selection
+    - S01.ST.B2.matched_endpoint_precise_edit_prediction
+    - S01.ST.B3.cross_cell_editor_source_regime
+    - S01.ST.R0.native_replay_access_check
+  required_missing:
+  - 各 FT 检查点未逐文件哈希/装载
+  isolation_to_layer1:
+  - 两个 BioProject 与 FineTune 条件映射
+- model_variant_id: DeepPrime.Off_specified_site
+  decision: 提案
+  s03_load_status_ceiling: keys-only 或 source_inspected 或 missing；不等于原生复现
+  input_contract:
+  - co_field_proposal: 在靶 pegRNA + 指定脱靶 74 nt 上下文
+    native_field: on-target DeepPrime 特征 + off-context 74 nt + mismatch
+    actual_object: 指定位点打分，不是全基因组发现；发现器属 Cas-OFFinder 另记
+    strand_direction: 同 74 nt 合同
+    coordinate_basis: 指定 off 位点窗口
+    length_or_interval: 74 nt off-context
+    requiredness: required 指定位点序列
+    legal_missing: 未验证位点不得当真阴性
+    transform: 不得由在靶效率头补造脱靶
+    evidence: S02 DeepPrime.Off; S01 B6
+  output_contract:
+    head_name: predicted_off_target_editing_efficiency（指定位点）
+    training_target: unknown（train_off.py 可见，成员 unknown）
+    numerator_denominator: 指定位点脱靶编辑量；与在靶精确产物分母不同
+    measurement_range: unknown until native docs/weights
+    native_transform_and_fit_range: required_missing 直至入口冻结
+    output_unit: 指定位点风险分数，不是发现率
+    postprocess_order:
+    - native_forward_off
+    proposed_tasks_only:
+    - S01.ST.B6.offtarget_risk
+    - S01.ST.R0.native_replay_access_check
+  required_missing:
+  - Off 权重未 load；PE-tag 终点是否同合同 unknown
+  isolation_to_layer1:
+  - PE-tag 捕获终点 vs 指定位点打分
+- model_variant_id: PRIDICT.v1_intended_unintended_unedited
+  decision: 提案
+  s03_load_status_ceiling: keys-only 或 source_inspected 或 missing；不等于原生复现
+  input_contract:
+  - co_field_proposal: CO.construct WT/产物序列对 + pegRNA 特征
+    native_field: 参考/编辑后序列；约 67 个预计算 pegRNA 特征（S02 文献整理）
+    actual_object: PRIDICT 1.0 产物三类，不是 PRIDICT2 双细胞相对头
+    strand_direction: 物理窗口 vs 训练视图未逐入口冻结，交回隔离
+    coordinate_basis: unknown_file_level（PE Arena 无 v1 推理 py 缓存）
+    length_or_interval: unknown；不得继承 PRIDICT2 99 nt 叙事
+    requiredness: 序列对 required；特征函数缺则 required_missing
+    legal_missing: 窗口未冻则不得用 PRIDICT2 预处理顶替
+    transform: 禁止把 PRIDICT2 头/维度当作 v1；W_mu (3,72) 形状相同不等于科学相同
+    evidence: S02 PRIDICT.v1; S03 decoder.pkl W_mu (3,72) keys-only
+  output_contract:
+    head_name: p_intended / p_unintended / p_no_edit（提案，待官方列名核）
+    training_target: Library-1 类三类产物（论文 n约92423；成员清单 unknown）
+    numerator_denominator: 三类须互斥且同分母才可派生纯度 E/(E+I)；分母 0 abstain
+    measurement_range: 论文声明跨实验绝对百分比需校准；非正式验收
+    native_transform_and_fit_range: keys-only 见 W_mu (3,72)；反变换未跑官方函数
+    output_unit: 三类产物量；不得无条件当绝对效率百分比
+    postprocess_order:
+    - ensemble_run_0_to_4_if_native
+    - native_inverse_unknown
+    proposed_tasks_only:
+    - S01.ST.B1.exact_edit_candidate_selection
+    - S01.ST.B2.matched_endpoint_precise_edit_prediction
+    - S01.ST.B6.product_purity
+    - S01.ST.R0.native_replay_access_check
+  required_missing:
+  - v1 推理源码未进 PE Arena 缓存
+  - 完整 11x5 pkl 未齐读
+  - 窗口合同
+  isolation_to_layer1:
+  - PRIDICT 2023 HT 物理构建与三类分母
+  - v1 与 v2 不得因 W_mu 同形状合并
+- model_variant_id: PRIDICT2.deeppridict_existing_candidate
+  decision: 提案
+  s03_load_status_ceiling: keys-only 或 source_inspected 或 missing；不等于原生复现
+  complete_method_assets: Model A pridict1_1 / Model B pridict1_2；每实验 run_0..4 x 17 pkl；百分位 CSV；DeepCas9_Final。pkl=personal_clone_inspected_not_frozen。默认
+    run_ids=[0] 不等于 --use_5folds。
+  input_contract:
+  - co_field_proposal: CO.construct.physical_reporter_window
+    native_field: 正式补表 sheet2 列 wide_initial_target
+    actual_object: 物理 reporter 构建窗。barcode=CGGTGCAT 正式值以 CACCGTGG 起、99 nt，与训练窗不同
+    strand_direction: 表内 Target-Strand / 注释区间；CGGTGCAT protospacerlocation_only_initial=[10,29] 即 19 nt
+    coordinate_basis: 字符串索引 + PBS/RT location；create_datatensor 按 start_seq-wsize 切片，默认 wsize=20，上限 150 bp，不是全体硬限制
+      99
+    length_or_interval: 本行 99 nt；短窗合法路径待 R0，禁止补碱基
+    requiredness: 已有候选评分需要标明读入的是物理还是训练窗
+    legal_missing: 缺完整窗不等于自动不合格；缺的是该视图
+    transform: 禁止用列名把正式表与 splits 表互换。predict._process_df 读取字面 wide_initial_target：传入哪张表，模型就看见哪套序列
+    evidence: pridict2_predict.py L83-86; pridict2_dataset.py L220-246; barcode CGGTGCAT；审计 2.2；panel_counts n_groups_ge2=0
+  - co_field_proposal: CO.construct.training_input_window
+    native_field: 正式表 wide_initial_train；另存 Diverse 表的 wide_initial_target
+    actual_object: 训练/推理常用的非物理侧翼窗。CGGTGCAT 该列等于 splits 的 wide_initial_target。22956 行跨文件同名 target 全部不同，标签差仅导出精度
+    strand_direction: 同注释
+    coordinate_basis: 同 datatensor
+    length_or_interval: 本行 99 nt
+    requiredness: R0 必须查明发布权重实际拟合哪一列
+    legal_missing: 未查明则接口能跑也不等于科学兼容
+    transform: 不得默认选用使相关更高的那一列
+    evidence: 可行性审计/结果/pridict2_version_comparison.csv
+  - co_field_proposal: CO.design.spacer
+    native_field: spacer（20 nt）vs protospacer 注释 19 nt
+    actual_object: 额外 G + 19 nt 靶结合；字面 20 vs 19 拒绝会误伤全部完整记录
+    strand_direction: 与 PBS/RTT 注释一致
+    coordinate_basis: location 列表
+    length_or_interval: 20 nt spacer
+    requiredness: required
+    legal_missing: 无
+    transform: 不得把 spacer_len 改成 19 后直接通过
+    evidence: 审计 5.2C；CGGTGCAT spacer=GCCAGTTAGCCACTGGCAAC
+  - co_field_proposal: CO.design.pbs_5to3_rna / rtt_5to3_rna
+    native_field: PBS, RTT, PBSlocation, RT location
+    actual_object: 已有候选表 PBS/RTT；B1 关闭会改产物的自动共编辑
+    strand_direction: 表内序列 5-to-3
+    coordinate_basis: location 注释
+    length_or_interval: 变长
+    requiredness: required for existing-candidate
+    legal_missing: 无
+    transform: deeppridict 绕开生成重选
+    evidence: S02 scoring_entry deeppridict
+  - co_field_proposal: CO.context.cell_editor_mmr_delivery
+    native_field: dataset_name / decoder HEK vs K562
+    actual_object: HEK293T(MMR-) 与 K562(MMR+) 双头；不是用细胞名当序列特征
+    strand_direction: n/a
+    coordinate_basis: n/a
+    length_or_interval: n/a
+    requiredness: 选头必须预测前冻结
+    legal_missing: 查询细胞无头则未条件化外推，不踢出能力分母
+    transform: 不得按测试表现选 HEK/K562 头
+    evidence: S03 decoder_HEK.pkl W_mu (3,72)；另有 decoder_K562
+  output_contract:
+    head_name: 细胞特异相对效率分数（HEK/K562）。W_mu out_features=3 的科学身份未冻结，不得因形状与 v1 相同写成 intended/unintended/unedited
+    training_target: Diverse HEK/K562 averageedited 等；Model B 另用全部 DeepPrime ClinVar 288793 含原 Test，不是新监督
+    numerator_denominator: 引用 EC.PRIDICT2.DIVERSE.library_precise_edit.v0（提案）；物理窗 F.P2.wide_initial_target 与训练窗 F.P2.wide_initial_train 分列；R0 拟合窗 unknown
+    measurement_range: 作者百分比类字段；百分位另绑 20230913_Library_Diverse_Ranking_Percentile.csv
+    native_transform_and_fit_range: '非 MLP: torch.exp(y_hat_logit)；MLP: exp-1。默认 run_0；五折平均另记录且不等于逐行 OOF'
+    output_unit: 相对效率分数；rank 与文库百分位分列；百分位不得在 PE Arena 测试集重定义
+    postprocess_order:
+    - forward_run
+    - optional_mean_runs
+    - exp_or_expm1
+    - optional_author_percentile_lookup
+    - display_rank
+    proposed_tasks_only:
+    - S01.ST.B1.exact_edit_candidate_selection
+    - S01.ST.B2.matched_endpoint_precise_edit_prediction
+    - S01.ST.B3.cross_cell_editor_source_regime
+    - S01.ST.B5.sensor_to_endogenous_or_in_vivo_regime
+    - S01.ST.R0.native_replay_access_check
+    blocked_by_hard_limit: 保守完整窗口 B1：0 多候选组。同 Name 不等于同构建（deletion_0 两 barcode 两窗）。
+  required_missing:
+  - 官方函数未跑故不知默认读物理窗还是 train 窗
+  - Model B/K562/DeepCas9 未 load
+  - ePRIDICT 轨道未下载故不能乘进本变体
+  isolation_to_layer1:
+  - 物理窗 vs train 窗哪一个是发布权重拟合对象
+  - sheet7 配对完整性
+  - sheet12 不等于完整整合 LUT
+  - Diverse 侧翼/barcode 哪些差异可忽略（当前不得放宽）
+- model_variant_id: PRIDICT2.pegRNA_design_generate
+  decision: 提案
+  s03_load_status_ceiling: keys-only 或 source_inspected 或 missing；不等于原生复现
+  input_contract:
+  - co_field_proposal: editseq（含 (ref/alt)）
+    native_field: sequence_name, editseq
+    actual_object: 生成入口；silent bystander 等可改变产物
+    strand_direction: editseq 标记
+    coordinate_basis: 生成器内部
+    length_or_interval: 常见生成 99 nt 不是硬限制
+    requiredness: required for generate
+    legal_missing: n/a
+    transform: B1 必须关闭；允许共同优化走 B7
+    evidence: S02 PRIDICT2.pegRNA_design_generate
+  output_contract:
+    head_name: 候选表、双头分数、百分位、可选 ngRNA/寡核苷酸
+    training_target: 同评分变体权重
+    numerator_denominator: 未测设计保持未知
+    measurement_range: n/a
+    native_transform_and_fit_range: 同评分
+    output_unit: design_proposals；ngRNA 选项不是 PE3 效率头
+    postprocess_order:
+    - generate
+    - score
+    proposed_tasks_only:
+    - S01.ST.B7.scheme_or_ngRNA_selection
+    - S01.ST.R0.native_replay_access_check
+  required_missing:
+  - 各 add-on 是否改变请求产物
+  isolation_to_layer1:
+  - 生成选项与 target_edit_id 是否仍相同
+- model_variant_id: DeepPE.DeepPE_score
+  decision: 提案
+  s03_load_status_ceiling: keys-only 或 source_inspected 或 missing；不等于原生复现
+  input_contract:
+  - co_field_proposal: CO.design + 该子模型专用窗
+    native_field: Code 2 文件级未核
+    actual_object: 文献整理 47 nt 宽靶 + 17-37 nt RTT+PBS one-hot + 约 20 生物特征；不得填给 DeepPrime 74 nt 或 TFM
+    strand_direction: unknown
+    coordinate_basis: unknown
+    length_or_interval: unknown；不得借用 DeepPrime 74 或 PRIDICT2 99
+    requiredness: 专用权重配对 required
+    legal_missing: 权重 missing 则 required_missing；PrimeNet 仓内 deeppe.pth 禁止冒充
+    transform: 三子模型不得拼成同一 output_contract
+    evidence: S02/S03 DeepPE；权重 reconstructible_not_fetched
+  output_contract:
+    head_name: DeepPE prediction score（连续 PE2 效率）
+    training_target: 作者 HT；成员 unknown；自身 SRA/GEO unknown
+    numerator_denominator: unknown 直至补表/代码
+    measurement_range: unknown
+    native_transform_and_fit_range: required_missing
+    output_unit: DeepPE prediction score（连续 PE2 效率）；不得与另两子模型混输出
+    postprocess_order:
+    - native_unknown
+    proposed_tasks_only:
+    - S01.ST.B1.exact_edit_candidate_selection
+    - S01.ST.B2.matched_endpoint_precise_edit_prediction
+    - S01.ST.R0.native_replay_access_check
+  required_missing:
+  - Code2 文件-权重配对
+  isolation_to_layer1:
+  - DeepPE 自身实验对象与 processed 表线索
+- model_variant_id: DeepPE.PE_type
+  decision: 提案
+  s03_load_status_ceiling: keys-only 或 source_inspected 或 missing；不等于原生复现
+  input_contract:
+  - co_field_proposal: CO.design + 该子模型专用窗
+    native_field: Code 2 文件级未核
+    actual_object: 与主模型不同设计空间；窗口/特征 unknown_file_level
+    strand_direction: unknown
+    coordinate_basis: unknown
+    length_or_interval: unknown；不得借用 DeepPrime 74 或 PRIDICT2 99
+    requiredness: 专用权重配对 required
+    legal_missing: 权重 missing 则 required_missing；PrimeNet 仓内 deeppe.pth 禁止冒充
+    transform: 三子模型不得拼成同一 output_contract
+    evidence: S02/S03 DeepPE；权重 reconstructible_not_fetched
+  output_contract:
+    head_name: PE_type prediction score
+    training_target: 作者 HT；成员 unknown；自身 SRA/GEO unknown
+    numerator_denominator: unknown 直至补表/代码
+    measurement_range: unknown
+    native_transform_and_fit_range: required_missing
+    output_unit: PE_type prediction score；不得与另两子模型混输出
+    postprocess_order:
+    - native_unknown
+    proposed_tasks_only:
+    - S01.ST.B1.exact_edit_candidate_selection
+    - S01.ST.R0.native_replay_access_check
+  required_missing:
+  - Code2 文件-权重配对
+  isolation_to_layer1:
+  - DeepPE 自身实验对象与 processed 表线索
+- model_variant_id: DeepPE.PE_position
+  decision: 提案
+  s03_load_status_ceiling: keys-only 或 source_inspected 或 missing；不等于原生复现
+  input_contract:
+  - co_field_proposal: CO.design + 该子模型专用窗
+    native_field: Code 2 文件级未核
+    actual_object: 独立位置比较空间；unknown_file_level
+    strand_direction: unknown
+    coordinate_basis: unknown
+    length_or_interval: unknown；不得借用 DeepPrime 74 或 PRIDICT2 99
+    requiredness: 专用权重配对 required
+    legal_missing: 权重 missing 则 required_missing；PrimeNet 仓内 deeppe.pth 禁止冒充
+    transform: 三子模型不得拼成同一 output_contract
+    evidence: S02/S03 DeepPE；权重 reconstructible_not_fetched
+  output_contract:
+    head_name: PE_position prediction score
+    training_target: 作者 HT；成员 unknown；自身 SRA/GEO unknown
+    numerator_denominator: unknown 直至补表/代码
+    measurement_range: unknown
+    native_transform_and_fit_range: required_missing
+    output_unit: PE_position prediction score；不得与另两子模型混输出
+    postprocess_order:
+    - native_unknown
+    proposed_tasks_only:
+    - S01.ST.B1.exact_edit_candidate_selection
+    - S01.ST.R0.native_replay_access_check
+  required_missing:
+  - Code2 文件-权重配对
+  isolation_to_layer1:
+  - DeepPE 自身实验对象与 processed 表线索
+- model_variant_id: DeepPE.quantification_scripts
+  decision: 提案
+  s03_load_status_ceiling: keys-only 或 source_inspected 或 missing；不等于原生复现
+  input_contract:
+  - co_field_proposal: 测序/计数材料
+    native_field: Supplementary Code 1
+    actual_object: 定量脚本，不是预测模型
+    strand_direction: n/a
+    coordinate_basis: n/a
+    length_or_interval: n/a
+    requiredness: 不作为模型入口
+    legal_missing: n/a
+    transform: 不得当作 DeepPE_score
+    evidence: S02 inference_status=not_applicable
+  output_contract:
+    head_name: 实验效率定量（非模型预测）
+    training_target: 不适用
+    numerator_denominator: 作者定量合同，交第一层
+    measurement_range: n/a model
+    native_transform_and_fit_range: n/a
+    output_unit: 测量，不是预测
+    postprocess_order: []
+    proposed_tasks_only:
+    - S01.ST.R0.native_replay_access_check
+  required_missing:
+  - Code1 与补表对应
+  isolation_to_layer1:
+  - 定量窗口与分母
+- model_variant_id: OptiPrime.PREDICT_PE
+  decision: 提案
+  s03_load_status_ceiling: keys-only 或 source_inspected 或 missing；不等于原生复现
+  input_contract:
+  - co_field_proposal: 完整 pegRNA/PBS/RTT 与编辑前后序列 + 机制描述符
+    native_field: PREDICT_PE.py 表字段；禁止文件名 stem.split 作为默认预测输入
+    actual_object: 已有候选预测；背景因子与时间为 routing/参数，须 reference_context_id
+    strand_direction: 序列 5-to-3 按作者表；未核则隔离
+    coordinate_basis: 机制描述符坐标系 unknown until source
+    length_or_interval: Lib-MMR/Lib-CV PBS=13 是设计约束，不能评任意 PBS 优化
+    requiredness: 序列与机制描述符 required；背景因子资产 required_missing
+    legal_missing: 缺失时间不得把代码默认值当成观测时长
+    transform: 文件名捷径 forbidden。不得按测试来源挑实验室因子
+    evidence: S02 OptiPrime.PREDICT_PE; S01 预测前黑名单
+  output_contract:
+    head_name: predicted_editing_percent = 100 * c6(t)（ODE 终点）；辅助头另登记
+    training_target: 论文新实验 vs 复用 Chen/CFTR/PRJNA1211588 必须分列。拟用查询暴露 unknown
+    numerator_denominator: ODE 状态 c6 解释的编辑比例；不等于 MinsePIE percIns 或 D16 corr_perc
+    measurement_range: 百分比展示；原生是否有界未跑官方函数
+    native_transform_and_fit_range: weights 与 graphs/pe_model.rx 未取回
+    output_unit: predicted percent；伪速率中间量不是终点
+    postprocess_order:
+    - load_rx_and_weights
+    - integrate_to_t
+    - scale_100
+    proposed_tasks_only:
+    - S01.ST.B1.exact_edit_candidate_selection
+    - S01.ST.B2.matched_endpoint_precise_edit_prediction
+    - S01.ST.B3.cross_cell_editor_source_regime
+    - S01.ST.R0.native_replay_access_check
+  required_missing:
+  - weights 与反应图 reconstructible_not_fetched
+  - 背景回退初始化语义
+  isolation_to_layer1:
+  - 新测 PRJNA1314411 vs 复用身份
+  - PBS=13 子文库不得扩成任意 PBS
+- model_variant_id: OptiPrime.DESIGN_PE
+  decision: 提案
+  s03_load_status_ceiling: keys-only 或 source_inspected 或 missing；不等于原生复现
+  input_contract:
+  - co_field_proposal: unedited 序列须从 protospacer 上游 4 bp 起
+    native_field: DESIGN_PE.py JSON job
+    actual_object: 方案生成；可改变允许组件
+    strand_direction: 作者约定
+    coordinate_basis: protospacer-4bp
+    length_or_interval: 生成空间不等于已测池
+    requiredness: required for generate
+    legal_missing: n/a
+    transform: B1 不得用 DESIGN 替换已测池
+    evidence: S02 DESIGN_PE
+  output_contract:
+    head_name: 设计提案 + 预测百分比
+    training_target: 同 PREDICT 权重
+    numerator_denominator: 未测保持未知
+    measurement_range: n/a
+    native_transform_and_fit_range: 同 PREDICT
+    output_unit: design_proposals
+    postprocess_order:
+    - enumerate
+    - predict
+    proposed_tasks_only:
+    - S01.ST.B7.scheme_or_ngRNA_selection
+    - S01.ST.R0.native_replay_access_check
+  required_missing:
+  - DESIGN 与 PREDICT 默认时间/背景是否一致
+  isolation_to_layer1:
+  - 允许产物集合
+- model_variant_id: MinsePIE.relative_insertion
+  decision: 提案
+  s03_load_status_ceiling: keys-only 或 source_inspected 或 missing；不等于原生复现
+  input_contract:
+  - co_field_proposal: 插入序列 + spacer/PBS/HA + MMR 背景（仅当来源明确）
+    native_field: insertion, spacer, PBS, HA, mmr；feat_core 约 10 特征
+    actual_object: 同位点插入相对丰度预测，不是单 guide 绝对编辑概率
+    strand_direction: 插入与 RTT 方向按作者 dataprep；未核回则隔离，禁止默认 mmr=0 掩盖未知背景
+    coordinate_basis: 四命名靶点（FANCF/HEK3/CLYBL/EMX1），不是全基因组 locus_id
+    length_or_interval: 变长插入；结构参照随机序列不等于实验标签
+    requiredness: 插入与 pegRNA 组件 required；MMR 未知则 missing 或显式未知，不得填 0
+    legal_missing: 权重 .sav missing；ViennaRNA missing
+    transform: 标签 z 按 axis_name 的 percIns mean/std（dataprep L578-583）。特征 VF/Tm 随机结构参照 mean/std 分列。禁止用查询集重算 z 仍称零样本。
+    evidence: minsepie_modelling.py y=percIns_z; minsepie_screendata.csv Gly4; minsepie_dataprep.py
+  output_contract:
+    head_name: percIns_z_pred；可选 percIns_predicted=z*std+mean（仅当 mean/std 对象合法对应）
+    training_target: percIns_z。发布 percIns 含 Set1/Set2 缩放：CLYBL x1.593419 等，不能用当前共同设计均值覆盖
+    numerator_denominator: 混池：目标插入频率 / guide 插入频率。不能代数反演为单候选绝对 PE 概率，故 B2 资格零
+    measurement_range: 相对比例尺度；3171 行 percIns 不等于所列重复算术均值
+    native_transform_and_fit_range: 建模 test_size=0.3 seed=0，不是五折。部署模型与 screen 成员对应 unknown
+    output_unit: 相对 z / 相对 percIns；仿射变换不改变分母，不能进入绝对效率真值池
+    postprocess_order:
+    - predict_z
+    - optional_scale_with_declared_mean_std_not_query_set
+    proposed_tasks_only:
+    - S01.ST.INS.relative_insertion_abundance
+    - S01.ST.B7.scheme_or_ngRNA_selection
+    - S01.ST.R0.native_replay_access_check
+  required_missing:
+  - MinsePIE.sav reconstructible_not_fetched
+  - 结构参照种子
+  isolation_to_layer1:
+  - 相对终点合同冻结
+  - 缩放拟合成员（当前交集不能重现 CLYBL/EMX1 乘数）
+  - 无 SRA
+- model_variant_id: OPED.predict_core
+  decision: 提案
+  s03_load_status_ceiling: keys-only 或 source_inspected 或 missing；不等于原生复现
+  input_contract:
+  - co_field_proposal: 含 20 nt protospacer 的靶 DNA + 可变 PBS/RTT
+    native_field: 官方五列 BED：EndLocation 为编辑位置，忽略 StartLocation；替换示例 A(/T) 与 PrimeDesign (A/T) 不同
+    actual_object: 编码/预测核心；不同文库分支对 extension 反向互补与切片不同
+    strand_direction: 分支相关，不得通用 BED 解析器
+    coordinate_basis: EndLocation 点，不是标准 BED 区间
+    length_or_interval: k-mer 字典与分支最大长度/补零；改变批次不得无声明改 padding
+    requiredness: 权重+字典+max-len required_missing
+    legal_missing: 不得用全局默认 padding 填接口
+    transform: 保存组装与完整来源行
+    evidence: 第一层指南 S04.2 OPED 案例；S02 OPED.predict_core
+  output_contract:
+    head_name: oped_editing_score（排序为主）
+    training_target: 公开数据来自 DeepPE/Easy-Prime/PRIDICT 等（论文）；成员级暴露 unknown
+    numerator_denominator: unknown；论文另有在 PRIDICT 标签上重训的三类头须另登记变体
+    measurement_range: unknown
+    native_transform_and_fit_range: required_missing
+    output_unit: 排序分数；不得继承 PRIDICT 三类概率
+    postprocess_order:
+    - native_unknown
+    proposed_tasks_only:
+    - S01.ST.B1.exact_edit_candidate_selection
+    - S01.ST.R0.native_replay_access_check
+  required_missing:
+  - 权重、k-mer 字典、分支最大长度
+  isolation_to_layer1:
+  - BED EndLocation 与来源行语法版本
+  - 设计库无真值则不能当评测 N
+- model_variant_id: OPED.design_or_web
+  decision: 提案
+  s03_load_status_ceiling: keys-only 或 source_inspected 或 missing；不等于原生复现
+  input_contract:
+  - co_field_proposal: 网页专有坐标/ID
+    native_field: web help schema
+    actual_object: 计算设计，不是实验真值
+    strand_direction: unknown
+    coordinate_basis: 网页坐标不等于核心 BED 自动等同
+    length_or_interval: unknown
+    requiredness: 与预测核心分列
+    legal_missing: 网页与核心是否同一部署 unknown
+    transform: 设计数量不计实验量
+    evidence: S02 OPED.design_or_web
+  output_contract:
+    head_name: 排序 pegRNA / 推荐组合
+    training_target: unknown_for_web_cache
+    numerator_denominator: 无实测则无终点
+    measurement_range: n/a
+    native_transform_and_fit_range: n/a
+    output_unit: design_proposals；不伪造效率真值
+    postprocess_order:
+    - web_or_rule
+    proposed_tasks_only:
+    - S01.ST.B7.scheme_or_ngRNA_selection
+  required_missing:
+  - 网页后端权重
+  isolation_to_layer1:
+  - OPEDVar 稳定导出身份
+- model_variant_id: EasyPrime.PE2_score
+  decision: 提案
+  s03_load_status_ceiling: keys-only 或 source_inspected 或 missing；不等于原生复现
+  input_contract:
+  - co_field_proposal: 完整 sgRNA/PBS/RTT（PE2 无 ngRNA 不得填距离 0）
+    native_field: rawX 前五列 VCF 身份 + 组件行 type/seq/chr/start/end/strand
+    actual_object: 同一 sample_ID 四行是四组件不是四候选
+    strand_direction: 逐组件 strand；重复 chr 字段按位置解析
+    coordinate_basis: 组件 start/end，不是自动改名后的同名 chr
+    length_or_interval: 23 个固定特征（S02）；DeepSpCas9 上游
+    requiredness: 特征是否含标签统计 unknown，未证明前不得当零泄漏
+    legal_missing: rawX 文件未取得；GSE175955 新测 vs Anzalone 复分析未拆
+    transform: topX 已筛选，不能替代完整 B1 池；第 12 列预测效率不是实测
+    evidence: S03 _drafts/A/snapshots/easyprime_rawX_four_component_rows_2026-09-17.md
+  output_contract:
+    head_name: predicted PE2 efficiency
+    training_target: 多个已发表扩增子来源（论文）；成员 unknown
+    numerator_denominator: unknown
+    measurement_range: unknown
+    native_transform_and_fit_range: PE2_model_final.py 宣布未装载
+    output_unit: 预测 PE2 效率；不等于 PE3 组合
+    postprocess_order:
+    - aggregate_rawX_to_candidate
+    - xgb_predict
+    proposed_tasks_only:
+    - S01.ST.B1.exact_edit_candidate_selection
+    - S01.ST.B2.matched_endpoint_precise_edit_prediction
+    - S01.ST.R0.native_replay_access_check
+  required_missing:
+  - 模型文件、rawX 实测文件、新测/复分析拆分
+  isolation_to_layer1:
+  - 四组件行身份
+  - Anzalone 复分析不得并入新测 N
+- model_variant_id: EasyPrime.PE3_combo_and_generate
+  decision: 提案
+  s03_load_status_ceiling: keys-only 或 source_inspected 或 missing；不等于原生复现
+  input_contract:
+  - co_field_proposal: pegRNA-ngRNA 组合四行
+    native_field: rawX type in {sgRNA,PBS,RTT,ngRNA}
+    actual_object: PE3 组合身份；缺失 ngRNA 是设计不适用
+    strand_direction: 逐组件
+    coordinate_basis: 同 PE2 解析警告
+    length_or_interval: 组合
+    requiredness: 四角色完整
+    legal_missing: 不得用 PE2 分数冒充
+    transform: 生成与评分分列；两条 guide 分数不得相乘当联合效率
+    evidence: S01 B7; S03 easyprime snapshot
+  output_contract:
+    head_name: predicted PE3 efficiency
+    training_target: unknown_member_level
+    numerator_denominator: 组合终点 unknown
+    measurement_range: unknown
+    native_transform_and_fit_range: PE3_model_final.py 未装载
+    output_unit: PE3 组合预测
+    postprocess_order:
+    - combo_score
+    proposed_tasks_only:
+    - S01.ST.B1.exact_edit_candidate_selection
+    - S01.ST.B7.scheme_or_ngRNA_selection
+  required_missing:
+  - PE3 模型文件
+  isolation_to_layer1:
+  - 联合设计角色表
+- model_variant_id: PrimeNet.with_epigenetics
+  decision: 提案
+  s03_load_status_ceiling: keys-only 或 source_inspected 或 missing；不等于原生复现
+  input_contract:
+  - co_field_proposal: CO.construct 序列窗 + CO.locus.actual_integration_coord 上的表观
+    native_field: wide_initial_target / wide_mutated_target；initial/mutated DNase 与 methylation；位置注释
+    actual_object: 伪图像；表观字母 Y 编为 1、其他为 0，未知可能被静默当无信号。必须对实际被编辑物理位置。sensor 来源基因组坐标不得替代整合位置。
+    strand_direction: 序列窗 5-to-3
+    coordinate_basis: 位置注释端点语义按原生切片确认
+    length_or_interval: processed 表 schema（S03 A 快照）；表未复制
+    requiredness: 匹配细胞/组装轨道 required；缺轨道不得借不相干位置
+    legal_missing: 填零冒充无信号 forbidden；应改用 no_epigenetics 或 missing_input
+    transform: Dataset 仍读 Validly_Edited 等标签字段；无标签推理须证明不依赖占位标签。mutated 表观是否预测前映射=unknown，隔离
+    evidence: S02 PrimeNet.with_epigenetics; S03 PrimeNet.pth zip 损坏；personal_clone_inspected_not_frozen 文件存在不等于已装载
+  output_contract:
+    head_name: valid / unedited / erroneous 三类（不得沿用其他模型数组下标）
+    training_target: Validly_Edited, Unedited, Erroneously_Edited
+    numerator_denominator: 三类编辑结局；纯度另合同
+    measurement_range: 作者 processed 比例
+    native_transform_and_fit_range: 权重未装载（损坏副本禁用）
+    output_unit: 三类效率；重训目录不是原版
+    postprocess_order:
+    - native_unknown
+    proposed_tasks_only:
+    - S01.ST.B1.exact_edit_candidate_selection
+    - S01.ST.B2.matched_endpoint_precise_edit_prediction
+    - S01.ST.B5.sensor_to_endogenous_or_in_vivo_regime
+    - S01.ST.B6.product_purity
+    - S01.ST.R0.native_replay_access_check
+  required_missing:
+  - 可读 PrimeNet.pth
+  - 匹配轨道
+  isolation_to_layer1:
+  - 实际整合位置
+  - mutated 表观合法性
+  - 占位标签泄漏
+- model_variant_id: PrimeNet.no_epigenetics
+  decision: 提案
+  s03_load_status_ceiling: keys-only 或 source_inspected 或 missing；不等于原生复现
+  input_contract:
+  - co_field_proposal: 序列与位置注释，不含 DNase/甲基化通道
+    native_field: PrimeNet_noEpigenetics.pth 路径
+    actual_object: 缺表观时的合法变体，不能对 with_epigenetics 填零
+    strand_direction: 同序列窗
+    coordinate_basis: 位置注释
+    length_or_interval: unknown 是否与三类头完全相同
+    requiredness: 专用权重
+    legal_missing: 不得借用含表观权重
+    transform: 无
+    evidence: S02/S03 PrimeNet.no_epigenetics 未装载；个人克隆文件存在
+  output_contract:
+    head_name: 须按该头核验；本步 unknown 是否与三类完全相同
+    training_target: unknown 相对含表观是否同数据
+    numerator_denominator: unknown
+    measurement_range: unknown
+    native_transform_and_fit_range: 未装载
+    output_unit: unknown until verified
+    postprocess_order:
+    - native_unknown
+    proposed_tasks_only:
+    - S01.ST.B1.exact_edit_candidate_selection
+    - S01.ST.B2.matched_endpoint_precise_edit_prediction
+    - S01.ST.R0.native_replay_access_check
+  required_missing:
+  - 装载与输出合同核验
+  isolation_to_layer1:
+  - 论文是否将该文件作为正式发布权重
+- model_variant_id: ePRIDICT.light
+  decision: 提案
+  s03_load_status_ceiling: keys-only 或 source_inspected 或 missing；不等于原生复现
+  input_contract:
+  - co_field_proposal: CO.locus.actual_integration_coord 或内源 hg38 实际受编辑位置
+    native_field: chromosome, position_hg38；窗口 100/1000/2000/5000 bp；pyBigWig 0-based half-open
+    actual_object: 染色质可编辑性分数，不是 pegRNA 效率。训练于 K562。sheet12 有 ENCODE 窗均值但是否等于模型输入 unknown。
+    strand_direction: n/a
+    coordinate_basis: hg38 0-based half-open
+    length_or_interval: 多尺度窗
+    requiredness: 实际位置 required；序列来源坐标不得替代
+    legal_missing: 缺覆盖 vs 真零分别拒绝；轨道未下载=required_missing
+    transform: 不得与 PRIDICT2 分数相乘称原生模型；位置缺失不得借轨道
+    evidence: S02 ePRIDICT.light; S03 轨道未取；sheet12 barcode=TTGAGGTGTACCGGAG chr3:5775523
+  output_contract:
+    head_name: epridict_score 与 genome_percentile（参考基因组位置分布，不是当前测试池）
+    training_target: K562 ENCODE 可编辑性；不是 PE 效率监督
+    numerator_denominator: 位置级染色质分数
+    measurement_range: unknown 直至权重
+    native_transform_and_fit_range: 约 6 轨道 / 5.3GB，未下载
+    output_unit: 染色质分数；同位点候选全并列可如实评估，不能靠虚构位置制造差异
+    postprocess_order:
+    - read_bigwig
+    - aggregate_windows
+    - xgb
+    proposed_tasks_only:
+    - S01.ST.B5.sensor_to_endogenous_or_in_vivo_regime
+    - S01.ST.R0.native_replay_access_check
+  required_missing:
+  - light json 与轨道
+  isolation_to_layer1:
+  - TRIP 真整合 LUT
+  - 位置任务 vs 序列任务资格分开
+- model_variant_id: ePRIDICT.full
+  decision: 提案
+  s03_load_status_ceiling: keys-only 或 source_inspected 或 missing；不等于原生复现
+  input_contract:
+  - co_field_proposal: 同 light，轨道集合更大
+    native_field: 同 light
+    actual_object: full 模型；未下载全轨道不得用 light 冒充
+    strand_direction: n/a
+    coordinate_basis: hg38 0-based half-open
+    length_or_interval: 同 light
+    requiredness: full 权重 + 大量 ENCODE 轨道
+    legal_missing: required_missing 而非填零
+    transform: 不得用 light 冒充 full
+    evidence: S02/S03 ePRIDICT.full
+  output_contract:
+    head_name: epridict_score 合同须按 full 版本核
+    training_target: unknown_vs_light
+    numerator_denominator: 位置级染色质分数
+    measurement_range: unknown
+    native_transform_and_fit_range: 约 455 轨道 / 624GB，未下载
+    output_unit: 染色质分数
+    postprocess_order:
+    - read_bigwig
+    - aggregate_windows
+    - xgb_full
+    proposed_tasks_only:
+    - S01.ST.B5.sensor_to_endogenous_or_in_vivo_regime
+    - S01.ST.R0.native_replay_access_check
+  required_missing:
+  - full json 与轨道清单/许可
+  isolation_to_layer1:
+  - 同 light
+- model_variant_id: PrimeDesign.rule_generate
+  decision: 提案
+  s03_load_status_ceiling: keys-only 或 source_inspected 或 missing；不等于原生复现
+  input_contract:
+  - co_field_proposal: 标记编辑字符串
+    native_field: PrimeDesign 输入语法 (A/T) 等
+    actual_object: 规则生成；CFD 是 Cas9 特异性不是 PE 效率
+    strand_direction: 标记序列
+    coordinate_basis: 作者设计坐标
+    length_or_interval: 参数改变候选池
+    requiredness: 无效率权重
+    legal_missing: n/a
+    transform: B1 编码参考时关闭会改变产物的选项；ClinVar 计算库 designed_unmeasured
+    evidence: S02 PrimeDesign.rule_generate
+  output_contract:
+    head_name: design_proposals / strategy_trace；不强行填 efficiency score
+    training_target: 非监督学习器
+    numerator_denominator: 无 PE 测量
+    measurement_range: n/a
+    native_transform_and_fit_range: n/a
+    output_unit: 方案；PrimeVar 行不是实验观测
+    postprocess_order:
+    - rule_enumerate
+    proposed_tasks_only:
+    - S01.ST.B7.scheme_or_ngRNA_selection
+    - S01.ST.R0.native_replay_access_check
+  required_missing:
+  - 源码未取回仍 reconstructible
+  isolation_to_layer1:
+  - 默认参数对产物的影响
+- model_variant_id: SimpleFixed.R_random_equal_prob_without_replacement
+  decision: 提案
+  s03_load_status_ceiling: keys-only 或 source_inspected 或 missing；不等于原生复现
+  input_contract:
+  - co_field_proposal: decision_unit 已测池大小 N 与预算 k
+    native_field: 不读取序列或标签
+    actual_object: 无信息模型；只解释选择指标的随机期望
+    strand_direction: n/a
+    coordinate_basis: n/a
+    length_or_interval: N,k 整数；N<k 不适用不得改 min(k,N)
+    requiredness: 需要已冻结的多候选决策组
+    legal_missing: 无多候选组则公式无定义（Diverse 保守窗即此）
+    transform: 禁止用行号破并列
+    evidence: S01 简单固定参照
+  output_contract:
+    head_name: E[random_best_at_k]（解析期望，不是 PE 预测）
+    training_target: 不学习
+    numerator_denominator: 使用任务合同内的 y，但不读取 y 来预测
+    measurement_range: n/a
+    native_transform_and_fit_range: n/a
+    output_unit: 与 y 相同单位的期望最佳实测
+    postprocess_order:
+    - closed_form
+    proposed_tasks_only:
+    - S01.ST.B1.exact_edit_candidate_selection
+    - S01.ST.B3.cross_cell_editor_source_regime
+    - S01.ST.B4.fixed_support_information_budget
+    - S01.ST.B5.sensor_to_endogenous_or_in_vivo_regime
+  required_missing: []
+  isolation_to_layer1:
+  - 哪些决策组最终有多候选
+- model_variant_id: SimpleFixed.R_public_hash_order
+  decision: 提案
+  s03_load_status_ceiling: keys-only 或 source_inspected 或 missing；不等于原生复现
+  input_contract:
+  - co_field_proposal: decision_unit_id + candidate_id
+    native_field: 身份键散列
+    actual_object: 无信息但确定的次序
+    strand_direction: n/a
+    coordinate_basis: n/a
+    length_or_interval: n/a
+    requiredness: 稳定 ID
+    legal_missing: 缺 ID 不得用行号
+    transform: 不读取标签
+    evidence: S01 R_public_hash_order
+  output_contract:
+    head_name: 组内确定次序
+    training_target: 无
+    numerator_denominator: n/a
+    measurement_range: n/a
+    native_transform_and_fit_range: n/a
+    output_unit: rank/order
+    postprocess_order:
+    - hash
+    - stable_order
+    proposed_tasks_only:
+    - S01.ST.B1.exact_edit_candidate_selection
+  required_missing: []
+  isolation_to_layer1:
+  - 候选身份键
+- model_variant_id: SimpleFixed.R_geometry_heuristic_v0
+  decision: 提案
+  s03_load_status_ceiling: keys-only 或 source_inspected 或 missing；不等于原生复现
+  input_contract:
+  - co_field_proposal: 预测前设计几何：pam_disrupted, pbs_length, rtt_length, edit_length, 同聚物
+    native_field: 由已恢复序列确定性计算
+    actual_object: 简单启发式；组内常数则退化为无信息次序
+    strand_direction: 依赖已恢复 PBS/RTT 方向
+    coordinate_basis: 设计几何
+    length_or_interval: 区间待 S08 开发资料冻结，禁止用最终查询调参
+    requiredness: 方向错误的几何是弱对照，禁止登记为科学参照
+    legal_missing: 特征全常数则等同随机
+    transform: 不读取效率标签、来源、作者分数
+    evidence: S01 R_geometry_heuristic_v0；禁止故意反转 TP53 方向当对照
+  output_contract:
+    head_name: 组内几何分数（草案）
+    training_target: 无拟合
+    numerator_denominator: n/a
+    measurement_range: n/a
+    native_transform_and_fit_range: n/a
+    output_unit: ranking_score
+    postprocess_order:
+    - deterministic_geometry_score
+    proposed_tasks_only:
+    - S01.ST.B1.exact_edit_candidate_selection
+  required_missing:
+  - S08 长度区间未冻结
+  isolation_to_layer1:
+  - pam_disrupted 是否可确定
+- model_variant_id: TFM.unpublished_ordinary_baseline
+  decision: 提案
+  s03_load_status_ceiling: keys-only 或 source_inspected 或 missing；不等于原生复现
+  input_contract:
+  - co_field_proposal: unknown（U03）
+    native_field: unknown（U02/U12）
+    actual_object: ordinary unpublished baseline；无专属通道。不得借用 DeepPrime 74 nt、PRIDICT2 窗、推荐列或图勾选。
+    strand_direction: unknown
+    coordinate_basis: unknown
+    length_or_interval: unknown
+    requiredness: 所有科学接口 unknown；公开包 unavailable
+    legal_missing: 全部；不得用默认值填满接口
+    transform: not_imported_from_figure；baselines/模型输入输出格式整理.md 仅原材料
+    evidence: S01-S03 TFM 登记；本步无新内部材料
+  output_contract:
+    head_name: unknown（U05/U06）
+    training_target: unknown（U07）；不得默认写入 ClinVar 等已审计文库
+    numerator_denominator: unknown
+    measurement_range: unknown
+    native_transform_and_fit_range: unknown（U01）
+    output_unit: 核实前不预接入 B2 绝对率或 B6 纯度
+    postprocess_order:
+    - unknown
+    proposed_tasks_only:
+    - S01.ST.B1.exact_edit_candidate_selection
+    - S01.ST.B2.matched_endpoint_precise_edit_prediction
+    - S01.ST.R0.native_replay_access_check
+    note: 提案挂任务不等于资格；无材料则不能声称可评
+  required_missing:
+  - U01-U12 仍 unknown
+  isolation_to_layer1:
+  - 无 TFM 专属数据通道；研究内资产是否存在仍 unknown
+- model_variant_id: DeepPrime6.candidate
+  decision: 提案
+  s03_load_status_ceiling: keys-only 或 source_inspected 或 missing；不等于原生复现
+  input_contract:
+  - co_field_proposal: unknown
+    native_field: unknown
+    actual_object: 不等于原版 DeepPrime。S02 空壳 vs 2026-09-17 live README 分叉。weights.zip 未下载。
+    strand_direction: unknown
+    coordinate_basis: unknown
+    length_or_interval: unknown；不得填 DeepPrime 74 nt 默认
+    requiredness: required_missing 全部科学接口
+    legal_missing: 全部
+    transform: 无默认值
+    evidence: S02/S03 DeepPrime6
+  output_contract:
+    head_name: unknown
+    training_target: unknown
+    numerator_denominator: unknown
+    measurement_range: unknown
+    native_transform_and_fit_range: unknown
+    output_unit: unknown
+    postprocess_order:
+    - unknown
+    proposed_tasks_only: []
+  required_missing:
+  - 论文/权重/窗口/头
+  isolation_to_layer1:
+  - 与 PE6 数据对象分开
+- model_variant_id: DeepPrime7.candidate
+  decision: 提案
+  s03_load_status_ceiling: keys-only 或 source_inspected 或 missing；不等于原生复现
+  input_contract:
+  - co_field_proposal: unknown
+    native_field: unknown
+    actual_object: 不等于 PE7 原代实验来源。权重未取回。不得继承 DeepPrime ClinVar 配方。
+    strand_direction: unknown
+    coordinate_basis: unknown
+    length_or_interval: unknown；不得填 DeepPrime 74 nt 默认
+    requiredness: required_missing 全部科学接口
+    legal_missing: 全部
+    transform: 无默认值
+    evidence: S02/S03 DeepPrime7
+  output_contract:
+    head_name: unknown
+    training_target: unknown
+    numerator_denominator: unknown
+    measurement_range: unknown
+    native_transform_and_fit_range: unknown
+    output_unit: unknown
+    postprocess_order:
+    - unknown
+    proposed_tasks_only: []
+  required_missing:
+  - 论文/权重/窗口/头
+  isolation_to_layer1:
+  - 与 PE7 数据对象分开

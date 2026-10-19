@@ -1,0 +1,46 @@
+{
+  "direct_node_coefficients": {
+    "C_extension_availability": 0.0,
+    "E_entry": 0.009090272927969307,
+    "R_repair": 0.0,
+    "S_synthesis": 0.010706030832292624
+  },
+  "equal_weight_scale": 0.025622130059932014,
+  "raw_driver_coefficients": {
+    "A_pbs_thermal": 0.0,
+    "B_rtt_structure": 0.0,
+    "C_extension_availability": 0.0,
+    "D_edit_geometry": 0.0
+  },
+  "teacher": {
+    "alpha": 0.003,
+    "metrics": {
+      "discovery": {
+        "direction_accuracy": 0.6975308641975309,
+        "loci": 332,
+        "n": 499,
+        "r2_zero": 0.07661451621080906,
+        "rmse": 0.13848705741638098,
+        "spearman": 0.445101649259958
+      },
+      "validation": {
+        "ci_high": 0.5213471602336227,
+        "ci_low": 0.37108747386796903,
+        "direction_accuracy": 0.678030303030303,
+        "loci": 353,
+        "n": 538,
+        "r2_zero": 0.08142860016543696,
+        "rmse": 0.13965556248673056,
+        "spearman": 0.44835670279314455
+      }
+    },
+    "terms": {
+      "C_extension_availability": 0.0014702542060681043,
+      "E_entry": 0.033856483642825196,
+      "R_repair": 0.0,
+      "S_synthesis": 0.018969224015508622
+    }
+  },
+  "terminal_scale": 0.40134944898754393,
+  "tfm_direct_scale": 0.3875614051502422
+}

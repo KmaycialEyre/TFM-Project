@@ -1,0 +1,57 @@
+{
+  "experiment": "E06",
+  "figure": "G8",
+  "units": "dimensionless correlations",
+  "pair_count": 3027,
+  "scope": "released_group_exact",
+  "proxy_condition_pairs_excluded": 1070,
+  "interval": "Published 95% query-locus-cluster bootstrap intervals",
+  "bootstrap_iterations": 1000,
+  "colormap_range": [
+    -0.5,
+    0.5
+  ],
+  "omitted_invariant_signals": [
+    "pe_off",
+    "u_fen1",
+    "muts_on"
+  ],
+  "validation": "All 21 displayed correlations taken from exact-condition tables; interval bounds and 3,027-pair total checked",
+  "title": null,
+  "statistical_significance_annotations": {
+    "status": "none",
+    "results": null,
+    "explanation": "See 统计检验说明.md outside image",
+    "tests": []
+  },
+  "png_pixels": [
+    6000,
+    2580
+  ],
+  "sources": [
+    {
+      "path": "results/G8_efficiency_alignment.csv",
+      "sha256": "348c9bf474ba9cc0db6395ab0881fb1744932b89c91a388adccbaecf6dc55de6"
+    },
+    {
+      "path": "results/G8_process_alignment.csv",
+      "sha256": "a4787ff8f136f886f38597986570af4856a698cdcb937275351c77f5a16f9c72"
+    }
+  ],
+  "revision": "2026-10-01",
+  "figure_footer": null,
+  "units_note": "The displayed (%) uses the editing-efficiency percentage scale: absolute differences and MAE are fraction x 100, numerically percentage-point differences rather than relative percent changes. Spearman rho is dimensionless.",
+  "heatmap_layout": "Square cells, row and column tick anchors at cell centers; colorbar matches heatmap height.",
+  "colormap": "coolwarm; blue low values, white midpoint, red high values",
+  "heatmap_annotation": "All numeric values, without significance symbols.",
+  "axis_revision": "2026-10-01: human-readable process labels only",
+  "process_label_mapping": {
+    "pe_on": "Binding",
+    "syn": "Synthesis",
+    "rep_u": "Unedited strand repair",
+    "rep_e": "Edited strand repair",
+    "muts_off": "Mutation",
+    "mmr": "Mismatch repair"
+  },
+  "parameter_codes_on_axis": false
+}

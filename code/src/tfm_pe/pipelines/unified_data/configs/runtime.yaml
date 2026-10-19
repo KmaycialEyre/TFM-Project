@@ -1,0 +1,7 @@
+version: 1
+workers: 32
+inputs:
+  deepprime: data/deepprime/raw/1-s2.0-S0092867423003318-mmc2.xlsx
+  pridict2: data/pridict2/raw/41587_2024_2268_MOESM3_ESM.xlsx
+output_root: data/prime_editing_unified
+wide_table: data/prime_editing_training_wide_v1.1.parquet

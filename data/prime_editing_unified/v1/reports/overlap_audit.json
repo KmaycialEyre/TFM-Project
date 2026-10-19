@@ -1,0 +1,22 @@
+{
+  "observations": 465080,
+  "observations_with_design": 465068,
+  "exact_duplicate_observation_ids": 0,
+  "unique_designs_by_source": {
+    "DeepPrime": 313518,
+    "PRIDICT2": 23885
+  },
+  "unique_targets_by_source": {
+    "DeepPrime": 82940,
+    "PRIDICT2": 20151
+  },
+  "cross_source_exact_design_overlap": 4,
+  "cross_source_exact_target_overlap": 76,
+  "row_level_reports": {
+    "exact_design": "cross_source_exact_design_observations.parquet",
+    "exact_target": "cross_source_exact_target_observations.parquet",
+    "duplicate_observation_id": "duplicate_observation_ids.parquet"
+  },
+  "near_duplicate_report_status": "not_computed_without_a_frozen_distance_and_alignment_contract",
+  "deduplication_action": "none_observations_retained"
+}

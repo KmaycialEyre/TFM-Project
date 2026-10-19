@@ -1,0 +1,26 @@
+PrimeTab 三页方法介绍图｜精简流程版
+
+优先打开 PrimeTab_三页方法介绍图_精简流程版.drawio。文件含三个页面，另提供独立单页文件。
+文字、方块和箭头可编辑；每个主要模块已将文字和形状组合，可整体移动。使用 draw.io 的取消组合功能可分别编辑对象。
+PNG 为 3200 × 1800，预览 PNG 为 1600 × 900。SVG 为矢量图。画布比例 16:9。
+
+修改内容
+1. 全部去掉流程图之外的顶部步骤、实验编号、说明及底部总结条；统一模块间距、连线粗细和水平/垂直对齐。
+2. E03 只保留多数据集 → 统一字段与特征构建 → 统一显式特征表，展开序列字段和具体特征，移除模型应用部分。
+3. E09/E10 保留样本库 → 检索 → Context → 参数冻结的 PrimeTab → 效率预测，并保留待预测 pegRNA 的输入路径。
+4. E05/E06 保留原始/扰动输入 → 固定 Context 下的 PrimeTab → 原始/扰动预测 → 比较预测响应，移除后续分析模块。
+
+图示口径
+E03 中 A/B/C 表示多来源数据的示意；表格省略号表示各条记录的特征值和实测值，不表示本轮新增实验数字。样本 ID 用于示意行的来源，不作为预测特征。
+E03 的实际数值输入配置为 F1_sequence_v1；图中列名是该表格的代表性字段，并非完整字段清单。
+E05 的输入表以替换编辑几何特征组为例，其余特征组保持固定。保持同一 Context 后比较 Δ = y′ − y。
+
+依据
+原内容稿：/Users/kmaycial/Downloads/1.rtf
+E03：workspace/xudongran/experiments/hek293t_cross_cell_adaptation/pipeline/schema.py
+特征注册：projects/prime-editing-tfm/configs/feature_registry_v1.yaml
+E05：workspace/xudongran/experiments/tabpfn_feature_mechanism/README.md
+实验编号：workspace/wangheyi/reports/GitHub各分支实验总结-20260917.md
+
+生成脚本：workspace/wangheyi/experiments/project-presentation-figures/scripts/create_intro_drawio_simplified.py
+本版保存到独立的“精简流程版”目录，保留上一版文件。

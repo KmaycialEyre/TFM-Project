@@ -1,1263 +1,0 @@
-nature biotechnology
-
-Supplementary information
-Article                         https://doi.org/10.1038/s41587-026-03261-7
-
-
-
-
-Mechanistic machine learning for prediction
-of prime editing outcomes
-In the format provided by the
-authors and unedited
-Supplementary Text 1.               OptiPrime design considerations
-1.1.   Incorporating mechanistic knowledge into machine learning models
-
-A reaction mechanism describes the process by which a set of reactants are chemically
-transformed into a set of products. While scientists and engineers can gain a great deal
-of insight from reaction mechanisms, these insights are typically not readily translatable
-into high-performance machine learning (ML) models. This deﬁciency arises because ML
-models combine information from all of their inputs to generate predictions, learning
-the relationships between these inputs to approximate the underlying dynamics. While
-feature engineering can assist with solving this issue, the amount of input data required
-still grows exponentially relative to the number of features since the model must learn
-“from scratch” the interactions between features that are relevant and irrelevant.
-
-In developing OptiPrime, we sought to leverage the wealth of knowledge we already had
-about the PE mechanism. We envisioned representing each possible state that the genomic
-locus being edited takes during the course of the prime editing (PE) process. Given that
-there are at most 1–2 PE target loci in each cell, we made the simplifying assumption
-that the reaction dynamics in PE are governed by pseudo-ﬁrst order kinetics. Thus, we
-can write the rate of reaction i at time t, which converts genomic state r to genomic state
-p in the PE mechanism occurring as follows:
-                                           d      d
-                           Ratei (t) = −      cr = cp = ki cr (t)
-                                           dt     dt
-where cr and cp denote the concentrations of the reactant and product, respectively.
-However, there can be multiple reactions that result in a given product. If we sum up the
-rates of all of the reactions that result in state p, we ﬁnd that at time t we have:
-                               d               
-                                  cp (t) =               kj crj (t)
-                               dt          j ∈ reactions
-                                           with product p
-
-
-
-Writing out the relevant equation for all possible states gives us a system of diﬀerential
-equations that can be rearranged in the form:
-                                          dc
-                                             =G·c
-                                          dt
-Where c(t) is a vector representing the concentrations of all states and G is a “generator”
-matrix with terms
-                             ⎧
-                             ⎨ krp         if Xr → Xp is a reaction
-                      Gpr = − q=r krq              if r = p
-                             ⎩
-                                    0               elsewise
-where the non-diagonal terms in G describe the rates at which each reactant turns into a
-product and the diagonal terms maintain mass balance. We call G the generator matrix
-
-
-
-
-                                                                                              
-because it takes the same form as the generator matrix for a continuous-time Markov
-chain. We can solve this system of diﬀerential equations analytically:
-                                                          
-                                                          ∞
-                                                            1
-                     c(t) = exp(Gt) · c(0);   exp(M) :=            Mk
-                                                          k=1
-                                                              k!
-
-
-We noted that the partial derivative of exp(Gt) with respect to each term in G is known,
-and therefore we can train machine learning models that predict individual terms in G
-with stochastic gradient descent with backpropagation.
-
-1.2.   Mechanistic models used in this work
-
-We modeled the steps in the PE mechanism (as labeled in Fig. S6) as follows:
-
-  • kon,P E represents the binding of the PE complex to the target site and subsequent
-    hybridization of the PBS to the nicked ﬂap. kon,P E was modeled with a 4-layer fully
-    connected neural network with 32 hidden neurons in each layer with the following
-    inputs:
-       – RNA/RNA duplex melting temperature for the PBS
-       – RNA/DNA hybrid melting temperature for the PBS
-       – PBS length
-       – PBS GC-content
-       – The “nick-proximal dinucleotide”: 1-hot encoding of spacer positions 16, 17
-       – “Total pegRNA concentration”: A number between 0 and 1 representing the
-         pegRNA concentration as scaled by the number of poly(T) terminators in the
-         full sequence
-       – “Poison pegRNA concentration”: A number between 0 and 1 representing the
-         concentration of truncated pegRNAs as scaled by the number of poly(T) termi-
-         nators in the RTT/PBS
-       – “Scaﬀold defect”: Z − Zconstrained where Z is the pegRNA partition function
-         as computed by McCaskill’s algorithm and Zconstrained is the partition function
-         when each of the four hairpins in the pegRNA scaﬀold is constrained. pegRNAs
-         that fold better should have lower scaﬀold defects.
-       – The ﬁrst (i.e., most scaﬀold-proximal) base of the RTT
-       – Whether the PEmax mutations in Cas9 are present
-       – Whether the pegRNA is an epegRNA
-       – Whether the pegRNA spacer is 21 bases long
-       – Whether the ﬁrst base of the pegRNA spacer is mismatched
-       – The Doench Rule Set 3 score for the pegRNA spacer
-
-
-
-
-                                                                                           
-  The output of this neural network, y, was scaled by the HT-PAMDA score for the
-  PAM sequence with the Cas9 PAM variant used:
-                             log kon,P E = y + w · Ppx + bp
-  where w is a trainable scalar, P is a constant matrix where term px indexes the
-  HT-PAMDA score of the Cas9 variant p with PAM x, and b is a trainable vector
-  where term p indexes the Cas9 variant.
-• kof f,P E represents the reverse process of kon,P E and was modeled as a learnable
-  constant.
-• ksyn represents the average rate of addition of each base to the growing 3 ﬂap.
-  While we could have modeled ksyn as a geometric mean rather than an arithmetic
-  mean, computing the geometric mean is numerically unstable in practice so we chose
-  to use the arithmetic mean instead. We modeled ksyn as a linear combination of the
-  number of each base in the RTT along with the RTT secondary structure folding
-  partition function.
-• kanneal represents the 3 ﬂap annealing into the genome and the excision of the re-
-  sultant 5 ﬂap. Despite attempts to model this step, we found that keeping this rate
-  as a constant was suﬃcient to achieve the best predictive performance. We specu-
-  late that this step was not rate-limiting for any edits in our training set, and that
-  the RTT homology length trends captured by other models are due to diﬀerences in
-  DNA repair, rather than annealing itself.
-• kon,M utS represents the binding of MutSα or MutSβ to the heteroduplex. We mod-
-  eled this rate as a constant since we assume that it is limited by diﬀusion of the
-  MutSα/MutSβ complexes to the heteroduplex.
-• kM M R represents mismatch repair resolving the heteroduplex to the unedited se-
-  quence. We modeled kM M R as a linear regression with the following inputs:
-    – Whether the experiment used MLH1dn
-    – The HT-PAMDA score of the PAM sequence for the edited sequence. We in-
-      cluded this feature because we hypothesized that re-nicking of the edited strand
-      can occur if a PAM edit is not included.
-    – The “nick-proximal dinucleotide” used in kP E,on
-    – The Doench Rule Set 3 score for the pegRNA spacer
-    – The length of homologous sequence downstream of the heteroduplex
-    – The “homology-proximal dinucleotide,” analogous to the “nick-proximal dinu-
-      cleotide” but for the last base of the homology arm and the ﬁrst base downstream
-      of the homology arm.
-• kof f,M utS represents the unbinding of MutSα/MutSβ to the heteroduplex. This rate
-  is one of the outputs of the HetFormer, described in Note 1.3.
-• krep,u represents the MMR-independent repair of the heteroduplex to the unedited
-  sequence. This rate is one of the outputs of the HetFormer, described in Note 1.3.
-
-
-
-
-                                                                                          
-  • krep,e represents the MMR-independent repair of the heteroduplex to the edited se-
-    quence. This rate is one of the outputs of the HetFormer, described in Note 1.3.
-
-1.3.   The HetFormer architecture and pretraining
-
-We sought to create a model that could represent any generic DNA heteroduplex. Al-
-though we initially considered using a sequence alignment between the unedited and
-edited sequences, we found that this representation introduces ambiguities. For example,
-for the CFTR p.F508del mutation, two equally scoring alignments are possible:
-
- I   I   F   G   V
-ATC ATC TTT GGT GGT      (ref)
-ATC AT- --T GGT GGT      (F508del)
-ATC A-- -TT GGT GGT      (F508del)
-
-Therefore, the same RTT insertion could encode either a CTT insertion or a TCT inser-
-tion.
-Moreover, even for substitutions with unambiguous pairwise sequence alignments, the
-outputs of these alignments do not always reﬂect the thermodynamics of DNA base pair-
-ing. For instance, Lib-MMR #9001 and Lib-MMR #3914 both encode two substitution
-edits separated by three base pairs:
-
-Lib-MMR #9001                      Lib-MMR #3914
-  PE4:PE2 = 1.65 (HeLa)              PE4:PE2 = 155 (HeLa)
-  Target: TGCAGCTGTGGCTGC            Target: GTGAACGGCCATGGC
-          |||||.|||.|||||                    |||||.|||.|||||
-  Edited: TGCAGATGTTGCTGC            Edited: GTGAAAGGCTATGGC
-
-However, due to the instability of A·T base pairs at the ends of helices, the heteroduplex
-in #9001 is likely physically present as a 5-bp bubble, rather than as two 1-bp mismatches
-separated by three base pairs. This hypothesis is supported by the low PE4:PE2 ratio
-of 1.65× in HeLa cells. In contrast, #3914 has an identical-looking alignment, but the
-increased stability of C·G base pairs likely results in the heteroduplex being present as
-two 1-bp mismatches separated by three base pairs. This hypothesis is also supported by
-the extremely high PE4:PE2 ratio of 155× in HeLa cells.
-An even more extreme case can be seen in Lib-MMR #423, which at ﬁrst glance appears
-to be three 1-bp edits separated by single bases. However, rather than behaving like a 5-
-bp bubble, altering the gap-open/extend parameters on the pairwise alignment algorithm
-reveals that this edit can also be parameterized as a 1-bp deletion followed by a 1-bp
-insertion 5-bp downstream.
-
-
-
-
-                                                                                             
-    Lib-MMR #423
-      PE4:PE2 = 23.8 (HeLa)
-      Target: GCAGTTGGCCTGGTCG             GGCAGTTGGCC-TGGTC
-              |||||.|.|.||||||        or   |||||.|||||.|||||
-      Edited: GCAGTGGCCGTGGTCG             GGCAG-TGGCCGTGGTC
-
-    The observed PE4:PE2 ratio of 23.8× in HeLa cells reﬂects that this edit behaves more
-    like a mixed insertion/deletion, rather than as a large substitution. However, the fact that
-    simply altering the parameters on the pairwise alignment algorithm results in completely
-    diﬀerent alignments indicates that regular pairwise alignment is not reliable as an input
-    for models of DNA heteroduplexes.
-    To resolve all such ambiguities, we opted to use the HetFormer, which learns the in-
-    teractions between bases in each strand of the heteroduplex. The HetFormer includes
-    an inductive bias on its cross-attention weights from base pairing probability matrices
-    generated with ViennaRNA.
-    To pretrain the HetFormer, we algorithmically generated heteroduplexes at random fol-
-    lowing a rough approximation of the ClinVar distribution of pathogenic mutations (60%
-    substitutions, 20% insertions, 20% deletions). Of these “base” mutations, we then added
-    additional substitutions to mimic the addition of silent edits in coding regions. We then
-    used the HetFormer to perform simple tasks that we designed:
-
-      • Tokens are masked at random (‘cloze’ style) and the HetFormer must predict identity
-        of the masked tokens
-      • The HetFormer must classify the heteroduplex as resulting from a substitution, pure
-        insertion, pure deletion, or mix thereof.
-      • For pure substitutions only, the HetFormer must identify the SNP pairing most prone
-        to MMR. Also, it is regressed on the number of mismatches in the substitution.
-      • For pure insertions/deletions, the HetFormer must identify the length of insertion/deleti
-      • For mixed edit types, the HetFormer is trained to regress on log(Lu /Le ), which
-        represents the direction and degree to which the length ratio between strands is
-        distorted.
-
-    These pretraining objectives encourage the HetFormer to learn an internal representation
-    of the heteroduplex that captures features known to aﬀect MMR recognition before the
-    HetFormer is incorporated as a module of the ODE. Empirically, we found that initializing
-    the HetFormer from random weights and training the full OptiPrime network end-to-
-    end led to worse model ﬁtting (4A), which we attribute to the limited number of PE
-    training examples relative to the HetFormer’s parameter count. Pretraining mitigates
-    this data limitation by providing a starting point in which the model has already learned
-    to extract heteroduplex features mechanistically relevant to the MMR-dependent rates
-    (i.e., kof f,M utS , krep,u , krep,e ) that the HetFormer parameterizes.
-                                                                                                   
-                       
-
-
-
-                                                                                                       
-                                                                                                                                                                                                                                                     
-                                                                                                                                                                                                                         
-                                                                                                                                          
-                                                           +)-),*!+ 
-                                                           )'*&!'!(-+$-0
-         ,# ,
-              ""-+#!-          '/'.--$)(,                   )(#
-                $( $(#             !"#                       -!'*&-!,                                 
-                                                                                                                                          $8440+1+27'5</-85+ ;316/<7A;=4>@7;3327B7<57<;/;;/:7/<13::A)B/<2/@2/@@=EA
-(! $-!                  
-                                                                                                                                          23<=B3>3@BC@0/B7=<AB6/BA>332C>/57D3<AB3>E67:34:/B63/2:7<3A23<=B3B6=A3B6/B7<6707B/57D3<
-
-
-                                                                )&b
-                                                                                                   
-                                                                                                   
-                                                                    
-                                                                                                                          !"#
-                                                                                                                        .-_($%$(#
-                                                                                                                       $+!-! -)! $-!
-                                                                            .-_                   (             ,-+( 0 
-                                                                         
-                                                                                                                                          AB3>
-
-
-
-                                                                              
-                                                    .-
-                                                                                                           $-!  
-                                                                     
-                                                                                                                                                                    
-                                                                                                                                                                                                    
-                                                          &#   #                                                                         $!  !                                   
-                                                                                                                                                
-
-
-
-
-   #!%"#                                                                           !# !
-                                                                                                                                              
-
-
-
-
-$# $ 
-                                           
-
-
-
-                                                                                                "!" 
-                                                                                                                                                
-
-
-                                                                                                                                               
-
-
-                                                                                                                                            
-                                                                                                                                                                                                                          
-                                                                                                                                                                                       
-                                                            #!%"#
-                                                         $# $ 
-                                                                                                                                                                !                                         
-
-                                                                                                                                                                " !!"!
-                                   
-                                                                                                                                                
-
-
-
-
-  !"!"&$    
-                                                                                                                              
-                                                                                                                                            
-
-
-
-
-                                                                                                                              
-                                   
-
-                                                                                                                                            
-
-
-
-                                                                                                                                            
-                                                                                                                                                        !
-                                                                                                                                                         !
-                                                                                                                                                         !
-                                                                                                                                                         !
-                                                                                                                                                         !
-                                                                                                                                                         !
-                                                                                                                                                         !
-                                                                                                                                                         !
-                                                                                                                                                         !
-                                                                                  
-                                                                                                                                                         !
-                                                                                                                                                         !
-                                                                                                                                                         !
-                                               !%'#                                                                                            " !!"!
-
-                                                    !""  " !!"!
-                                                                                                                                                        
-                                                                                                                                                                                                                  
-                                          
-
-
-        
-                                          
-
-
-
-
-         
-                                 
-
-
-
-
-                                 
-                                                                                                                                                                                                                                  
-                                                           " !!"!                                                                                                                       
-
-                                                                  #"      
-                                                   
-
-
-
-
-         $ %$# $$#
-                                                   
-
-
-
-
-        $ %$ !# $$#
-                                                    
-
-
-                                           
-
-
-                                            
-                                                                                                                
-                                                              "$!%$ !# $$#
-
-
-$8440+1+27'5</-85+ 756B6@=C56>CB:3<B7D7@/:A1@33<A@31/>7BC:/B3B63A3?C3<1323B3@;7</<BA
-=4;/;;/:7/<;7A;/B16@3>/7@##(A1/BB3@>:=B1=;>/@7<5>@7;3327B7<53447173<173A/1@=AA
-"70##(03BE33<& #/F7A/<2&$/F7A*635@/G:7<3>:=BAB633?C/B7=<$#&
-A=;3E6/B=CB>3@4=@;A& 7<!  *13::A=)1/BB3@>:=BA1=;>/@7<5&& @/B7=A#/F7A
-:=5A1/:3/<2& 327B7<53447173<1G$/F7A:=5A1/:37<3"/13::A/<2!  *13::A
-                                                                                                    
-&& 1=@@3:/B3A03BB3@E7B6& 7<3"/13::AB6/<7<!  *13::AA1/BB3@>:=B1=;>/@7<5
-&& @/B7=A4=@A7<5:30/A3AC0AB7BCB7=<A7<B63:3<B7D7@/:"70##(1=<B3FB/5/7<ABB6=A3>@3D7=CA:G
-=0B/7<32/B3<2=53<=CA:=17=:=@A1=@@3A>=<2B=B6=A37<75C@3A /<2) @@=@0/@A
-@3>@3A3<BI AB/<2/@223D7/B7=<*63@32:7<3>:=BAB63B=B/::3/ABA?C/@3A@35@3AA7=<:7<3=4B63;3/<
-&& @/B7=A33AE/@;>:=BA=4&& 7<!  *13::A4=@/::BE3:D3>=AA70:3A7<5:30/A3
-AC0AB7BCB7=<AA=@B320G;327/<&& )33/:A=75C@3 =33AE/@;>:=BA1=;>/@7<5
-&& 7<!  *13::A/1@=AAD/@G7<5:3<5B6A=41=<B75C=CAAC0AB7BCB7=<A>C@37<A3@B7=<A
-/<2>C@323:3B7=<A)33/:A=75C@3 JA1/BB3@>:=B1=;>/@7<5&& 327B7<53447173<1G
-@/B7==43/16327BB=B63@/B7==4& 327B7<53447173<1GE7B6/<2E7B6=CBA7:3<B327BA/1@=AA"70+7<
-!  *13::A;>@=D3;3<BA7<& 3447173<1G4@=;7<1:C27<5A7:3<B327BA/@3>=A7B7D3:G1=@@3:/B32
-E7B6&& 3447173<1G@/B7=A=4B63@343@3<13327BE7B6=CB/<GA7:3<B327BA7<3"/13::A*63@32:7<3
-7A/B=B/::3/ABA?C/@3A@35@3AA7=<:7<3@756B3@1=:=@A1=@@3A>=<2B=7<1@3/A32>=7<B23<A7BG
-                             
-
-
-
-
-                                                                                                        
-                                                   #'                                      *())*)$#
- #)(&*#                                                                               $'
-                                                "#
-                                                                                               *
-                                              * ĺ /*
-                                                                               ) $'"'         ĺG(
-                                                                          *G ĺ /*    *         *)%*)      $*)
-                                                                          G ĺ /
-                                                                                                                         '%*
-                                                                         * ĺ /*
-  )(&*#                                   #'                                         #!        (ĺ   '%
-                                                "#                                       $'
-                                               ĺ /
-                                                                                               *
-                                                                                                       ĺG
-                                                                                               
-
-
-
-             (%'#!$')"
-
-
-
-
-              ##
-
-                                       (%'%'$!)(
-                                      #)!%'+('%'(#))$#
-
-
-
-$8440+1+27'5</-85+ *633B=@;3@7A/<3C@/:<3BE=@923A75<32B=;=23:$
-63B3@=2C>:3F3A*633B=@;3@7A/233><3C@/:<3BE=@9/@167B31BC@3B6/B1=;07<3AA3?C3<13
-7<4=@;/B7=<E7B60/A3>/7@7<5>@=0/07:7BG7<4=@;/B7=</0=CB/63B3@=2C>:3FB=>@3271B>A3C2=@/B3A
-@3:3D/<B4=@$@3>/7@
-
-
-
-
-                                                                                                                                       
-    
-                                                                                                                                                                                                         
-                                                                                                                                                                 
-                                *"2             %"./,+                                                                                                        *"2         -%".*"+
-                              %-%'                                                                                                                           %-%'
-                  #%))03-%    $+                                                                                                   #%))03-%    $+                  
-                                                                                                                                                               
-                                                                                                                                                                    
-                                                                                                                                         
-                                                                                                                                                                    
-                                                                                                                                                                  
-              %"                                                                                                                              %"
-                                                                                                                                                                  
-                                                                                                                                                                     
-                                                                                                                                                           
-                                                                                                                                                                     
-                                                                                                                                                                     
-                                                                                                                                                                   
-                                                                                                                                                                         
-                                                                                                                                                                    
-                                                                                                                                                                
-                                                                                                                                                                   
-                                                                                                                                                                     
-                                                                                                                                                                    
-                                                                                                                                                                     
-                                                                                                                                                                   
-                                                                                                                                                                    
-                                                                                                                                                                    
-                                                                                                                                                                   
-                !                                                                                                                            !                 
-                                                                                                                                                                    
-                                                                                                                                                                    
-                                                                                                                                                                    
-                                                                                                                                                                      
-                                                                                                                                                                      
-                                                                                                                                                                      
-                                                                                                                                                              
-                                                                                                                                                                       
-                                                                                                                                                                       
-                                                                           -0(.(*% &,)$#.,//1")($"0(,+-%.&,.*"+#%"))$"0"/%0/                                                                 -0(.(*% &,)$#.,//1")($"0(,+-%.&,.*"+#%"))$"0"/%0/
-
-
-
-
-                                                                                                                                                                       
-                                                                                                                                                                       
-                                                                                                                                                                     
-                                                                                                                                                                     
-                                                                                                                                                                    
-                                                                                                                                                                       
-                                                                                                                                                              
-                                                                                                                                                                      
-              %"                                                                                                                            %"                     
-                                                                                                                                                      
-                                                                                                                                                                
-                                                                                                                                                               
-
-
-
-
-
- 
-                                            ,/'-')$/$./.$/,$-%+-)!*"$!((#!/!.$/.                                                                       ,/'-')$/$./.$/,$-%+-)!*"$!((#!/!.$/.
-
-                                                                                                                                      
-
-
-                                                                                                                                      
-
-
-                                                                                                                                       
-
-
-       ,$!-)!*                                                                                                              $!-.+* 
-                                                                                                                                       
-
-
-                                                                                                                                            
-                              
-                                                                                                                                                                                              
-                                                                                                                                                                                                               
-                                                                                               
-                                                
-                                                                                                                
-                                                                                                                  
-                                                                                                                                                                     
-                                                                                                                                                                                                                
-                                                                                                                                                                                                                  
-                                                
-                                                                                                                                                                  
-                                                                                                                                                                                                      
-                                                                                                                             
-     )!0                                                                                                                    )!0
-   $,$&                                                                                                                  $,$&
-    #*                                                                                                                   #*
-                                                                                                                           
-           "$((/1,$                                                                                                  "$((/1,$                                                         
-                                      $!
-                                                                                                                   $!
-                                                                                                                                                           $!
-                                                                                                                                                                                                                     $!
-
-                                                                                                                                                
-                                                                                                                                                                                                        
-                                                                                                                                                                                                                
-                                                                                                                                                                                                                
-
-                            ()()) (*%'!   
-                                                                                                                 ()()) (*%'!   
-                                                                                                      
-                             '                                                                             '
-                             ,                                                                              ,
-                                                                                                    
-
-
-
-
-&) ' #(%'                                                                      &) ' #(%'
-                                                                                                     
-
-
-                                                                                                     
-
-
-                                                                                                     
-
-
-                                                                                                    
-                                                                                                                                                       
-                         %" ''+'(* )$% )                                                  %" ''+'(* )$% )
-
- $8440+1+27'5</-85+ C::1@=AAD/:72/B7=</<2B3ABA3B>3@4=@;/<13=4%>B7&@7;3=</::2/B/A3BA
- 3F/;7<32/@5@/>6AA6=E7<5%>B7&@7;3>3@4=@;/<13=<B@/7<7<5A3BAC<23@4=:21@=AA
- D/:72/B7=<3D/:C/B32E7B637B63@)>3/@;/<N=@&3/@A=<7::3217@1:3A7<#/F7A:/03:A23>71B
- B63A>317471&AGAB3;CA324=@3/162/B/A3B& DA&;/F>@=B37<3>35($DA>35($& 
- DA&AGAB3;)>/A=@)>/A$(:C30/@A/@32/B/A3BA1=::31B327<B67AE=@95@33<0/@A
- /@32/B/A3BA1=::31B327<#/B67A3B/:/<2>C@>:30/@A/@32/B/A3BA1=::31B327<.C3B/:
- $C;03@A=D3@:/72=<3/160/@@3>@3A3<BB63B=B/:<C;03@=42/B/>=7<BA7<3/16B@/7<7<5A3B
- /@5@/>6AA6=E7<5%>B7&@7;3>3@4=@;/<13=<:3<B7D7@/::70@/@G23@7D32B3ABA3BA3D/:C/B32E7B637B63@
- )>3/@;/<N=@&3/@A=<$=B3B6/BB632/B/A3BA4@=;#/B67A3B/:E3@33D/:C/B32E7B6
- <3AB321@=AAD/:72/B7=<@/B63@B6/<63:2=CBB3ABA3BA/<2B6CA/@3<=B7<1:C2327<B67A1=;>/@7A=<
- )>3/@;/<N=@&3/@A=<D/:C3A4=@3/16B@/7<7<52/B/A3B7::3217@1:3A7<#/F7A:/03:A23>71B
- B63A>317471&AGAB3;CA324=@3/162/B/A3B& DA&;/F>@=B37<3>35($DA>35($& 
- DA&AGAB3;)>/A=@)>/A$(:C30/@A/@32/B/A3BA1=::31B327<B67AE=@9/<2>C@>:3
- 0/@A/@32/B/A3BA1=::31B327<.C3B/:$C;03@A=D3@:/72=<3/160/@@3>@3A3<BB63B=B/:<C;03@=4
- 2/B/>=7<BA7<3/16B3ABA3B)1/BB3@>:=B=4B3ABA3B>@3271B7=<AE7B6%>B7&@7;34=@B632/B/
- 1=::31B327<B67AABC2G7<!  *13::AE7B6& /<2&
-
-                                                                                                                                                                                                                            
-                             +,+ ,,"#+.(*$                                    +,+ ,,"#+.(*$                                    +,+ ,,"#+.(*$                                    +,+ ,,"#+.(*$  
-                                   )+-+,#,-,#('+                                             -%,#)+-+,#,-,#('+                                                '+ *,#('+                                                        % ,#('+
-                                                                                                                                                                                                        
-                           *                                                          U                                                       U                                                       * 
-                           ȡ                                                       ȡ                                                       ȡ                                                       ȡ
-                                                                                                                                                                                                        
-
-
-
-
-),#*#& +(*                                                  ),#*#& +(*                                                  ),#*#& +(*                                                  ),#*#& +(*
-                                                                                                                                                                                                           
-
-                                                                                                                                                                                                           
-
-                                                                                                                                                                                                           
-
-                                                                                                                                                                                                        
-                                                                                                                                                                                                                             
-                       (!%#**/* +.#," '(  #,                            (!%#**/* +.#," '(  #,                            (!%#**/* +.#," '(  #,                            (!%#**/* +.#," '(  #,
-
-
-                             +,+ ,,"#+.(*$                                    +,+ ,,"#+.(*$                                    +,+ ,,"#+.(*$                                    +,+ ,,"#+.(*$  
-                                   )+-+,#,-,#('+                                             -%,#)+-+,#,-,#('+                                                '+ *,#('+                                                        % ,#('+
-                                                                                                                                                                                                        
-                           *                                                          U                                                       U                                                       U
-                           ȡ                                                       ȡ                                                       ȡ                                                       ȡ
-                                                                                                                                                                                                        
-
-
-
-
-),#*#& +(*                                                  ),#*#& +(*                                                  ),#*#& +(*                                                  ),#*#& +(*
-                                                                                                                                                                                                           
-
-                                                                                                                                                                                                           
-
-                                                                                                                                                                                                           
-
-                                                                                                                                                                                                        
-                                                                                                                                                                                                                             
-                       (!%#**/* +.#," '(  #,                            (!%#**/* +.#," '(  #,                            (!%#**/* +.#," '(  #,                            (!%#**/* +.#," '(  #,
-
-                            +,+ ,,"#+.(*$                                   +,+ ,,"#+.(*$                                   +,+ ,,"#+.(*$                                   +,+ ,,"#+.(*$   
-                                    )+-+,#,-,#('+                                            -%,#)+-+,#,-,#('+                                                 '+ *,#('+                                                       % ,#('+
-                                                                                                                                                                                                        
-                           U                                                       *                                                        U                                                       U
-                           ȡ                                                       ȡ                                                       ȡ                                                       ȡ
-                                                                                                                                                                                                        
-
-
-
-
-),#*#& +(*                                                  ),#*#& +(*                                                  ),#*#& +(*                                                  ),#*#& +(*
-                                                                                                                                                                                                           
-
-                                                                                                                                                                                                           
-
-                                                                                                                                                                                                           
-
-                                                                                                                                                                                                        
-                                                                                                                                                                                                                             
-                       (!%#**/* +.#," '(  #,                            (!%#**/* +.#," '(  #,                            (!%#**/* +.#," '(  #,                            (!%#**/* +.#," '(  #,
-
-                            +,+ ,,"#+.(*$                                  +,+ ,,"#+.(*$                                  +,+ ,,"#+.(*$                                  +,+ ,,"#+.(*$   
-                                    )+-+,#,-,#('+                                            -%,#)+-+,#,-,#('+                                                 '+ *,#('+                                                       % ,#('+
-                                                                                                                                                                                                        
-                           *                                                          *                                                           U                                                       * 
-                           ȡ                                                       ȡ                                                       ȡ                                                       ȡ
-                                                                                                                                                                                                        
-
-
-
-
-),#*#& +(*                                                  ),#*#& +(*                                                  ),#*#& +(*                                                  ),#*#& +(*
-                                                                                                                                                                                                           
-
-                                                                                                                                                                                                           
-
-                                                                                                                                                                                                           
-
-                                                                                                                                                                                                        
-                                                                                                                                                                                                                             
-                       (!%#**/* +.#," '(  #,
-                                                                                                   
-                                                                                       (!%#**/* +.#," '(  #,                            (!%#**/* +.#," '(  #,                            (!%#**/* +.#," '(  #,
-
-$8440+1+27'5</-85+ )1/BB3@>:=BA=4B3ABA3B>@3271B7=<AE7B6%>B7&@7;34=@B632/B/1=::31B327<
-B67AABC2G7<=3"/13::A/<2="!  *13::A&@3271B7=<A/@34C@B63@AB@/B747327<B===
-& =@=="&/<2A7<5:30>AC0AB7BCB7=<A ;C:B70>AC0AB7BCB7=<A
-!7<A3@B7=<A=@"23:3B7=<A
-                            
-
-
-
-
-                                                                                                                                                                                                                                                                    
-                                                               SHJ51$GLUHFWHG                                           QVJ51$GLUHFWHG
-                                                               QLFNLQJDQGUHYHUVH                                         FRPSOHPHQWDU\
-                                                                   WUDQVFULSWLRQ                                            VWUDQGQLFNLQJ
-
-
-
-                                   8QHGLWHG'1$                                                                                                           (GLWHG'1$
-
-
-
-
-                                                                                                                                                                           +LJK
-                                            3(WHVWVHWFRUUHODWLRQVRQHQGRJHQRXVGDWD
-                                                                                                                   
-                                                                                                                                  
-                                                        (GLWLQJ      ,QGHOV                                       2SWL3ULPH3(
-                                                                                                                        &HOOW\SH
-                                                                                                                                 
-                                                                                                                    QVJKRPGLVW
-
-                                  6SHDUPDQ
-                                                                                                                                  
-
-
-                                                                                                                                                                                )HDWXUHYDOXH
-                                              
-                                                                                                                                   
-                                                                                                                    QVJSHJGLVW
-                                                                                                                       QVJ5XOH6HW
-                                             ±                                                                                  
-
-
-                                                                                         5XOH6HW
-                                                                                                      'HHS6S&DV
-             3(IHDWXUHV                                                                                                         
-           2SWL3ULPHUDWHV                                                                                           QVJ'HHS&DV
-           2SWL3ULPH3(
-                                                                                                                        3(RU3(
-          1XFOHDVHVFRUHV
-                                                                                                                                  3(E
-                                                          1HZ[JERRVWPRGHOV           1XFOHDVH                                                                            /RZ
-                                                          WUDLQHGRQ3(GDWD           VFRUHV                                                                       
-                                                                                                                                    6+$3YDOXH LPSDFWRQPRGHORXWSXW
-                                     $VVXPHLQGHSHQGHQFHSUHGLFWUDWHVVHSDUDWHO\
-
-
-
-
-                                                                                                                                           $VVXPHIDVWQRGLUHFWSUHGLFWLRQRIUDWHV
-                                                                                                                                                          ƍIODSVZLWKHGLW
-
-                                                                                                                                                                               '1$UHSDLU
-
-                                                                                                                                                                                                  (GLWHG'1$
-
-                                                                                                                                                          8QHGLWHGƍIODSV
-
-
-
-
-                                         LVUWLR DW                LVUWLR DW                     [R USODFPW                 LVUWLR DW  
-                            
-
-
-
-
-3UHGLFWHG>)ODS@>)ODS@
-                                      ȡ                            ȡ                                 ȡ                            ȡ 
-
-
-
-                            
-
-
-
-
-                            
-                                                                                                                                                                         
-                                                                                      
-                                                                                      7UXHWZLQ3(HGLWLQJHIILFLHQF\ 
-
-$8440+1+27'5</-85+%>B7&@7;3@/B3A3</0:3>@3271B7=<=4& /<2BE7<&=CB1=;3A<
-& /1=;>:3;3<B/@GAB@/<2<7197<5A5($<A5($2@7D3A327B7<5B=E/@2AB6323A7@32>@=2C1B
-*3ABA3B1=@@3:/B7=<A)>3/@;/<MA@/<91=@@3:/B7=<1=3447173<B=4& 327B7<52/B/B/93<4@=;=C@
-E=@91=@@31B7<5B6@33>/B6=53<71;CB/B7=<A33AE/@;>:=BA=4)&D/:C3A4=@& 
-327B7<5>@3271B7=<A=<B3ABA3BA*E7<&7<AB/::A:=<53@327BA0GAG<B63A7H7<51=;>:3;3<B/@G4:/>A
-E7B6BE=>35($AB6/BB/@53B1=;>:3;3<B/@GAB@/<2A,3>@3271BBE7<&3447173<173AE7B6%>B7&@7;3
-0G/AAC;7<5B6/B M4:/>AG<B63A7A7A@/B3:7;7B7<5/<2B6/BAG<B63A7A@/B3A=43/164:/>7A7<23>3<23<B
-=4B63=B63@)1/BB3@>:=BAA6=E7<5H3@=A6=B>@3271B7=<1=@@3:/B7=<A=4BE7<&3447173<173A=<4=C@
-2/B/A3BA=4BE7<&3447173<173AB/93<4@=;=C@>@3D7=CAE=@9                                
-                                                                                                                                                                                                               
-                                              4  *+0)366+)8/32  #)+007
-
-                                
-
-
-
-
-3,7+59+2)/2-6+(*7(0/-2+*
-                                
-
-
-
-
-  8374+)/,/+*+*/836/2*+07
-                                
-
-
-
-
-                                             
-
-                                                                                           $286+(8+*
-                                                   
-                                                                              
-                                                                                 
-                                        "
-                                             
-                                                   
-                                                                             
-                                                                                 
-                                             
-                                                    
-                                                                              
-                                                                                 
-                                                                                                         
-                                             
-                                                   
-                                                                             
-                                                                                 
-                                                                                                                              4 &              ')366+)8/32  #)+0071(;
-                                                                                                                                             48/6/1+       !#              ++46/1+
-                                               4 &    ')366+)8/32  #)+007                                             
-
-
-                                
-
-
-                                                                                                         3,7+59+2)/2-6+(*7
-3,7+59+2)/2-6+(*7(0/-2+*
-                                                                                                                                     
-                                
-
-
-
-                                                                                                         (0/-2+*8374+)/,/+*+*/8
-                                                                                                                                    
-
-
-
-
-  8374+)/,/+*+*/836/2*+07
-                                                                                                                                     
-                                    
-                                                                                                                                                                                   
-
-
-                                                                                             $286+(8+*
-                                                                       
-                                                                                                                                                         3,4+-!7+:(09(8+*
-                                        
-                                                 
-                                                                            
-                                                                               
-                                        
-                                                 
-                                                                           
-                                                                               
-                                        
-                                                
-                                                                           
-                                                                               
-                                                                       
-                                                                                                         
-                                                                                                                4  ')366+)8/32  #)+0071(;<%! !
-                                               4  ')366+)8/32  #)+007                                                       48/6/1+       !#             ++46/1+
-                                                                                                                                         48/6/1+231/2(8+*).(2-+*83
-                                                                                                                                             13*+07*32387944368%! !:(6/(28
-
-
-
-3,7+59+2)/2-6+(*7(0/-2+*
-                                                                                                                                         
-
-
-
-
-                                                                                                         3,7+59+2)/2-6+(*7
-                                
-
-
-
-
-  8374+)/,/+*+*/836/2*+07
-                                                                                                                                         
-
-
-
-                                                                                                         (0/-2+*8374+)/,/+*+*/8
-                                
-
-                                                                                                                                         
-                                                                         
-
-
-                                                                                           $286+(8+*
-                                        
-                                                
-                                                                           
-                                                                               
-                                        
-                                                
-                                                                           
-                                                                               
-                                        
-                                                 
-                                                                           
-                                                                               
-                                                                        
-                                                                                                                                                                                   
-                                                                                                                                                         3,4+-!7+:(09(8+*
-  
-  
-  $8440+1+27'5</-85+C::327B7<5=CB1=;3A4=@%>B7&@7;3/AA7AB321=@@31B7=<=4 
-  ;CB/B7=<AC::327B7<52/B/4=@B63>35($A27A>:/G327<75C@34=@B631=@@31B7=<=4 
-  > 23:C::327B7<52/B/4=@B631=@@31B7=<=4B63 >,  -;CB/B7=<E7B6%>B7&@7;3
-  &(*  /<233>&@7;37<!  *13::A;>@=D3;3<BA7<1=@@31B7=<=4B63 
-  >,  -;CB/B7=<E7B6/227B7=</:>35($AB3AB32/1@=AA;=23:A&=7<BA23<=B37<27D72C/:
-  3F>3@7;3<B/:327B7<53447173<173A 4=@3/16@/<932>35($=<B63#/F7AE67:3:7<3A7<271/B3
-  B63;/F7;C;327B7<53447173<1G/1673D32/4B3@3D/:C/B7<5B63B=>#@/<932>35($AC::327B7<5
-  2/B/4=@B631=@@31B7=<=4B63 > -;CB/B7=<E7B6%>B7&@7;3&(*  /<233>&@7;3
-  7<!  *13::A&(*  /<233>&@7;32=<=B=443@AC>>=@B4=@B63/A+('(&#D/@7/<B
-  A=B637<>CB/::3:3E/A;=2747324@=;$B=$4=@&#1=;>/B707:7BG/<2B631=@@3A>=<27<5
-  (** &):3<5B6=CB>CBAE3@3CA32;>@=D3;3<BA7<1=@@31B7=<=4B63 >,  -;CB/B7=<
-  E7B6/227B7=</:>35($AB3AB32/1@=AA;=23:A&=7<BA23<=B37<27D72C/:3F>3@7;3<B/:327B7<5
-  3447173<173A 4=@3/16@/<932>35($=<B63#/F7AE67:3:7<3A7<271/B3B63;/F7;C;327B7<5
-  3447173<1G/1673D32/4B3@3D/:C/B7<5B63B=>#@/<932>35($A                            
-                                                                                                        
-                                                          / $.11&$3*.-                                                                                                                      ! *-23"++"3*.-
-                                                           "3*&-3%&1*5&%'*#1.#+"232                                                                                                                   1*,"17)4,"-$&++2
-
-                                                                                                                                                                      
-
-
-
-
-.'2&04&-$*-(1&"%2"+*(-&%                                                                                                          .'2&04&-$*-(1&"%2"+*(-&%
-                                  
-
-
-
-
-  3.2/&$*'*&%&%*3.1*-%&+2                                                                                                            3.2/&$*'*&%&%*3.1*-%&+2
-                                  
-
-
-
-                                                                                                                                                                      
-
-
-                                                                                                                                                                                ./3
-                                                                                                                                                                                                                                                                -31&"3&%
-                                                                                                                                                                                              
-                                                              5    5    5                                                                                                                        5    5
-                                       
-                                                                                                                           -31&"3&%                                                                                                 5    5    5
-                                                                                                                                                                                                        
-                                                                                            5    5    5
-                                                 
-
-
-
-                                                                                                                                      
-                                 /*-23"++"3*.-  $&++2,"6                                                                                        /  *-23"++"3*.-  $&++2,"6
-                                                                                                                                                                          
-
-
-
-
-     .'2&04&-$*-(1&"%2                                                                                                            .'2&04&-$*-(1&"%2
-                                 
-                                                                                                                                                                           
-
-                                 
-
-
-     "+*(-&%3.2/&$*'*&%&%*3                                                                                                         "+*(-&%3.2/&$*'*&%&%*3
-                                                                                                                                                                       
-
-
-
-                                                                                                                                                                          
-                                                                                                                                                                                                                                             
-                                                          .'/&(2&5"+4"3&%                                                                                                                     .'/&(2&5"+4"3&%
-                                                                                                                                      
-                                 /           *-23"++"3*.-  $&++2,"6                                                                               /  *-23"++"3*.-  $&++2,"6
-
-                                 
-
-                                                                                                                                                                           
-
-
-     .'2&04&-$*-(1&"%2                                                                                                            .'2&04&-$*-(1&"%2
-                                 
-                                                                                                                                                                       
-
-
-
-     "+*(-&%3.2/&$*'*&%&%*3                                                                                                         "+*(-&%3.2/&$*'*&%&%*3
-                                                                                                                                                                       
-
-
-
-
-                                                                                                                                                                          
-                                                                                                                                                                                                                                             
-                                                          .'/&(2&5"+4"3&%                                                                                                                     .'/&(2&5"+4"3&%
-                                                                                      
-$8440+1+27'5</-85+227B7=</:1=;>/@7A=<A03BE33<%>B7&@7;3&(*  /<233>&@7;3
-*=@@31B7=<=4B63 >( -;CB/B7=<E7B6%>B7&@7;3&(*  E7B6=CBA7:3<B327BA
-&D /<2&(*  E7B6A7:3<B327BA&D 7<470@=0:/ABA23@7D324@=;>/B73<BAE7B6
-@313AA7D32GAB@=>6713>723@;=:GA7A0C::=A/(3AC:BA/@3>:=BB32A3>/@/B3:G4@=;75C@3031/CA3
-B633F>3@7;3<BAE3@3>3@4=@;32A3>/@/B3:G/<2B63@34=@3<=B27@31B:G1=;>/@/0:3<AB/::/B7=<=4
-B63 > /<2> ;CB/B7=<AE7B6%>B7&@7;3&(*  E7B6=CBA7:3<B327BA&D 
-/<2&(*  E7B6A7:3<B327BA&D 7<>@7;/@G6C;/<*13::A(3AC:BA/@3>:=BB32A3>/@/B3:G
-4@=;75C@3031/CA3B633F>3@7;3<BAE3@3>3@4=@;32A3>/@/B3:G/<2B63@34=@3<=B27@31B:G
-1=;>/@/0:3<AB/::/B7=<=4B63  >*#     >& "      >  !=@
-   >( ,;CB/B7=<AE7B6%>B7&@7;3&(*  /<233>&@7;37<!  *13::A
-                                                                                                                                                                                                                                                                            
-                                                         *--!/%*)*"$*(*32#*0.'# #'# #(*0.!!(-2*)%"%-*'./.
-                                 
-
-
-
-                                 
-
-
-
- *".!,0!)%)#-! .'%#)!
-                                 
-
-
-
-   /*.+!%"%! ! %/*-%) !'.   
-
-
-
-                                 
-                                                                                                                         
-
-
-
-                                                             #!)*(%! %/%)#*"'# #(%!%)&!/%*)
-                                 
-
-
-                                 
-
-
-
-
- *".!,0!)%)#-! .'%#)!
-                                 
-
-
-                                  
-
-
-
-
-   /*.+!%"%! ! %/*-%) !'.
-                                  
-
-
-                                  
-                                 
-                                 
-                                                                                                                                
-                                                 *-/!1                      +%)'*-                 %++*(+0.                      !-!!''0(
-
-                                                                 ! %/%)#*"'# #(%!%)&!/%*)
-                                 
-
-
-                                 
-
-
-
-
- *".!,0!)%)#-! .'%#)!
-                                 
-
-
-                                  
-
-
-
-
-   /*.+!%"%! ! %/*-%) !'.
-                                  
-
-
-                                  
-                                 
-                                 
-                                                                                                                                
-                                                 *-/!1                      +%)'*-                 %++*(+0.                      !-!!''0(
-
-
-
-$8440+1+27'5</-85+C::/AA3AA;3<BA=4327B7<5=CB1=;3A4=@1=@@31B7=<=4  &@7;3
-327B7<53447173<1G/<27<23:4=@;/B7=<@/B3A4=@<7197<55C723AB@/B3573A7<6=;=HG5=CA   
-;=CA33;0@G=<71470@=0:/ABA "">@7;3327B7<53447173<1G7<53<=;71$=@1$
-E3@33D/:C/B324@=;0=B60C:9B7AAC3/<24@=;&>=A7B7D3<C1:373<@716324=@+B@/<A2C132
-13::A                          
-                                                                                                                                                       
-                                   & 
-                                    
-
-
-
-
-   
-                                                          "&!%
-
-
-
-
-                                                                                                         ! %$
-                                                                                                          
-
-
-
-
-                                                                       &(
-
-
-
-
-                                                         
-
-
-
-
-                         &               #"$%'                           &               #"$%'
-
-
-
-                                            
-                                                                             
-
-
-
-
-                                                                        
-
-$8440+1+27'5</-85+ (3>@3A3<B/B7D3)5/B7<5AB@/B35G4=@0@/7<<C1:37)7<5:3BG3G1:3
-(C0G>=A7B7D33D3<BAE3@31=::31B32/<20/195/B32B=3AB/0:7A64=@E/@2/<2A723A1/BB3@/@3/5/B3A
-4=@<C1:37$C1:37E3@3B63<A=@B320/A32=<&4:C=@3A13<13B=G73:2K0C:9L1=<B/7<7<5/::<C1:37
-7@@3A>31B7D3=4&3F>@3AA7=</<2K&>=A7B7D3L>=>C:/B7=<A                            
-
-
-
-
-                                                                                                                    
-
-$8440+1+27'5<%'(0+ +6/-23,/(#
-
-
-    "5/1++*/7)0'66               1+1(+56
-    )7<5:3)$&                       
-    =<B75C=CA)$&A                  
-    $=<1=<B75C=CA)$&A              
-    3:3B7=<A 0>                  
-    <A3@B7=<A 0>                 
-    &#)$&23:3B7=<              
-    &#)$&7<A3@B7=<             
-    <2=53<=CA1=<B@=:A7B3A        
-    *=B/:                                
-
-"70##(E/A23A75<32B=3<1=;>/AA/27D3@A3A3B=4>@7;3327BA7<=@23@B=>@=03B63A3?C3<13
-23B3@;7</<BA=4;/;;/:7/<;7A;/B16@3>/7@
-                               
-
-
-
-
-                                                                                                 
-$8440+1+27'5<%'(0+ +6/-23,/(&
-
-
-    "5/1++*/7)0'66                1+1(+56
-    =@@31B7=<B=@343@3<13         
-    /::3:3
-    )$&@3D3@A7=<               
-    <A3@B7=<@3D3@A7=<         
-    23:3B7=<
-    3:3B7=<@3D3@A7=<           
-    7<A3@B7=<
-    #7F32@3D3@A7=<             
-    =@@31B7=<E7B6A7:3<B327BA   
-    )$&@3D3@A7=<                      
-    <A3@B7=<@3D3@A7=<         
-    23:3B7=<
-    3:3B7=<@3D3@A7=<               
-    7<A3@B7=<
-    #7F32@3D3@A7=<              
-    *=B/:                              
-
-3A75<=4"70+"70+E/A23A75<32B=7<D3AB75/B36=EA7:3<B327BA/4431B>@7;3327B7<57<B63
-1=<B3FB=41=@@31B7<5>/B6=53<71;CB/B7=<A7<:7<+/@
-
-$8440+1+27'5<%'(0+6  '5+4539/*+*/2'6+4'5'7+;)+0,/0+
-
-$8440+1+27'5<&/*+36'5+4539/*+*'66+4'5'7+,/0+6:/7.7.+,3003:/2-)'47/326
-
-$8440+1+27'5<&/*+3 D723=23>71B7<5B63>@=13AA=4CA7<5%>B7&@7;3B=23A75<>35($AB6/B
-1=@@31BB63& ";CB/B7=<7<       E7B6B636BB>A =>B7>@7;3 E30A3@D3@4B3@3<B3@7<5/</;34=@
-B637@327B/<2A3:31B7<5B6/BB63GE7A6B=327B/6C;/<;CB/B7=<B63CA3@3<B3@AK974 />@= L7<B=/
-:7<D/@A3/@160=F/<2B63%>B7&@7;3A7B3/CB=;/B71/::G47::A7<B6323A7@32    >&@= "3C
-;CB/B7=<7<B=B63C<327B32/<2327B32473:2A*63CA3@B63<A3:31BA>@=B=A>/13@A/<2AC0;7BAB637@
-8=0
-
-$8440+1+27'5<&/*+3 D723=23>71B7<5B63>@=13AA=4CA7<5%>B7&@7;3B=23A75<>35($AB6/B
-1=@@31BB63;=CA3 K:352@/553@L;CB/B7=<E7B6B636BB>A =>B7>@7;3 E30A3@D3@*63CA3@
-0357<A=<B63 /19A=<"/0=@/B=@GE30>/5323A1@707<5B63  ;=CA3AB@/7<CA327<B67AABC2G
-/<26756:756BAB631==@27</B37<B63;=CA353<=;3B6/B7A;CB/B327<  ;7134B3@3<B3@7<5/
-</;34=@B637@327B/<2A3:31B7<5B6/BB63GE7A6B=327B/;=CA3;CB/B7=<B63CA3@3<B3@AB6323A7@32
-1==@27</B3A7<B63@3:3D/<B;=CA353<=;3/AA3;0:G/<2B63%>B7&@7;3A7B3/CB=;/B71/::G47::A7<B63
-@3:3D/<B A3?C3<137<B=B63C<327B32473:2*63CA3@1:719A/0CBB=<B=1=>GB63A3?C3<137<B=B63
-327B32473:2/<2;CB/B3AB63C<327B32A3?C3<13B=1=<B/7<B63  ;CB/B7=<B63<A3:31BAB637@
-23A7@32>@=B=A>/13@A/<2AC0;7BAB637@8=0
-
-                            
-
-                                                                                                      
-$8440+1+27'5<#+,+5+2)+6
-
-  63<& 3B/:<6/<132>@7;3327B7<5AGAB3;A0G;/<7>C:/B7<513::C:/@23B3@;7</<BA=4
-     327B7<5=CB1=;3A    3             
-   #/B67A$3B/:&@3271B7<5>@7;3327B7<53447173<1G/<2>@=2C1B>C@7BG0G233>:3/@<7<5 !
-      $                   
-   #/B67A$3B/:#/167<3:3/@<7<5>@3271B7=<=4>@7;3327B7<53447173<1G/1@=AA27D3@A3
-     16@=;/B7<1=<B3FBA ! $          
-  .C3B/:&@3271B7=<=43447173<173A4=@27D3@A3>@7;3327B7<5AGAB3;A7<;C:B7>:313::BG>3A
-         3                
-  )=CA/3B/:<D7D=>@7;3327B7<5@3A1C3A/:B3@</B7<563;7>:357/=4167:26==27<;713
-     
-  <H/:=<3+3B/:&@=5@/;;/0:323:3B7=<@3>:/13;3<B7<B35@/B7=</<27<D3@A7=<=4:/@53
-     $A3?C3<13AE7B6BE7<>@7;3327B7<5 ! $                 
-  &/<23G)3B/:447173<BA7B3A>3174717<B35@/B7=<=4:/@5353<3A7<;/;;/:7/<13::AD7/
-     1=<B7<C=CA:G3D=:D32@31=;07</A3A/<2>@7;3327B7<5 !              
-
-
-
-
-
-                                                                                                             
-

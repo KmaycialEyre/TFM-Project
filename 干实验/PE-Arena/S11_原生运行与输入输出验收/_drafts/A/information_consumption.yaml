@@ -1,0 +1,241 @@
+# S11 Agent A 字段消费账。日期 2026-10-04。
+# 四态：encoded / routing_only / ignored_by_model / required_missing。
+# 本步没有真正跑模型：不得把静态预期写成已经消费。
+# consumption_evidence=not_run_no_weights。
+# 公共 Tm 不得标成已替换 DeepPrime 原生 Tm。
+# TFM 未知是否读取不得写成 ignored_by_model。
+schema_version: S11_draft_A
+document: information_consumption
+step: S11
+agent: A
+date: '2026-10-04'
+decision: 提案
+verification_status: 未验证
+task_eligible: false
+accepted_benchmark: false
+fit_executed: false
+batch_corrected: false
+native_run_verified: false
+weights_in_pe_arena: false
+weights_copied: false
+weights_downloaded: false
+public_Tm_replaced_native_Tm: false
+consumption_evidence: not_run_no_weights
+vocabulary:
+  - encoded
+  - routing_only
+  - ignored_by_model
+  - required_missing
+hard_rules:
+  - static_expected_is_not_actual_consumption
+  - public_Tm_does_not_replace_DeepPrime_native_Tm
+  - TFM_unknown_read_is_not_ignored_by_model
+  - scoring_only_labels_are_not_ignored_by_model
+  - TP53_60nt_ignored_is_not_74nt_encoded
+  - this_step_status_ok_nonempty_score_count_is_0
+entries:
+  - ledger_id: LED.S11.A.TP53.peg_2.WT74
+    case_id: REF.S11.A.TP53.peg_2
+    model_family_id: DeepPrime
+    field: WT74
+    static_expected: required_missing
+    actually_consumed: false
+    consumption_evidence: not_run_no_weights
+    encoded: false
+    routing_only: false
+    ignored_by_model: false
+    required_missing: true
+    note: DeepPrimeGuideRNA 强制 74 nt。60 nt WT_sensor 被忽略 ≠ 74 nt 已恢复。禁止 hg38。不是 data_missing。
+
+  - ledger_id: LED.S11.A.TP53.peg_2.sensor60
+    case_id: REF.S11.A.TP53.peg_2
+    model_family_id: DeepPrime
+    field: WT_sensor_60nt
+    static_expected: ignored_by_model
+    actually_consumed: false
+    consumption_evidence: not_run_no_weights
+    encoded: false
+    ignored_by_model: false
+    note: 静态预期是入口忽略 60 nt。本步未跑模型，不得写成模型已经忽略。
+
+  - ledger_id: LED.S11.A.TP53.peg_2.pbs_rtt
+    case_id: REF.S11.A.TP53.peg_2
+    model_family_id: DeepPrime
+    field: PBS_RTT_5to3_Gould_minus_RTT_plus_PBS
+    static_expected: present_in_legal_projection_but_encode_blocked_by_wt74
+    four_state_if_deepprime_ran: required_missing
+    actually_consumed: false
+    consumption_evidence: not_run_no_weights
+    encoded: false
+    note: 负链 RTT+PBS 已在 model_inputs。没有 74 nt 不能完成 GuideRNA 编码。不得标成已 encoded。
+
+  - ledger_id: LED.S11.A.TP53.peg_2.sealed_truth
+    case_id: REF.S11.A.TP53.peg_2
+    model_family_id: DeepPrime
+    field: aligned_correct_corr_perc
+    role: scoring_only
+    four_state: not_applicable_scoring_only
+    entered_model_inputs: false
+    actually_consumed: false
+    consumption_evidence: not_run_no_weights
+    encoded: false
+    ignored_by_model: false
+    note: 封存真值不得进入模型输入。不得标 ignored_by_model（模型未收到）。aligned=1431 correct=23 corr_perc=1.607267645003494。
+
+  - ledger_id: LED.S11.A.TP53.public_Tm
+    case_id: REF.S11.A.TP53.peg_2
+    model_family_id: DeepPrime
+    field: public_Tm
+    static_expected: must_not_replace_native_Tm
+    public_Tm_injected: false
+    public_Tm_replaced_native_Tm: false
+    actually_consumed: false
+    consumption_evidence: not_run_no_weights
+    encoded: false
+    ignored_by_model: false
+    required_missing: false
+    note: model_inputs.public_Tm_injected 全 false。不得把公共 Tm 标成已替换原生 Tm。原生 Tm 本步也未计算。
+
+  - ledger_id: LED.S11.A.TP53.heuristic74
+    case_id: REF.S11.A.TP53.peg_2
+    model_family_id: DeepPrime
+    field: heuristic_74nt
+    heuristic_74nt_written: false
+    encoded: false
+    consumption_evidence: not_run_no_weights
+    note: 启发式 74 nt ≠ DeepPrime WT74。
+
+  - ledger_id: LED.S11.A.TP53.A549.routing
+    case_id: REF.S11.A.TP53.peg_2
+    model_family_id: DeepPrime
+    field: cell_line_A549
+    static_expected: routing_only
+    actually_consumed: false
+    consumption_evidence: not_run_no_weights
+    encoded: false
+    routing_only: false
+    note: 静态预期用于检查点选择。本步无权重，未做路由。不得静默换成查询背景模型。
+
+  - ledger_id: LED.S11.A.TP53.plus.pbs_rtt
+    case_id: REF.S11.A.TP53.plus_strand.peg_7047
+    model_family_id: DeepPrime
+    field: PBS_RTT_5to3_Gould_plus_revRTT_revPBS
+    static_expected: present_in_legal_projection_but_encode_blocked_by_wt74
+    actually_consumed: false
+    consumption_evidence: not_run_no_weights
+    encoded: false
+    note: 正链已核 rev(RTT)+rev(PBS)。字面拼接不是合法投影。
+
+  - ledger_id: LED.S11.A.Diverse.extra_G.spacer
+    case_id: REF.S11.A.Diverse.extra_G
+    model_family_id: PRIDICT2
+    field: spacer_20_extra_G
+    static_expected: encoded
+    actually_consumed: false
+    consumption_evidence: not_run_no_weights
+    encoded: false
+    required_missing: true
+    note: S09 Diverse 包 spacer 为空。S04 已抽 20 nt 行不得当作本步已编码。禁止 spacer_len=19。
+
+  - ledger_id: LED.S11.A.TP53.INS.peg_21075.wt74
+    case_id: REF.S11.A.TP53.INS.peg_21075
+    model_family_id: DeepPrime
+    field: WT74
+    static_expected: required_missing
+    actually_consumed: false
+    consumption_evidence: not_run_no_weights
+    encoded: false
+    required_missing: true
+    note: INS 真实行存在 ≠ DeepPrime ins 已跑通。
+
+  - ledger_id: LED.S11.A.MinsePIE.Gly4.insertion
+    case_id: REF.S11.A.TP53.INS.peg_21075
+    model_family_id: MinsePIE
+    field: insertion_GGG
+    static_expected: encoded
+    actually_consumed: false
+    consumption_evidence: not_run_no_weights
+    encoded: false
+    note: 插入物在 model_inputs。无 .sav，未推理。percIns 在 sealed_truth，不在输入。
+
+  - ledger_id: LED.S11.A.MinsePIE.Gly4.percIns
+    case_id: REF.S11.A.TP53.INS.peg_21075
+    model_family_id: MinsePIE
+    field: percIns_native
+    role: scoring_only
+    four_state: not_applicable_scoring_only
+    entered_model_inputs: false
+    ignored_by_model: false
+    consumption_evidence: not_run_no_weights
+    note: 相对插入丰度真值。不是 B2。不得仿射进绝对率。
+
+  - ledger_id: LED.S11.A.TP53.DEL.peg_26392.wt74
+    case_id: REF.S11.A.TP53.DEL.peg_26392
+    model_family_id: DeepPrime
+    field: WT74
+    static_expected: required_missing
+    actually_consumed: false
+    consumption_evidence: not_run_no_weights
+    encoded: false
+    required_missing: true
+
+  - ledger_id: LED.S11.A.PE2.ngRNA
+    case_id: REF.S11.A.PE2.no_ngRNA
+    model_family_id: DeepPrime
+    field: ngRNA
+    static_expected: not_applicable
+    four_state: not_applicable_pe2
+    actually_consumed: false
+    consumption_evidence: not_run_no_weights
+    encoded: false
+    required_missing: false
+    ignored_by_model: false
+    note: PE2 设计不适用 ngRNA。不得写成 required_missing 后再填距离 0。B7 才处理 ngRNA。
+
+  - ledger_id: LED.S11.A.EasyPrime.rawX
+    case_id: REF.S11.A.EasyPrime.four_component_rows
+    model_family_id: EasyPrime
+    field: four_component_rows
+    static_expected: required_missing
+    actually_consumed: false
+    consumption_evidence: not_run_no_weights
+    encoded: false
+    required_missing: true
+    note: 实例未覆盖。规则是四行一候选，不是四候选。
+
+  - ledger_id: LED.S11.A.MinsePIE.unknown_mmr
+    case_id: REF.S11.A.unknown_MMR
+    model_family_id: MinsePIE
+    field: mmr
+    static_expected: required_missing
+    actually_consumed: false
+    consumption_evidence: not_run_no_weights
+    encoded: false
+    required_missing: true
+    ignored_by_model: false
+    note: HEK293T Gly4 无 mmr 列。禁止默认 0。HAP1/HAP1dMLH1 是已知对照，不是把未知填 0。
+
+  - ledger_id: LED.S11.A.TP53.ZERO.peg_0.label
+    case_id: REF.S11.A.BLK.TP53.ZERO.peg_0
+    model_family_id: DeepPrime
+    field: corr_perc_usable
+    role: scoring_only_blocked
+    four_state: not_applicable_scoring_only
+    block_id: BLK.TP53.ZERO
+    entered_model_inputs: false
+    ignored_by_model: false
+    consumption_evidence: not_run_no_weights
+    note: 定义未知，不是实测零，不是 AMB.DP.ZERO。
+
+  - ledger_id: LED.S11.A.TFM.unknown
+    case_id: all_reference_cases
+    model_family_id: TFM
+    field: any_input_or_background_read
+    static_expected: unknown
+    actually_consumed: false
+    consumption_evidence: not_run_no_weights
+    encoded: false
+    routing_only: false
+    ignored_by_model: false
+    required_missing: false
+    note: 未知是否读取不得写成 ignored_by_model。U04 仍 unknown。无专属通道。

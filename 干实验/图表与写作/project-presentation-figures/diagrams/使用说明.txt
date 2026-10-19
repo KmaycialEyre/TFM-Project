@@ -1,0 +1,39 @@
+PrimeTab 三页方法介绍图
+
+一、打开与使用
+
+优先打开“PrimeTab_三页方法介绍图.drawio”。文件包含三个页面，可在 draw.io / diagrams.net 中通过底部标签切换。另提供三个独立单页文件，方便分别编辑。
+
+文字、模块、箭头均为原生可编辑对象。画布为 1600 × 900，比例 16:9。主流程采用深蓝色，相关模块采用浅蓝、浅绿、浅橙和浅紫，底部保留原文三句红色总结。图内不重复页面大标题。
+
+PNG 为 3200 × 1800，可直接插入 slides；“_预览.png”为 1600 × 900。SVG 为矢量版本。建议使用 PNG 保持当前排版，使用 drawio 修改内容，使用 SVG 进行矢量排版。
+
+二、三页内容
+
+01 泛化能力：多来源测量 → 统一数据记录 → PrimeTab 与相关实测上下文 → 目标细胞和目标数据集预测。对应 E03。
+
+02 更新成本：已有与新增测量 → 按待预测问题检索 → 组成 Context → 参数冻结的 PrimeTab → 编辑效率预测。对应 E09、E10。图中不添加训练时间或费用的估计数值。
+
+03 可解释性：构建原始与扰动输入 → 固定 Context → 比较预测变化 → 单组响应、两组交互及跨模型交叉验证。对应 E05、E06。图内以编辑几何通道替换为例，其余通道保持固定。
+
+三、与实际工作对应
+
+内容稿：/Users/kmaycial/Downloads/1.rtf
+
+E03 特征定义：workspace/xudongran/experiments/hek293t_cross_cell_adaptation/pipeline/schema.py
+E03 配置：workspace/xudongran/experiments/hek293t_cross_cell_adaptation/configs/experiment.yaml
+共享特征注册：projects/prime-editing-tfm/configs/feature_registry_v1.yaml
+E10 上下文构建：workspace/wangheyi/experiments/project-presentation-figures/inputs/E10/context_builder.py
+E05 扰动方案：workspace/xudongran/experiments/tabpfn_feature_mechanism/README.md
+
+第一张图将编辑特征与实验条件记录画为两条路径：编辑特征进入模型，条件用于组织上下文。E03 的数值输入配置为 F1_sequence_v1。图中“统一效率读出格式”指记录格式统一。
+
+第三张图保持同一组实测上下文，比较原始与扰动预测的差值 Δ = y′ − y。E05 的扰动作用于特征通道，示意表不代表实际合成一条改变后的 pegRNA。E06 用于比较不同模型对特征信息的响应。
+
+四、生成与检查
+
+生成脚本：workspace/wangheyi/experiments/project-presentation-figures/scripts/create_intro_drawio.py
+布局源数据：图形布局源数据.json
+重建命令：python3 workspace/wangheyi/experiments/project-presentation-figures/scripts/create_intro_drawio.py
+
+已检查：三页 XML 结构、节点 ID、连线引用、画布范围、文字尺寸及三张本地预览。draw.io 和预览由同一套布局生成。外部 diagrams.net 导入检查未执行：自动审批以可能传输项目研究内容为由拒绝该操作。

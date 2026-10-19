@@ -1,0 +1,40 @@
+{
+  "date": "2026-09-28",
+  "target": "HEK4 G>T",
+  "source_task": "research/team/experiments/pe2_hela_localshot_policy/runs/runx1_replacement_validated_v2/inputs/pe2_generator_tasks.csv",
+  "reference_bases": 401,
+  "flanking_bases_per_side": 200,
+  "rows": 1377,
+  "unique_spacers": 9,
+  "min_percent": 0.12688484275713,
+  "median_percent": 5.38764558732509,
+  "max_percent": 40.46169221401214,
+  "best_rna_id": "RNA-263",
+  "best_design_id": "design_b7c8efe354e2ab88408acdbc4127b3497a60de8eccfe15eaffe270c919d8e207",
+  "best_full_pegrna": "GGCCCCGGTGGCACTGCGGCGTTTCAGAGCTATGCTGGAAACAGCATAGCAAGTTGAAATAAGGCTAGTCCGTTATCAACTTGAAAAAGTGGCACCGAGTCGGTGCCTTTAACCCCAACCTCCAGCCGCAGTGCCACCGG",
+  "scaffold": "GTTTCAGAGCTATGCTGGAAACAGCATAGCAAGTTGAAATAAGGCTAGTCCGTTATCAACTTGAAAAAGTGGCACCGAGTCGGTGC",
+  "generation_seconds": 8.015341997146606,
+  "scoring_seconds": 613.2171535750385,
+  "complete": true,
+  "scores_clipped": false,
+  "pair_batch_size": 4,
+  "model_seed": 42,
+  "files_sha256": {
+    "input.csv": "c8dd14efb3e0055d7cee3b617c7e815f9028debe0039638d17f3caea60cb07af",
+    "candidates.csv": "03e96ffca6a4a990f7143d44f3282f8ff2aaa6d93bf86e9851586928425c0c7f",
+    "results.csv": "3dd69a38587ea5e5f840d9779a256a979a9b8d84cce8afa5bed10fb6ebb4f6e3",
+    "manifest.json": "75d099c448b02271f86f5ff2895a28c6ee1a08f4fa684d57f27439728bf5ea0e"
+  },
+  "original_results_csv_sha256": "2a189f23f673ec9d2578570e173e35af8e7d701b7652682e0f83d9e8de093214",
+  "format_update": {
+    "date": "2026-10-02",
+    "added_fields": [
+      "candidate_id",
+      "track",
+      "run_version",
+      "notes"
+    ],
+    "original_columns_unchanged": true,
+    "fresh_inference_rerun": false
+  }
+}

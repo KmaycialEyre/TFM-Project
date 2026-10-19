@@ -1,0 +1,33 @@
+{
+  "cells": {
+    "A549": {
+      "eligible_observations": 10336,
+      "loci": 235,
+      "pairs": 441
+    },
+    "HeLa": {
+      "eligible_observations": 4044,
+      "loci": 409,
+      "pairs": 676
+    },
+    "K562": {
+      "eligible_observations": 11534,
+      "loci": 266,
+      "pairs": 271
+    },
+    "mouse_hepatocyte_in_vivo": {
+      "eligible_observations": 10738,
+      "loci": 312,
+      "pairs": 319
+    }
+  },
+  "format": "team.same_locus_signal_pairs.v1",
+  "pair_contract": "Same cell, condition, source dataset, edit type, and target locus; TFM differences use only seeds where both observations were held-out tests.",
+  "pairs": 1707,
+  "screening_pairs": 1349,
+  "split_counts": {
+    "discovery": 797,
+    "validation": 910
+  },
+  "unique_observations": 2884
+}

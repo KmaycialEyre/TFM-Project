@@ -1,0 +1,204 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net" type="device" version="24.7.17" compressed="false">
+  <diagram id="02_低成本数据更新_冻结参数与上下文学习介绍图" name="02 更新成本｜上下文更新">
+    <mxGraphModel dx="1600" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="900" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="stage1" value="" style="rounded=1;absoluteArcSize=1;arcSize=34;whiteSpace=wrap;html=0;fillColor=#0B4788;strokeColor=#0B4788;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="65" y="56" width="34" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="stage2" value="" style="rounded=1;absoluteArcSize=1;arcSize=34;whiteSpace=wrap;html=0;fillColor=#0B4788;strokeColor=#0B4788;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="430" y="56" width="34" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="stage3" value="" style="rounded=1;absoluteArcSize=1;arcSize=34;whiteSpace=wrap;html=0;fillColor=#0B4788;strokeColor=#0B4788;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="785" y="56" width="34" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="stage4" value="" style="rounded=1;absoluteArcSize=1;arcSize=34;whiteSpace=wrap;html=0;fillColor=#0B4788;strokeColor=#0B4788;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="1175" y="56" width="34" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="bank" value="" style="rounded=1;absoluteArcSize=1;arcSize=28;whiteSpace=wrap;html=0;fillColor=#FFFFFF;strokeColor=#C9D6E4;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="65" y="187" width="300" height="404" as="geometry" />
+        </mxCell>
+        <mxCell id="history" value="" style="rounded=1;absoluteArcSize=1;arcSize=28;whiteSpace=wrap;html=0;fillColor=#EAF3FC;strokeColor=#C9D6E4;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="85" y="270" width="260" height="114" as="geometry" />
+        </mxCell>
+        <mxCell id="newData" value="" style="rounded=1;absoluteArcSize=1;arcSize=28;whiteSpace=wrap;html=0;fillColor=#FFF0E3;strokeColor=#D6B28E;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="85" y="433" width="260" height="126" as="geometry" />
+        </mxCell>
+        <mxCell id="query" value="" style="rounded=1;absoluteArcSize=1;arcSize=28;whiteSpace=wrap;html=0;fillColor=#F6F8FA;strokeColor=#C9D6E4;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="430" y="200" width="275" height="112" as="geometry" />
+        </mxCell>
+        <mxCell id="retrieval" value="" style="rounded=1;absoluteArcSize=1;arcSize=28;whiteSpace=wrap;html=0;fillColor=#EDF5EB;strokeColor=#C9D6E4;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="430" y="402" width="275" height="115" as="geometry" />
+        </mxCell>
+        <mxCell id="context" value="" style="rounded=1;absoluteArcSize=1;arcSize=28;whiteSpace=wrap;html=0;fillColor=#FFFFFF;strokeColor=#0B4788;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="785" y="326" width="315" height="270" as="geometry" />
+        </mxCell>
+        <mxCell id="tableHeader" value="" style="rounded=0;absoluteArcSize=1;arcSize=0;whiteSpace=wrap;html=0;fillColor=#F6F8FA;strokeColor=#C9D6E4;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="805" y="434" width="275" height="39" as="geometry" />
+        </mxCell>
+        <mxCell id="example0" value="" style="rounded=0;absoluteArcSize=1;arcSize=0;whiteSpace=wrap;html=0;fillColor=#EAF3FC;strokeColor=#EAF3FC;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="805" y="477" width="275" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="example1" value="" style="rounded=0;absoluteArcSize=1;arcSize=0;whiteSpace=wrap;html=0;fillColor=#EAF3FC;strokeColor=#EAF3FC;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="805" y="512" width="275" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="example2" value="" style="rounded=0;absoluteArcSize=1;arcSize=0;whiteSpace=wrap;html=0;fillColor=#FFF0E3;strokeColor=#FFF0E3;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="805" y="547" width="275" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="model" value="" style="rounded=1;absoluteArcSize=1;arcSize=28;whiteSpace=wrap;html=0;fillColor=#EAF3FC;strokeColor=#0B4788;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="1175" y="362" width="280" height="260" as="geometry" />
+        </mxCell>
+        <mxCell id="frozen" value="" style="rounded=1;absoluteArcSize=1;arcSize=48;whiteSpace=wrap;html=0;fillColor=#FFFFFF;strokeColor=#0B4788;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="1205" y="574" width="220" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="output" value="" style="rounded=1;absoluteArcSize=1;arcSize=28;whiteSpace=wrap;html=0;fillColor=#EDF5EB;strokeColor=#BDCFBA;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="1190" y="662" width="250" height="75" as="geometry" />
+        </mxCell>
+        <mxCell id="updateLane" value="" style="rounded=1;absoluteArcSize=1;arcSize=28;whiteSpace=wrap;html=0;fillColor=#F6F8FA;strokeColor=#C9D6E4;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="65" y="642" width="1035" height="95" as="geometry" />
+        </mxCell>
+        <mxCell id="conclusion" value="" style="rounded=1;absoluteArcSize=1;arcSize=24;whiteSpace=wrap;html=0;fillColor=#FFF7F5;strokeColor=#EBD1CE;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="55" y="785" width="1490" height="76" as="geometry" />
+        </mxCell>
+        <mxCell id="querySearch" value="" style="edgeStyle=none;rounded=0;html=0;strokeColor=#4B6682;strokeWidth=2.3;endArrow=block;endFill=1;exitX=0.5018181818181818;exitY=1.0;exitPerimeter=0;entryX=0.5018181818181818;entryY=0.0;entryPerimeter=0;" edge="1" parent="1" source="query" target="retrieval">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="568" y="312" as="sourcePoint" />
+            <mxPoint x="568" y="402" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="bankSearch" value="" style="edgeStyle=none;rounded=0;html=0;strokeColor=#4B6682;strokeWidth=2.3;endArrow=block;endFill=1;exitX=1.0;exitY=0.6757425742574258;exitPerimeter=0;entryX=0.0;entryY=0.5043478260869565;entryPerimeter=0;" edge="1" parent="1" source="bank" target="retrieval">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="365" y="460" as="sourcePoint" />
+            <mxPoint x="430" y="460" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="toCtx" value="" style="edgeStyle=none;rounded=0;html=0;strokeColor=#4B6682;strokeWidth=2.3;endArrow=block;endFill=1;exitX=1.0;exitY=0.5043478260869565;exitPerimeter=0;entryX=0.0;entryY=0.4962962962962963;entryPerimeter=0;" edge="1" parent="1" source="retrieval" target="context">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="705" y="460" as="sourcePoint" />
+            <mxPoint x="785" y="460" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ctxModel" value="" style="edgeStyle=none;rounded=0;html=0;strokeColor=#4B6682;strokeWidth=2.3;endArrow=block;endFill=1;exitX=1.0;exitY=0.4962962962962963;exitPerimeter=0;entryX=0.0;entryY=0.3769230769230769;entryPerimeter=0;" edge="1" parent="1" source="context" target="model">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1100" y="460" as="sourcePoint" />
+            <mxPoint x="1175" y="460" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="queryModel" value="" style="edgeStyle=none;rounded=0;html=0;strokeColor=#4B6682;strokeWidth=2.3;endArrow=block;endFill=1;exitX=1.0;exitY=0.5;exitPerimeter=0;entryX=0.0;entryY=0.14615384615384616;entryPerimeter=0;" edge="1" parent="1" source="query" target="model">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="705" y="256" as="sourcePoint" />
+            <mxPoint x="1175" y="400" as="targetPoint" />
+            <Array as="points">
+              <mxPoint x="1120" y="256" />
+              <mxPoint x="1120" y="400" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="prediction" value="" style="edgeStyle=none;rounded=0;html=0;strokeColor=#4B6682;strokeWidth=2.3;endArrow=block;endFill=1;exitX=0.5;exitY=1.0;exitPerimeter=0;entryX=0.5;entryY=0.0;entryPerimeter=0;" edge="1" parent="1" source="model" target="output">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1315" y="622" as="sourcePoint" />
+            <mxPoint x="1315" y="662" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="num1" value="1" style="text;html=0;whiteSpace=wrap;overflow=hidden;rounded=0;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;spacing=0;fontFamily=Microsoft YaHei;fontSize=20;fontColor=#FFFFFF;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="65" y="56" width="34" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="label1" value="新测量进入样本库" style="text;html=0;whiteSpace=wrap;overflow=hidden;rounded=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacing=0;fontFamily=Microsoft YaHei;fontSize=27;fontColor=#0B4788;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="112" y="48" width="263" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="num2" value="2" style="text;html=0;whiteSpace=wrap;overflow=hidden;rounded=0;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;spacing=0;fontFamily=Microsoft YaHei;fontSize=20;fontColor=#FFFFFF;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="430" y="56" width="34" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="label2" value="按问题检索" style="text;html=0;whiteSpace=wrap;overflow=hidden;rounded=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacing=0;fontFamily=Microsoft YaHei;fontSize=27;fontColor=#0B4788;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="477" y="48" width="233" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="num3" value="3" style="text;html=0;whiteSpace=wrap;overflow=hidden;rounded=0;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;spacing=0;fontFamily=Microsoft YaHei;fontSize=20;fontColor=#FFFFFF;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="785" y="56" width="34" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="label3" value="组成上下文" style="text;html=0;whiteSpace=wrap;overflow=hidden;rounded=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacing=0;fontFamily=Microsoft YaHei;fontSize=27;fontColor=#0B4788;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="832" y="48" width="268" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="num4" value="4" style="text;html=0;whiteSpace=wrap;overflow=hidden;rounded=0;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;spacing=0;fontFamily=Microsoft YaHei;fontSize=20;fontColor=#FFFFFF;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="1175" y="56" width="34" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="label4" value="冻结参数预测" style="text;html=0;whiteSpace=wrap;overflow=hidden;rounded=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacing=0;fontFamily=Microsoft YaHei;fontSize=27;fontColor=#0B4788;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="1222" y="48" width="283" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="evidence" value="对应实验：E09 · E10" style="text;html=0;whiteSpace=wrap;overflow=hidden;rounded=0;strokeColor=none;fillColor=none;align=right;verticalAlign=middle;spacing=0;fontFamily=Microsoft YaHei;fontSize=20;fontColor=#627184;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry x="1240" y="111" width="305" height="35" as="geometry" />
+        </mxCell>
+        <mxCell id="bankTitle" value="持续积累的样本库" style="text;html=0;whiteSpace=wrap;overflow=hidden;rounded=0;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;spacing=0;fontFamily=Microsoft YaHei;fontSize=25;fontColor=#0B4788;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="80" y="205" width="270" height="43" as="geometry" />
+        </mxCell>
+        <mxCell id="historytitle" value="已有实验数据" style="text;html=0;whiteSpace=wrap;overflow=hidden;rounded=0;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;spacing=0;fontFamily=Microsoft YaHei;fontSize=24;fontColor=#0B4788;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="97" y="285" width="236" height="44" as="geometry" />
+        </mxCell>
+        <mxCell id="historybody" value="特征 ＋ 实测效率" style="text;html=0;whiteSpace=wrap;overflow=hidden;rounded=0;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;spacing=0;fontFamily=Microsoft YaHei;fontSize=20;fontColor=#17324D;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry x="101" y="331" width="228" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="newDatatitle" value="新增实验数据" style="text;html=0;whiteSpace=wrap;overflow=hidden;rounded=0;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;spacing=0;fontFamily=Microsoft YaHei;fontSize=24;fontColor=#0B4788;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="97" y="448" width="236" height="44" as="geometry" />
+        </mxCell>
+        <mxCell id="newDatabody" value="特征 ＋ 实测效率" style="text;html=0;whiteSpace=wrap;overflow=hidden;rounded=0;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;spacing=0;fontFamily=Microsoft YaHei;fontSize=20;fontColor=#17324D;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry x="101" y="494" width="228" height="52" as="geometry" />
+        </mxCell>
+        <mxCell id="plus" value="＋" style="text;html=0;whiteSpace=wrap;overflow=hidden;rounded=0;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;spacing=0;fontFamily=Microsoft YaHei;fontSize=30;fontColor=#627184;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="185" y="390" width="60" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="querytitle" value="待预测 pegRNA" style="text;html=0;whiteSpace=wrap;overflow=hidden;rounded=0;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;spacing=0;fontFamily=Microsoft YaHei;fontSize=24;fontColor=#0B4788;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="442" y="215" width="251" height="44" as="geometry" />
+        </mxCell>
+        <mxCell id="querybody" value="＋目标实验条件" style="text;html=0;whiteSpace=wrap;overflow=hidden;rounded=0;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;spacing=0;fontFamily=Microsoft YaHei;fontSize=21;fontColor=#17324D;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry x="446" y="261" width="243" height="38" as="geometry" />
+        </mxCell>
+        <mxCell id="retrievaltitle" value="检索相关测量" style="text;html=0;whiteSpace=wrap;overflow=hidden;rounded=0;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;spacing=0;fontFamily=Microsoft YaHei;fontSize=25;fontColor=#0B4788;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="442" y="417" width="251" height="44" as="geometry" />
+        </mxCell>
+        <mxCell id="retrievalbody" value="Retrieval" style="text;html=0;whiteSpace=wrap;overflow=hidden;rounded=0;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;spacing=0;fontFamily=Microsoft YaHei;fontSize=22;fontColor=#17324D;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry x="446" y="463" width="243" height="41" as="geometry" />
+        </mxCell>
+        <mxCell id="contextTitle" value="Context" style="text;html=0;whiteSpace=wrap;overflow=hidden;rounded=0;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;spacing=0;fontFamily=Microsoft YaHei;fontSize=29;fontColor=#0B4788;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="800" y="342" width="285" height="38" as="geometry" />
+        </mxCell>
+        <mxCell id="contextSubtitle" value="预测时可用的实测示例" style="text;html=0;whiteSpace=wrap;overflow=hidden;rounded=0;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;spacing=0;fontFamily=Microsoft YaHei;fontSize=20;fontColor=#627184;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry x="800" y="387" width="285" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="tableHeaderText" value="输入特征      实测效率" style="text;html=0;whiteSpace=wrap;overflow=hidden;rounded=0;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;spacing=0;fontFamily=Microsoft YaHei;fontSize=20;fontColor=#17324D;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="815" y="437" width="255" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="exampleText0" value="已有相关样本" style="text;html=0;whiteSpace=wrap;overflow=hidden;rounded=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacing=0;fontFamily=Microsoft YaHei;fontSize=20;fontColor=#17324D;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry x="815" y="477" width="255" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="exampleText1" value="已有相关样本" style="text;html=0;whiteSpace=wrap;overflow=hidden;rounded=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacing=0;fontFamily=Microsoft YaHei;fontSize=20;fontColor=#17324D;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry x="815" y="512" width="255" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="exampleText2" value="新增目标测量" style="text;html=0;whiteSpace=wrap;overflow=hidden;rounded=0;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacing=0;fontFamily=Microsoft YaHei;fontSize=20;fontColor=#17324D;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry x="815" y="547" width="255" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="modelTitle" value="PrimeTab" style="text;html=0;whiteSpace=wrap;overflow=hidden;rounded=0;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;spacing=0;fontFamily=Microsoft YaHei;fontSize=34;fontColor=#0B4788;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="1187" y="378" width="256" height="44" as="geometry" />
+        </mxCell>
+        <mxCell id="modelBody" value="使用当前 Context&#10;进行预测" style="text;html=0;whiteSpace=wrap;overflow=hidden;rounded=0;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;spacing=0;fontFamily=Microsoft YaHei;fontSize=24;fontColor=#17324D;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry x="1191" y="430" width="248" height="108" as="geometry" />
+        </mxCell>
+        <mxCell id="frozenText" value="模型参数冻结" style="text;html=0;whiteSpace=wrap;overflow=hidden;rounded=0;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;spacing=0;fontFamily=Microsoft YaHei;fontSize=23;fontColor=#0B4788;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="1215" y="580" width="200" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="queryModelLabel" value="待预测输入" style="text;html=0;whiteSpace=wrap;overflow=hidden;rounded=0;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;spacing=0;fontFamily=Microsoft YaHei;fontSize=20;fontColor=#627184;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry x="815" y="215" width="260" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="outputText" value="新的编辑效率预测" style="text;html=0;whiteSpace=wrap;overflow=hidden;rounded=0;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;spacing=0;fontFamily=Microsoft YaHei;fontSize=24;fontColor=#17324D;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="1202" y="680" width="226" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="updateLaneText" value="新增测量 → 更新样本库 → 更新 Context" style="text;html=0;whiteSpace=wrap;overflow=hidden;rounded=0;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;spacing=0;fontFamily=Microsoft YaHei;fontSize=27;fontColor=#0B4788;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="80" y="665" width="1005" height="46" as="geometry" />
+        </mxCell>
+        <mxCell id="conclusionText" value="让更新数据替代更新参数实现知识持续积累。" style="text;html=0;whiteSpace=wrap;overflow=hidden;rounded=0;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;spacing=0;fontFamily=Microsoft YaHei;fontSize=29;fontColor=#B53A36;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="75" y="797" width="1450" height="48" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

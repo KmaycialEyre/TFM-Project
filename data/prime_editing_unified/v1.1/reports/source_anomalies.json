@@ -1,0 +1,40 @@
+{
+  "status": "pass",
+  "registered_anomalies": [
+    {
+      "anomaly_id": "pridict2_sheet2_beforeafteredit_name_errors",
+      "source_study": "PRIDICT2",
+      "sheet": "2",
+      "anomaly_type": "formula_error_cells",
+      "observed": {
+        "error_cells": 7803,
+        "formula_cells": 7803,
+        "formula_cells_missing_cached_value": 0
+      },
+      "expected": {
+        "error_cells": 7803,
+        "formula_cells": 7803,
+        "formula_cells_missing_cached_value": 0
+      },
+      "passed": true,
+      "downstream_policy": "retain immutable raw values; exclude beforeafteredit from canonical features and labels; use sequence reconstruction instead"
+    },
+    {
+      "anomaly_id": "deepprime_sheet1_exact_duplicate_rows",
+      "source_study": "DeepPrime",
+      "sheet": "1",
+      "anomaly_type": "exact_duplicate_rows",
+      "observed": {
+        "exact_duplicate_rows": 16,
+        "exact_duplicate_groups": 16
+      },
+      "expected": {
+        "exact_duplicate_rows": 16,
+        "exact_duplicate_groups": 16
+      },
+      "passed": true,
+      "downstream_policy": "retain source rows and unique observation IDs; require target_locus_id grouped splitting; do not silently deduplicate"
+    }
+  ],
+  "unregistered_anomalies": []
+}

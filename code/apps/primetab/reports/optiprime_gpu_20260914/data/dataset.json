@@ -1,0 +1,31 @@
+{
+  "dataset": "OptiPrime Supplementary Table 4 LibMMR",
+  "synthetic": false,
+  "input_path": "data/optiprime/41587_2026_3261_MOESM3_ESM.xlsx",
+  "input_sha256": "3889066b3753b32195e3adfe826f86cb83d6d5f3daea4f5dbda7f18b76ec2800",
+  "source_cell": "HEK293T PE2",
+  "target_cell": "HeLa PE2",
+  "label_unit": "percent",
+  "raw_rows": 10000,
+  "paired_rows": 8672,
+  "excluded_unpaired_rows": 1328,
+  "features": [
+    "pbs_length",
+    "homology_length",
+    "spacer_gc",
+    "pbs_gc",
+    "homology_gc",
+    "cat_Contiguous SNPs",
+    "cat_Endogenous",
+    "cat_Indel, del",
+    "cat_Indel, ins",
+    "cat_Non-contiguous SNPs",
+    "cat_PAM SNP + indel, del",
+    "cat_PAM SNP + indel, ins",
+    "cat_Single SNP"
+  ],
+  "group_column": "Name, spacer-target",
+  "group_count": 207,
+  "group_definition": "spacer-target group; a group can contain multiple intended edits",
+  "raw_workbook_in_repository": "data/optiprime/41587_2026_3261_MOESM3_ESM.xlsx"
+}

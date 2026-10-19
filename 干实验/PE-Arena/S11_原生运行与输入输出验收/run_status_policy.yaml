@@ -1,0 +1,176 @@
+# S11 Agent B 草稿。日期 2026-10-04。decision 仅提案/未验证。
+# 六类运行状态与 reason_code。缺权重不得写成能力外。
+# TP53×DeepPrime 的 74 nt：missing_input + required_missing_wt74；不是 data_missing；不是把 DeepPrime 划出 U。
+schema_version: S11_draft_B
+step_id: S11
+agent: B
+date: '2026-10-04'
+decision: 提案
+verification_status: 未验证
+document_type: run_status_policy
+task_eligible: false
+fit_executed: false
+batch_corrected: false
+native_run_claimed: false
+C_task: 未核定
+C_end: 未核定
+S_status: not_yet_obtained
+status_vocabulary:
+- ok
+- unsupported_input
+- missing_input
+- runtime_error
+- timeout
+- abstain
+failure_statuses:
+- unsupported_input
+- missing_input
+- runtime_error
+- timeout
+- abstain
+score_on_failure: null
+forbid_fill_zero_efficiency: true
+nan_inf_point_value: runtime_error
+asset_failure_invalidates_the_run: true
+missing_weights_are_not_capability_out: true
+missing_weights_status:
+- runtime_error
+- missing_input
+missing_weights_reason_must_contain:
+- asset_unavailable
+- missing
+missing_weights_must_not_use:
+- unsupported_input
+- intrinsic_capability_limit
+- data_missing
+tp53_deepprime_wt74:
+  status: missing_input
+  reason_code: required_missing_wt74
+  not_data_missing: true
+  not_table_deleted: true
+  not_unsupported_input_for_whole_family: true
+  family_remains_in_U: true
+  heuristic_74nt_is_not_wt74: true
+  hg38_flank_forbidden: true
+  sensor_60nt_is_ignored_by_model_not_recovered_wt74: true
+single_request_rejection_is_not_batch_coverage:
+  drop_one_failed_request_from_planned_keys: forbidden
+  mark_whole_family_unsupported_because_one_source_missing_field: forbidden
+  delete_other_heads_because_one_head_failed: forbidden
+states:
+  ok:
+    use_when: 合法输入与输出满足合同，包括合法未见背景外推
+    must_keep:
+    - native_value
+    - domain_status
+    - context_strategy
+    score: finite_native_value_or_empty_if_pure_interval
+    this_step_real_model_ok_rows: 0
+    reason_codes:
+    - legal_input_and_output
+    - legal_unseen_context_extrapolation
+  unsupported_input:
+    use_when: 经证据确认当前入口／模型无法表示该对象
+    must_keep:
+    - capability_reason
+    - adapter_gap_if_platform_missed_an_entry
+    score: null
+    not_for:
+    - missing_weights
+    - tp53_missing_wt74
+    - unmaterialized_adapter
+    reason_codes:
+    - intrinsic_capability_limit
+    - object_not_representable_at_this_entry
+    - edit_len_outside_entry
+    - paired_guide_not_factorizable_to_single_guide
+    notes: 外层生成限制不得直接判成底层打分器能力外。MinsePIE 相对插入进 B2 绝对率属于终点能力边界，不是缺权重。
+  missing_input:
+    use_when: 必需序列、坐标、组件或特征证据缺失
+    must_keep:
+    - field
+    - source
+    - recoverability
+    score: null
+    reason_codes:
+    - required_missing_wt74
+    - required_missing_sequence
+    - required_missing_coordinates
+    - required_missing_components
+    - required_missing_epigenetic_track
+    - required_missing_bigwig_coverage
+    - required_missing_ngRNA
+    - missing_formal_planned_keys
+    not_reason_codes_for_wt74:
+    - data_missing
+    notes: 表还在而入口必需字段未供给，用 missing_input。不得把 D16 写成被删掉。ePRIDICT 缺覆盖与真零分列。
+  runtime_error:
+    use_when: 异常、点值非有限、资产／状态或输出合同错误
+    must_keep:
+    - stage
+    - cause
+    score: null
+    asset_level_error_voids_the_run: true
+    reason_codes:
+    - asset_unavailable
+    - nonfinite_score
+    - output_contract_violation
+    - state_or_asset_error
+    - adapter_input_bug
+    - adapter_output_gap
+    - executor_error
+    - ensemble_member_missing_without_registered_degraded_variant
+    notes: PE Arena 无冻结权重时，已宣布权重的族本步记 asset_unavailable。不得调用不存在的权重路径再编一个数。
+  timeout:
+    use_when: 超过预定时限
+    must_keep:
+    - elapsed_cost
+    - all_retries
+    score: null
+    reason_codes:
+    - exceeded_deadline
+    - retries_exhausted
+  abstain:
+    use_when: 原生或已登记派生／校准规则主动不输出
+    must_keep:
+    - rule
+    - triggering_evidence
+    score: null
+    reason_codes:
+    - native_abstention
+    - derived_target_undefined
+    - uninformative_interval
+    - epridict_low_signal
+    - missing_pe_efficiency_head
+    - no_formal_panel_for_closed_form_reference
+    derived_not_native:
+    - derived_target_undefined
+    notes: 纯度 E/(E+I) 分母为零是 derived_target_undefined，不冒充原生弃权。PrimeDesign 无 PE 效率头，不强行填 0。
+primary_analysis:
+  required_outputs_complete: true
+  missing_required_point_or_head: keep_failure_mark_panel_incomplete
+  do_not_mint_zero_efficiency_truth_for_failed_candidates: true
+  do_not_use_hidden_truth_to_rebuild_candidate_pool: true
+coverage_denominator_policy:
+  U_not_reduced_by_missing_weights: true
+  R_not_reduced_by_missing_weights: true
+  S_not_obtained_this_step: true
+  unknown_capability_rows_kept:
+  - TFM
+  - DeepPrime6
+  - DeepPrime7
+  - PrimeNet.retrain_other_models_not_native
+metric_status_is_not_run_status:
+  scoring_vocab_later:
+  - ok
+  - undefined
+  - not_applicable
+  - incomplete
+  - invalid_contract
+  must_not_overwrite_the_six_run_states: true
+N_g_lt_k: not_applicable
+forbid_min_k_N_g: true
+k:
+- 1
+- 3
+- 5

@@ -1,0 +1,167 @@
+version: 1
+width_policy:
+  minimum: 70
+  maximum: 100
+  action: warn
+
+calculation_contract:
+  canonical_sequence:
+    alphabet: ACGT
+    spacer_direction: targeting_5_to_3
+    pbs_direction: pegRNA_transcript_5_to_3
+    rtt_direction: pegRNA_transcript_5_to_3
+    extension: RTT+PBS
+  tm:
+    library: biopython
+    version: "1.88"
+    function: Bio.SeqUtils.MeltingTemp.Tm_NN
+    dna_dna_table: DNA_NN3
+    rna_dna_table: R_DNA_NN1
+    parameters:
+      dnac1_nM: 25
+      dnac2_nM: 25
+      Na_mM: 50
+      K_mM: 0
+      Tris_mM: 0
+      Mg_mM: 0
+      dNTPs_mM: 0
+      saltcorr: 5
+      selfcomp: false
+      strict: true
+    mismatch_missingness: insertion/deletion length mismatch or unavailable strict nearest-neighbor parameter
+  mfe:
+    library: ViennaRNA
+    version: "2.7.2"
+    temperature_celsius: 37
+    dangles: 2
+    fold: linear_unconstrained
+    unit: kcal_per_mol
+    inputs:
+      mfe_extension_plain: RTT+PBS
+      mfe_extension_deepprime_poly_u6: RTT+PBS+TTTTTT
+      mfe_spacer_canonical: spacer
+      mfe_spacer_u6: G+spacer[1:]
+      mfe_rtt: RTT
+      mfe_pbs: PBS
+
+feature_sets:
+  F0_core_v1:
+    expected_width: 17
+    features:
+      - pbs_length
+      - rtt_length
+      - extension_length
+      - edit_position
+      - edit_length
+      - right_homology_arm_length
+      - edit_type_substitution
+      - edit_type_insertion
+      - edit_type_deletion
+      - gc_count_spacer
+      - gc_count_pbs
+      - gc_count_rtt
+      - gc_count_extension
+      - gc_fraction_spacer
+      - gc_fraction_pbs
+      - gc_fraction_rtt
+      - gc_fraction_extension
+
+  F1_sequence_v1:
+    expected_width: 73
+    inherits: F0_core_v1
+    features:
+      - base_fraction_a_spacer
+      - base_fraction_c_spacer
+      - base_fraction_g_spacer
+      - base_fraction_t_spacer
+      - base_fraction_a_pbs
+      - base_fraction_c_pbs
+      - base_fraction_g_pbs
+      - base_fraction_t_pbs
+      - base_fraction_a_rtt
+      - base_fraction_c_rtt
+      - base_fraction_g_rtt
+      - base_fraction_t_rtt
+      - base_fraction_a_extension
+      - base_fraction_c_extension
+      - base_fraction_g_extension
+      - base_fraction_t_extension
+      - max_run_a_spacer
+      - max_run_c_spacer
+      - max_run_g_spacer
+      - max_run_t_spacer
+      - max_run_a_pbs
+      - max_run_c_pbs
+      - max_run_g_pbs
+      - max_run_t_pbs
+      - max_run_a_rtt
+      - max_run_c_rtt
+      - max_run_g_rtt
+      - max_run_t_rtt
+      - max_run_a_extension
+      - max_run_c_extension
+      - max_run_g_extension
+      - max_run_t_extension
+      - poly_t_max_run_spacer_extension
+      - poly_t_risk_ge4
+      - poly_t_risk_ge5
+      - poly_t_risk_ge6
+      - pam_before
+      - pam_after
+      - pam_length
+      - pam_disrupted
+      - base_before_edit
+      - base_after_edit
+      - base_before_nick
+      - base_after_nick
+      - tm_pbs_rna_dna
+      - tm_rtt_dna_dna_original
+      - tm_rtt_dna_dna_edited
+      - tm_rtt_dna_dna_mismatch
+      - tm_rtt_rna_dna
+      - delta_tm_edited_original
+      - mfe_extension_plain
+      - mfe_extension_deepprime_poly_u6
+      - mfe_spacer_canonical
+      - mfe_spacer_u6
+      - mfe_rtt
+      - mfe_pbs
+
+  F1_context_v1:
+    expected_width: 82
+    inherits: F1_sequence_v1
+    features:
+      - cell_line
+      - editor_system
+      - pam_family
+      - scaffold_class
+      - organism
+      - mmr_status
+      - assay_type
+      - target_context
+      - delivery_context
+
+context_rules:
+  unknown_value: unknown
+  cell_line:
+    allowed_in_zero_shot: false
+
+never_features:
+  - source_study
+  - source_dataset_id
+  - source_sheet
+  - source_excel_row
+  - source_record_id
+  - publication_id
+  - observation_id
+  - design_id
+  - target_locus_id
+  - outcome_source_value
+  - editing_efficiency_fraction
+  - upstream_split
+  - upstream_fold
+  - upstream_model
+  - DeepSpCas9_score
+  - deepcas9
+  - PRIDICT_score
+  - PRIDICT2_score

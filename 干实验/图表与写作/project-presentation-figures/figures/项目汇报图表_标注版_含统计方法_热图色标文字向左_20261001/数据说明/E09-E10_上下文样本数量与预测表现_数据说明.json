@@ -1,0 +1,84 @@
+{
+  "experiments": [
+    "E09",
+    "E10"
+  ],
+  "figure": "G5",
+  "title": null,
+  "method": "target_only",
+  "display_name": "PrimeTab",
+  "target_domain": "PRIDICT2 HEK293T PE2",
+  "x": "target-labeled examples in context",
+  "x_scale": "log2",
+  "y_left": "Spearman correlation, dimensionless",
+  "y_right": "MAE in percentage points (fraction × 100)",
+  "point": "mean of five seeds",
+  "error_bar": "sample standard deviation (ddof=1)",
+  "seed_ids": [
+    42,
+    43,
+    44,
+    45,
+    46
+  ],
+  "fixed_test_count": 18199,
+  "validation": "All 24 plotted summary values independently recomputed from 30 method/k/seed rows.",
+  "zero_shot": "Not connected: source-only zero-shot uses a different context setup.",
+  "statistical_significance_annotations": {
+    "status": "annotated",
+    "results": "全部统计检验结果.csv",
+    "explanation": "See 统计检验说明.md outside image",
+    "tests": [
+      {
+        "family": "E09_E10_4",
+        "figure": "G5",
+        "comparison": "spearman",
+        "method": "Exact Page trend, two-sided (2 x smaller tail)",
+        "n": "5",
+        "statistic": "447.0",
+        "p_raw": "1.1592390099218446e-08",
+        "effect": "0.7752857627081358",
+        "note": "Six ordered context sizes, seed-blocked; conditional on fixed evaluation data.",
+        "p_holm": "3.4777170297655334e-08",
+        "family_size": "4",
+        "stars": "***"
+      },
+      {
+        "family": "E09_E10_4",
+        "figure": "G5",
+        "comparison": "mae",
+        "method": "Exact Page trend, two-sided (2 x smaller tail)",
+        "n": "5",
+        "statistic": "287.0",
+        "p_raw": "4.424229671808583e-09",
+        "effect": "-0.12242970168590545",
+        "note": "Six ordered context sizes, seed-blocked; conditional on fixed evaluation data.",
+        "p_holm": "1.7696918687234332e-08",
+        "family_size": "4",
+        "stars": "***"
+      }
+    ]
+  },
+  "png_pixels": [
+    4950,
+    2340
+  ],
+  "sources": [
+    {
+      "path": "results/G5_update_curve.csv",
+      "sha256": "7c4948be9ee9a80b235c077f669ecaec0972d85de9ab5ac44fc196c7398a0c43"
+    },
+    {
+      "path": "inputs/E09/calibration_metrics.csv",
+      "sha256": "456cc56f4dde242f3780e43681743a8ca0ee56cecb51ac9c2557649231bc0bcd"
+    },
+    {
+      "path": "inputs/E10/calibration_metrics.csv",
+      "sha256": "492e96ecce06671d1a8343e2c2154a5106c814ab2f8d8d9e2e11d54f6e43cdcd"
+    }
+  ],
+  "revision": "2026-10-01",
+  "figure_footer": null,
+  "units_note": "The displayed (%) uses the editing-efficiency percentage scale: absolute differences and MAE are fraction x 100, numerically percentage-point differences rather than relative percent changes. Spearman rho is dimensionless.",
+  "y_right_label": "Mean absolute error (%)"
+}

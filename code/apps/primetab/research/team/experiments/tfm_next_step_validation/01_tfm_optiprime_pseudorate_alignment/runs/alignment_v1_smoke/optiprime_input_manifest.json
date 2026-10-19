@@ -1,0 +1,20 @@
+{
+  "format": "team.tfm_optiprime_inputs.v1",
+  "inputs": [
+    {
+      "cell": "A549",
+      "input_csv": "research/team/experiments/tfm_next_step_validation/01_tfm_optiprime_pseudorate_alignment/runs/alignment_v1_smoke/optiprime_inputs/A549/input.csv",
+      "mapping_status_counts": {
+        "released_group_exact": 94
+      },
+      "optiprime_group_counts": {
+        "Kim_A549": 94
+      },
+      "rows": 94,
+      "sha256": "ca615517cb6a41f85a4be3e878aaa3565b78fcb3b32207085fc39fa1deff1e52"
+    }
+  ],
+  "pairs_path": "research/team/experiments/tfm_next_step_validation/01_tfm_optiprime_pseudorate_alignment/runs/alignment_v1_smoke/pairs.parquet",
+  "sequence_contract": "Each OptiPrime row is reconstructed from spacer, PBS, RTT, and the oriented 74-nt genomic window. No 73-feature TFM vector is used.",
+  "unique_sequence_rows": 94
+}

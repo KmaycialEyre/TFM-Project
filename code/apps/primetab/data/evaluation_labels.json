@@ -1,0 +1,15 @@
+{
+  "purpose": "Measured labels and row identifiers for recomputing saved test predictions",
+  "source_sha256": "5ae2beb2f547fdc92977f19ce7f3911265244b50d11550f5005b591a0b3e162e",
+  "rows": 59672,
+  "columns": [
+    "observation_id",
+    "source_record_id",
+    "source_sheet",
+    "cell_line",
+    "editing_efficiency_fraction",
+    "target_locus_id"
+  ],
+  "selection": "Union of role=test observation IDs in the frozen target splits",
+  "model_input_features_included": false
+}

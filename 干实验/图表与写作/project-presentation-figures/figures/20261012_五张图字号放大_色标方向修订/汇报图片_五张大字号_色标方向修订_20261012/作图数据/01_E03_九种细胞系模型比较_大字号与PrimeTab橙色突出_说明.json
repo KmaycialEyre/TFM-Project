@@ -1,0 +1,50 @@
+{
+  "font": "Times New Roman",
+  "bar_top_numbers": false,
+  "prime_tab_color": "#E99542",
+  "colors": {
+    "PrimeTab": "#E99542",
+    "XGBoost": "#BFBFBF",
+    "DeepPrime": "#AEBCF2",
+    "PRIDICT2": "#DEDEDE",
+    "MLP": "#DAE4FB",
+    "OPED": "#AAADBF"
+  },
+  "model_order": [
+    "PrimeTab",
+    "XGBoost",
+    "DeepPrime",
+    "PRIDICT2",
+    "MLP",
+    "OPED"
+  ],
+  "cell_order": [
+    "A549",
+    "HCT116",
+    "HeLa",
+    "HepG2",
+    "K562",
+    "K562-MLH1dn",
+    "MDA-MB-231",
+    "NIH3T3",
+    "mouse_hepatocyte_in_vivo"
+  ],
+  "mean": "Mean Spearman across seeds 42–46",
+  "error_bar": "Sample standard deviation, ddof=1; five runs per cell and model",
+  "verified": "54 means and standard deviations recomputed from 270 original run records.",
+  "font_sizes_pt": {
+    "axis_label": 32,
+    "x_ticks": 24,
+    "y_ticks": 27,
+    "legend": 28
+  },
+  "revision": "2026-10-12",
+  "title": null,
+  "image_explanatory_footer": null,
+  "figure_size_inches": [
+    24.0,
+    10.65
+  ],
+  "dpi": 300,
+  "data_and_statistics": "Original numeric results retained; no new statistical tests."
+}

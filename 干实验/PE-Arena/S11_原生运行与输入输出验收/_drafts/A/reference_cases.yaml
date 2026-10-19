@@ -1,0 +1,497 @@
+# S11 Agent A 数据侧参考案例。日期 2026-10-04。
+# 真实来源记录 → 合法原生输入。拒绝是合法验收。PE Arena 无冻结权重。
+# 本步未跑模型。status=ok 且非空模型分数：0。
+# decision 仅提案/未验证。
+schema_version: S11_draft_A
+document: reference_cases
+step: S11
+agent: A
+date: '2026-10-04'
+decision: 提案
+verification_status: 未验证
+protocol_id: PROT.S08.draft
+panel_id: unassigned
+task_eligible: false
+accepted_benchmark: false
+fit_executed: false
+batch_corrected: false
+native_reproduced: false
+primary_analysis_open: false
+common_panel: empty_prequalified_intersection
+weights_in_pe_arena: false
+weights_copied: false
+weights_downloaded: false
+feat8_copied: false
+xlsx_reparsed: false
+consumption_evidence: not_run_no_weights
+this_step_status_ok_nonempty_model_score_count: 0
+scientific_task_id_namespace: S01.ST.*
+status_vocabulary:
+  - ok
+  - unsupported_input
+  - missing_input
+  - runtime_error
+  - timeout
+  - abstain
+n_cases: 9
+cases:
+  - case_id: REF.S11.A.TP53.peg_2
+    title: TP53 peg_2 封存真值不得进输入；DeepPrime 74 nt required_missing
+    coverage_tags:
+      - substitution_SNV
+      - minus_strand_direction
+      - deepprime_wt74
+      - sealed_truth_isolation
+    source_family_id: SF.TP53.GOULD2024
+    snapshot_id: BM.S09.cand.TP53.D16/v0
+    in_design_table: true
+    source_rows:
+      - table: sealed_truth.parquet
+        observation_id: obs.TP53.D16.R1.unfiltered.peg_2
+        measurement_id: meas.TP53.D16.R1
+        replicate_id: R1
+        processing_version: unfiltered
+        endpoint_contract_id: EC.TP53.D16.unfiltered_counts.v0
+        aligned: 1431
+        WT: 1216
+        correct_edit: 23
+        byproduct_all: 192
+        identity_aligned_eq_sum: true
+        corr_perc_native: 1.607267645003494
+        corr_perc_recomputed: 1.607267645003494
+        corr_perc_from_counts: 1.607267645003494
+        label_state: measured
+        in_design: true
+        verified_this_step: true
+        note: 封存真值。不得进入模型输入。不是模型分数。
+      - table: sealed_truth.parquet
+        observation_id: obs.TP53.D16.R1.backsub.peg_2
+        derived_from: obs.TP53.D16.R1.unfiltered.peg_2
+        not_a_new_wet_experiment: true
+        measurement_id: meas.TP53.D16.R1
+        corr_perc_backsub_recomputed: 1.4264358186020474
+        verified_this_step: true
+      - table: model_inputs.parquet
+        request_id_b2: req.data.BM.S09.cand.TP53.D16.v0.B2.unfiltered.peg_2
+        request_id_b1: req.data.BM.S09.cand.TP53.D16.v0.B1.unfiltered.6fe4c6a6e78512a0
+        scientific_task_ids:
+          - S01.ST.B2.matched_endpoint_precise_edit_prediction
+          - S01.ST.B1.exact_edit_candidate_selection
+        design_id: des.SF.TP53.GOULD2024.peg_2
+        candidate_id: cand.SF.TP53.GOULD2024.peg_2
+        construct_id: con.TP53.sensor.6fe4c6a6e78512a0
+        decision_unit_id: du.TP53.6fe4c6a6e78512a0.ctx.A549.D16.no_nutlin.unfiltered
+        variant_type: SNV
+        HGVSp: R175H
+        PAM_strand: '-'
+        PBS: AACCTCCGTC
+        RTT: GCAGCGCTCATGGTGGGGGCAGTGCCTCAC
+        PBS_RTT_5to3: GCAGCGCTCATGGTGGGGGCAGTGCCTCACAACCTCCGTC
+        WT_sensor_len: 60
+        WT_sensor: GTCACAGCACATGACGGAGGTTGTGAGGCGCTGCCCCCACCATGAGCGCTGCTCAGATAG
+        protospacer: AGCACATGACGGAGGTTGTG
+        PBS_length: 10
+        RTT_length: 30
+        in_design: true
+        deepprime_wt74_status: required_missing
+        heuristic_74nt_written: false
+        public_Tm_injected: false
+        wt74_sequence: null
+        verified_this_step: true
+    direction_check:
+      rule: Gould minus strand PBS_RTT_5to3 = RTT+PBS
+      eq_RTT_plus_PBS: true
+      eq_PBS_plus_RTT: false
+      eq_rev_RTT_plus_rev_PBS: false
+      not_reverse_complement_rule: true
+    legal_projection:
+      allowed_in_model_inputs:
+        - WT_sensor_60nt
+        - CorrectEdit_sensor
+        - protospacer
+        - PBS
+        - RTT
+        - PBS_RTT_5to3
+        - PAM_strand
+        - cell_line_A549
+        - timepoint_D16
+      forbidden_in_model_inputs:
+        - aligned
+        - WT
+        - correct_edit
+        - byproduct_all
+        - corr_perc
+        - corr_perc_backsub
+      deepprime_native_target_74nt: required_missing
+      hg38_flank_fill: forbidden
+    expected_native_run:
+      model_family_id: DeepPrime
+      entry: DeepPrimeGuideRNA
+      status: missing_input
+      reason_code: required_missing_wt74
+      score: null
+      also_asset_unavailable: true
+      not_data_missing: true
+      not_unsupported_input_for_whole_family: true
+      genet_source_observation: '可行性审计/原始资料/genet_PrimeEditor.py L293: if len(target) != 74 raise ValueError。实施路径，不是已经跑通。'
+    unfilled:
+      - WT74
+      - DeepPrime native Tm bundle
+      - mean_231124.csv / std_231124.csv / member weights
+      - model score
+    shared_identity:
+      one_observation_on_B1_and_B2: true
+      independent_experiments_added: 0
+      backsub_is_not_new_experiment: true
+
+  - case_id: REF.S11.A.TP53.plus_strand.peg_7047
+    title: 正链不得把原文字符串直接拼成 PBS_RTT
+    coverage_tags:
+      - plus_strand_direction
+    source_family_id: SF.TP53.GOULD2024
+    snapshot_id: BM.S09.cand.TP53.D16/v0
+    in_design_table: true
+    source_rows:
+      - table: model_inputs.parquet
+        request_id: req.data.BM.S09.cand.TP53.D16.v0.B2.unfiltered.peg_7047
+        peg_id: peg_7047
+        design_id: des.SF.TP53.GOULD2024.peg_7047
+        variant_type: SNV
+        HGVSp: L257R
+        PAM_strand: '+'
+        PBS: CACCGAGGAC
+        RTT: TGGACCTCAGAAGGGCACACTACTA
+        PBS_RTT_5to3: ATCATCACACGGGAAGACTCCAGGTCAGGAGCCAC
+        WT_sensor_len: 60
+        in_design: true
+        deepprime_wt74_status: required_missing
+        verified_this_step: true
+        also_in_s04_e1_probability_json: true
+    direction_check:
+      rule: Gould plus strand PBS_RTT_5to3 = rev(RTT)+rev(PBS)
+      not_reverse_complement: true
+      eq_rev_RTT_plus_rev_PBS: true
+      eq_literal_PBS_plus_RTT: false
+      eq_literal_RTT_plus_PBS: false
+      census_this_step_model_inputs_unfiltered_b2:
+        plus_n: 14810
+        plus_rev_match: 14810
+        plus_literal_PBS_RTT_match: 0
+        plus_literal_RTT_PBS_match: 0
+        minus_n: 13409
+        minus_RTT_PBS_match: 13409
+      note: 普查是字段级穷尽观察，不是已验收准确率，不推广到非 Gould 表。
+    legal_projection:
+      use: 5prime_to_3prime_RNA_PBS_RTT_5to3
+      forbid: 把展示列 PBS 与 RTT 直接拼接后当作 DeepPrime rtpbs
+    expected_native_run:
+      model_family_id: DeepPrime
+      status: missing_input
+      reason_code: required_missing_wt74
+      score: null
+    unfilled:
+      - WT74
+      - model score
+    genet_native_concat_observation: 'DeepPrimeGuideRNA rtpbs = rtt + pbs（genet_PrimeEditor.py L299）。须先按 Gould 规则得到 5to3 RNA，再交给该拼接。源码观察，不是已跑通。'
+
+  - case_id: REF.S11.A.Diverse.extra_G
+    title: spacer 20 nt = 额外 G + 19 nt；禁止改 spacer_len=19
+    coverage_tags:
+      - extra_G
+    source_family_id: SF.PRIDICT2.MATHIS2024
+    snapshot_id: BM.S09.cand.Diverse.B1/v0
+    in_s09_package_sequences: false
+    sequences_exported_from_xlsx: false
+    source_rows:
+      - table: S09 Diverse model_inputs.parquet
+        request_id: req.data.BM.S09.cand.Diverse.B1.v0.B1.BLOCKED
+        spacer: null
+        PBS: null
+        RTT: null
+        wide_initial_target: null
+        note: 阻断包一行。本步不重解析 xlsx。
+        verified_this_step: true
+      - table: S04 e1_stress_rows snapshot
+        tag: spacer_20_extra_G
+        Name: singlebpreplacement_0
+        spacer: GCCAGTTAGCCACTGGCAAC
+        spacer_len: 20
+        starts_with_G: true
+        literal_len_19_would_reject: true
+        derived_from_true_row: true
+        reopened_xlsx_this_step: false
+      - table: S04 representative_row_maps.md
+        barcode: CGGTGCAT
+        Name: singlebpreplacement_0
+        protospacerlocation_only_initial: [10, 29]
+        binding_len_from_index: 19
+        note: 索引窗 19 nt；列值 spacer 20 nt。本步未重开 xlsx。
+    legal_projection:
+      keep_spacer_len: 20
+      genet_MFE_Spacer: 'G + spacer[1:]'
+      genet_source_observation: '可行性审计/原始资料/genet_PrimeEditor.py L349 seq_MFE4 = G + self.spacer[1:]。默认 spacer_len=20（L250）。实施路径，不是已跑通。'
+      forbid_changing_spacer_len_to_19: true
+    expected_native_run:
+      model_family_id: PRIDICT2
+      status: runtime_error
+      reason_code: asset_unavailable
+      score: null
+      additional_block: S09 sequences not exported; B1 full-window group count 0
+    unfilled:
+      - diverse library sequences in S09 package
+      - PRIDICT2 weights
+      - model score
+    coverage_of_this_step_package: 未从 S09 Diverse 包得到该 spacer 行；额外 G 规则用 S04 已抽真实行派生，不盖章 xlsx 已重解析。
+
+  - case_id: REF.S11.A.TP53.INS.peg_21075
+    title: 插入真实行（不得用 1 bp 替换给 indel 盖章）
+    coverage_tags:
+      - insertion
+    source_family_id: SF.TP53.GOULD2024
+    snapshot_id: BM.S09.cand.TP53.D16/v0
+    in_design_table: true
+    source_rows:
+      - table: model_inputs.parquet
+        request_id: req.data.BM.S09.cand.TP53.D16.v0.B2.unfiltered.peg_21075
+        peg_id: peg_21075
+        variant_type: INS
+        HGVSp: P219AfsTer3
+        PAM_strand: '-'
+        PBS: TATGTCGAAAAGTGT
+        RTT: TCATAGGGCCACCACCACAC
+        PBS_RTT_5to3: TCATAGGGCCACCACCACACTATGTCGAAAAGTGT
+        eq_RTT_plus_PBS: true
+        WT_sensor_len: 60
+        in_design: true
+        deepprime_wt74_status: required_missing
+        verified_this_step: true
+      - table: sealed_truth.parquet
+        observation_id: obs.TP53.D16.R1.unfiltered.peg_21075
+        aligned: 2716
+        correct_edit: 6
+        corr_perc_usable: 0.22091310751104565
+        label_state: measured
+        note: 封存真值，不得进模型输入。
+        verified_this_step: true
+    related_insertion_other_task:
+      snapshot_id: BM.S09.cand.INS.MinsePIE/v0
+      name: Gly4
+      insertion: GGG
+      target: FANCF
+      experiment: FANCF_293T_PE2_3
+      view_results_request_id: req.data.BM.S09.cand.INS.MinsePIE.v0.INS.results.918a316a99a1db29
+      percIns_native: 1.8754581841027285
+      percIns_in_model_inputs: false
+      scientific_task_id: S01.ST.INS.relative_insertion_abundance
+      not_B1: true
+      not_B2: true
+      note: MinsePIE 是相对插入丰度，不是 DeepPrime ins 入口已跑通。
+    expected_native_run:
+      DeepPrime_GuideRNA:
+        status: missing_input
+        reason_code: required_missing_wt74
+        score: null
+      MinsePIE:
+        status: runtime_error
+        reason_code: asset_unavailable
+        score: null
+        sav_in_pe_arena: false
+    unfilled:
+      - WT74
+      - MinsePIE .sav
+      - DeepPrime ins 原生分数
+      - percIns_predicted
+    do_not:
+      - 用 peg_2 的 1 bp SNV 给 indel 盖章
+      - 把 MinsePIE percIns 改名为 B2 绝对率
+
+  - case_id: REF.S11.A.TP53.DEL.peg_26392
+    title: 缺失真实行（不得用 1 bp 替换给 indel 盖章）
+    coverage_tags:
+      - deletion
+    source_family_id: SF.TP53.GOULD2024
+    snapshot_id: BM.S09.cand.TP53.D16/v0
+    in_design_table: true
+    source_rows:
+      - table: model_inputs.parquet
+        request_id: req.data.BM.S09.cand.TP53.D16.v0.B2.unfiltered.peg_26392
+        peg_id: peg_26392
+        variant_type: DEL
+        HGVSp: R280EfsTer65
+        PAM_strand: '-'
+        PBS: ACAGGCACAA
+        RTT: GCCGGTCTCCCCAGG
+        PBS_RTT_5to3: GCCGGTCTCCCCAGGACAGGCACAA
+        eq_RTT_plus_PBS: true
+        WT_sensor_len: 60
+        in_design: true
+        deepprime_wt74_status: required_missing
+        verified_this_step: true
+        also_in_s04_e1_probability_json: true
+      - table: sealed_truth.parquet
+        observation_id: obs.TP53.D16.R1.unfiltered.peg_26392
+        aligned: 28
+        correct_edit: 0
+        corr_perc_usable: 0.0
+        label_state: measured
+        note: 低深度仍是有分母的测量，不是 BLK.TP53.ZERO。封存真值不得进输入。
+        verified_this_step: true
+    not_covered_this_step:
+      - Diverse deletion_0 barcodes ACGCCGCG/CCTCCAAA（S04 已抽，但 S09 Diverse 包未导出序列）
+      - Feat8 No.1 masked deletion（未复制 Feat8，不得当本步 DeepPrime 已跑）
+    expected_native_run:
+      model_family_id: DeepPrime
+      status: missing_input
+      reason_code: required_missing_wt74
+      score: null
+    unfilled:
+      - WT74
+      - DeepPrime del 原生分数
+
+  - case_id: REF.S11.A.PE2.no_ngRNA
+    title: PE2 没有 ngRNA 是不适用，不是距离 0
+    coverage_tags:
+      - pe2_no_ngRNA
+      - pe3_is_background
+    source_family_id: SF.TP53.GOULD2024
+    snapshot_id: BM.S09.cand.TP53.D16/v0
+    source_rows:
+      - table: model_inputs.parquet
+        example_request_id: req.data.BM.S09.cand.TP53.D16.v0.B2.unfiltered.peg_2
+        ngRNA_column_present: false
+        verified_this_step: true
+    legal_projection:
+      pe2_ngRNA: not_applicable
+      must_not_fill_distance_zero: true
+      pe3_is_context_not_ngRNA_task: true
+      ngRNA_scientific_task: S01.ST.B7.scheme_or_ngRNA_selection
+    expected_native_run:
+      status: missing_input
+      reason_code: required_missing_wt74
+      score: null
+      ngRNA_missing_is_not_the_blocking_reason_for_PE2: true
+    unfilled:
+      - ngRNA sequence（PE2 设计本来就没有，保持不适用）
+      - PE3 联合效率
+    do_not:
+      - 把缺失 ngRNA 写成距离 0
+      - 把两条 guide 分数相乘当联合效率
+
+  - case_id: REF.S11.A.EasyPrime.four_component_rows
+    title: Easy-Prime 四行组件 ≠ 四个候选
+    coverage_tags:
+      - easyprime_rawX
+    source_family_id: SF.EASYPRIME.LI2021
+    in_s09_packages: false
+    source_rows:
+      - table: S03 snapshot easyprime_rawX_four_component_rows_2026-09-17.md
+        rawX_file_obtained: false
+        readme_rule: one sample_ID has 4 rows (sgRNA, PBS, RTT, ngRNA) = one candidate
+        optional_12th_column: predicted_efficiency_not_wet_lab_truth
+        parse_status: unknown_missing_files
+        instance_coverage: 未覆盖
+    legal_projection: not_constructible_this_step
+    expected_native_run:
+      status: missing_input
+      reason_code: required_missing_components
+      score: null
+      also_asset_unavailable: true
+    unfilled:
+      - rawX / topX / X / X_p 文件
+      - Easy-Prime 权重
+      - 实例级四行
+    do_not:
+      - 把四组件行当成四个候选
+      - 用 topX 已截取池替代完整 B1
+
+  - case_id: REF.S11.A.unknown_MMR
+    title: 未知 MMR 不得写成 0
+    coverage_tags:
+      - missing_background
+      - mmr
+    source_family_id: SF.MINSEPIE.KOEPPEL2023
+    snapshot_id: BM.S09.cand.INS.MinsePIE/v0
+    source_rows:
+      - table: model_inputs.parquet
+        example_name: Gly4
+        experiment: FANCF_293T_PE2_3
+        cell_line: HEK293T
+        mmr_column_present: false
+        verified_this_step: true
+      - table: model_inputs.parquet
+        known_mmr_contrast:
+          HAP1_rows: 6776
+          HAP1dMLH1_rows: 6494
+        note: 已知 MMR 对照分列保留。HAP1 ≠ 原代 T。不得把 MMR 当批次校正掉。
+        verified_this_step: true
+    legal_projection:
+      unknown_mmr: required_missing
+      forbid_default_mmr_0: true
+      known_HAP1_vs_HAP1dMLH1: routing_or_encoded_only_if_native_run_consumes_mmr
+    expected_native_run:
+      model_family_id: MinsePIE
+      status: runtime_error
+      reason_code: asset_unavailable
+      score: null
+      sav_in_pe_arena: false
+    unfilled:
+      - mmr for HEK293T Gly4
+      - MinsePIE .sav
+      - percIns_predicted
+    do_not:
+      - 把未知 MMR 填 0 后冒充原模型
+      - 把 HAP1dMLH1 与 HAP1 合并或 batch_corrected
+
+  - case_id: REF.S11.A.BLK.TP53.ZERO.peg_0
+    title: 零对齐不是实测零，也不是 AMB.DP.ZERO
+    coverage_tags:
+      - zero_alignment
+    source_family_id: SF.TP53.GOULD2024
+    snapshot_id: BM.S09.cand.TP53.D16/v0
+    in_design_table: true
+    source_rows:
+      - table: sealed_truth.parquet
+        observation_id: obs.TP53.D16.R1.unfiltered.peg_0
+        aligned: 0
+        correct_edit: 0
+        corr_perc_native: 0.0
+        corr_perc_usable: null
+        label_state: undefined_no_coverage
+        block_id: BLK.TP53.ZERO
+        zero_kind: BLK.TP53.ZERO
+        peg_0_is_not_measured_zero: true
+        in_design: true
+        verified_this_step: true
+      - table: model_inputs.parquet
+        request_id: req.data.BM.S09.cand.TP53.D16.v0.B2.unfiltered.peg_0
+        PAM_strand: '+'
+        variant_type: SNV
+        HGVSp: R175H
+        PBS: AGACTCGTCGCGAGT
+        RTT: ACCACCCCCGTCACGGAGTGTTGGAGGCAG
+        PBS_RTT_5to3: GACGGAGGTTGTGAGGCACTGCCCCCACCATGAGCGCTGCTCAGA
+        eq_rev_RTT_plus_rev_PBS: true
+        in_design: true
+        deepprime_wt74_status: required_missing
+        verified_this_step: true
+    legal_projection:
+      design_row_retained: true
+      b2_truth_blocked: true
+      must_not_treat_as_measured_zero: true
+      must_not_merge_with_AMB.DP.ZERO: true
+    expected_native_run:
+      model_family_id: DeepPrime
+      status: missing_input
+      reason_code: required_missing_wt74
+      score: null
+      label_for_scoring: undefined_no_coverage
+    unfilled:
+      - usable corr_perc
+      - WT74
+      - model score
+    r1_zero_aligned_unresolved:
+      unfiltered_R1: 6386
+      backsub_R1: 5934
+      must_not_smooth: true
+      source: S09_step_audit
+      not_recomputed_full_census_this_file: true

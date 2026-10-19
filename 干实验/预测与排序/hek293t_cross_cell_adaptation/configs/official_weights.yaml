@@ -1,0 +1,92 @@
+version: 1
+repo_root: ../../../../..
+
+data:
+  wide_table: data/prime_editing_training_wide_v1.1.parquet
+  raw_mirror: data/prime_editing_unified/v1.1/raw_mirror
+  split_root: 干实验/预测与排序/hek293t_cross_cell_adaptation/runs/formal_v1/splits/targets
+  policy_prediction_root: 干实验/预测与排序/hek293t_cross_cell_adaptation/runs/formal_v1/predictions/tabpfn3_policy_per_query_ctx1000
+  target_cells:
+    - A549
+    - HCT116
+    - HeLa
+    - HepG2
+    - K562
+    - K562-MLH1dn
+    - MDA-MB-231
+    - NIH3T3
+    - mouse_hepatocyte_in_vivo
+  split_seeds: [42, 43, 44, 45, 46]
+
+runtime:
+  output_root: 干实验/预测与排序/hek293t_cross_cell_adaptation/runs/formal_v1/official_reference
+  deepprime_physical_gpu: 4
+  pridict2_physical_gpu: 4
+  oped_physical_gpu: 5
+  contamination_audit_physical_gpu: 4
+  deepprime_batch_size: 2048
+  pridict2_batch_size: 750
+  oped_batch_size: 512
+  oped_checkpoint_rows: 4096
+
+sources:
+  deepprime:
+    canonical_url: https://github.com/hkimlab/DeepPrime
+    repo: 本地资源/第三方源码/DeepPrime
+    expected_commit: 99272383d1420576551d271d865b9972a63466c0
+    weights_root: 本地资源/第三方源码/DeepPrime/models/DeepPrime
+    raw_sheet_files:
+      "9": deepprime__9.parquet
+      "13": deepprime__13.parquet
+      "14": deepprime__14.parquet
+      "15": deepprime__15.parquet
+      "16": deepprime__16.parquet
+      "17": deepprime__17.parquet
+      "18": deepprime__18.parquet
+      "19": deepprime__19.parquet
+    base_raw_sheet_file: deepprime__1.parquet
+    base_model_dir: DeepPrime_base
+    matched_model_dirs:
+      "9": DP_variant_HCT116_PE2_Opti_220428
+      "13": DP_variant_MDA_PE2_Opti_220428
+      "14": DP_variant_A549_PE2max_Opti_221114
+      "15": DP_variant_A549_PE4max_Opti_220728
+      "16": DP_variant_A549_PE2max_epegRNA_Opti_220428
+      "17": DP_variant_A549_PE4max_epegRNA_Opti_220428
+      "18": DP_variant_HeLa_PE2max_Opti_220815
+      "19": DP_variant_NIH_NRCHPE4max_Opti_220815
+
+  pridict2:
+    canonical_url: https://github.com/uzh-dqbm-cmi/PRIDICT2
+    repo: 本地资源/第三方源码/PRIDICT2
+    expected_commit: c133c35e205062e766bf515d1766169167e993b9
+    raw_sheet_2: pridict2__2.parquet
+    raw_sheet_7: pridict2__7.parquet
+    folds: [0, 1, 2, 3, 4]
+    model_families:
+      - trained_models/pridict1_1/exp_2023-08-25_20-55-53/train_val
+      - trained_models/pridict1_2/exp_2023-08-28_22-22-26/train_val
+    model_family_names:
+      - model_a_library1
+      - model_b_library1_clinvar
+    supplement_repo: 本地资源/第三方源码/PRIDICT_supplement
+    supplement_expected_commit: dc652463992b83c1b8944f79c319e5822859f926
+    pretraining_library1: 本地资源/第三方源码/PRIDICT_supplement/tables/Supplementary_Table_6_Editing_Efficiencies_Library1.zip
+    pretraining_library1_sha256: ef24f5e5df906bb690552aa1b402018c22efb5c55ee13a0f59ed0e5081ea262c
+    pretraining_clinvar_raw: deepprime__1.parquet
+
+  oped:
+    canonical_url: https://github.com/wenjiegroup/OPED
+    repo: 本地资源/第三方源码/OPED
+    expected_commit: 511b5c6dd2a18928c72ea7d938f5271676edbfb7
+    checkpoint: 本地资源/第三方源码/OPED/pegRNA_PredictingCodes/Model_Trained/pegRNA_Model_Merged_saved.order3_decoder.pt
+    checkpoint_sha256: 2d41a217091394fb3787aa7922314ea65e2a7db841f282beb1199405a12e19f8
+    target_length: 47
+    pbs_max_length: 17
+    rtt_max_length: 50
+    training_source_repo: 本地资源/第三方源码/easy_prime
+    training_source_expected_commit: e9b9c33779913f03a668c74f490cb52f71f9b8db
+    training_lib1: 本地资源/第三方源码/easy_prime/PE_data_collection/lib1.csv
+    training_lib1_sha256: d45cc9b6b2f904249494e241262575bb97ca0aabff13b74b7fb2ad54f9e9383a
+    training_lib2: 本地资源/第三方源码/easy_prime/PE_data_collection/lib2.csv
+    training_lib2_sha256: d1fc2f7f5a26559c45bd9cde23a60a71cc191af4f532cf1596c71bac411828d5

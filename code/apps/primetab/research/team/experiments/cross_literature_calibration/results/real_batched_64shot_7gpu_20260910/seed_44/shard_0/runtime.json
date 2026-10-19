@@ -1,0 +1,57 @@
+{
+  "code_hash": "eeda2620b5875c1e97558f7a16f76c249e84df982912f6ba8412afdef80d7baa",
+  "config": {
+    "experiment_name": "cross_literature_in_context_calibration",
+    "version": "2.0.0",
+    "shots": [
+      64
+    ],
+    "seeds": [
+      42,
+      43,
+      44,
+      45,
+      46
+    ],
+    "context_size": 1000,
+    "source_pool_size": 20000,
+    "source_seed": 17,
+    "split_seed": 20260909,
+    "calibration_fraction": 0.2,
+    "source_domain": {
+      "dataset": "DeepPrime",
+      "cell": "HEK293T",
+      "system": "PE2"
+    },
+    "target_domain": {
+      "dataset": "PRIDICT2",
+      "cell": "HEK293T",
+      "system": "PE2"
+    },
+    "data_path": "./research/team/data/prime_editing_training_wide_v1.1.parquet",
+    "model_path": "models/tabpfn-v3-regressor-v3_default.ckpt",
+    "n_estimators": 1,
+    "model_seed": 42,
+    "gpu": {
+      "devices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "batch_candidates": [
+        1,
+        2,
+        4,
+        8,
+        16
+      ]
+    },
+    "inference_precision": "auto"
+  },
+  "shard_index": 0,
+  "num_shards": 7
+}

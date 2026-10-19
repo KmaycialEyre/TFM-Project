@@ -1,0 +1,39 @@
+version: 1
+experiment_id: exploration_v1
+repo_root: ../../../../..
+
+upstream:
+  experiment_dir: research/team/experiments/hek293t_cross_cell_adaptation
+  config_dir: research/team/experiments/hek293t_cross_cell_adaptation/configs
+  run_root: research/team/experiments/hek293t_cross_cell_adaptation/runs/formal_v1
+  context_method: tabpfn3_policy_per_query_ctx1000
+  split_seed: 42
+
+sampling:
+  cells: [A549, HeLa, K562, mouse_hepatocyte_in_vivo]
+  queries_per_cell: 384
+  locus_balanced: true
+  random_seed: 20260812
+
+perturbation:
+  donor_repeats: 3
+  nearest_candidates: 64
+  choice_window: 24
+  clip_scaled_features: 8.0
+  minimum_group_distance: 1.0e-6
+  bootstrap_repeats: 1000
+
+model:
+  devices: [cuda:4, cuda:5]
+  context_budget: 1000
+  pair_batch_size: 16
+  model_seed: 42
+  scalar_audit_evenly_spaced: 8
+  scalar_audit_largest_historical_drift: 4
+  maximum_scalar_drift: 0.005
+
+runtime:
+  cpu_threads_per_worker: 12
+  run_root: research/team/experiments/tabpfn_feature_mechanism/runs/exploration_v1
+  report_root: research/team/experiments/tabpfn_feature_mechanism/reports/exploration_v1
+  bark_enabled: false

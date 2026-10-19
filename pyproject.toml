@@ -37,10 +37,13 @@ tfm = [
 ]
 
 [tool.hatch.build.targets.wheel]
-packages = ["src/tfm_pe"]
+packages = ["code/src/tfm_pe", "code/src/unify_tfm", "code/src/uni_pe"]
 
 [tool.pytest.ini_options]
-testpaths = ["tests"]
+testpaths = ["code/tests"]
+addopts = "--import-mode=importlib"
+pythonpath = ["code/src", "code"]
+markers = ["model_integration: requires real model weights and explicit opt-in"]
 
 [tool.ruff]
 line-length = 100

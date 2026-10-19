@@ -1,0 +1,21 @@
+{
+  "main_runs": 315,
+  "paired_run_wins": 45,
+  "paired_runs": 45,
+  "official_checkpoints": 186,
+  "update_metric_rows": 131,
+  "update_config_equal_on": [
+    "context_size",
+    "source_pool_size",
+    "source_seed",
+    "split_seed",
+    "source_domain",
+    "target_domain",
+    "model_path",
+    "n_estimators",
+    "model_seed",
+    "inference_precision"
+  ],
+  "source_zero_shot_repeats": 1,
+  "local_recomputation": "Published metric tables only; no new model inference or raw-prediction recomputation."
+}

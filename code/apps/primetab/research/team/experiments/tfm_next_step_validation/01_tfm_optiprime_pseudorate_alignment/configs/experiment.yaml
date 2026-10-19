@@ -1,0 +1,40 @@
+version: 1
+experiment_id: tfm_optiprime_pseudorate_alignment_v1
+
+paths:
+  wide_table: research/team/data/prime_editing_training_wide_v1.1.parquet
+  feature_groups: research/team/experiments/tabpfn_feature_mechanism/configs/feature_groups.yaml
+  perturbation_run: research/team/experiments/tabpfn_feature_mechanism/runs/exploration_v1
+  perturbation_report: research/team/experiments/tabpfn_feature_mechanism/reports/exploration_v1
+  optiprime_adapter: research/team/experiments/optiprime_eval
+  optiprime_repo: research/team/external/optiprime
+  optiprime_python: .venv-optiprime/bin/python
+  run_root: research/team/experiments/tfm_next_step_validation/01_tfm_optiprime_pseudorate_alignment/runs/alignment_v1
+  report_root: research/team/experiments/tfm_next_step_validation/01_tfm_optiprime_pseudorate_alignment/reports/alignment_v1
+
+sampling:
+  cells: [A549, HeLa, K562, mouse_hepatocyte_in_vivo]
+  groups: [design_geometry, spacer_and_local_sequence, extension_composition]
+  require_same_edit_type: true
+  one_donor_per_query_group: true
+  minimum_group_distance: 1.0e-6
+  deterministic_seed: 20260815
+  smoke_cells: [A549]
+  smoke_pairs_per_cell_group: 16
+
+optiprime:
+  batch_size: 256
+  prediction_boundary_tolerance: 1.0e-5
+  weights: [model_1, model_2, model_3, model_4, model_5]
+  allowed_gpus: [4, 5]
+  maximum_gpus: 2
+  idle_memory_mib: 1500
+  idle_utilization_percent: 20
+
+analysis:
+  minimum_pairs: 20
+  bootstrap_iterations: 1000
+  expected_rates:
+    design_geometry: [pe_on, syn, rep_u, rep_e, muts_off, mmr]
+    spacer_and_local_sequence: [pe_on]
+    extension_composition: [syn]

@@ -1,0 +1,41 @@
+{
+  "version": 1,
+  "updated": "2026-08-11",
+  "network": {
+    "proxy": "disabled",
+    "huggingface_endpoint": "https://hf-mirror.com"
+  },
+  "backends": {
+    "tabpfn3": {
+      "source_root": "optional_models",
+      "default_device": "cuda:0",
+      "weights": {
+        "classification": "models/tabpfn-v3-classifier-v3_default.ckpt",
+        "regression": "models/tabpfn-v3-regressor-v3_default.ckpt"
+      }
+    },
+    "tabfm": {
+      "source_root": "optional_models",
+      "python_packages": "optional_models",
+      "checkpoint_root": "optional_models",
+      "huggingface_home": "optional_models",
+      "default_device": "cuda:0",
+      "default_dtype": "float32",
+      "estimator_defaults": {
+        "use_amp": false
+      },
+      "source_revision": "b15593e4c1111ddb5f4f30dd2957df2edbaa04ca",
+      "weight_revision": "77cb9cc1b4fd3a9c77fbb9552c218200bb4dab83"
+    },
+    "limix16m": {
+      "source_root": "optional_models",
+      "python_packages": "./research/team/external/python_packages",
+      "checkpoint": "optional_models",
+      "default_device": "cuda:0",
+      "inference_configs": {
+        "classification": "optional_models",
+        "regression": "optional_models"
+      }
+    }
+  }
+}

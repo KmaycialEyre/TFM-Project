@@ -1,0 +1,411 @@
+{
+  "status": "pass",
+  "package": "v1",
+  "task_counts": {
+    "pegRNA_on_target": 465080,
+    "mismatch_off_target": 29496,
+    "chromatin_context": 1202
+  },
+  "feature_widths": {
+    "F0_core_v1": 17,
+    "F1_sequence_v1": 73,
+    "F1_context_v1": 82
+  },
+  "checks": [
+    {
+      "check": "file_hash:README.md",
+      "passed": true
+    },
+    {
+      "check": "file_hash:data_contract_v1.yaml",
+      "passed": true
+    },
+    {
+      "check": "file_hash:data_dictionary_v1.yaml",
+      "passed": true
+    },
+    {
+      "check": "file_hash:feature_registry_v1.yaml",
+      "passed": true
+    },
+    {
+      "check": "file_hash:features/f0_core_v1.parquet",
+      "passed": true
+    },
+    {
+      "check": "file_hash:features/f1_context_v1.parquet",
+      "passed": true
+    },
+    {
+      "check": "file_hash:features/f1_sequence_v1.parquet",
+      "passed": true
+    },
+    {
+      "check": "file_hash:quarantine/rows.parquet",
+      "passed": true
+    },
+    {
+      "check": "file_hash:raw_mirror/deepprime__1.parquet",
+      "passed": true
+    },
+    {
+      "check": "file_hash:raw_mirror/deepprime__10.parquet",
+      "passed": true
+    },
+    {
+      "check": "file_hash:raw_mirror/deepprime__11.parquet",
+      "passed": true
+    },
+    {
+      "check": "file_hash:raw_mirror/deepprime__12.parquet",
+      "passed": true
+    },
+    {
+      "check": "file_hash:raw_mirror/deepprime__13.parquet",
+      "passed": true
+    },
+    {
+      "check": "file_hash:raw_mirror/deepprime__14.parquet",
+      "passed": true
+    },
+    {
+      "check": "file_hash:raw_mirror/deepprime__15.parquet",
+      "passed": true
+    },
+    {
+      "check": "file_hash:raw_mirror/deepprime__16.parquet",
+      "passed": true
+    },
+    {
+      "check": "file_hash:raw_mirror/deepprime__17.parquet",
+      "passed": true
+    },
+    {
+      "check": "file_hash:raw_mirror/deepprime__18.parquet",
+      "passed": true
+    },
+    {
+      "check": "file_hash:raw_mirror/deepprime__19.parquet",
+      "passed": true
+    },
+    {
+      "check": "file_hash:raw_mirror/deepprime__2.parquet",
+      "passed": true
+    },
+    {
+      "check": "file_hash:raw_mirror/deepprime__20.parquet",
+      "passed": true
+    },
+    {
+      "check": "file_hash:raw_mirror/deepprime__21.parquet",
+      "passed": true
+    },
+    {
+      "check": "file_hash:raw_mirror/deepprime__22.parquet",
+      "passed": true
+    },
+    {
+      "check": "file_hash:raw_mirror/deepprime__23.parquet",
+      "passed": true
+    },
+    {
+      "check": "file_hash:raw_mirror/deepprime__24.parquet",
+      "passed": true
+    },
+    {
+      "check": "file_hash:raw_mirror/deepprime__25.parquet",
+      "passed": true
+    },
+    {
+      "check": "file_hash:raw_mirror/deepprime__26.parquet",
+      "passed": true
+    },
+    {
+      "check": "file_hash:raw_mirror/deepprime__27.parquet",
+      "passed": true
+    },
+    {
+      "check": "file_hash:raw_mirror/deepprime__28.parquet",
+      "passed": true
+    },
+    {
+      "check": "file_hash:raw_mirror/deepprime__29.parquet",
+      "passed": true
+    },
+    {
+      "check": "file_hash:raw_mirror/deepprime__3.parquet",
+      "passed": true
+    },
+    {
+      "check": "file_hash:raw_mirror/deepprime__30.parquet",
+      "passed": true
+    },
+    {
+      "check": "file_hash:raw_mirror/deepprime__4.parquet",
+      "passed": true
+    },
+    {
+      "check": "file_hash:raw_mirror/deepprime__5.parquet",
+      "passed": true
+    },
+    {
+      "check": "file_hash:raw_mirror/deepprime__6.parquet",
+      "passed": true
+    },
+    {
+      "check": "file_hash:raw_mirror/deepprime__7.parquet",
+      "passed": true
+    },
+    {
+      "check": "file_hash:raw_mirror/deepprime__8.parquet",
+      "passed": true
+    },
+    {
+      "check": "file_hash:raw_mirror/deepprime__9.parquet",
+      "passed": true
+    },
+    {
+      "check": "file_hash:raw_mirror/deepprime__Summary.parquet",
+      "passed": true
+    },
+    {
+      "check": "file_hash:raw_mirror/pridict2__1.parquet",
+      "passed": true
+    },
+    {
+      "check": "file_hash:raw_mirror/pridict2__10.parquet",
+      "passed": true
+    },
+    {
+      "check": "file_hash:raw_mirror/pridict2__11.parquet",
+      "passed": true
+    },
+    {
+      "check": "file_hash:raw_mirror/pridict2__12.parquet",
+      "passed": true
+    },
+    {
+      "check": "file_hash:raw_mirror/pridict2__2.parquet",
+      "passed": true
+    },
+    {
+      "check": "file_hash:raw_mirror/pridict2__3.parquet",
+      "passed": true
+    },
+    {
+      "check": "file_hash:raw_mirror/pridict2__4.parquet",
+      "passed": true
+    },
+    {
+      "check": "file_hash:raw_mirror/pridict2__5.parquet",
+      "passed": true
+    },
+    {
+      "check": "file_hash:raw_mirror/pridict2__6.parquet",
+      "passed": true
+    },
+    {
+      "check": "file_hash:raw_mirror/pridict2__7.parquet",
+      "passed": true
+    },
+    {
+      "check": "file_hash:raw_mirror/pridict2__8.parquet",
+      "passed": true
+    },
+    {
+      "check": "file_hash:raw_mirror/pridict2__9.parquet",
+      "passed": true
+    },
+    {
+      "check": "file_hash:raw_mirror/pridict2__Overview.parquet",
+      "passed": true
+    },
+    {
+      "check": "file_hash:reports/cross_source_exact_design_observations.parquet",
+      "passed": true
+    },
+    {
+      "check": "file_hash:reports/cross_source_exact_target_observations.parquet",
+      "passed": true
+    },
+    {
+      "check": "file_hash:reports/duplicate_observation_ids.parquet",
+      "passed": true
+    },
+    {
+      "check": "file_hash:reports/feature_audit.json",
+      "passed": true
+    },
+    {
+      "check": "file_hash:reports/normalization_audit.json",
+      "passed": true
+    },
+    {
+      "check": "file_hash:reports/overlap_audit.json",
+      "passed": true
+    },
+    {
+      "check": "file_hash:reports/raw_audit.json",
+      "passed": true
+    },
+    {
+      "check": "file_hash:reports/source_recalculation_audit.json",
+      "passed": true
+    },
+    {
+      "check": "file_hash:tables/designs.parquet",
+      "passed": true
+    },
+    {
+      "check": "file_hash:tables/lineage.parquet",
+      "passed": true
+    },
+    {
+      "check": "file_hash:tasks/chromatin_context.parquet",
+      "passed": true
+    },
+    {
+      "check": "file_hash:tasks/mismatch_off_target.parquet",
+      "passed": true
+    },
+    {
+      "check": "file_hash:tasks/pegRNA_on_target.parquet",
+      "passed": true
+    },
+    {
+      "check": "file_hash:tasks/supporting_metadata_catalog.parquet",
+      "passed": true
+    },
+    {
+      "check": "task_count:pegRNA_on_target",
+      "passed": true,
+      "value": 465080
+    },
+    {
+      "check": "task_count:mismatch_off_target",
+      "passed": true,
+      "value": 29496
+    },
+    {
+      "check": "task_count:chromatin_context",
+      "passed": true,
+      "value": 1202
+    },
+    {
+      "check": "forbidden_features:F0",
+      "passed": true
+    },
+    {
+      "check": "forbidden_feature_tokens:F0",
+      "passed": true
+    },
+    {
+      "check": "forbidden_features:F1_sequence",
+      "passed": true
+    },
+    {
+      "check": "forbidden_feature_tokens:F1_sequence",
+      "passed": true
+    },
+    {
+      "check": "forbidden_features:F1_context",
+      "passed": true
+    },
+    {
+      "check": "forbidden_feature_tokens:F1_context",
+      "passed": true
+    },
+    {
+      "check": "f0_invariant:extension_length",
+      "passed": true
+    },
+    {
+      "check": "f0_invariant:edit_one_hot",
+      "passed": true
+    },
+    {
+      "check": "f0_invariant:nonnegative_rha",
+      "passed": true
+    },
+    {
+      "check": "f0_invariant:design_feature_row_conservation",
+      "passed": true
+    },
+    {
+      "check": "f0_invariant:pbs_length_matches_sequence",
+      "passed": true
+    },
+    {
+      "check": "f0_invariant:rtt_length_matches_sequence",
+      "passed": true
+    },
+    {
+      "check": "f0_invariant:extension_matches_rtt_plus_pbs",
+      "passed": true
+    },
+    {
+      "check": "f0_invariant:edit_position_in_rtt",
+      "passed": true
+    },
+    {
+      "check": "f1_invariant:base_fraction_sum:spacer",
+      "passed": true
+    },
+    {
+      "check": "f1_invariant:base_fraction_sum:pbs",
+      "passed": true
+    },
+    {
+      "check": "f1_invariant:base_fraction_sum:rtt",
+      "passed": true
+    },
+    {
+      "check": "f1_invariant:base_fraction_sum:extension",
+      "passed": true
+    },
+    {
+      "check": "f1_invariant:indel_mismatch_tm_is_null",
+      "passed": true
+    },
+    {
+      "check": "f1_invariant:substitution_mismatch_tm_has_supported_values",
+      "passed": true
+    },
+    {
+      "check": "observation_invariant:unique_observation_id",
+      "passed": true
+    },
+    {
+      "check": "observation_invariant:context_row_conservation",
+      "passed": true
+    },
+    {
+      "check": "observation_invariant:absolute_fraction_range",
+      "passed": true
+    },
+    {
+      "check": "observation_invariant:quarantined_rows_have_failure_code",
+      "passed": true
+    },
+    {
+      "check": "row_conservation:raw_and_lineage_rows",
+      "passed": true
+    },
+    {
+      "check": "row_conservation:raw_ids_unique",
+      "passed": true
+    },
+    {
+      "check": "row_conservation:lineage_ids_unique",
+      "passed": true
+    },
+    {
+      "check": "row_conservation:raw_and_lineage_ids_equal",
+      "passed": true
+    },
+    {
+      "check": "row_conservation:normalized_and_quarantine_ids_in_lineage",
+      "passed": true
+    }
+  ]
+}

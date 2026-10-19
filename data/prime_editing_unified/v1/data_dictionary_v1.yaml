@@ -1,0 +1,77 @@
+version: 1
+package: prime_editing_unified/v1
+
+identifiers:
+  source_record_id: SHA256 of workbook SHA-256, worksheet name, and Excel row number
+  design_id: SHA256 of canonical spacer, PBS, RTT, PAM, and edit event; source-independent
+  target_locus_id: SHA256 of the canonical target-oriented 74-nt window
+  condition_id: SHA256 of the nine registered experimental-context fields
+  observation_id: SHA256 of source_record_id and the original outcome column
+
+canonical_sequences:
+  spacer: targeting sequence in 5-prime to 3-prime direction
+  pbs: PBS in pegRNA transcript 5-prime to 3-prime direction
+  rtt: RTT in pegRNA transcript 5-prime to 3-prime direction
+  extension: exact concatenation RTT+PBS
+  rtt_original: unedited RTT counterpart in the same direction as canonical RTT
+  pam_before: full target-oriented PAM before editing
+  pam_after: full target-oriented PAM after editing
+
+tables:
+  raw_mirror/*.parquet:
+    grain: one row per non-empty Excel source row
+    special_columns:
+      __source_record_id: stable source-row identifier
+      __source_excel_row: one-based Excel row number
+    policy: original headers and cached cell values are retained as strings
+  tables/lineage.parquet:
+    grain: one row per raw-mirror row
+    role: source and publication lineage only; never trainable features
+  tables/designs.parquet:
+    grain: one row per valid canonical design_id
+    role: canonical sequence and edit-event entity
+  tasks/pegRNA_on_target.parquet:
+    grain: one row per source outcome column
+    label:
+      outcome_source_value: original absolute efficiency in source units
+      outcome_source_unit: percent
+      editing_efficiency_fraction: compatible absolute efficiency converted to 0-1
+  tasks/mismatch_off_target.parquet:
+    grain: one DeepPrime mismatch/off-target source row
+    label_policy: relative efficiencies remain separate and are not converted to absolute efficiency
+  tasks/chromatin_context.parquet:
+    grain: one PRIDICT2 Supplementary Table 12 row
+    label: PE_editing_efficiency plus editing_efficiency_fraction when valid
+    policy: chromatin variables remain separate from sequence-only features
+  tasks/supporting_metadata_catalog.parquet:
+    grain: one source worksheet
+    role: row, column, formula-cache, error, null, and duplicate-row inventory
+  features/f0_core_v1.parquet:
+    grain: one row per valid design_id
+    registered_feature_count: 17
+  features/f1_sequence_v1.parquet:
+    grain: one row per valid design_id
+    registered_feature_count: 73
+  features/f1_context_v1.parquet:
+    grain: one row per on-target observation_id
+    registered_feature_count: 82
+    zero_shot_rule: cell_line is present but disabled for zero-shot matrices
+  quarantine/rows.parquet:
+    grain: one row per detected source-row failure event
+    policy: quarantine does not delete the corresponding raw or lineage row
+
+quality_columns:
+  normalization_status:
+    values: [ok, quarantined]
+  failure_stage: pipeline stage that rejected or partially rejected the row
+  failure_code: stable machine-readable failure category
+  feature_status:
+    values: [complete, complete_with_null_features, quarantined]
+  feature_failure_codes: pipe-delimited feature-level missingness reasons
+
+feature_exclusions:
+  - identifiers
+  - source and publication lineage
+  - labels and outcome columns
+  - source prediction scores
+  - upstream split, fold, and model fields

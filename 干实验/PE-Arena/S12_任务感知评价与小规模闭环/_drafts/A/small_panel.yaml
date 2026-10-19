@@ -1,0 +1,293 @@
+# S12 Agent A 真实小面板（身份核回）。日期 2026-10-05。
+# 只新建于 _drafts/A/。未改 S01–S11、指南、架构图、可行性审计、baselines、其他 workspace。
+# 未写本步目录根级正式文件。未写 _drafts/B/。未读目录名含 v1.0 的旧版。
+# 未 git commit。未复制 Feat8 / FASTQ / xlsx / 权重 / S09 parquet 整包。未下载。
+# 未编造模型分数。未数值拟合。组内数字由 S09 parquet 就地复算。
+# 书面合同优于架构图勾选。这一个小组不是已验收 N，不是排行榜。
+# YAML 必须能被 yaml.safe_load 读回。
+schema_version: S12_draft_A
+document: small_panel
+step: S12
+agent: A
+date: '2026-10-05'
+decision: 提案
+verification_status: 未验证
+protocol_id: PROT.S08.draft
+eligibility_version_cited: ELIG.S10.model.v0
+snapshot_id: BM.S09.cand.TP53.D16/v0
+small_panel_id: PAN.S12.small.TP53.D16.unfiltered.6fe4c6a6e78512a0
+s09_panel_id: unassigned
+scope: data
+task_eligible: false
+accepted_benchmark: false
+fit_executed: false
+batch_corrected: false
+native_reproduced: false
+comparable_models_claimed: false
+primary_analysis_open: false
+common_panel: empty_prequalified_intersection
+this_group_is_not_accepted_N: true
+census_group_counts_are_not_this_panel: true
+engineering_loop_is_not_domain_generalization: true
+this_step_emits_real_prediction_rows: false
+this_step_real_ok_nonempty_score_count: 0
+scientific_task_id_namespace: S01.ST.*
+scientific_task_ids:
+  - S01.ST.B1.exact_edit_candidate_selection
+  - S01.ST.B2.matched_endpoint_precise_edit_prediction
+B1_established: false
+B1_match_state: 需确定性恢复
+B2_unfiltered_match_state: 可直接纳入
+direct_inclusion_is_not_acceptance: true
+seen_multi_candidate_is_not_B1_established: true
+MinsePIE_not_in_this_panel: true
+MinsePIE_not_in_absolute_rate_panel: true
+Feat8_D16_Diverse_joint_MAE: forbidden
+decision_vocab:
+  - 提案
+  - 未验证
+k_report:
+  - 1
+  - 3
+  - 5
+delta: null
+majority_numeric_threshold: unset
+forbid_min_k_N_g: true
+N_g_lt_k_rule: 不适用
+metric_status: incomplete
+metric_status_vocab:
+  - ok
+  - undefined
+  - not_applicable
+  - incomplete
+  - invalid_contract
+metric_status_is_not_run_status: true
+run_status_vocab:
+  - ok
+  - unsupported_input
+  - missing_input
+  - runtime_error
+  - timeout
+  - abstain
+score_on_failure: null
+forbid_fill_zero_efficiency: true
+forbid_fabricated_ok_score: true
+selection:
+  reason: 第一层 S12 要求真实 B1 候选组；合同要求尽量包含 obs.TP53.D16.R1.unfiltered.peg_2
+  processing_version: unfiltered
+  backsub_in_this_selection_pool: false
+  source_family_id: SF.TP53.GOULD2024
+  library_id: LIB.TP53.SENSOR_D16
+  cell_line: A549
+  timepoint: D16
+  nutlin: false
+  variant_type_this_group: SNV
+  HGVSp_this_group: R175H
+  this_group_does_not_stamp_indel: true
+decision_unit:
+  decision_unit_id: du.TP53.6fe4c6a6e78512a0.ctx.A549.D16.no_nutlin.unfiltered
+  construct_id: con.TP53.sensor.6fe4c6a6e78512a0
+  context_id: ctx.A549.D16.no_nutlin
+  endpoint_contract_id: EC.TP53.D16.unfiltered_counts.v0
+  group_key: '(WT_sensor, CorrectEdit_sensor) × A549 × D16 × same endpoint_contract; construct_id excludes PBS/RTT'
+  unique_WT_sensor: 1
+  unique_CorrectEdit_sensor: 1
+  WT_sensor: GTCACAGCACATGACGGAGGTTGTGAGGCGCTGCCCCCACCATGAGCGCTGCTCAGATAG
+  CorrectEdit_sensor: GTCACAGCACATGACGGAGGTTGTGAGGCACTGCCCCCACCATGAGCGCTGCTCAGATAG
+  WT_sensor_len: 60
+  CE_mismatch_index_0based: 29
+  CE_mismatch_WT_to_CE: G_to_A
+identity_counts:
+  N_g: 9
+  N_g_definition: nunique_candidate_id_within_decision_unit
+  n_candidates_in_group_column: 9
+  n_unique_design_id: 9
+  n_unique_observation_id: 27
+  n_unique_measurement_id: 3
+  n_unique_request_id: 10
+  n_task_manifest_rows: 54
+  n_task_manifest_rows_are_not_independent_experiments: true
+  n_B1_relation_rows: 27
+  n_B2_relation_rows: 27
+  n_B1_unique_request_id: 1
+  n_B2_unique_request_id: 9
+  replicates: [R1, R2, R3]
+  technical_replicates_do_not_increase_N_g: true
+  B1_and_B2_share_observations_no_extra_experiment: true
+  independent_experiments_added_by_multi_task: 0
+candidate_ids:
+  - cand.SF.TP53.GOULD2024.peg_2
+  - cand.SF.TP53.GOULD2024.peg_3
+  - cand.SF.TP53.GOULD2024.peg_4
+  - cand.SF.TP53.GOULD2024.peg_5
+  - cand.SF.TP53.GOULD2024.peg_6
+  - cand.SF.TP53.GOULD2024.peg_7
+  - cand.SF.TP53.GOULD2024.peg_11
+  - cand.SF.TP53.GOULD2024.peg_12
+  - cand.SF.TP53.GOULD2024.peg_13
+pbs_length_does_not_shrink_this_pool:
+  unique_PBS_length: [10, 13, 15]
+  OptiPrime_PBS13_must_not_resize_main_pool: true
+anchor_observation:
+  observation_id: obs.TP53.D16.R1.unfiltered.peg_2
+  measurement_id: meas.TP53.D16.R1
+  replicate_id: R1
+  processing_version: unfiltered
+  candidate_id: cand.SF.TP53.GOULD2024.peg_2
+  design_id: des.SF.TP53.GOULD2024.peg_2
+  peg_id: peg_2
+  aligned: 1431
+  WT: 1216
+  correct_edit: 23
+  byproduct_all: 192
+  identity_aligned_eq_sum: true
+  corr_perc_native: 1.607267645003494
+  corr_perc_recomputed: 1.607267645003494
+  corr_perc_from_counts: 1.607267645003494
+  corr_perc_usable: 1.607267645003494
+  label_state: measured
+  block_id: ''
+  zero_kind: ''
+  in_design: true
+  role: sealed_truth_scoring_only_not_a_model_score
+  must_not_enter_model_inputs: true
+anchor_technical_replicates_same_candidate_not_extra_N_g:
+  - observation_id: obs.TP53.D16.R2.unfiltered.peg_2
+    measurement_id: meas.TP53.D16.R2
+    aligned: 815
+    WT: 685
+    correct_edit: 1
+    byproduct_all: 129
+    corr_perc_native: 0.1226993865030674
+  - observation_id: obs.TP53.D16.R3.unfiltered.peg_2
+    measurement_id: meas.TP53.D16.R3
+    aligned: 797
+    WT: 722
+    correct_edit: 10
+    byproduct_all: 65
+    corr_perc_native: 1.2547051442910917
+requests:
+  B1_group_request_id: req.data.BM.S09.cand.TP53.D16.v0.B1.unfiltered.6fe4c6a6e78512a0
+  B2_request_ids:
+    - req.data.BM.S09.cand.TP53.D16.v0.B2.unfiltered.peg_2
+    - req.data.BM.S09.cand.TP53.D16.v0.B2.unfiltered.peg_3
+    - req.data.BM.S09.cand.TP53.D16.v0.B2.unfiltered.peg_4
+    - req.data.BM.S09.cand.TP53.D16.v0.B2.unfiltered.peg_5
+    - req.data.BM.S09.cand.TP53.D16.v0.B2.unfiltered.peg_6
+    - req.data.BM.S09.cand.TP53.D16.v0.B2.unfiltered.peg_7
+    - req.data.BM.S09.cand.TP53.D16.v0.B2.unfiltered.peg_11
+    - req.data.BM.S09.cand.TP53.D16.v0.B2.unfiltered.peg_12
+    - req.data.BM.S09.cand.TP53.D16.v0.B2.unfiltered.peg_13
+backsub_sibling_not_in_this_pool:
+  decision_unit_id: du.TP53.6fe4c6a6e78512a0.ctx.A549.D16.no_nutlin.backsub
+  N_g: 9
+  n_unique_observation_id: 27
+  n_unique_request_id: 10
+  n_task_manifest_rows: 54
+  B1_request_id: req.data.BM.S09.cand.TP53.D16.v0.B1.backsub.6fe4c6a6e78512a0
+  B2_anchor_request_id: req.data.BM.S09.cand.TP53.D16.v0.B2.backsub.peg_2
+  derived_from_anchor: obs.TP53.D16.R1.unfiltered.peg_2
+  backsub_observation_id: obs.TP53.D16.R1.backsub.peg_2
+  same_measurement_id: meas.TP53.D16.R1
+  not_a_new_wet_experiment: true
+  corr_perc_backsub_native: 1.4264358186020474
+  enters_this_selection_pool: false
+  does_not_upgrade_B1: true
+  do_not_train_on_one_and_query_the_other: true
+zero_alignment:
+  present_in_this_unfiltered_group: false
+  n_aligned_eq_0: 0
+  n_BLK_TP53_ZERO: 0
+  peg_0_in_this_group: false
+  policy_if_present: label BLK.TP53.ZERO; not measured zero; not AMB.DP.ZERO; not admitted to usable truth pool
+  all_27_observations_label_state: measured
+  all_27_observations_aligned_gt_0: true
+model_inputs_isolation:
+  n_rows_this_unfiltered_du: 18
+  n_B1_input_rows: 9
+  n_B2_input_rows: 9
+  n_unique_request_id: 10
+  corr_perc_column_present: false
+  aligned_column_present: false
+  efficiency_column_present: false
+  deepprime_wt74_status_all: required_missing
+  heuristic_74nt_written_all: false
+  public_Tm_injected_all: false
+  wt74_sequence_nonempty: 0
+  WT_sensor_len_all: 60
+  hg38_flank_fill: forbidden
+  batch_corrected_all: false
+anchor_input:
+  request_id_b2: req.data.BM.S09.cand.TP53.D16.v0.B2.unfiltered.peg_2
+  request_id_b1: req.data.BM.S09.cand.TP53.D16.v0.B1.unfiltered.6fe4c6a6e78512a0
+  PAM_strand: '-'
+  PBS: AACCTCCGTC
+  RTT: GCAGCGCTCATGGTGGGGGCAGTGCCTCAC
+  PBS_RTT_5to3: GCAGCGCTCATGGTGGGGGCAGTGCCTCACAACCTCCGTC
+  eq_RTT_plus_PBS: true
+  PBS_length: 10
+  PBS_length_is_not_OptiPrime_library_constraint: true
+predictions:
+  S11_emits_real_prediction_rows: false
+  actual_valid_point_predictions: 0
+  every_required_request_is_S11_missing_or_asset_failure: true
+  score: null
+  do_not_fill_fake_score_to_make_metrics_computable: true
+  DeepPrime_TP53:
+    status: missing_input
+    reason_code: required_missing_wt74
+    also_asset_unavailable: true
+    not_data_missing: true
+    not_whole_family_unsupported_input: true
+  other_registered_families:
+    status: runtime_error
+    reason_code: asset_unavailable
+    note: PE Arena 无冻结权重；缺权重不是能力外
+  required_data_request_ids: 10
+  required_candidate_point_slots: 9
+  failure_keys_remain_in_denominator: true
+k_size_applicability:
+  N_g: 9
+  k1: size_applicable
+  k3: size_applicable
+  k5: size_applicable
+  any_k_in_1_3_5_inapplicable_because_N_g_lt_k: false
+  metric_still_incomplete_because_no_ok_scores: true
+  if_N_g_lt_k_mark_not_applicable: true
+  forbid_min_k_N_g: true
+  k_equals_N_g_is_not_valid_method_evidence: true
+split_and_support:
+  split_role: development_candidate_not_sealed
+  n_split_rows_joined_by_observation_id: 27
+  final_query_sealed: false
+  random_row_split_used: false
+  datasail_run: false
+  unfiltered_backsub_independent_tq_forbidden: true
+  replicates_travel_together: true
+  legal_support: no_support
+eligibility_this_du:
+  n_rows: 54
+  scope: data
+  task_eligible_all: false
+  accepted_benchmark_all: false
+  B1_match_state: 需确定性恢复
+  B2_match_state: 可直接纳入
+  B1_primary_blocker: REQ.R4.QUALIFIED_UNITS
+  B2_primary_blocker: none_eligibility_is_not_acceptance
+recount_method: pandas.read_parquet of S09 formal package with venv python; not oral copy; parquet not copied into this draft
+python: /Users/kmaycial/Downloads/agent/TFM Project/.venv/bin/python
+hard_defaults:
+  task_eligible: false
+  accepted_benchmark: false
+  C_task: 未核定
+  C_end: 未核定
+  S: not_yet_obtained
+  in_S: false
+  batch_corrected: false
+  fit_executed: false
+  common_panel_empty: true
+  Feat8_D16_Diverse_joint_MAE: forbidden
+  MinsePIE_not_absolute_rate: true
+  decision_only:
+    - 提案
+    - 未验证

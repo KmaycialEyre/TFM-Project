@@ -1,0 +1,60 @@
+{
+  "deepprime": {
+    "counts": {
+      "on_target": 381035,
+      "mismatch": 29496
+    },
+    "source_recalculation_checks": {
+      "source_rha_mismatch": 0,
+      "library_off_rows_with_additional_rtt_mismatch": 15005
+    }
+  },
+  "pridict2": {
+    "counts": {
+      "sheet2_designs": 29803,
+      "sheet2_observations": 83623,
+      "sheet7_designs": 146,
+      "sheet7_observations": 422
+    }
+  },
+  "chromatin_context": {
+    "rows": 1202,
+    "pe_labels": 1182,
+    "invalid_pe_labels": 0,
+    "columns": 1837
+  },
+  "task_rows": {
+    "pegRNA_on_target": 465080,
+    "mismatch_off_target": 29496,
+    "chromatin_context": 1202
+  },
+  "quarantine_rows": 481,
+  "quarantine_by_source": {
+    "DeepPrime": 444,
+    "PRIDICT2": 37
+  },
+  "quarantine_by_stage_code": [
+    {
+      "failure_stage": "canonicalization",
+      "failure_code": "edit_alignment_mismatch",
+      "rows": 12
+    },
+    {
+      "failure_stage": "canonicalization",
+      "failure_code": "missing_sequence",
+      "rows": 36
+    },
+    {
+      "failure_stage": "label",
+      "failure_code": "absolute_efficiency_out_of_range",
+      "rows": 1
+    },
+    {
+      "failure_stage": "mismatch_field_parse",
+      "failure_code": "invalid_integer_fields",
+      "rows": 432
+    }
+  ],
+  "unique_designs": 343424,
+  "repair_policy": "no_heuristic_repairs"
+}

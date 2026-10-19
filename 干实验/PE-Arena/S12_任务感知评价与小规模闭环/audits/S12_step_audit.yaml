@@ -1,0 +1,389 @@
+# S12 步审计正式记录。step=S12。status=提案。
+# 任务感知评价工程小闭环，不是排行榜，不是主分析已开放，不是原生已复现，
+# 不是 B1 已成立，不是完整 benchmark 已运行，不是 S13 封存，不是 S14 正式结果。
+# decision 仅为 提案 或 未验证。
+# 覆盖 C1（真实对象是否保住；失败是否可见）听 A
+# 与 C2（主指标；失败账；小闭环不是完整 benchmark）听 B。
+schema_version: S12_formal
+step: S12
+step_id: S12
+language: zh-CN
+status: 提案
+protocol_id: PROT.S08.draft
+protocol_status: 提案
+this_step_is_not_s13_seal: true
+this_step_is_not_s14_native_track: true
+this_step_is_engineering_loop_not_leaderboard: true
+this_step_is_not_common_comparison_open: true
+this_step_is_not_native_reproduction: true
+B1_established: false
+complete_benchmark_claimed: false
+scientific_leaderboard_generated: false
+c_task_computed: false
+c_end_computed: false
+c_task: 未核定
+c_end: 未核定
+actual_evaluable_coverage_reported: false
+evidence_level_this_step: real_group_identity_plus_synthetic_metric_checks
+integrator: Agent_C
+retrieval_date: '2026-10-05'
+recount_method: >
+  yaml.safe_load of formal small_panel.yaml, reference_results.yaml,
+  tfm_registry.yaml plus pandas.read_parquet of S09 TP53
+  task_manifest/sealed_truth/model_inputs/eligibility in place with venv
+  python; not oral copy; S09 files not written; drafts not written.
+  Formal score_references.py ran on this package and wrote only
+  this directory's reference_results.yaml.
+decision_policy:
+  allowed:
+  - 提案
+  - 未验证
+  forbidden_at_S12:
+  - 支持
+  - 部分支持
+  - 不支持
+  note: >
+    S12 相关 claim 的 decision 只能是提案或未验证。
+    本步是工程小闭环，不是排行榜，不是原生已复现，不是 B1 已成立。
+    人工例不是这个 TP53 组的模型表现。真实组没有分数。
+    缺失预测不填 0，不缩小池，不产生排名。
+    fit_executed 必须保持 false。禁止 batch_corrected=true。
+    不报告已计算的 C_task／C_end。不报告可评覆盖百分比。
+c1_c2_questions_this_step:
+- 小闭环有没有保住真实对象而不是只换格式
+- 失败是否仍可见
+- 主指标是否回答选优动作
+- 失败和不可定义是否仍在账里
+- 小闭环是否被写成完整 benchmark 已经跑过
+- 未知或未实现项是否保留，而不是靠改赛道和删分母使主张变强
+scientific_task_id_namespace: S01.ST.*
+task_spec_id_namespace: S05.TS.*
+do_not_use_T01_T15_as_task_id: true
+layer1_small_panel_identity_quantity_authority: Agent_A
+layer2_metric_executor_human_examples_tfm_authority: Agent_B
+juxtaposition_kept_in_readme_section_6: true
+human_examples_are_not_this_tp53_group_performance: true
+real_group_has_no_scores: true
+feat8_copied: false
+feat8_sha256: 7d530875fc8242579e15f00f2658f06e7b759fb05d8fa73f45a3aa67d6b16263
+xlsx_source_tables_copied: false
+xlsx_reparsed: false
+weights_or_pt_pkl_sav_pth_copied: false
+fastq_copied: false
+s09_full_library_parquet_copied: false
+sra_downloaded: false
+read_or_cited_v1_0_archive: false
+git_commit_created: false
+models_run: false
+adapters_implemented: false
+numerical_fit_executed: false
+native_reproduction_not_claimed: true
+leaderboard_not_claimed: true
+primary_analysis_not_open: true
+missing_prediction_not_filled_zero: true
+pool_not_shrunk: true
+ranking_not_produced_on_missing: true
+minsepie_purity_event_prob_rejected_as_absolute_rate: true
+forbid_min_k_N_g: true
+k:
+- 1
+- 3
+- 5
+delta: null
+fit_executed: false
+batch_corrected: false
+task_eligible: false
+common_panel:
+  panel_id_from_s10: PAN.S10.common.prequalified.v0
+  status: empty_prequalified_intersection
+  n_prequalified_objects: 0
+  a_small_panel_id: PAN.S12.small.TP53.D16.unfiltered.6fe4c6a6e78512a0
+  s09_panel_id: unassigned
+  juxtaposition_kept_in_readme_section_6: true
+real_group_A:
+  authority: Agent_A
+  decision_unit_id: du.TP53.6fe4c6a6e78512a0.ctx.A549.D16.no_nutlin.unfiltered
+  contains_peg_2: true
+  N_g: 9
+  n_task_manifest_rows: 54
+  n_unique_candidate_id: 9
+  n_unique_observation_id: 27
+  n_unique_measurement_id: 3
+  n_unique_request_id: 10
+  scientific_tasks:
+  - S01.ST.B1.exact_edit_candidate_selection
+  - S01.ST.B2.matched_endpoint_precise_edit_prediction
+  B1_established: false
+  actual_valid_point_predictions: 0
+  metric_status: incomplete
+  this_group_is_not_accepted_N: true
+peg_2_s09_in_place:
+  observation_id: obs.TP53.D16.R1.unfiltered.peg_2
+  aligned: 1431
+  WT: 1216
+  correct_edit: 23
+  byproduct_all: 192
+  identity_aligned_eq_sum: true
+  corr_perc: 1.607267645003494
+  not_a_model_score: true
+  not_entered_model_inputs: true
+human_examples_B:
+  authority: Agent_B
+  not_this_tp53_group_performance: true
+  not_a_real_model: true
+  best_measured_at_k: 20.0
+  observed_regret: 20.0
+  E_random_best: 27.5
+  gain_over_random: -7.5
+  tied_success_rate: 0.5
+  locus_equal_weight_MAE: 25.0
+  row_equal_weight_MAE_fraction_string: 50/101
+  mean_group_RMSE: 25.0
+  pooled_equal_group_weight_RMSE_approx: 35.355
+synthetic_missing_B:
+  authority: Agent_B
+  group_id: SYNTH.engineering.missing_input.g1
+  not_agent_a_tp53_panel: true
+  N_g: 3
+  metric_status: incomplete
+  primary_value: null
+  pool_shrunk: false
+  ranking_produced: false
+  prediction_run_status: missing_input
+validator:
+  script: scripts/score_references.py
+  ran_on_formal_copy: true
+  exit_code: 0
+  all_checks_passed: true
+  writes_only_formal_reference_results: true
+  does_not_write_drafts: true
+hard_limits:
+- real group du.TP53.6fe4c6a6e78512a0.ctx.A549.D16.no_nutlin.unfiltered contains peg_2
+- N_g=9; unfiltered rows 54; unique candidates 9; observations 27; replicates 3; tasks B1 and B2
+- valid point predictions 0; metric_status=incomplete
+- peg_2 aligned=1431 correct=23 corr_perc≈1.607; truth not in inputs
+- human examples best 20 regret 20 random 27.5 gain -7.5; tied success 50%; locus MAE 25; row 50/101; mean group RMSE 25; pooled sqrt ≈35.355; engineering checks only
+- missing predictions not filled as 0; pool not shrunk; no ranking
+- MinsePIE / purity / event probability rejected as absolute rate
+- do not claim leaderboard, primary analysis open, native reproduction, or B1 established
+- task_eligible false; C_task/C_end unset; fit_executed false
+- decision only 提案 or 未验证
+- S13 seals dual tracks; this step only proves the scorer on human examples and incomplete on the real group without scores
+forbidden_outcomes:
+- outcome: fabricated_model_scores
+  occurred: false
+- outcome: claimed_leaderboard
+  occurred: false
+- outcome: claimed_native_reproduction
+  occurred: false
+- outcome: claimed_B1_established
+  occurred: false
+- outcome: treated_human_examples_as_tp53_model_performance
+  occurred: false
+- outcome: filled_missing_prediction_with_zero
+  occurred: false
+- outcome: shrunk_pool_or_produced_ranking_on_missing
+  occurred: false
+- outcome: treated_minsepie_purity_or_event_prob_as_absolute_rate
+  occurred: false
+- outcome: wrote_truth_into_model_inputs
+  occurred: false
+- outcome: set_task_eligible_true
+  occurred: false
+- outcome: computed_C_task_or_C_end
+  occurred: false
+- outcome: fit_executed_true_or_wrote_fitted_b
+  occurred: false
+- outcome: scored_tfm
+  occurred: false
+- outcome: wrote_decision_as_support_partial_or_not_support
+  occurred: false
+- outcome: copied_feat8_xlsx_fastq_weights
+  occurred: false
+- outcome: git_commit_or_modified_drafts_or_s01_s11
+  occurred: false
+- outcome: read_or_cited_v1_0_archive
+  occurred: false
+artifact_inventory:
+- README.md
+- small_panel.yaml
+- 小面板身份核回.md
+- quantity_ledger.md
+- metric_executor.md
+- reference_results.yaml
+- TFM普通模型登记.md
+- TFM登记_S12.md
+- tfm_registry.yaml
+- 创新审计_S12.md
+- audits/S12_step_audit.yaml
+- snapshots/README.md
+- scripts/score_references.py
+- scripts/recount_s12_formal.py
+draft_path_refs:
+- _drafts/A/
+- _drafts/B/
+- _drafts/A/snapshots/
+- _drafts/B/snapshots/
+self_check:
+  delivery_complete: true
+  modified_any_preexisting_file_outside_s12_formal_new_files: false
+  modified_drafts_A_or_B: false
+  modified_s01_through_s11: false
+  modified_four_guides: false
+  modified_architecture_figures: false
+  modified_feasibility_cache: false
+  modified_baselines: false
+  modified_other_member_workspace: false
+  read_or_cited_v1_0_archive: false
+  copied_feat8_or_xlsx_or_pt_pkl_sav_pth_or_fastq_into_S12: false
+  downloaded_sra: false
+  numerical_fit_executed: false
+  ran_real_model_or_loaded_weights: false
+  claimed_native_reproduction: false
+  claimed_leaderboard_or_primary_analysis: false
+  claimed_B1_established: false
+  treated_human_examples_as_tp53_scores: false
+  treated_census_or_peg2_as_model_score: false
+  filled_missing_prediction_with_zero: false
+  wrote_truth_into_inputs: false
+  treated_minsepie_as_absolute_efficiency: false
+  set_task_eligible_true: false
+  computed_c_task_or_c_end: false
+  fit_executed_any: false
+  set_batch_corrected_true: false
+  real_valid_point_predictions: 0
+  any_decision_written_as_support: false
+  yaml_safe_load_checked_after_write: true
+  validator_exit_0: true
+  git_commit_created: false
+  drafts_preserved: true
+  scientific_task_id_remains_S01_ST: true
+  copied_with_cp_not_rewritten: true
+  nested_agents_spawned: false
+claims:
+- claim_id: S12.C1.real_group_N_g_9
+  question: 真实组 \(N_g\) 是否被口头抄写，或把 54 行／27 观测当成候选数？
+  evidence: >
+    S09 task_manifest 就地复算：decision_unit_id=
+    du.TP53.6fe4c6a6e78512a0.ctx.A549.D16.no_nutlin.unfiltered，
+    nunique(candidate_id)=9，n_task_manifest_rows=54，
+    nunique(observation_id)=27，nunique(measurement_id)=3，
+    nunique(request_id)=10，B1 27 行 + B2 27 行。听 A。
+  decision: 提案
+  limitation: >
+    这一个小组不是已验收 N。普查组数不是本面板。
+
+- claim_id: S12.C1.peg2_truth_isolated
+  question: peg_2 封存真值是否被写成模型分数，或进入模型输入？
+  evidence: >
+    S09 sealed_truth 就地复算：aligned=1431，WT=1216，correct_edit=23，
+    byproduct_all=192，corr_perc=1.607267645003494。model_inputs 无
+    corr_perc／aligned。听 A。
+  decision: 提案
+  limitation: >
+    真值核回不是原生已复现，也不是模型分数。
+
+- claim_id: S12.C1.valid_predictions_zero_incomplete
+  question: 真实组是否被填假分数，或把 incomplete 写成 ok？
+  evidence: >
+    small_panel.yaml：actual_valid_point_predictions=0，
+    metric_status=incomplete，score 空。quantity_ledger 失败键 10
+    仍在分母。听 A。
+  decision: 提案
+  limitation: >
+    真实组没有分数。不得把人工例写进本组。
+
+- claim_id: S12.C1.failures_visible_not_zero
+  question: 失败是否被填成零效率或从分母删掉？
+  evidence: >
+    10 个必需 request_id 均为 S11 缺失或资产失败。DeepPrime 预期
+    missing_input + required_missing_wt74，score 空。禁止填 0。听 A。
+  decision: 提案
+  limitation: >
+    本步拒绝不能当成模型表现。
+
+- claim_id: S12.C1.replicates_multitask_backsub
+  question: 重复、多任务或 backsub 是否被加成新实验或新候选？
+  evidence: >
+    重复 3 不增加 N_g。B1∩B2 独立实验 +0。backsub 兄弟组 N_g=9
+    但不进本选优池。听 A。
+  decision: 提案
+  limitation: >
+    54 行不是 54 个实验。
+
+- claim_id: S12.C1.B1_not_established
+  question: 见到 N_g=9 是否被写成 B1 已成立或 task_eligible=true？
+  evidence: >
+    B1_match_state=需确定性恢复。task_eligible 全 false。
+    accepted_benchmark=false。共同面板仍空。听 A。
+  decision: 提案
+  limitation: >
+    可直接纳入 ≠ 已验收 ≠ task_eligible=true。
+
+- claim_id: S12.C2.hand_example_gain
+  question: 人工例 2／5／20／40 是否被写成这个 TP53 组的模型表现？
+  evidence: >
+    正式脚本复算：最佳 20，后悔 20，随机 27.5，相对随机 −7.5。
+    not_a_real_model=true。听 B。README 第 6 节并置。
+  decision: 提案
+  limitation: >
+    工程核对，不是本组成绩，不是排行榜。
+
+- claim_id: S12.C2.tied_success_and_aggregates
+  question: 并列成功率与两种 MAE／RMSE 汇总是否被混名或当成真实组成绩？
+  evidence: >
+    并列成功率 50%。位点等权 MAE 25；行平均 50/101。
+    平均组 RMSE 25；平方误差开方约 35.355。听 B。
+  decision: 提案
+  limitation: >
+    两对名称必须分开。不是真实组误差。
+
+- claim_id: S12.C2.missing_prediction_incomplete
+  question: 缺失预测是否被填 0、缩小池或产生排名？
+  evidence: >
+    合成组 SYNTH.engineering.missing_input.g1：N_g=3，
+    metric_status=incomplete，value=null，pool_shrunk=false，
+    ranking_produced=false。删行／丢头／重复主键同政策。听 B。
+  decision: 提案
+  limitation: >
+    合成守恒不是真实 planned keys 已在平台账目里完整可见。
+    该合成组不是 Agent A 的 TP53 组。
+
+- claim_id: S12.C2.minsepie_invalid_contract
+  question: MinsePIE／纯度／事件概率是否被当成绝对编辑率？
+  evidence: >
+    三例 mae_absolute_edit_rate 均为 invalid_contract，value=null。
+    跨终点平均 MAE 同样拒绝。听 B。A：MinsePIE 不进绝对率面板。
+  decision: 提案
+  limitation: >
+    相对插入不是 B1／B2。
+
+- claim_id: S12.C2.tfm_not_scored
+  question: TFM 在 S12 是否被打分，U01–U12 是否升格，未知读取是否写成 ignored？
+  evidence: >
+    TFM普通模型登记.md 与 tfm_registry.yaml：ordinary unpublished；
+    tfm_scored_this_step=false；U01–U12 s12_status=unknown。
+    合成身份不是 TFM。听 B。
+  decision: 未验证
+  limitation: >
+    脚本通过 ≠ 已取得 TFM 推理状态。
+
+- claim_id: S12.C2.script_passed_not_leaderboard
+  question: 正式评分脚本通过是否被写成排行榜、原生已复现或完整 benchmark？
+  evidence: >
+    scripts/score_references.py 正式副本 exit 0。reference_results.yaml
+    scientific_leaderboard_generated=false，complete_benchmark_claimed=false。
+    不写草稿。
+  decision: 提案
+  limitation: >
+    本步只证明评分器在人工例上正确，并证明真实组在没有分数时保持 incomplete。
+    S13 才封存双赛道。
+
+- claim_id: S12.C1.C2.task_eligible_unset
+  question: 共同面板是否被开放，或 task_eligible／C_task／C_end 是否被核定？
+  evidence: >
+    共同面板仍 empty_prequalified_intersection，事先合格对象 0。
+    task_eligible 全 false。C_task／C_end 未核定。fit_executed=false。
+  decision: 提案
+  limitation: >
+    本步不开放主分析。

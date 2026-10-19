@@ -1,0 +1,77 @@
+version: 1
+experiment_id: tfm_intervention_v1
+repo_root: ../../../../../..
+
+upstream:
+  experiment_dir: research/team/experiments/hek293t_cross_cell_adaptation
+  config_dir: research/team/experiments/hek293t_cross_cell_adaptation/configs
+  run_root: research/team/experiments/hek293t_cross_cell_adaptation/runs/formal_v1
+  context_method: tabpfn3_policy_per_query_ctx1000
+  split_seed: 42
+
+sampling:
+  cells: [A549, HeLa, K562]
+  queries_per_cell: 128  # maximum; use every eligible locus when fewer are available
+  locus_balanced: true
+  query_eligibility: exact_context_pair_endpoints
+  pair_selection: maximum_driver_contrast_without_outcome
+  random_seed: 20260812
+
+perturbation:
+  doses: [-1.0, -0.5, 0.5, 1.0]
+  donor_repeats: 2
+  nearest_candidates: 128
+  choice_window: 48
+  clip_scaled_features: 8.0
+  minimum_group_distance: 1.0e-6
+  minimum_driver_change: 0.05
+  bootstrap_repeats: 500
+  nodes:
+    A_pbs_thermal:
+      label_cn: A：PBS热稳定性
+      focal_feature: tm_pbs_rna_dna
+      orientation: 1
+      module_features: [pbs_length, gc_fraction_pbs, tm_pbs_rna_dna]
+      mediator: entry_binding
+    B_rtt_structure:
+      label_cn: B：RTT有利结构轴
+      focal_feature: mfe_rtt
+      orientation: -1
+      module_features: [rtt_length, gc_fraction_rtt, tm_rtt_rna_dna, mfe_rtt]
+      mediator: reverse_transcription
+    C_extension_availability:
+      label_cn: C：延伸区RNA可用性
+      focal_feature: mfe_extension_plain
+      orientation: -1
+      module_features: [extension_length, gc_fraction_extension, poly_t_max_run_spacer_extension, mfe_extension_plain, mfe_extension_deepprime_poly_u6]
+      mediator: none
+    D_edit_geometry:
+      label_cn: D：编辑几何
+      focal_feature: edit_position
+      orientation: 1
+      module_features: [edit_position, edit_length, right_homology_arm_length, delta_tm_edited_original, tm_rtt_dna_dna_mismatch, pam_disrupted]
+      mediator: productive_repair
+  bootstrap_seed: 20260815
+
+model:
+  devices: [cuda:4, cuda:5]
+  context_budget: 1000
+  pair_batch_size: 16
+  scalar_pair_batch_size: 24
+  true_scalar_override_baseline_drift: 0.001
+  model_seed: 42
+  scalar_audit_evenly_spaced: 4
+  scalar_audit_largest_historical_drift: 0
+  maximum_scalar_drift: 0.005
+
+analysis:
+  pair_signals: research/team/experiments/tfm_next_step_validation/11_mechanism_signal_dissection/runs/mechanism_v1/pair_feature_deltas.parquet
+  causal_equation: research/team/experiments/tfm_next_step_validation/12_causal_chain_equation_discovery/reports/equation_v1/equation.json
+  ci_level: 0.95
+  minimum_real_swap_pairs: 10
+
+runtime:
+  cpu_threads_per_worker: 12
+  run_root: research/team/experiments/tfm_next_step_validation/13_tfm_intervention_experiment/runs/intervention_v1
+  report_root: research/team/experiments/tfm_next_step_validation/13_tfm_intervention_experiment/reports/intervention_v1
+  bark_enabled: false
